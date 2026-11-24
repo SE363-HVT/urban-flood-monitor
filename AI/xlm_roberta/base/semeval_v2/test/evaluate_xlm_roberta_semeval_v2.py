@@ -47,7 +47,7 @@ FINETUNE_DIR = os.path.join(SEMEVAL_DIR, "finetune")
 if FINETUNE_DIR not in sys.path:
     sys.path.insert(0, FINETUNE_DIR)
 
-from AI.adapters.semeval_v2_loader import DEFAULT_ASTE_V3_TEST_FILE, resolve_test_file
+from AI.adapters.semeval_v2_loader import DEFAULT_ASTE_V3_TEST_FILE, compute_semeval_v2_metrics, resolve_test_file
 from train_xlm_roberta_semeval_v2 import (
     XLMRobertaForSemEvalASTE,
     SemEvalXLMRobertaASTEDataset,
@@ -103,20 +103,8 @@ def evaluate(checkpoint_dir: str, test_file: str, device_str: str = "cuda", max_
 
     print(f"Evaluating XLM-RoBERTa Base on {len(test_ds)} SemEval v2 test samples...")
 
-    all_gold_triplets = []
-    all_pred_triplets = []
-
-    all_gold_aspects = []
-    all_pred_aspects = []
-
-    all_gold_opinions = []
-    all_pred_opinions = []
-
-    polarity_stats = {
-        "NEG": {"correct": 0, "gold": 0, "pred": 0},
-        "POS": {"correct": 0, "gold": 0, "pred": 0},
-        "NEU": {"correct": 0, "gold": 0, "pred": 0}
-    }
+    all_gold_list = []
+    all_pred_list = []
 
     with torch.no_grad():
         for batch in test_loader:
@@ -147,73 +135,16 @@ def evaluate(checkpoint_dir: str, test_file: str, device_str: str = "cuda", max_
                     for t in sample.get("semeval_triplets", [])
                 ]
 
-                g_set = set(gold_triplets)
-                p_set = set(pred_triplets)
+                all_gold_list.append(gold_triplets)
+                all_pred_list.append(pred_triplets)
 
-                all_gold_triplets.append(g_set)
-                all_pred_triplets.append(p_set)
-
-                # Aspect spans
-                g_asp = {t[0] for t in g_set}
-                p_asp = {t[0] for t in p_set}
-                all_gold_aspects.append(g_asp)
-                all_pred_aspects.append(p_asp)
-
-                # Opinion spans
-                g_opn = {t[1] for t in g_set}
-                p_opn = {t[1] for t in p_set}
-                all_gold_opinions.append(g_opn)
-                all_pred_opinions.append(p_opn)
-
-                # Polarity stats
-                for gt in g_set:
-                    pol = gt[2]
-                    if pol in polarity_stats:
-                        polarity_stats[pol]["gold"] += 1
-
-                for pt in p_set:
-                    pol = pt[2]
-                    if pol in polarity_stats:
-                        polarity_stats[pol]["pred"] += 1
-
-                for ct in (g_set & p_set):
-                    pol = ct[2]
-                    if pol in polarity_stats:
-                        polarity_stats[pol]["correct"] += 1
-
-    # Compute metrics
-    triplet_metrics = compute_span_metrics(all_gold_triplets, all_pred_triplets)
-    aspect_metrics = compute_span_metrics(all_gold_aspects, all_pred_aspects)
-    opinion_metrics = compute_span_metrics(all_gold_opinions, all_pred_opinions)
-
-    pol_results = {}
-    macro_f1_sum = 0.0
-    for pol_name, stats in polarity_stats.items():
-        c = stats["correct"]
-        g = stats["gold"]
-        p = stats["pred"]
-        prec = (c / p * 100) if p > 0 else 0.0
-        rec = (c / g * 100) if g > 0 else 0.0
-        f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
-        pol_results[pol_name] = {
-            "Precision": round(prec, 2),
-            "Recall": round(rec, 2),
-            "F1": round(f1, 2),
-            "Gold": g,
-            "Predicted": p,
-            "Correct": c
-        }
-        macro_f1_sum += f1
-
-    macro_polarity_f1 = round(macro_f1_sum / len(polarity_stats), 2)
-
-    report = {
-        "Triplet_Strict_Match": triplet_metrics,
-        "Aspect_Span": aspect_metrics,
-        "Opinion_Span": opinion_metrics,
-        "Macro_Polarity_F1": macro_polarity_f1,
-        "Polarity_Per_Class": pol_results
-    }
+    report = compute_semeval_v2_metrics(all_gold_list, all_pred_list)
+    triplet_metrics = report["Triplet_Strict_Match"]
+    aspect_metrics = report["Aspect_Span"]
+    opinion_metrics = report["Opinion_Span"]
+    macro_polarity_f1 = report["Macro_Polarity_F1"]
+    pol_results = report["Polarity_Per_Class"]
+    empty_metrics = report["Empty_Samples"]
 
     report_dir = os.path.join(TEST_DIR, "benchmark_reports")
     os.makedirs(report_dir, exist_ok=True)
@@ -228,6 +159,7 @@ def evaluate(checkpoint_dir: str, test_file: str, device_str: str = "cuda", max_
     print(f"  • Aspect Entity F1        : {aspect_metrics['F1']:.2f}% (P: {aspect_metrics['Precision']:.2f}%, R: {aspect_metrics['Recall']:.2f}%)")
     print(f"  • Opinion Expression F1   : {opinion_metrics['F1']:.2f}% (P: {opinion_metrics['Precision']:.2f}%, R: {opinion_metrics['Recall']:.2f}%)")
     print(f"  • Macro Polarity F1       : {macro_polarity_f1:.2f}%")
+    print(f"  • Empty [] Rejection      : {empty_metrics['Empty_Rejection_Accuracy']:.2f}% ({empty_metrics['Empty_Correct']}/{empty_metrics['Empty_Gold']} empty correct | hallucinated={empty_metrics['Empty_Hallucinated']} | Empty F1={empty_metrics['Empty_Rejection_F1']:.2f}%)")
     for pol_name in ["NEG", "POS", "NEU"]:
         ps = pol_results[pol_name]
         print(f"    - [{pol_name}] F1: {ps['F1']:.2f}% (P: {ps['Precision']:.2f}%, R: {ps['Recall']:.2f}%, Gold: {ps['Gold']}, Pred: {ps['Predicted']})")
@@ -241,10 +173,11 @@ def main():
     parser = argparse.ArgumentParser(description="Evaluate XLM-RoBERTa Base on SemEval v2 Test Set")
     parser.add_argument("--checkpoint_dir", type=str, default=os.path.join(SEMEVAL_DIR, "finetune", "checkpoints", "best_model"))
     parser.add_argument("--test_file", type=str, default=DEFAULT_ASTE_V3_TEST_FILE)
+    parser.add_argument("--max_len", type=int, default=256)
     parser.add_argument("--device", type=str, default="cuda")
     args = parser.parse_args()
 
-    evaluate(checkpoint_dir=args.checkpoint_dir, test_file=args.test_file, device_str=args.device)
+    evaluate(checkpoint_dir=args.checkpoint_dir, test_file=args.test_file, device_str=args.device, max_len=args.max_len)
 
 
 if __name__ == "__main__":

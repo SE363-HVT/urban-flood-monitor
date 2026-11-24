@@ -168,11 +168,14 @@ def run_training_cycle(
         val_loss = val_metrics["val_loss"]
         val_p = val_metrics["val_p"]
         val_r = val_metrics["val_r"]
+        empty_acc = val_metrics.get("empty_acc", 0.0)
+        empty_hal = val_metrics.get("empty_hallucinated", 0)
+        empty_g = val_metrics.get("empty_gold", 0)
 
         is_best = (val_f1 > best_val_f1) or (val_f1 == best_val_f1 and val_loss < best_val_loss)
         star = "⭐ [BEST]" if is_best else ""
 
-        print(f"{trial_prefix}Epoch {epoch:02d}/{epochs:02d} [{dur:.1f}s] - Train Loss: {train_loss:.4f} | Val Loss: {val_loss:.4f} | Val F1: {val_f1:.2f}% (P: {val_p:.2f}%, R: {val_r:.2f}%) {star}")
+        print(f"{trial_prefix}Epoch {epoch:02d}/{epochs:02d} [{dur:.1f}s] - Train Loss: {train_loss:.4f} | Val Loss: {val_loss:.4f} | Val F1: {val_f1:.2f}% (P: {val_p:.2f}%, R: {val_r:.2f}%) | Empty Reject: {empty_acc:.1f}% (halluc={empty_hal}/{empty_g}) {star}")
         sys.stdout.flush()
 
         history.append({
@@ -182,6 +185,8 @@ def run_training_cycle(
             "val_f1": val_f1,
             "val_p": val_p,
             "val_r": val_r,
+            "empty_rejection_acc": empty_acc,
+            "empty_hallucinated": empty_hal,
             "dur": round(dur, 1)
         })
 
@@ -221,6 +226,7 @@ def main():
     parser.add_argument("--final_epochs", type=int, default=25, help="Số epochs tối đa cho full training")
     parser.add_argument("--final_patience", type=int, default=5, help="Patience cho early stopping full training")
     parser.add_argument("--skip_optuna", action="store_true", help="Bỏ qua Optuna nếu đã có optuna_study.json và dùng best params đã tìm thấy")
+    parser.add_argument("--max_len", type=int, default=256, help="Độ dài chuỗi tối đa")
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -237,8 +243,8 @@ def main():
     train_path, dev_path, test_path = resolve_split_files(args.data_dir)
 
     print("\n⏳ Đang load datasets...")
-    train_ds = SemEvalXLMRobertaASTEDataset(train_path, tokenizer, max_len=256)
-    dev_ds = SemEvalXLMRobertaASTEDataset(dev_path, tokenizer, max_len=256)
+    train_ds = SemEvalXLMRobertaASTEDataset(train_path, tokenizer, max_len=args.max_len)
+    dev_ds = SemEvalXLMRobertaASTEDataset(dev_path, tokenizer, max_len=args.max_len)
     print(f"  ✓ Đã nạp: Train={len(train_ds):,} | Dev={len(dev_ds):,}\n")
 
     os.makedirs(args.checkpoints_dir, exist_ok=True)
@@ -376,7 +382,8 @@ def main():
         cmd = [
             sys.executable, eval_script,
             "--checkpoint_dir", best_model_dir,
-            "--test_file", test_path
+            "--test_file", test_path,
+            "--max_len", str(args.max_len)
         ]
         subprocess.run(cmd, check=True)
     else:

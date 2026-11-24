@@ -51,7 +51,11 @@ PROJECT_ROOT = get_project_root()
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from AI.adapters.semeval_v2_loader import DEFAULT_ASTE_V3_DIR
+from AI.adapters.semeval_v2_loader import (
+    DEFAULT_ASTE_V3_DIR,
+    compute_empty_sample_metrics,
+    load_semeval_v2_items,
+)
 
 DEFAULT_DATA_DIR = DEFAULT_ASTE_V3_DIR
 DEFAULT_OUTPUT_DIR = os.path.join(SEMEVAL_DIR, "finetune", "checkpoints", "best_model")
@@ -99,33 +103,11 @@ def align_words_to_bpe(words: List[str], tokenizer) -> Tuple[List[str], List[Lis
 
 
 class SemEvalASTEDataset(Dataset):
-    def __init__(self, data_path: str, tokenizer, max_len: int = 160):
+    def __init__(self, data_path: str, tokenizer, max_len: int = 256):
         self.tokenizer = tokenizer
         self.max_len = max_len
         self.samples = []
-
-        if not os.path.exists(data_path):
-            raise FileNotFoundError(f"Missing dataset at: {data_path}")
-
-        if data_path.endswith(".json"):
-            with open(data_path, "r", encoding="utf-8") as f:
-                raw_items = json.load(f)
-        else:
-            raw_items = []
-            with open(data_path, "r", encoding="utf-8") as f:
-                for idx, line in enumerate(f):
-                    line = line.strip()
-                    if not line:
-                        continue
-                    parts = line.split("####")
-                    sent = parts[0].strip()
-                    tgt = parts[1].strip() if len(parts) > 1 else "[]"
-                    import ast
-                    raw_items.append({
-                        "id": f"sample_{idx}",
-                        "tokens": sent.split(),
-                        "semeval_triplets": ast.literal_eval(tgt)
-                    })
+        raw_items = load_semeval_v2_items(data_path)
 
         for item in raw_items:
             words = item.get("tokens") or item.get("sentence", "").split()
@@ -212,7 +194,7 @@ def semeval_collate_fn(batch: List[Dict[str, Any]]) -> Dict[str, Any]:
 
     input_ids = torch.zeros((B, max_len), dtype=torch.long)
     attention_mask = torch.zeros((B, max_len), dtype=torch.long)
-    bio_tags = torch.full((B, max_len), fill_value=TAG2ID["O"], dtype=torch.long)
+    bio_tags = torch.full((B, max_len), fill_value=-100, dtype=torch.long)
 
     for i, s in enumerate(batch):
         L = len(s["input_ids"])
@@ -246,7 +228,7 @@ class PhoBertLargeForSemEvalASTE(nn.Module):
         )
         self.polarity_head = nn.Linear(hidden_size, len(POLARITY2ID))
 
-        self.loss_bio = nn.CrossEntropyLoss()
+        self.loss_bio = nn.CrossEntropyLoss(ignore_index=-100)
         weight_pol = torch.tensor([0.2, 1.0, 1.2, 1.8], dtype=torch.float)
         self.loss_pol = nn.CrossEntropyLoss(weight=weight_pol)
 
@@ -404,6 +386,8 @@ def evaluate_val_triplet_f1(model, val_loader, device: torch.device) -> Dict[str
     n_gold = 0
     n_pred = 0
     n_correct = 0
+    all_gold_sets = []
+    all_pred_sets = []
     total_val_loss = 0.0
     steps = 0
 
@@ -443,6 +427,8 @@ def evaluate_val_triplet_f1(model, val_loader, device: torch.device) -> Dict[str
 
                 gold_set = set(gold_triplets)
                 pred_set = set(pred_triplets)
+                all_gold_sets.append(gold_set)
+                all_pred_sets.append(pred_set)
 
                 n_gold += len(gold_set)
                 n_pred += len(pred_set)
@@ -452,10 +438,14 @@ def evaluate_val_triplet_f1(model, val_loader, device: torch.device) -> Dict[str
     r = (n_correct / n_gold * 100) if n_gold > 0 else 0.0
     f1 = (2 * p * r / (p + r)) if (p + r) > 0 else 0.0
     avg_loss = total_val_loss / max(1, steps)
+    empty_m = compute_empty_sample_metrics(all_gold_sets, all_pred_sets)
 
     return {
         "val_loss": round(avg_loss, 4),
         "val_p": round(p, 2),
         "val_r": round(r, 2),
-        "val_f1": round(f1, 2)
+        "val_f1": round(f1, 2),
+        "empty_acc": empty_m["Empty_Rejection_Accuracy"],
+        "empty_hallucinated": empty_m["Empty_Hallucinated"],
+        "empty_gold": empty_m["Empty_Gold"],
     }

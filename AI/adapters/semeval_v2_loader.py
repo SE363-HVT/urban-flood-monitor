@@ -209,6 +209,47 @@ def _prf(correct: int, pred: int, gold: int) -> Tuple[float, float, float]:
     return round(prec, 2), round(rec, 2), round(f1, 2)
 
 
+def compute_empty_sample_metrics(
+    all_gold: List[Iterable[Any]],
+    all_pred: List[Iterable[Any]],
+) -> Dict[str, Any]:
+    """Measure how accurately the model preserves empty `[]` (rejected / non-flood) samples."""
+    empty_gold = 0
+    empty_correct = 0
+    empty_hallucinated = 0
+    non_empty_gold = 0
+    non_empty_predicted_empty = 0
+
+    for golds, preds in zip(all_gold, all_pred):
+        g_empty = len(list(golds)) == 0
+        p_empty = len(list(preds)) == 0
+        if g_empty:
+            empty_gold += 1
+            if p_empty:
+                empty_correct += 1
+            else:
+                empty_hallucinated += 1
+        else:
+            non_empty_gold += 1
+            if p_empty:
+                non_empty_predicted_empty += 1
+
+    pred_empty_total = empty_correct + non_empty_predicted_empty
+    prec = (empty_correct / pred_empty_total * 100.0) if pred_empty_total > 0 else 0.0
+    rec = (empty_correct / empty_gold * 100.0) if empty_gold > 0 else 0.0
+    f1 = (2.0 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
+    return {
+        "Empty_Gold": empty_gold,
+        "Empty_Correct": empty_correct,
+        "Empty_Hallucinated": empty_hallucinated,
+        "Empty_Rejection_Accuracy": round(rec, 2),
+        "Empty_Rejection_Precision": round(prec, 2),
+        "Empty_Rejection_F1": round(f1, 2),
+        "NonEmpty_Gold": non_empty_gold,
+        "NonEmpty_Predicted_Empty": non_empty_predicted_empty,
+    }
+
+
 def compute_semeval_v2_metrics(
     all_gold: List[List[Tuple[Tuple[int, ...], Tuple[int, ...], str]]],
     all_pred: List[List[Tuple[Tuple[int, ...], Tuple[int, ...], str]]],
@@ -296,4 +337,5 @@ def compute_semeval_v2_metrics(
         },
         "Macro_Polarity_F1": round(macro_sum / 3.0, 2),
         "Polarity_Per_Class": polarity_results,
+        "Empty_Samples": compute_empty_sample_metrics(all_gold, all_pred),
     }
