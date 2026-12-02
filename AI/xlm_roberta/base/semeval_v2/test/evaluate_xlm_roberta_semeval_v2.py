@@ -76,7 +76,14 @@ def compute_span_metrics(gold_spans: List[Set[Tuple[int, ...]]], pred_spans: Lis
     }
 
 
-def evaluate(checkpoint_dir: str, test_file: str, device_str: str = "cuda", max_len: int = 256):
+def evaluate(
+    checkpoint_dir: str,
+    test_file: str,
+    device_str: str = "cuda",
+    max_len: int = 256,
+    version: str = None,
+    output_report: str = None,
+):
     device = torch.device(device_str if torch.cuda.is_available() and "cuda" in device_str else "cpu")
     weights_path = os.path.join(checkpoint_dir, "xlm_roberta_aste_weights.pt")
 
@@ -116,7 +123,7 @@ def evaluate(checkpoint_dir: str, test_file: str, device_str: str = "cuda", max_
             bio_logits = outputs["bio_logits"]
             pred_tags_batch = torch.argmax(bio_logits, dim=-1).cpu().tolist()
 
-            encoder_out = model.encoder(input_ids=in_ids, attention_mask=att_m).last_hidden_state
+            encoder_out = outputs["sequence_output"]
             cls_out = encoder_out[:, 0, :]
 
             for b_idx, sample in enumerate(raw_batch):
@@ -148,9 +155,15 @@ def evaluate(checkpoint_dir: str, test_file: str, device_str: str = "cuda", max_
 
     report_dir = os.path.join(TEST_DIR, "benchmark_reports")
     os.makedirs(report_dir, exist_ok=True)
-    report_file = os.path.join(report_dir, "xlm_roberta_base_semeval_v2_report.json")
+    if version:
+        report["checkpoint_version"] = version
+    report_file = output_report or os.path.join(report_dir, "xlm_roberta_base_semeval_v2_report.json")
     with open(report_file, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
+    if version and not output_report:
+        ver_report = os.path.join(report_dir, f"xlm_roberta_base_semeval_v2_report_{version}.json")
+        with open(ver_report, "w", encoding="utf-8") as f:
+            json.dump(report, f, indent=2, ensure_ascii=False)
 
     print("\n" + "=" * 68)
     print("🏆 BÁO CÁO ĐÁNH GIÁ XLM-ROBERTA BASE TRÊN SEMEVAL V2 TEST SPLIT")
@@ -174,10 +187,19 @@ def main():
     parser.add_argument("--checkpoint_dir", type=str, default=os.path.join(SEMEVAL_DIR, "finetune", "checkpoints", "best_model"))
     parser.add_argument("--test_file", type=str, default=DEFAULT_ASTE_V3_TEST_FILE)
     parser.add_argument("--max_len", type=int, default=256)
+    parser.add_argument("--version", type=str, default=None)
+    parser.add_argument("--output_report", type=str, default=None)
     parser.add_argument("--device", type=str, default="cuda")
     args = parser.parse_args()
 
-    evaluate(checkpoint_dir=args.checkpoint_dir, test_file=args.test_file, device_str=args.device, max_len=args.max_len)
+    evaluate(
+        checkpoint_dir=args.checkpoint_dir,
+        test_file=args.test_file,
+        device_str=args.device,
+        max_len=args.max_len,
+        version=args.version,
+        output_report=args.output_report,
+    )
 
 
 if __name__ == "__main__":

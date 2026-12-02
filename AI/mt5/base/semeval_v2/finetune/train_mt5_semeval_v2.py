@@ -21,15 +21,16 @@ MT5_BASE_CFG = Seq2SeqConfig(
     use_adafactor=True,
     use_fp16=False,
     default_lr=3e-4,
-    default_batch_size=8,
+    default_batch_size=2,
     default_weight_decay=0.01,
-    default_accum_steps=2,
+    default_accum_steps=8,
     default_max_source_len=256,
-    default_max_target_len=160,
+    default_max_target_len=216,
     optuna_lr_low=1e-4,
     optuna_lr_high=5e-4,
-    optuna_batch_choices=(4, 8),
+    optuna_batch_choices=(2,),
     tie_word_embeddings=False,
+    gradient_checkpointing=True,
 )
 
 

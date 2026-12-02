@@ -53,7 +53,7 @@ if PROJECT_ROOT not in sys.path:
 if FINETUNE_DIR not in sys.path:
     sys.path.insert(0, FINETUNE_DIR)
 
-from AI.adapters.semeval_v2_loader import DEFAULT_ASTE_V3_DIR, resolve_split_files
+from AI.adapters.semeval_v2_loader import DEFAULT_ASTE_V3_DIR, archive_versioned_checkpoint, resolve_split_files
 from train_phobert_large_semeval_v2 import (
     PhoBertLargeForSemEvalASTE,
     SemEvalASTEDataset,
@@ -227,7 +227,10 @@ def main():
     parser.add_argument("--final_patience", type=int, default=5, help="Patience cho early stopping full training")
     parser.add_argument("--skip_optuna", action="store_true", help="Bỏ qua Optuna nếu đã có optuna_study.json và dùng best params đã tìm thấy")
     parser.add_argument("--max_len", type=int, default=256, help="Độ dài chuỗi tối đa (PhoBERT max=256)")
+    parser.add_argument("--version", type=str, default=None, help="Tag phiên bản checkpoint (mặc định tự sinh v3_<timestamp>)")
     args = parser.parse_args()
+    if not args.version:
+        args.version = f"v3_{time.strftime('%Y%m%d_%H%M%S')}"
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("=" * 80)
@@ -373,9 +376,10 @@ def main():
     print("=" * 80 + "\n")
 
     # ==============================================================================
-    # STAGE 3: TEST EVALUATION
+    # STAGE 3: TEST EVALUATION & VERSION ARCHIVING
     # ==============================================================================
     eval_script = os.path.join(SEMEVAL_DIR, "test", "evaluate_phobert_large_semeval_v2.py")
+    report_file = os.path.join(SEMEVAL_DIR, "test", "benchmark_reports", "phobert_large_semeval_v2_report.json")
     if os.path.exists(eval_script):
         print("=" * 80)
         print(f"🎯 GIAI ĐOẠN 3: ĐÁNH GIÁ ĐỘC LẬP TRÊN TEST SET ({test_path})")
@@ -384,11 +388,29 @@ def main():
             sys.executable, eval_script,
             "--checkpoint_dir", best_model_dir,
             "--test_file", test_path,
-            "--max_len", str(args.max_len)
+            "--max_len", str(args.max_len),
+            "--version", args.version
         ]
         subprocess.run(cmd, check=True)
     else:
         print(f"⚠️ Không tìm thấy script đánh giá tại: {eval_script}")
+
+    archived_dir = archive_versioned_checkpoint(
+        checkpoints_dir=args.checkpoints_dir,
+        version=args.version,
+        model_name=args.model_name,
+        weight_filename="phobert_large_aste_weights.pt",
+        dataset_files={"train": train_path, "dev": dev_path, "test": test_path},
+        best_params=best_params,
+        training_summary={
+            "best_epoch": final_res["best_epoch"],
+            "best_val_f1": final_res["best_val_f1"],
+            "best_val_loss": final_res["best_val_loss"],
+            "max_len": args.max_len,
+        },
+        test_report_path=report_file,
+    )
+    print(f"📦 Archived versioned checkpoint [{args.version}] -> {archived_dir}\n")
 
     # ==============================================================================
     # STAGE 4: SYNC RESULTS TO BENCHMARK TABLE

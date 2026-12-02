@@ -47,7 +47,7 @@ FINETUNE_DIR = os.path.join(SEMEVAL_DIR, "finetune")
 if FINETUNE_DIR not in sys.path:
     sys.path.insert(0, FINETUNE_DIR)
 
-from AI.adapters.semeval_v2_loader import DEFAULT_ASTE_V3_TEST_FILE, resolve_test_file
+from AI.adapters.semeval_v2_loader import DEFAULT_ASTE_V3_TEST_FILE, compute_semeval_v2_metrics, resolve_test_file
 from train_xlm_v_semeval_v2 import (
     XLMVForSemEvalASTE,
     SemEvalXLMVASTEDataset,
@@ -79,36 +79,20 @@ def compute_span_metrics(gold_spans: List[Set[Tuple[int, ...]]], pred_spans: Lis
 
 def evaluate_test_set(model: XLMVForSemEvalASTE, data_loader: DataLoader, device: torch.device) -> Dict[str, any]:
     model.eval()
-
-    all_gold_triplets = []
-    all_pred_triplets = []
-
-    all_gold_aspects = []
-    all_pred_aspects = []
-
-    all_gold_opinions = []
-    all_pred_opinions = []
-
-    polarity_stats = {
-        "NEG": {"gold": 0, "pred": 0, "correct": 0},
-        "POS": {"gold": 0, "pred": 0, "correct": 0},
-        "NEU": {"gold": 0, "pred": 0, "correct": 0}
-    }
+    all_gold_list = []
+    all_pred_list = []
 
     with torch.no_grad():
         for batch in data_loader:
             in_ids = batch["input_ids"].to(device, non_blocking=True)
             att_m = batch["attention_mask"].to(device, non_blocking=True)
-            bio_tags = batch["bio_tags"].to(device, non_blocking=True)
             raw_batch = batch["raw_batch"]
 
-            with torch.amp.autocast('cuda', enabled=device.type == "cuda"):
-                outputs = model(input_ids=in_ids, attention_mask=att_m, bio_tags=bio_tags, raw_batch=raw_batch)
-
+            outputs = model(input_ids=in_ids, attention_mask=att_m)
             bio_logits = outputs["bio_logits"]
             pred_tags_batch = torch.argmax(bio_logits, dim=-1).cpu().tolist()
 
-            encoder_out = model.encoder(input_ids=in_ids, attention_mask=att_m).last_hidden_state
+            encoder_out = outputs["sequence_output"]
             cls_out = encoder_out[:, 0, :]
 
             for b_idx, sample in enumerate(raw_batch):
@@ -126,68 +110,10 @@ def evaluate_test_set(model: XLMVForSemEvalASTE, data_loader: DataLoader, device
                     for t in sample.get("semeval_triplets", [])
                 ]
 
-                g_trip_set = set(gold_triplets)
-                p_trip_set = set(pred_triplets)
+                all_gold_list.append(gold_triplets)
+                all_pred_list.append(pred_triplets)
 
-                all_gold_triplets.append(g_trip_set)
-                all_pred_triplets.append(p_trip_set)
-
-                g_asp_set = {t[0] for t in g_trip_set}
-                p_asp_set = {t[0] for t in p_trip_set}
-                all_gold_aspects.append(g_asp_set)
-                all_pred_aspects.append(p_asp_set)
-
-                g_opn_set = {t[1] for t in g_trip_set}
-                p_opn_set = {t[1] for t in p_trip_set}
-                all_gold_opinions.append(g_opn_set)
-                all_pred_opinions.append(p_opn_set)
-
-                for gt in g_trip_set:
-                    pol = gt[2]
-                    if pol in polarity_stats:
-                        polarity_stats[pol]["gold"] += 1
-
-                for pt in p_trip_set:
-                    pol = pt[2]
-                    if pol in polarity_stats:
-                        polarity_stats[pol]["pred"] += 1
-                    if pt in g_trip_set:
-                        if pol in polarity_stats:
-                            polarity_stats[pol]["correct"] += 1
-
-    triplet_metrics = compute_span_metrics(all_gold_triplets, all_pred_triplets)
-    aspect_metrics = compute_span_metrics(all_gold_aspects, all_pred_aspects)
-    opinion_metrics = compute_span_metrics(all_gold_opinions, all_pred_opinions)
-
-    pol_results = {}
-    macro_f1_list = []
-    for pol, stat in polarity_stats.items():
-        cg = stat["gold"]
-        cp = stat["pred"]
-        cc = stat["correct"]
-        p_c = (cc / cp * 100) if cp > 0 else 0.0
-        r_c = (cc / cg * 100) if cg > 0 else 0.0
-        f1_c = (2 * p_c * r_c / (p_c + r_c)) if (p_c + r_c) > 0 else 0.0
-        pol_results[pol] = {
-            "Precision": round(p_c, 2),
-            "Recall": round(r_c, 2),
-            "F1": round(f1_c, 2),
-            "Gold": cg,
-            "Predicted": cp,
-            "Correct": cc
-        }
-        if cg > 0:
-            macro_f1_list.append(f1_c)
-
-    macro_f1 = sum(macro_f1_list) / len(macro_f1_list) if macro_f1_list else 0.0
-
-    return {
-        "Triplet_Strict_Match": triplet_metrics,
-        "Aspect_Span": aspect_metrics,
-        "Opinion_Span": opinion_metrics,
-        "Macro_Polarity_F1": round(macro_f1, 2),
-        "Polarity_Per_Class": pol_results
-    }
+    return compute_semeval_v2_metrics(all_gold_list, all_pred_list)
 
 
 def main():
@@ -200,6 +126,7 @@ def main():
                         help="Path to test_triplets.txt or test.json in SemEval v2 format")
     parser.add_argument("--model_name", type=str, default="facebook/xlm-v-base")
     parser.add_argument("--batch_size", type=int, default=16)
+    parser.add_argument("--max_len", type=int, default=256)
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--output_report", type=str, default=None)
     args = parser.parse_args()
@@ -213,11 +140,11 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(args.checkpoint_dir if os.path.exists(os.path.join(args.checkpoint_dir, "tokenizer.json")) else args.model_name)
 
     test_file = resolve_test_file(args.test_file)
-    test_ds = SemEvalXLMVASTEDataset(test_file, tokenizer, max_len=256)
+    test_ds = SemEvalXLMVASTEDataset(test_file, tokenizer, max_len=args.max_len)
     test_loader = DataLoader(test_ds, batch_size=args.batch_size, shuffle=False, collate_fn=semeval_collate_fn)
 
     model = XLMVForSemEvalASTE(model_name=args.model_name, dropout_rate=0.15).to(device)
-    state_dict = torch.load(weights_path, map_location=device)
+    state_dict = torch.load(weights_path, map_location=device, weights_only=False)
     model.load_state_dict(state_dict)
 
     print(f"Evaluating XLM-V Base on {len(test_ds)} SemEval v2 test samples...")
@@ -231,6 +158,7 @@ def main():
     with open(out_file, "w", encoding="utf-8") as f:
         json.dump(metrics, f, indent=2, ensure_ascii=False)
 
+    em = metrics["Empty_Samples"]
     print("\n" + "=" * 68)
     print("🏆 BÁO CÁO ĐÁNH GIÁ XLM-V BASE TRÊN SEMEVAL V2 TEST SPLIT")
     print("=" * 68)
@@ -242,6 +170,8 @@ def main():
     print(f"  • Opinion Expression F1   : {metrics['Opinion_Span']['F1']:.2f}% "
           f"(P: {metrics['Opinion_Span']['Precision']}%, R: {metrics['Opinion_Span']['Recall']}%)")
     print(f"  • Macro Polarity F1       : {metrics['Macro_Polarity_F1']:.2f}%")
+    print(f"  • Empty [] Rejection      : {em['Empty_Rejection_Accuracy']:.2f}% "
+          f"({em['Empty_Correct']}/{em['Empty_Gold']} | halluc={em['Empty_Hallucinated']} | F1={em['Empty_Rejection_F1']:.2f}%)")
     for pol in ["NEG", "POS", "NEU"]:
         p = metrics["Polarity_Per_Class"][pol]
         print(f"    - [{pol}] F1: {p['F1']:.2f}% (P: {p['Precision']}%, R: {p['Recall']}%, Gold: {p['Gold']}, Pred: {p['Predicted']})")

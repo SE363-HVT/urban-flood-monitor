@@ -4,7 +4,7 @@
 AI/phobert/base_v2/finetune/train_phobert_semeval_v2.py
 --------------------------------------------------------------------------------
 End-to-End Fine-Tuning Pipeline for PhoBERT Base v2 on the SemEval v2 ASTE Format
-(data/semeval_v2/{train.json, dev.json, test.json}).
+(data/processed/aste_v3_format/{train,dev,test}_triplets.txt).
 
 Architecture:
   1. PhoBERT Contextual Sequence Encoder (vinai/phobert-base-v2).
@@ -59,7 +59,12 @@ PROJECT_ROOT = get_project_root()
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from AI.adapters.semeval_v2_loader import DEFAULT_ASTE_V3_DIR, resolve_split_files
+from AI.adapters.semeval_v2_loader import (
+    DEFAULT_ASTE_V3_DIR,
+    compute_empty_sample_metrics,
+    load_semeval_v2_items,
+    resolve_split_files,
+)
 
 DEFAULT_DATA_DIR = DEFAULT_ASTE_V3_DIR
 DEFAULT_OUTPUT_DIR = os.path.join(SEMEVAL_DIR, "finetune", "checkpoints", "best_model")
@@ -114,35 +119,12 @@ def align_words_to_bpe(words: List[str], tokenizer) -> Tuple[List[str], List[Lis
 
 
 class SemEvalASTEDataset(Dataset):
-    """Dataset reading SemEval v2 format and producing BPE aligned spans."""
-    def __init__(self, data_path: str, tokenizer, max_len: int = 200):
+    """Dataset reading SemEval v2 / aste_v3_format and producing BPE aligned spans."""
+    def __init__(self, data_path: str, tokenizer, max_len: int = 256):
         self.tokenizer = tokenizer
         self.max_len = max_len
         self.samples = []
-
-        if not os.path.exists(data_path):
-            raise FileNotFoundError(f"Missing dataset at: {data_path}")
-
-        if data_path.endswith(".json"):
-            with open(data_path, "r", encoding="utf-8") as f:
-                raw_items = json.load(f)
-        else:
-            raw_items = []
-            with open(data_path, "r", encoding="utf-8") as f:
-                for idx, line in enumerate(f):
-                    line = line.strip()
-                    if not line:
-                        continue
-                    parts = line.split("####")
-                    sent = parts[0].strip()
-                    tgt = parts[1].strip() if len(parts) > 1 else "[]"
-                    import ast
-                    raw_items.append({
-                        "id": f"sample_{idx}",
-                        "tokens": sent.split(),
-                        "sentence": sent,
-                        "semeval_triplets": ast.literal_eval(tgt) if tgt != "[]" else []
-                    })
+        raw_items = load_semeval_v2_items(data_path)
 
         for item in raw_items:
             tokens = item.get("tokens", item.get("sentence", "").split())
@@ -285,7 +267,7 @@ class PhoBertForSemEvalASTE(nn.Module):
         cls_output = sequence_output[:, 0, :]        # [B, H]
 
         bio_logits = self.tag_classifier(self.dropout(sequence_output))
-        results = {"bio_logits": bio_logits}
+        results = {"bio_logits": bio_logits, "sequence_output": sequence_output}
 
         if bio_tags is not None and raw_batch is not None:
             loss_span = self.loss_bio(bio_logits.view(-1, len(TAG2ID)), bio_tags.view(-1))
@@ -352,32 +334,30 @@ class PhoBertForSemEvalASTE(nn.Module):
 
         for idx, tag in enumerate(predicted_tags):
             if tag == "B-ASP":
-                if curr_asp is not None and (curr_asp[1] - curr_asp[0] + 1) <= 12:
+                if curr_asp is not None:
                     aspect_spans.append(curr_asp)
                 curr_asp = [idx, idx]
             elif tag == "I-ASP" and curr_asp is not None:
                 curr_asp[1] = idx
             else:
                 if curr_asp is not None:
-                    if (curr_asp[1] - curr_asp[0] + 1) <= 12:
-                        aspect_spans.append(curr_asp)
+                    aspect_spans.append(curr_asp)
                     curr_asp = None
 
             if tag == "B-OPN":
-                if curr_opn is not None and (curr_opn[1] - curr_opn[0] + 1) <= 16:
+                if curr_opn is not None:
                     opinion_spans.append(curr_opn)
                 curr_opn = [idx, idx]
             elif tag == "I-OPN" and curr_opn is not None:
                 curr_opn[1] = idx
             else:
                 if curr_opn is not None:
-                    if (curr_opn[1] - curr_opn[0] + 1) <= 16:
-                        opinion_spans.append(curr_opn)
+                    opinion_spans.append(curr_opn)
                     curr_opn = None
 
-        if curr_asp is not None and (curr_asp[1] - curr_asp[0] + 1) <= 12:
+        if curr_asp is not None:
             aspect_spans.append(curr_asp)
-        if curr_opn is not None and (curr_opn[1] - curr_opn[0] + 1) <= 16:
+        if curr_opn is not None:
             opinion_spans.append(curr_opn)
 
         if not aspect_spans or not opinion_spans:
@@ -420,6 +400,8 @@ def evaluate_val_triplet_f1(model, val_loader, device: torch.device) -> Dict[str
     n_gold = 0
     n_pred = 0
     n_correct = 0
+    all_gold_sets = []
+    all_pred_sets = []
     total_val_loss = 0.0
     steps = 0
 
@@ -430,17 +412,15 @@ def evaluate_val_triplet_f1(model, val_loader, device: torch.device) -> Dict[str
             bio_tags = batch["bio_tags"].to(device, non_blocking=True)
             raw_batch = batch["raw_batch"]
 
-            with torch.amp.autocast('cuda', enabled=device.type == "cuda"):
-                outputs = model(input_ids=in_ids, attention_mask=att_m, bio_tags=bio_tags, raw_batch=raw_batch)
-                loss = outputs["loss"]
+            outputs = model(input_ids=in_ids, attention_mask=att_m, bio_tags=bio_tags, raw_batch=raw_batch)
+            loss = outputs["loss"]
             total_val_loss += loss.item()
             steps += 1
 
             bio_logits = outputs["bio_logits"]
             pred_tags_batch = torch.argmax(bio_logits, dim=-1).cpu().tolist()
 
-            # Sequence output for pair decoding
-            encoder_out = model.encoder(input_ids=in_ids, attention_mask=att_m).last_hidden_state
+            encoder_out = outputs["sequence_output"]
             cls_out = encoder_out[:, 0, :]
 
             for b_idx, sample in enumerate(raw_batch):
@@ -460,6 +440,8 @@ def evaluate_val_triplet_f1(model, val_loader, device: torch.device) -> Dict[str
 
                 gold_set = set(gold_triplets)
                 pred_set = set(pred_triplets)
+                all_gold_sets.append(gold_set)
+                all_pred_sets.append(pred_set)
 
                 n_gold += len(gold_set)
                 n_pred += len(pred_set)
@@ -469,12 +451,16 @@ def evaluate_val_triplet_f1(model, val_loader, device: torch.device) -> Dict[str
     r = (n_correct / n_gold * 100) if n_gold > 0 else 0.0
     f1 = (2 * p * r / (p + r)) if (p + r) > 0 else 0.0
     avg_loss = total_val_loss / max(1, steps)
+    empty_m = compute_empty_sample_metrics(all_gold_sets, all_pred_sets)
 
     return {
         "val_loss": round(avg_loss, 4),
         "val_p": round(p, 2),
         "val_r": round(r, 2),
-        "val_f1": round(f1, 2)
+        "val_f1": round(f1, 2),
+        "empty_acc": empty_m["Empty_Rejection_Accuracy"],
+        "empty_hallucinated": empty_m["Empty_Hallucinated"],
+        "empty_gold": empty_m["Empty_Gold"],
     }
 
 

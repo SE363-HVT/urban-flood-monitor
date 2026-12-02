@@ -1,0 +1,82 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 21.8,
+    "Recall": 21.99,
+    "F1": 21.89,
+    "Gold": 1278,
+    "Predicted": 1289,
+    "Correct": 281
+  },
+  "Aspect_Span": {
+    "Precision": 60.26,
+    "Recall": 65.44,
+    "F1": 62.75,
+    "Gold": 1117,
+    "Predicted": 1213,
+    "Correct": 731
+  },
+  "Opinion_Span": {
+    "Precision": 30.93,
+    "Recall": 30.5,
+    "F1": 30.72,
+    "Gold": 1154,
+    "Predicted": 1138,
+    "Correct": 352
+  },
+  "Macro_Polarity_F1": 20.39,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 20.63,
+      "Recall": 24.34,
+      "F1": 22.33,
+      "Gold": 756,
+      "Predicted": 892,
+      "Correct": 184
+    },
+    "POS": {
+      "Precision": 25.77,
+      "Recall": 23.36,
+      "F1": 24.51,
+      "Gold": 321,
+      "Predicted": 291,
+      "Correct": 75
+    },
+    "NEU": {
+      "Precision": 20.75,
+      "Recall": 10.95,
+      "F1": 14.33,
+      "Gold": 201,
+      "Predicted": 106,
+      "Correct": 22
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 69,
+    "Empty_Correct": 32,
+    "Empty_Hallucinated": 37,
+    "Empty_Rejection_Accuracy": 46.38,
+    "Empty_Rejection_Precision": 54.24,
+    "Empty_Rejection_F1": 50.0,
+    "NonEmpty_Gold": 956,
+    "NonEmpty_Predicted_Empty": 27
+  },
+  "Surface_Text_Triplet_Match": {
+    "Precision": 21.75,
+    "Recall": 21.99,
+    "F1": 21.87,
+    "Gold": 1278,
+    "Predicted": 1292,
+    "Correct": 281
+  },
+  "Alignment_Stats": {
+    "Unaligned_Predicted_Triplets": 3,
+    "Empty_Content_With_Reasoning": 0
+  },
+  "model_name": "Gemma-4-26B",
+  "model_id": "gemma-4-26b",
+  "format": "semeval_v2",
+  "test_file": "data/processed/aste_v3_format/test_triplets.txt",
+  "num_samples": 1025,
+  "Evaluation_Time_Seconds": 81.76,
+  "Samples_Per_Second": 12.54
+}

@@ -4,7 +4,7 @@
 AI/phobert/large/semeval_v2/finetune/train_phobert_large_semeval_v2.py
 --------------------------------------------------------------------------------
 End-to-End Fine-Tuning Pipeline for PhoBERT Large on the SemEval v2 ASTE Format
-(data/semeval_v2/{train.json, dev.json, test.json}).
+(data/processed/aste_v3_format/{train,dev,test}_triplets.txt).
 
 Architecture:
   1. PhoBERT Large Contextual Sequence Encoder (vinai/phobert-large, Hidden=1024, 24 Layers).
@@ -250,7 +250,7 @@ class PhoBertLargeForSemEvalASTE(nn.Module):
         cls_output = sequence_output[:, 0, :]        # [B, 1024]
 
         bio_logits = self.tag_classifier(self.dropout(sequence_output))
-        results = {"bio_logits": bio_logits}
+        results = {"bio_logits": bio_logits, "sequence_output": sequence_output}
 
         if bio_tags is not None and raw_batch is not None:
             loss_span = self.loss_bio(bio_logits.view(-1, len(TAG2ID)), bio_tags.view(-1))
@@ -398,16 +398,15 @@ def evaluate_val_triplet_f1(model, val_loader, device: torch.device) -> Dict[str
             bio_tags = batch["bio_tags"].to(device, non_blocking=True)
             raw_batch = batch["raw_batch"]
 
-            with torch.amp.autocast('cuda', enabled=device.type == "cuda"):
-                outputs = model(input_ids=in_ids, attention_mask=att_m, bio_tags=bio_tags, raw_batch=raw_batch)
-                loss = outputs["loss"]
+            outputs = model(input_ids=in_ids, attention_mask=att_m, bio_tags=bio_tags, raw_batch=raw_batch)
+            loss = outputs["loss"]
             total_val_loss += loss.item()
             steps += 1
 
             bio_logits = outputs["bio_logits"]
             pred_tags_batch = torch.argmax(bio_logits, dim=-1).cpu().tolist()
 
-            encoder_out = model.encoder(input_ids=in_ids, attention_mask=att_m).last_hidden_state
+            encoder_out = outputs["sequence_output"]
             cls_out = encoder_out[:, 0, :]
 
             for b_idx, sample in enumerate(raw_batch):

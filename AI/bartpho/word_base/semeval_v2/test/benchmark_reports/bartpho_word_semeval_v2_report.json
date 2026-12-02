@@ -1,0 +1,69 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 50.81,
+    "Recall": 48.83,
+    "F1": 49.8,
+    "Gold": 1278,
+    "Predicted": 1228,
+    "Correct": 624
+  },
+  "Aspect_Span": {
+    "Precision": 79.98,
+    "Recall": 78.69,
+    "F1": 79.33,
+    "Gold": 1117,
+    "Predicted": 1099,
+    "Correct": 879
+  },
+  "Opinion_Span": {
+    "Precision": 60.76,
+    "Recall": 58.49,
+    "F1": 59.6,
+    "Gold": 1154,
+    "Predicted": 1111,
+    "Correct": 675
+  },
+  "Macro_Polarity_F1": 52.34,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 41.65,
+      "Recall": 39.29,
+      "F1": 40.44,
+      "Gold": 756,
+      "Predicted": 713,
+      "Correct": 297
+    },
+    "POS": {
+      "Precision": 71.63,
+      "Recall": 77.88,
+      "F1": 74.63,
+      "Gold": 321,
+      "Predicted": 349,
+      "Correct": 250
+    },
+    "NEU": {
+      "Precision": 46.39,
+      "Recall": 38.31,
+      "F1": 41.96,
+      "Gold": 201,
+      "Predicted": 166,
+      "Correct": 77
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 69,
+    "Empty_Correct": 43,
+    "Empty_Hallucinated": 26,
+    "Empty_Rejection_Accuracy": 62.32,
+    "Empty_Rejection_Precision": 57.33,
+    "Empty_Rejection_F1": 59.72,
+    "NonEmpty_Gold": 956,
+    "NonEmpty_Predicted_Empty": 32
+  },
+  "model_name": "vinai/bartpho-word-base",
+  "format": "semeval_v2",
+  "test_file": "data/processed/aste_v3_format/test_triplets.txt",
+  "Test_Loss": 0.3924,
+  "Evaluation_Time_Seconds": 21.32,
+  "Samples_Per_Second": 48.08
+}

@@ -64,11 +64,12 @@ class Seq2SeqConfig:
     default_weight_decay: float = 0.01
     default_accum_steps: int = 1
     default_max_source_len: int = 256
-    default_max_target_len: int = 160
+    default_max_target_len: int = 216
     optuna_lr_low: float = 1.5e-5
     optuna_lr_high: float = 6.0e-5
     optuna_batch_choices: Tuple[int, ...] = (16,)
     tie_word_embeddings: Optional[bool] = None
+    gradient_checkpointing: bool = False
 
     @property
     def default_checkpoints_dir(self) -> str:
@@ -223,7 +224,7 @@ def evaluate_seq2seq_split(
                     max_length=max_target_len,
                     num_beams=num_beams,
                     early_stopping=(num_beams > 1),
-                    no_repeat_ngram_size=3,
+                    use_cache=True,
                 )
 
             total_loss += loss.item()
@@ -244,6 +245,9 @@ def _build_model(model_name: str, cfg: Seq2SeqConfig, device: torch.device):
     if cfg.tie_word_embeddings is not None:
         kwargs["tie_word_embeddings"] = cfg.tie_word_embeddings
     model = AutoModelForSeq2SeqLM.from_pretrained(model_name, **kwargs)
+    if cfg.gradient_checkpointing:
+        model.config.use_cache = False
+        model.gradient_checkpointing_enable()
     return model.to(device)
 
 
@@ -382,6 +386,7 @@ def run_training_cycle(
         else:
             patience_counter += 1
 
+        em = val_m["Empty_Samples"]
         history.append({
             "epoch": epoch,
             "train_loss": avg_train_loss,
@@ -390,6 +395,8 @@ def run_training_cycle(
             "val_aspect_f1": val_m["Aspect_Span"]["F1"],
             "val_opinion_f1": val_m["Opinion_Span"]["F1"],
             "val_macro_pol_f1": val_m["Macro_Polarity_F1"],
+            "empty_rejection_acc": em["Empty_Rejection_Accuracy"],
+            "empty_hallucinated": em["Empty_Hallucinated"],
             "duration_sec": dur,
         })
 
@@ -397,7 +404,8 @@ def run_training_cycle(
             f"{trial_prefix}Epoch {epoch:02d}/{epochs:02d} [{dur}s] | "
             f"Train Loss: {avg_train_loss:.4f} | Val Loss: {val_loss:.4f} | "
             f"Val Triplet F1: {val_f1:.2f}% | Asp F1: {val_m['Aspect_Span']['F1']:.2f}% | "
-            f"Opn F1: {val_m['Opinion_Span']['F1']:.2f}% {'⭐' if is_best else ''}",
+            f"Opn F1: {val_m['Opinion_Span']['F1']:.2f}% | "
+            f"Empty Reject: {em['Empty_Rejection_Accuracy']:.1f}% (halluc={em['Empty_Hallucinated']}/{em['Empty_Gold']}) {'⭐' if is_best else ''}",
             flush=True,
         )
 
@@ -484,6 +492,7 @@ def evaluate_checkpoint(
     tm = metrics["Triplet_Strict_Match"]
     am = metrics["Aspect_Span"]
     om = metrics["Opinion_Span"]
+    em = metrics["Empty_Samples"]
     print("\n" + "=" * 72)
     print(f"📊 TEST REPORT: {cfg.display_name} ({len(test_ds)} samples | {test_file})")
     print("=" * 72)
@@ -491,6 +500,7 @@ def evaluate_checkpoint(
     print(f"  • Aspect Span          : F1={am['F1']:.2f}% | P={am['Precision']:.2f}% | R={am['Recall']:.2f}%")
     print(f"  • Opinion Span         : F1={om['F1']:.2f}% | P={om['Precision']:.2f}% | R={om['Recall']:.2f}%")
     print(f"  • Macro Polarity F1    : {metrics['Macro_Polarity_F1']:.2f}%")
+    print(f"  • Empty [] Rejection   : {em['Empty_Rejection_Accuracy']:.2f}% ({em['Empty_Correct']}/{em['Empty_Gold']} | halluc={em['Empty_Hallucinated']} | F1={em['Empty_Rejection_F1']:.2f}%)")
     for pol in ("NEG", "POS", "NEU"):
         ps = metrics["Polarity_Per_Class"][pol]
         print(f"    - [{pol}] F1={ps['F1']:.2f}% (P={ps['Precision']:.2f}%, R={ps['Recall']:.2f}%, Gold={ps['Gold']}, Pred={ps['Predicted']})")

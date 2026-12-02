@@ -168,11 +168,14 @@ def run_training_cycle(
         val_loss = val_metrics["val_loss"]
         val_p = val_metrics["val_p"]
         val_r = val_metrics["val_r"]
+        empty_acc = val_metrics.get("empty_acc", 0.0)
+        empty_hal = val_metrics.get("empty_hallucinated", 0)
+        empty_g = val_metrics.get("empty_gold", 0)
 
         is_best = (val_f1 > best_val_f1) or (val_f1 == best_val_f1 and val_loss < best_val_loss)
         star = "⭐ [BEST]" if is_best else ""
 
-        print(f"{trial_prefix}Epoch {epoch:02d}/{epochs:02d} [{dur:.1f}s] - Train Loss: {train_loss:.4f} | Val Loss: {val_loss:.4f} | Val F1: {val_f1:.2f}% (P: {val_p:.2f}%, R: {val_r:.2f}%) {star}")
+        print(f"{trial_prefix}Epoch {epoch:02d}/{epochs:02d} [{dur:.1f}s] - Train Loss: {train_loss:.4f} | Val Loss: {val_loss:.4f} | Val F1: {val_f1:.2f}% (P: {val_p:.2f}%, R: {val_r:.2f}%) | Empty Reject: {empty_acc:.1f}% (halluc={empty_hal}/{empty_g}) {star}")
         sys.stdout.flush()
 
         history.append({
@@ -182,6 +185,8 @@ def run_training_cycle(
             "val_f1": val_f1,
             "val_p": val_p,
             "val_r": val_r,
+            "empty_rejection_acc": empty_acc,
+            "empty_hallucinated": empty_hal,
             "dur": round(dur, 1)
         })
 
@@ -220,6 +225,8 @@ def main():
     parser.add_argument("--trial_epochs", type=int, default=5, help="Số epochs mỗi trial Optuna (mặc định 5)")
     parser.add_argument("--final_epochs", type=int, default=25, help="Số epochs tối đa cho full training")
     parser.add_argument("--final_patience", type=int, default=5, help="Patience cho early stopping full training")
+    parser.add_argument("--skip_optuna", action="store_true", help="Bỏ qua Optuna nếu đã có optuna_study.json")
+    parser.add_argument("--max_len", type=int, default=256, help="Độ dài chuỗi tối đa")
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -236,86 +243,90 @@ def main():
     train_path, dev_path, test_path = resolve_split_files(args.data_dir)
 
     print("\n⏳ Đang load datasets...")
-    train_ds = SemEvalXLMVASTEDataset(train_path, tokenizer, max_len=256)
-    dev_ds = SemEvalXLMVASTEDataset(dev_path, tokenizer, max_len=256)
+    train_ds = SemEvalXLMVASTEDataset(train_path, tokenizer, max_len=args.max_len)
+    dev_ds = SemEvalXLMVASTEDataset(dev_path, tokenizer, max_len=args.max_len)
     print(f"  ✓ Đã nạp: Train={len(train_ds):,} | Dev={len(dev_ds):,}\n")
 
     os.makedirs(args.checkpoints_dir, exist_ok=True)
     best_model_dir = os.path.join(args.checkpoints_dir, "best_model")
     os.makedirs(best_model_dir, exist_ok=True)
-
-    # ==============================================================================
-    # STAGE 1: OPTUNA HYPERPARAMETER TUNING (3 Trials x 5 Epochs)
-    # ==============================================================================
-    print("=" * 80)
-    print(f"🔬 GIAI ĐOẠN 1: OPTUNA HYPERPARAMETER TUNING ({args.n_trials} Trials x {args.trial_epochs} Epochs)")
-    print("=" * 80)
-
-    def objective(trial: optuna.Trial) -> float:
-        lr = trial.suggest_float("learning_rate", 1.5e-5, 4.5e-5, log=True)
-        dropout = trial.suggest_float("dropout", 0.10, 0.25, step=0.05)
-        weight_decay = trial.suggest_float("weight_decay", 1e-4, 1e-2, log=True)
-        batch_size = trial.suggest_categorical("batch_size", [16])
-
-        prefix = f"[Trial {trial.number + 1}/{args.n_trials} (lr={lr:.2e}, drop={dropout:.2f}, wd={weight_decay:.4f})] "
-        print(f"\n{prefix}Bắt đầu huấn luyện {args.trial_epochs} epochs...")
-
-        res = run_training_cycle(
-            model_name=args.model_name,
-            train_ds=train_ds,
-            val_ds=dev_ds,
-            device=device,
-            epochs=args.trial_epochs,
-            batch_size=batch_size,
-            learning_rate=lr,
-            weight_decay=weight_decay,
-            dropout=dropout,
-            save_checkpoint_path=None,
-            patience=args.trial_epochs,
-            trial_prefix=prefix
-        )
-        print(f"{prefix}Hoàn tất! Best Val Triplet F1: {res['best_val_f1']:.2f}% (Epoch {res['best_epoch']})")
-        return res["best_val_f1"]
-
-    study = optuna.create_study(direction="maximize", study_name="xlm_v_base_semeval_v2")
-    study.optimize(objective, n_trials=args.n_trials)
-
-    print("\n" + "=" * 80)
-    print("🏆 KẾT QUẢ OPTUNA HYPERPARAMETER OPTIMIZATION:")
-    print(f"  • Best Trial #    : {study.best_trial.number + 1}")
-    print(f"  • Best Val F1     : {study.best_value:.2f}%")
-    print(f"  • Best Parameters : {json.dumps(study.best_params, indent=4)}")
-    print("=" * 80 + "\n")
-
-    # Lưu kết quả Optuna
-    optuna_results = {
-        "best_trial_number": study.best_trial.number + 1,
-        "best_score": study.best_value,
-        "best_params": study.best_params,
-        "all_trials": [
-            {
-                "number": t.number + 1,
-                "value": t.value,
-                "params": t.params,
-                "state": str(t.state)
-            }
-            for t in study.trials
-        ]
-    }
     optuna_path = os.path.join(args.checkpoints_dir, "optuna_study.json")
-    with open(optuna_path, "w", encoding="utf-8") as f:
-        json.dump(optuna_results, f, indent=2, ensure_ascii=False)
-    print(f"  ✓ Đã lưu Optuna study tại: {optuna_path}\n")
+
+    if args.skip_optuna and os.path.exists(optuna_path):
+        with open(optuna_path, "r", encoding="utf-8") as f:
+            best_params = json.load(f)["best_params"]
+    else:
+        # ==============================================================================
+        # STAGE 1: OPTUNA HYPERPARAMETER TUNING (3 Trials x 5 Epochs)
+        # ==============================================================================
+        print("=" * 80)
+        print(f"🔬 GIAI ĐOẠN 1: OPTUNA HYPERPARAMETER TUNING ({args.n_trials} Trials x {args.trial_epochs} Epochs)")
+        print("=" * 80)
+
+        def objective(trial: optuna.Trial) -> float:
+            lr = trial.suggest_float("learning_rate", 1.5e-5, 4.5e-5, log=True)
+            dropout = trial.suggest_float("dropout", 0.10, 0.25, step=0.05)
+            weight_decay = trial.suggest_float("weight_decay", 1e-4, 1e-2, log=True)
+            batch_size = trial.suggest_categorical("batch_size", [16])
+
+            prefix = f"[Trial {trial.number + 1}/{args.n_trials} (lr={lr:.2e}, drop={dropout:.2f}, wd={weight_decay:.4f})] "
+            print(f"\n{prefix}Bắt đầu huấn luyện {args.trial_epochs} epochs...")
+
+            res = run_training_cycle(
+                model_name=args.model_name,
+                train_ds=train_ds,
+                val_ds=dev_ds,
+                device=device,
+                epochs=args.trial_epochs,
+                batch_size=batch_size,
+                learning_rate=lr,
+                weight_decay=weight_decay,
+                dropout=dropout,
+                save_checkpoint_path=None,
+                patience=args.trial_epochs,
+                trial_prefix=prefix
+            )
+            print(f"{prefix}Hoàn tất! Best Val Triplet F1: {res['best_val_f1']:.2f}% (Epoch {res['best_epoch']})")
+            return res["best_val_f1"]
+
+        study = optuna.create_study(direction="maximize", study_name="xlm_v_base_semeval_v2")
+        study.optimize(objective, n_trials=args.n_trials)
+
+        print("\n" + "=" * 80)
+        print("🏆 KẾT QUẢ OPTUNA HYPERPARAMETER OPTIMIZATION:")
+        print(f"  • Best Trial #    : {study.best_trial.number + 1}")
+        print(f"  • Best Val F1     : {study.best_value:.2f}%")
+        print(f"  • Best Parameters : {json.dumps(study.best_params, indent=4)}")
+        print("=" * 80 + "\n")
+
+        optuna_results = {
+            "best_trial_number": study.best_trial.number + 1,
+            "best_score": study.best_value,
+            "best_params": study.best_params,
+            "all_trials": [
+                {
+                    "number": t.number + 1,
+                    "value": t.value,
+                    "params": t.params,
+                    "state": str(t.state)
+                }
+                for t in study.trials
+            ]
+        }
+        with open(optuna_path, "w", encoding="utf-8") as f:
+            json.dump(optuna_results, f, indent=2, ensure_ascii=False)
+        print(f"  ✓ Đã lưu Optuna study tại: {optuna_path}\n")
+        best_params = study.best_params
 
     # ==============================================================================
     # STAGE 2: FULL FINE-TUNING VỚI THAM SỐ CHIẾN THẮNG
     # ==============================================================================
     print("=" * 80)
     print("🔥 GIAI ĐOẠN 2: HUẤN LUYỆN TOÀN DIỆN (FULL FINE-TUNING) VỚI BEST HYPERPARAMETERS")
-    print(f"  • Learning Rate   : {study.best_params['learning_rate']:.2e}")
-    print(f"  • Dropout         : {study.best_params['dropout']:.2f}")
-    print(f"  • Weight Decay    : {study.best_params['weight_decay']:.4e}")
-    print(f"  • Batch Size      : {study.best_params['batch_size']}")
+    print(f"  • Learning Rate   : {best_params['learning_rate']:.2e}")
+    print(f"  • Dropout         : {best_params['dropout']:.2f}")
+    print(f"  • Weight Decay    : {best_params['weight_decay']:.4e}")
+    print(f"  • Batch Size      : {best_params['batch_size']}")
     print(f"  • Số Epochs tối đa: {args.final_epochs} (Patience: {args.final_patience})")
     print("=" * 80)
 
@@ -326,10 +337,10 @@ def main():
         val_ds=dev_ds,
         device=device,
         epochs=args.final_epochs,
-        batch_size=study.best_params["batch_size"],
-        learning_rate=study.best_params["learning_rate"],
-        weight_decay=study.best_params["weight_decay"],
-        dropout=study.best_params["dropout"],
+        batch_size=best_params["batch_size"],
+        learning_rate=best_params["learning_rate"],
+        weight_decay=best_params["weight_decay"],
+        dropout=best_params["dropout"],
         save_checkpoint_path=final_model_path,
         patience=args.final_patience,
         trial_prefix="[Full Training] "
@@ -359,7 +370,8 @@ def main():
         cmd = [
             sys.executable, eval_script,
             "--checkpoint_dir", best_model_dir,
-            "--test_file", test_path
+            "--test_file", test_path,
+            "--max_len", str(args.max_len),
         ]
         subprocess.run(cmd, check=True)
     else:

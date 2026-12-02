@@ -6,10 +6,14 @@ Shared utilities for loading, parsing, and evaluating SemEval ASTE-Data-V2
 """
 
 import ast
+import hashlib
 import json
 import os
 import re
-from typing import Any, Dict, Iterable, List, Set, Tuple
+import shutil
+import subprocess
+import time
+from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 
 VALID_POLARITIES = {"POS", "NEG", "NEU"}
@@ -339,3 +343,91 @@ def compute_semeval_v2_metrics(
         "Polarity_Per_Class": polarity_results,
         "Empty_Samples": compute_empty_sample_metrics(all_gold, all_pred),
     }
+
+
+def file_md5(filepath: str) -> str:
+    """Return hex MD5 of a file, or 'missing' if absent."""
+    if not filepath or not os.path.isfile(filepath):
+        return "missing"
+    md5 = hashlib.md5()
+    with open(filepath, "rb") as f:
+        while chunk := f.read(65536):
+            md5.update(chunk)
+    return md5.hexdigest()
+
+
+def get_git_commit_sha() -> str:
+    """Return the current git HEAD commit SHA if available."""
+    try:
+        return (
+            subprocess.check_output(
+                ["git", "rev-parse", "HEAD"],
+                cwd=PROJECT_ROOT,
+                stderr=subprocess.DEVNULL,
+            )
+            .decode()
+            .strip()
+        )
+    except Exception:
+        return "unknown"
+
+
+def archive_versioned_checkpoint(
+    checkpoints_dir: str,
+    version: str,
+    model_name: str,
+    weight_filename: str,
+    dataset_files: Dict[str, str],
+    best_params: Optional[Dict[str, Any]] = None,
+    training_summary: Optional[Dict[str, Any]] = None,
+    test_report_path: Optional[str] = None,
+    extra: Optional[Dict[str, Any]] = None,
+) -> str:
+    """Snapshot `best_model/`, Optuna study, test report, and metadata under `versions/<version>/`."""
+    version_dir = os.path.join(checkpoints_dir, "versions", version)
+    version_best_dir = os.path.join(version_dir, "best_model")
+    active_best_dir = os.path.join(checkpoints_dir, "best_model")
+    os.makedirs(version_best_dir, exist_ok=True)
+
+    # Copy all files inside best_model/ (weights, tokenizer, training_history.json)
+    if os.path.isdir(active_best_dir):
+        for fname in os.listdir(active_best_dir):
+            src = os.path.join(active_best_dir, fname)
+            if os.path.isfile(src) and fname != "version_meta.json":
+                shutil.copy2(src, os.path.join(version_best_dir, fname))
+
+    # Copy Optuna study and test benchmark report if present
+    optuna_src = os.path.join(checkpoints_dir, "optuna_study.json")
+    if os.path.isfile(optuna_src):
+        shutil.copy2(optuna_src, os.path.join(version_dir, "optuna_study.json"))
+
+    test_summary = None
+    if test_report_path and os.path.isfile(test_report_path):
+        shutil.copy2(test_report_path, os.path.join(version_dir, "test_report.json"))
+        with open(test_report_path, "r", encoding="utf-8") as f:
+            test_summary = json.load(f)
+
+    meta = {
+        "version": version,
+        "created_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "model_name": model_name,
+        "weight_filename": weight_filename,
+        "weight_md5": file_md5(os.path.join(version_best_dir, weight_filename)),
+        "git_commit_sha": get_git_commit_sha(),
+        "datasets": {
+            split: {"path": p, "md5": file_md5(p)} for split, p in dataset_files.items()
+        },
+        "best_params": best_params or {},
+        "training_summary": training_summary or {},
+        "test_summary": test_summary,
+    }
+    if extra:
+        meta.update(extra)
+
+    with open(os.path.join(version_dir, "version_meta.json"), "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=2, ensure_ascii=False)
+    if os.path.isdir(active_best_dir):
+        with open(os.path.join(active_best_dir, "version_meta.json"), "w", encoding="utf-8") as f:
+            json.dump(meta, f, indent=2, ensure_ascii=False)
+
+    return version_dir
