@@ -1,0 +1,63 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 64.47,
+    "Recall": 61.89,
+    "F1": 63.15,
+    "Gold": 1278,
+    "Predicted": 1227,
+    "Correct": 791
+  },
+  "Aspect_Span": {
+    "Precision": 92.38,
+    "Recall": 84.69,
+    "F1": 88.37,
+    "Gold": 1117,
+    "Predicted": 1024,
+    "Correct": 946
+  },
+  "Opinion_Span": {
+    "Precision": 68.51,
+    "Recall": 65.6,
+    "F1": 67.02,
+    "Gold": 1154,
+    "Predicted": 1105,
+    "Correct": 757
+  },
+  "Macro_Polarity_F1": 65.65,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 57.12,
+      "Recall": 53.04,
+      "F1": 55.01,
+      "Gold": 756,
+      "Predicted": 702,
+      "Correct": 401
+    },
+    "POS": {
+      "Precision": 85.54,
+      "Recall": 86.6,
+      "F1": 86.07,
+      "Gold": 321,
+      "Predicted": 325,
+      "Correct": 278
+    },
+    "NEU": {
+      "Precision": 56.0,
+      "Recall": 55.72,
+      "F1": 55.86,
+      "Gold": 201,
+      "Predicted": 200,
+      "Correct": 112
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 69,
+    "Empty_Correct": 50,
+    "Empty_Hallucinated": 19,
+    "Empty_Rejection_Accuracy": 72.46,
+    "Empty_Rejection_Precision": 38.46,
+    "Empty_Rejection_F1": 50.25,
+    "NonEmpty_Gold": 956,
+    "NonEmpty_Predicted_Empty": 80
+  }
+}

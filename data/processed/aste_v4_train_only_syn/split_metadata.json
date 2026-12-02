@@ -1,0 +1,54 @@
+{
+  "dataset_name": "HCMC Urban Flood ASTE v4 (Train-Only Synthetic Phase4 + Real-Only v3 Dev/Test)",
+  "random_seed": 42,
+  "composition": {
+    "train": "8199 real (aste_v3_format/train) + 2500 synthetic (phase4_thuan) = 10699",
+    "dev": "1025 real-only (identical to aste_v3_format/dev)",
+    "test": "1025 real-only (identical to aste_v3_format/test)"
+  },
+  "leakage_checks": {
+    "train_dev_overlap": 0,
+    "train_test_overlap": 0,
+    "dev_test_overlap": 0,
+    "phase4_in_dev": 0,
+    "phase4_in_test": 0
+  },
+  "splits": {
+    "train": {
+      "total_records": 10699,
+      "labeled_records": 9985,
+      "rejected_records": 714,
+      "total_triplets": 13066,
+      "polarity": {
+        "NEG": 7184,
+        "POS": 3469,
+        "NEU": 2413
+      },
+      "sha256": "524df4db45db05f07542614353dbb27093da1d8cebe3636752256f888f7880dd"
+    },
+    "dev": {
+      "total_records": 1025,
+      "labeled_records": 956,
+      "rejected_records": 69,
+      "total_triplets": 1274,
+      "polarity": {
+        "NEG": 755,
+        "NEU": 201,
+        "POS": 318
+      },
+      "sha256": "5bad1b8f77b7087f534e158d4a3a809c6de5459914a2b107ba0c07ab3bb10f04"
+    },
+    "test": {
+      "total_records": 1025,
+      "labeled_records": 956,
+      "rejected_records": 69,
+      "total_triplets": 1278,
+      "polarity": {
+        "NEG": 756,
+        "NEU": 201,
+        "POS": 321
+      },
+      "sha256": "bae5299f63f6be1421cab7d6fb74ccb8385d483bfc19bd694e22985088ed7e17"
+    }
+  }
+}
