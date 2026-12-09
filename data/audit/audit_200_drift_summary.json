@@ -1,0 +1,91 @@
+{
+  "total_audited": 200,
+  "group_counts": {
+    "1_valid_location_anchored": 146,
+    "2_intentional_prefix_fallback": 49,
+    "3_true_annotation_drift": 5
+  },
+  "group_pcts": {
+    "1_valid_location_anchored": 73.0,
+    "2_intentional_prefix_fallback": 24.5,
+    "3_true_annotation_drift": 2.5
+  },
+  "split_group_breakdown": {
+    "clean_dev:1_valid_location_anchored": 39,
+    "clean_dev:2_intentional_prefix_fallback": 10,
+    "clean_dev:3_true_annotation_drift": 1,
+    "clean_test:1_valid_location_anchored": 37,
+    "clean_test:2_intentional_prefix_fallback": 10,
+    "clean_test:3_true_annotation_drift": 3,
+    "real_train:1_valid_location_anchored": 70,
+    "real_train:2_intentional_prefix_fallback": 29,
+    "real_train:3_true_annotation_drift": 1
+  },
+  "artificial_prefix_breakdown": {
+    "total_with_prefix": 62,
+    "pct_with_prefix": 31.0,
+    "prefix_rejected_empty": 11,
+    "prefix_used_as_fallback_aspect": 43,
+    "prefix_with_drift": 2,
+    "prefix_present_body_anchored": 6
+  },
+  "gate_1a_decision": {
+    "true_drift_count": 5,
+    "true_drift_pct": 2.5,
+    "wilson_95_ci_pct": [
+      1.07,
+      5.72
+    ],
+    "threshold_pct": 10.0,
+    "decision": "PASS_KEEP_LABELS_OPTION_1A",
+    "borderline_policy_count_if_counted": 7,
+    "borderline_policy_pct_if_counted": 3.5
+  },
+  "drift_cases": [
+    {
+      "sample_id": "A009",
+      "split": "clean_dev",
+      "source_group": "news",
+      "gold_aspects": "TPHCM",
+      "suggested_aspect": "hệ thống thoát nước",
+      "reason": "Câu có thực thể hạ tầng 'hệ thống thoát nước' gắn trực tiếp với 'chống ngập' nhưng Aspect gán sang tiền tố 'TPHCM' (borderline/strict).",
+      "sentence": "Tại TPHCM , Nhiều hộ dân tại đây đã kiến nghị chính quyền địa phương có phương án xây dựng hệ thống thoát nước , chống ngập ."
+    },
+    {
+      "sample_id": "A066",
+      "split": "clean_test",
+      "source_group": "social",
+      "gold_aspects": "TP. HCM",
+      "suggested_aspect": "Dự án chống ngập quy mô lớn nhất TP. HCM",
+      "reason": "Chủ thể của 'sẽ vận hành chính thức vào tháng 11 - 2026' là 'Dự án chống ngập quy mô lớn nhất TP. HCM', nhưng Aspect gán về 'TP. HCM'.",
+      "sentence": "Dự án chống ngập quy mô lớn nhất TP. HCM sẽ vận hành chính thức vào tháng 11 - 2026 . # chongngap # trieucuong # TrungNamGroup # Vohuynhtantai # HTV"
+    },
+    {
+      "sample_id": "A086",
+      "split": "clean_test",
+      "source_group": "news",
+      "gold_aspects": "TP. HCM",
+      "suggested_aspect": "hệ thống cống ngăn triều",
+      "reason": "Câu nêu rõ công trình hạ tầng 'hệ thống cống ngăn triều' chống ngập 10.000 tỉ nhưng Aspect gán sang 'TP. HCM'.",
+      "sentence": "TP. HCM chính thức tái khởi động hệ thống cống ngăn triều chống ngập 10 . 000 tỉ - Báo Thanh Niên"
+    },
+    {
+      "sample_id": "A100",
+      "split": "clean_test",
+      "source_group": "social",
+      "gold_aspects": "TPHCM",
+      "suggested_aspect": "dự án chống ngập 10 . 000 tỷ đồng",
+      "reason": "Câu nêu rõ 'dự án chống ngập 10 . 000 tỷ đồng' trong cùng mệnh đề nhưng Aspect gán sang 'TPHCM'.",
+      "sentence": "Sau khi được gia hạn thời gian hoàn thành đến năm 2023 , Ngân hàng Nhà nước yêu cầu UBND TPHCM muốn tái cấp vốn cho dự án chống ngập 10 . 000 tỷ đồng thì phải phê duyệt điều chỉnh dự án , đồng thời ký kết phụ lục hợp đồng với nhà đầu tư ."
+    },
+    {
+      "sample_id": "A197",
+      "split": "real_train",
+      "source_group": "news",
+      "gold_aspects": "TPHCM",
+      "suggested_aspect": "công trình chống ngập",
+      "reason": "Chủ thể của 'nằm trơ trơ ra , không biết khi nào mới hoàn thành' là 'công trình chống ngập', nhưng Aspect gán về tiền tố 'TPHCM'.",
+      "sentence": "Tại TPHCM , \" Giờ bỏ tiền ra nâng đường mà trong khi đó công trình chống ngập thì nằm trơ trơ ra , không biết khi nào mới hoàn thành \" ."
+    }
+  ]
+}

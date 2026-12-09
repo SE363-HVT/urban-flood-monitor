@@ -1,0 +1,225 @@
+{
+  "dataset_name": "HCMC Urban Flood ASTE — Frozen Clean Split (aste_frozen_real_plus_allsyn)",
+  "dataset_label": "aste_frozen_real_plus_allsyn",
+  "random_seed": 42,
+  "index_convention": {
+    "unit": "whitespace/syllable-level",
+    "base": "0-based",
+    "endpoints": "inclusive_both_ends",
+    "punctuation": "isolated_as_independent_tokens",
+    "description_vi": "Chỉ số token tính ở mức âm tiết/khoảng trắng (whitespace/syllable-level), đánh số từ 0 (0-based), đóng ở cả hai đầu (inclusive endpoints), dấu câu được tách thành token độc lập — phân biệt rõ với Vi-AbSQA (tách từ ghép bằng _) và UIT-ViSD4SA (chỉ số ký tự character offsets).",
+    "description_en": "0-based whitespace/syllable-level token indices with inclusive start and end endpoints and punctuation isolated as standalone tokens (distinct from Vi-AbSQA word-segmented '_' tokens and UIT-ViSD4SA character offsets)."
+  },
+  "provenance_cleanup": {
+    "hashtags_remaining_in_text": 0,
+    "provenance_metadata_file": "provenance_metadata.jsonl",
+    "provenance_metadata_sha256": "4021706192943a612960ed12055a7882c54dfe93c4b02ee1edf7368152b5c59c",
+    "split_ids_file": "split_ids.json",
+    "split_ids_sha256": "c31979c7e4dff6051c672caa9a7ce0724c371a5d80e4ef6f01607290fb342b20"
+  },
+  "near_duplicate_audit": {
+    "method": "TF-IDF (1-2 gram) cosine + word-bigram Jaccard",
+    "threshold": 0.9,
+    "within_real_near_dup_edges_merged": {
+      "tfidf_pairs": 628,
+      "jaccard_pairs": 479,
+      "unique_connected_components": 2607,
+      "locked_train_components_matching_syn": 0
+    },
+    "before_near_dup_grouping": {
+      "source_dir": "data/processed/aste_real_eval_syn_train",
+      "tfidf_ge_090_pairs": {
+        "train_dev": 63,
+        "train_test": 49,
+        "dev_test": 2
+      },
+      "jaccard_ge_090_pairs": {
+        "train_dev": 46,
+        "train_test": 31,
+        "dev_test": 2
+      }
+    },
+    "after_frozen_split": {
+      "preserved_from_source_eval": {
+        "dev_kept_records": 503,
+        "dev_kept_pct": 73.11,
+        "test_kept_records": 559,
+        "test_kept_pct": 81.25
+      },
+      "cross_split_exact_norm_overlap": {
+        "train_dev": 0,
+        "train_test": 0,
+        "dev_test": 0
+      },
+      "cross_split_parent_id_overlap": {
+        "train_dev": 0,
+        "train_test": 0,
+        "dev_test": 0
+      },
+      "cross_split_tfidf_ge_090_pairs": {
+        "train_dev": 0,
+        "train_test": 0,
+        "dev_test": 0,
+        "syn_dev": 0,
+        "syn_test": 0
+      },
+      "cross_split_jaccard_ge_090_pairs": {
+        "train_dev": 0,
+        "train_test": 0,
+        "dev_test": 0,
+        "syn_dev": 0,
+        "syn_test": 0
+      }
+    }
+  },
+  "splits": {
+    "train": {
+      "file": "train_triplets.txt",
+      "sha256": "97577d4107377c430c0f50a51bbdc7ba00daaca6000e6765eb5f9e58a5501080",
+      "real_records": 5504,
+      "synthetic_records": 5869,
+      "real_stats": {
+        "total_records": 5504,
+        "labeled_records": 4974,
+        "rejected_records": 530,
+        "rejected_pct": 9.63,
+        "total_triplets": 6767,
+        "polarity": {
+          "NEG": 5054,
+          "NEU": 1182,
+          "POS": 531
+        },
+        "source_group_breakdown": {
+          "social": 3363,
+          "news": 2141
+        },
+        "platform_breakdown": {
+          "tiktok": 1031,
+          "facebook": 2304,
+          "news": 2141,
+          "youtube": 28
+        },
+        "hashtag_stripped_rows": 687,
+        "total_hashtags_stripped": 2538,
+        "artificial_prefix_rows": 1855,
+        "artificial_prefix_pct": 33.7
+      },
+      "synthetic_stats": {
+        "total_records": 5869,
+        "labeled_records": 5677,
+        "rejected_records": 192,
+        "rejected_pct": 3.27,
+        "total_triplets": 7118,
+        "polarity": {
+          "NEG": 2303,
+          "NEU": 1375,
+          "POS": 3440
+        },
+        "source_group_breakdown": {
+          "synthetic_expert": 2483,
+          "synthetic_phase4": 2500,
+          "synthetic_cda": 886
+        },
+        "platform_breakdown": {
+          "expert_curation": 2483,
+          "phase4_thuan": 2500,
+          "cda_synthetic_inversion": 886
+        },
+        "hashtag_stripped_rows": 1003,
+        "total_hashtags_stripped": 2125,
+        "artificial_prefix_rows": 434,
+        "artificial_prefix_pct": 7.39
+      },
+      "total_records": 11373,
+      "labeled_records": 10651,
+      "rejected_records": 722,
+      "rejected_pct": 6.35,
+      "total_triplets": 13885,
+      "polarity": {
+        "NEG": 7357,
+        "NEU": 2557,
+        "POS": 3971
+      },
+      "source_group_breakdown": {
+        "social": 3363,
+        "synthetic_expert": 2483,
+        "news": 2141,
+        "synthetic_phase4": 2500,
+        "synthetic_cda": 886
+      },
+      "platform_breakdown": {
+        "tiktok": 1031,
+        "facebook": 2304,
+        "expert_curation": 2483,
+        "news": 2141,
+        "phase4_thuan": 2500,
+        "cda_synthetic_inversion": 886,
+        "youtube": 28
+      },
+      "hashtag_stripped_rows": 1690,
+      "total_hashtags_stripped": 4663,
+      "artificial_prefix_rows": 2289,
+      "artificial_prefix_pct": 20.13
+    },
+    "dev": {
+      "file": "dev_triplets.txt",
+      "sha256": "81399ddc77497e4c1bbe8f02c614ec8c585f5200c519e3d36370529465399f72",
+      "real_records": 688,
+      "synthetic_records": 0,
+      "total_records": 688,
+      "labeled_records": 619,
+      "rejected_records": 69,
+      "rejected_pct": 10.03,
+      "total_triplets": 853,
+      "polarity": {
+        "NEG": 660,
+        "NEU": 124,
+        "POS": 69
+      },
+      "source_group_breakdown": {
+        "social": 432,
+        "news": 256
+      },
+      "platform_breakdown": {
+        "tiktok": 175,
+        "news": 256,
+        "facebook": 246,
+        "youtube": 11
+      },
+      "hashtag_stripped_rows": 126,
+      "total_hashtags_stripped": 477,
+      "artificial_prefix_rows": 206,
+      "artificial_prefix_pct": 29.94
+    },
+    "test": {
+      "file": "test_triplets.txt",
+      "sha256": "9065f77e404f8bb564940d8dee3c4ea33a240a24830c25eb46335396c25b6dc2",
+      "real_records": 688,
+      "synthetic_records": 0,
+      "total_records": 688,
+      "labeled_records": 627,
+      "rejected_records": 61,
+      "rejected_pct": 8.87,
+      "total_triplets": 880,
+      "polarity": {
+        "NEG": 678,
+        "NEU": 134,
+        "POS": 68
+      },
+      "source_group_breakdown": {
+        "news": 316,
+        "social": 372
+      },
+      "platform_breakdown": {
+        "news": 316,
+        "tiktok": 138,
+        "facebook": 227,
+        "youtube": 7
+      },
+      "hashtag_stripped_rows": 84,
+      "total_hashtags_stripped": 317,
+      "artificial_prefix_rows": 203,
+      "artificial_prefix_pct": 29.51
+    }
+  }
+}

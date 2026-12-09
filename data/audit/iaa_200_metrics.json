@@ -1,0 +1,99 @@
+{
+  "file_a": "data/audit/audit_200_gold.txt",
+  "file_b": "data/audit/iaa_200_pass2.txt",
+  "n_sentences": 200,
+  "triplet_strict": {
+    "tp": 91,
+    "count_a": 264,
+    "count_b": 320,
+    "precision": 28.44,
+    "recall": 34.47,
+    "f1": 31.16
+  },
+  "triplet_relaxed_overlap": {
+    "tp": 210,
+    "count_a": 264,
+    "count_b": 320,
+    "precision": 65.62,
+    "recall": 79.55,
+    "f1": 71.92
+  },
+  "triplet_iou_50": {
+    "tp": 144,
+    "count_a": 264,
+    "count_b": 320,
+    "precision": 45.0,
+    "recall": 54.55,
+    "f1": 49.32
+  },
+  "aspect_span_strict": {
+    "tp": 189,
+    "count_a": 237,
+    "count_b": 299,
+    "precision": 63.21,
+    "recall": 79.75,
+    "f1": 70.52
+  },
+  "aspect_span_relaxed": {
+    "tp": 219,
+    "count_a": 237,
+    "count_b": 299,
+    "precision": 73.24,
+    "recall": 92.41,
+    "f1": 81.72
+  },
+  "opinion_span_strict": {
+    "tp": 90,
+    "count_a": 218,
+    "count_b": 233,
+    "precision": 38.63,
+    "recall": 41.28,
+    "f1": 39.91
+  },
+  "opinion_span_relaxed": {
+    "tp": 183,
+    "count_a": 218,
+    "count_b": 233,
+    "precision": 78.54,
+    "recall": 83.94,
+    "f1": 81.15
+  },
+  "token_kappa_aspect": {
+    "n": 6669,
+    "observed_agreement": 94.93,
+    "expected_agreement": 80.14,
+    "kappa": 0.7448
+  },
+  "token_kappa_opinion": {
+    "n": 6669,
+    "observed_agreement": 86.32,
+    "expected_agreement": 66.06,
+    "kappa": 0.5971
+  },
+  "polarity_kappa_strict_matched": {
+    "n": 91,
+    "observed_agreement": 100.0,
+    "expected_agreement": 62.37,
+    "kappa": 1.0
+  },
+  "polarity_kappa_relaxed_matched": {
+    "n": 216,
+    "observed_agreement": 96.76,
+    "expected_agreement": 65.96,
+    "kappa": 0.9048
+  },
+  "empty_rejection_f1": {
+    "tp": 13,
+    "count_a": 20,
+    "count_b": 14,
+    "precision": 92.86,
+    "recall": 65.0,
+    "f1": 76.47
+  },
+  "empty_rejection_kappa": {
+    "n": 200,
+    "observed_agreement": 96.0,
+    "expected_agreement": 84.4,
+    "kappa": 0.7436
+  }
+}
