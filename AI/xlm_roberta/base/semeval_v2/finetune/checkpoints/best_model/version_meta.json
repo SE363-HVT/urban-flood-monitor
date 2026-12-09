@@ -1,0 +1,97 @@
+{
+  "version": "v3_aste_v3_20261124",
+  "created_at": "2026-11-24T09:17:25+0700",
+  "model_name": "xlm-roberta-base",
+  "weight_filename": "xlm_roberta_aste_weights.pt",
+  "weight_md5": "5dee36cd233a566d80c2d4b27f9a2d93",
+  "git_commit_sha": "d1f8e135613d5277f873c1a15161735359f3b3a9",
+  "datasets": {
+    "train": {
+      "path": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_v3_format/train_triplets.txt",
+      "md5": "c96e4e40c57aed1e5a8983c161cb5942"
+    },
+    "dev": {
+      "path": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_v3_format/dev_triplets.txt",
+      "md5": "1de83132ffea62b4ee0ff0215cd50b7e"
+    },
+    "test": {
+      "path": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_v3_format/test_triplets.txt",
+      "md5": "2626a065b7c0e36d0d7fbadcb9df9758"
+    }
+  },
+  "best_params": {
+    "learning_rate": 4.116234319303946e-05,
+    "dropout": 0.25,
+    "weight_decay": 0.0010153700735832244,
+    "batch_size": 16
+  },
+  "training_summary": {
+    "best_epoch": 15,
+    "best_val_f1": 64.84,
+    "best_val_loss": 1.0194,
+    "max_len": 256
+  },
+  "test_summary": {
+    "Triplet_Strict_Match": {
+      "Precision": 63.27,
+      "Recall": 65.65,
+      "F1": 64.44,
+      "Gold": 1278,
+      "Predicted": 1326,
+      "Correct": 839
+    },
+    "Aspect_Span": {
+      "Precision": 92.0,
+      "Recall": 89.62,
+      "F1": 90.79,
+      "Gold": 1117,
+      "Predicted": 1088,
+      "Correct": 1001
+    },
+    "Opinion_Span": {
+      "Precision": 66.69,
+      "Recall": 68.54,
+      "F1": 67.61,
+      "Gold": 1154,
+      "Predicted": 1186,
+      "Correct": 791
+    },
+    "Macro_Polarity_F1": 67.62,
+    "Polarity_Per_Class": {
+      "NEG": {
+        "Precision": 54.82,
+        "Recall": 57.94,
+        "F1": 56.33,
+        "Gold": 756,
+        "Predicted": 799,
+        "Correct": 438
+      },
+      "POS": {
+        "Precision": 84.43,
+        "Recall": 87.85,
+        "F1": 86.11,
+        "Gold": 321,
+        "Predicted": 334,
+        "Correct": 282
+      },
+      "NEU": {
+        "Precision": 61.66,
+        "Recall": 59.2,
+        "F1": 60.41,
+        "Gold": 201,
+        "Predicted": 193,
+        "Correct": 119
+      }
+    },
+    "Empty_Samples": {
+      "Empty_Gold": 69,
+      "Empty_Correct": 42,
+      "Empty_Hallucinated": 27,
+      "Empty_Rejection_Accuracy": 60.87,
+      "Empty_Rejection_Precision": 47.73,
+      "Empty_Rejection_F1": 53.5,
+      "NonEmpty_Gold": 956,
+      "NonEmpty_Predicted_Empty": 46
+    }
+  }
+}

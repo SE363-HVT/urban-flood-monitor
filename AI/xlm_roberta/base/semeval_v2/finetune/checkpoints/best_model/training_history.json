@@ -1,0 +1,227 @@
+{
+  "best_epoch": 15,
+  "best_val_f1": 64.84,
+  "best_val_loss": 1.0194,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.7718,
+      "val_loss": 0.9997,
+      "val_f1": 4.52,
+      "val_p": 55.56,
+      "val_r": 2.35,
+      "empty_rejection_acc": 98.55,
+      "empty_hallucinated": 1,
+      "dur": 67.7
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6643,
+      "val_loss": 0.5148,
+      "val_f1": 51.68,
+      "val_p": 53.29,
+      "val_r": 50.16,
+      "empty_rejection_acc": 62.32,
+      "empty_hallucinated": 26,
+      "dur": 67.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5533,
+      "val_loss": 0.688,
+      "val_f1": 56.27,
+      "val_p": 58.46,
+      "val_r": 54.24,
+      "empty_rejection_acc": 55.07,
+      "empty_hallucinated": 31,
+      "dur": 69.1
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.433,
+      "val_loss": 0.5125,
+      "val_f1": 56.14,
+      "val_p": 59.11,
+      "val_r": 53.45,
+      "empty_rejection_acc": 73.91,
+      "empty_hallucinated": 18,
+      "dur": 68.5
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3505,
+      "val_loss": 0.5678,
+      "val_f1": 60.34,
+      "val_p": 65.89,
+      "val_r": 55.65,
+      "empty_rejection_acc": 81.16,
+      "empty_hallucinated": 13,
+      "dur": 68.7
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.2767,
+      "val_loss": 0.6664,
+      "val_f1": 57.69,
+      "val_p": 56.71,
+      "val_r": 58.71,
+      "empty_rejection_acc": 52.17,
+      "empty_hallucinated": 33,
+      "dur": 68.8
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.2131,
+      "val_loss": 0.7858,
+      "val_f1": 60.3,
+      "val_p": 61.38,
+      "val_r": 59.26,
+      "empty_rejection_acc": 69.57,
+      "empty_hallucinated": 21,
+      "dur": 68.0
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.1728,
+      "val_loss": 0.7824,
+      "val_f1": 61.09,
+      "val_p": 60.28,
+      "val_r": 61.93,
+      "empty_rejection_acc": 50.72,
+      "empty_hallucinated": 34,
+      "dur": 68.5
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.146,
+      "val_loss": 0.834,
+      "val_f1": 57.27,
+      "val_p": 54.55,
+      "val_r": 60.28,
+      "empty_rejection_acc": 55.07,
+      "empty_hallucinated": 31,
+      "dur": 68.4
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.1119,
+      "val_loss": 0.9266,
+      "val_f1": 60.18,
+      "val_p": 60.4,
+      "val_r": 59.97,
+      "empty_rejection_acc": 60.87,
+      "empty_hallucinated": 27,
+      "dur": 68.1
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.1012,
+      "val_loss": 0.9107,
+      "val_f1": 62.61,
+      "val_p": 60.74,
+      "val_r": 64.6,
+      "empty_rejection_acc": 60.87,
+      "empty_hallucinated": 27,
+      "dur": 68.3
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.0864,
+      "val_loss": 1.0212,
+      "val_f1": 63.1,
+      "val_p": 62.26,
+      "val_r": 63.97,
+      "empty_rejection_acc": 57.97,
+      "empty_hallucinated": 29,
+      "dur": 68.8
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.0682,
+      "val_loss": 0.9388,
+      "val_f1": 61.83,
+      "val_p": 59.96,
+      "val_r": 63.81,
+      "empty_rejection_acc": 63.77,
+      "empty_hallucinated": 25,
+      "dur": 68.3
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0555,
+      "val_loss": 1.0116,
+      "val_f1": 61.58,
+      "val_p": 58.57,
+      "val_r": 64.91,
+      "empty_rejection_acc": 56.52,
+      "empty_hallucinated": 30,
+      "dur": 68.0
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.0457,
+      "val_loss": 1.0194,
+      "val_f1": 64.84,
+      "val_p": 64.61,
+      "val_r": 65.07,
+      "empty_rejection_acc": 65.22,
+      "empty_hallucinated": 24,
+      "dur": 68.4
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.0371,
+      "val_loss": 1.0923,
+      "val_f1": 63.76,
+      "val_p": 63.86,
+      "val_r": 63.66,
+      "empty_rejection_acc": 60.87,
+      "empty_hallucinated": 27,
+      "dur": 68.4
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.0328,
+      "val_loss": 1.1124,
+      "val_f1": 62.51,
+      "val_p": 60.28,
+      "val_r": 64.91,
+      "empty_rejection_acc": 59.42,
+      "empty_hallucinated": 28,
+      "dur": 68.6
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.0229,
+      "val_loss": 1.1694,
+      "val_f1": 64.8,
+      "val_p": 63.34,
+      "val_r": 66.33,
+      "empty_rejection_acc": 52.17,
+      "empty_hallucinated": 33,
+      "dur": 68.3
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.0201,
+      "val_loss": 1.2275,
+      "val_f1": 63.06,
+      "val_p": 61.73,
+      "val_r": 64.44,
+      "empty_rejection_acc": 59.42,
+      "empty_hallucinated": 28,
+      "dur": 68.4
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.0209,
+      "val_loss": 1.2864,
+      "val_f1": 64.06,
+      "val_p": 62.01,
+      "val_r": 66.25,
+      "empty_rejection_acc": 52.17,
+      "empty_hallucinated": 33,
+      "dur": 68.5
+    }
+  ]
+}

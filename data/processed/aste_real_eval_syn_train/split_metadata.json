@@ -1,0 +1,110 @@
+{
+  "dataset_name": "HCMC Urban Flood ASTE (All Synthetic in Train Only + 100% Real-World Dev/Test)",
+  "random_seed": 42,
+  "composition": {
+    "total_records": 12749,
+    "real_world_total": 6880,
+    "synthetic_total_train_only": 5869,
+    "synthetic_breakdown": {
+      "v3_expert_curation": 2483,
+      "v3_cda_synthetic_inversion": 886,
+      "phase4_thuan": 2500
+    },
+    "real_platform_breakdown": {
+      "news": 2713,
+      "tiktok": 1344,
+      "facebook": 2777,
+      "youtube": 46
+    }
+  },
+  "leakage_checks": {
+    "unique_real_connected_groups": 2931,
+    "locked_train_groups_matching_syn_text": 0,
+    "synthetic_in_dev": 0,
+    "synthetic_in_test": 0,
+    "cross_split_norm_text_overlap": {
+      "train_dev": 0,
+      "train_test": 0,
+      "dev_test": 0
+    },
+    "cross_split_parent_id_overlap": {
+      "train_dev": 0,
+      "train_test": 0,
+      "dev_test": 0
+    }
+  },
+  "splits": {
+    "train": {
+      "file": "train_triplets.txt",
+      "sha256": "c3556738cab795b79e00814d30cc2ea5c38d13b3f9147c592f04f13a613b7b1a",
+      "real_records": 5504,
+      "synthetic_records": 5869,
+      "real_stats": {
+        "total_records": 5504,
+        "labeled_records": 4975,
+        "rejected_records": 529,
+        "rejected_pct": 9.61,
+        "total_triplets": 6771,
+        "polarity": {
+          "NEG": 5072,
+          "NEU": 1157,
+          "POS": 542
+        }
+      },
+      "synthetic_stats": {
+        "total_records": 5869,
+        "labeled_records": 5677,
+        "rejected_records": 192,
+        "rejected_pct": 3.27,
+        "total_triplets": 7118,
+        "polarity": {
+          "NEG": 2303,
+          "NEU": 1375,
+          "POS": 3440
+        }
+      },
+      "total_records": 11373,
+      "labeled_records": 10652,
+      "rejected_records": 721,
+      "rejected_pct": 6.34,
+      "total_triplets": 13889,
+      "polarity": {
+        "NEG": 7375,
+        "NEU": 2532,
+        "POS": 3982
+      }
+    },
+    "dev": {
+      "file": "dev_triplets.txt",
+      "sha256": "2a0d94a0a3b96b0f73ffdf3fb3be5b2a97eab8ca0d2831eaea8943f6fd1fe3a9",
+      "real_records": 688,
+      "synthetic_records": 0,
+      "total_records": 688,
+      "labeled_records": 625,
+      "rejected_records": 63,
+      "rejected_pct": 9.16,
+      "total_triplets": 859,
+      "polarity": {
+        "NEG": 651,
+        "NEU": 147,
+        "POS": 61
+      }
+    },
+    "test": {
+      "file": "test_triplets.txt",
+      "sha256": "749180cf454e791bf53dfc86a8abf400b89e53bce08fe34e7f9a00d9c5533425",
+      "real_records": 688,
+      "synthetic_records": 0,
+      "total_records": 688,
+      "labeled_records": 620,
+      "rejected_records": 68,
+      "rejected_pct": 9.88,
+      "total_triplets": 870,
+      "polarity": {
+        "NEG": 669,
+        "NEU": 136,
+        "POS": 65
+      }
+    }
+  }
+}

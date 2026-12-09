@@ -1,0 +1,38 @@
+{
+  "best_trial_number": 2,
+  "best_score": 39.31,
+  "best_params": {
+    "learning_rate": 5.5207318345910554e-05,
+    "weight_decay": 0.006392864942974738,
+    "batch_size": 16
+  },
+  "all_trials": [
+    {
+      "number": 1,
+      "value": 32.75,
+      "params": {
+        "learning_rate": 2.3662689177923773e-05,
+        "weight_decay": 0.0023206476386413736,
+        "batch_size": 16
+      }
+    },
+    {
+      "number": 2,
+      "value": 39.31,
+      "params": {
+        "learning_rate": 5.5207318345910554e-05,
+        "weight_decay": 0.006392864942974738,
+        "batch_size": 16
+      }
+    },
+    {
+      "number": 3,
+      "value": 32.74,
+      "params": {
+        "learning_rate": 2.364390755195069e-05,
+        "weight_decay": 0.03973421774638809,
+        "batch_size": 16
+      }
+    }
+  ]
+}
