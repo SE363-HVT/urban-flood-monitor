@@ -1,0 +1,35 @@
+{
+  "version": "v4_train_only_syn",
+  "created_at": "2026-11-24T19:08:38+0700",
+  "model_name": "xlm-roberta-base",
+  "weight_filename": "xlm_roberta_aste_weights.pt",
+  "weight_md5": "ae257ce908868fe7743ff13bba4fad30",
+  "git_commit_sha": "1c019d8aa1bf0b09a9efdd57613a5605fcc56ecd",
+  "datasets": {
+    "train": {
+      "path": "data/processed/aste_v4_train_only_syn/train_triplets.txt",
+      "md5": "2dcb780cb01c16009f54f9eed9494188"
+    },
+    "dev": {
+      "path": "data/processed/aste_v4_train_only_syn/dev_triplets.txt",
+      "md5": "1de83132ffea62b4ee0ff0215cd50b7e"
+    },
+    "test": {
+      "path": "data/processed/aste_v4_train_only_syn/test_triplets.txt",
+      "md5": "2626a065b7c0e36d0d7fbadcb9df9758"
+    }
+  },
+  "best_params": {
+    "learning_rate": 4.451655165864677e-05,
+    "dropout": 0.25,
+    "weight_decay": 0.00034063066917843084,
+    "batch_size": 16
+  },
+  "training_summary": {
+    "best_epoch": 5,
+    "best_val_f1": 62.62,
+    "best_val_loss": 0.704,
+    "max_len": 256
+  },
+  "test_report_path": "AI/xlm_roberta/base/semeval_v2/test/benchmark_reports/xlm_roberta_base_semeval_v2_report_v4_train_only_syn.json"
+}

@@ -1,0 +1,117 @@
+{
+  "best_epoch": 5,
+  "best_val_f1": 62.62,
+  "best_val_loss": 0.704,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.5703,
+      "val_loss": 0.7512,
+      "val_f1": 34.76,
+      "val_p": 51.87,
+      "val_r": 26.14,
+      "empty_rejection_acc": 82.61,
+      "empty_hallucinated": 12,
+      "dur": 89.4
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5306,
+      "val_loss": 0.5239,
+      "val_f1": 52.48,
+      "val_p": 49.05,
+      "val_r": 56.44,
+      "empty_rejection_acc": 42.03,
+      "empty_hallucinated": 40,
+      "dur": 89.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4102,
+      "val_loss": 0.5266,
+      "val_f1": 52.16,
+      "val_p": 49.34,
+      "val_r": 55.34,
+      "empty_rejection_acc": 43.48,
+      "empty_hallucinated": 39,
+      "dur": 88.6
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3241,
+      "val_loss": 0.658,
+      "val_f1": 59.44,
+      "val_p": 59.47,
+      "val_r": 59.42,
+      "empty_rejection_acc": 55.07,
+      "empty_hallucinated": 31,
+      "dur": 89.4
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.2693,
+      "val_loss": 0.704,
+      "val_f1": 62.62,
+      "val_p": 64.24,
+      "val_r": 61.07,
+      "empty_rejection_acc": 52.17,
+      "empty_hallucinated": 33,
+      "dur": 89.0
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.2071,
+      "val_loss": 0.8412,
+      "val_f1": 59.87,
+      "val_p": 58.72,
+      "val_r": 61.07,
+      "empty_rejection_acc": 53.62,
+      "empty_hallucinated": 32,
+      "dur": 89.2
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.1642,
+      "val_loss": 0.7333,
+      "val_f1": 58.93,
+      "val_p": 56.67,
+      "val_r": 61.38,
+      "empty_rejection_acc": 59.42,
+      "empty_hallucinated": 28,
+      "dur": 89.5
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.1309,
+      "val_loss": 0.7842,
+      "val_f1": 61.88,
+      "val_p": 63.3,
+      "val_r": 60.52,
+      "empty_rejection_acc": 73.91,
+      "empty_hallucinated": 18,
+      "dur": 89.5
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.1043,
+      "val_loss": 0.8911,
+      "val_f1": 60.96,
+      "val_p": 60.17,
+      "val_r": 61.77,
+      "empty_rejection_acc": 62.32,
+      "empty_hallucinated": 26,
+      "dur": 89.2
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0923,
+      "val_loss": 0.927,
+      "val_f1": 61.03,
+      "val_p": 59.29,
+      "val_r": 62.87,
+      "empty_rejection_acc": 62.32,
+      "empty_hallucinated": 26,
+      "dur": 89.6
+    }
+  ]
+}
