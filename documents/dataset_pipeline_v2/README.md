@@ -1,0 +1,32 @@
+# THƯ MỤC QUY TRÌNH XÂY DỰNG & CHUẨN HÓA DATASET ASTE (v2.1)
+
+> **Mục đích:** Gom toàn bộ tài liệu liên quan đến **Quy trình gán nhãn, đo chỉ số IAA đa vòng (Cohen's $\kappa$ + Pairwise Span-F1), chuẩn hóa dữ liệu chống tham lam (Anti-Greedy v2.1), kiểm định chất lượng (QC) và kế hoạch thực nghiệm** vào một thư mục duy nhất để **Thuận, Hưng và các AI Agent** tra cứu trực tiếp, không bị lẫn với tài liệu hệ thống/dashboard.
+
+---
+
+## 1. Thứ tự đọc & làm việc trong thư mục này (`documents/dataset_pipeline_v2/`)
+
+| Thứ tự | Tệp tài liệu | Vai trò & Đối tượng đọc |
+| :-: | :--- | :--- |
+| **1 ★** | **[`PHAN_CONG_QUY_TRINH_GAN_NHAN_VA_DO_IAA_2_NGUOI.md`](PHAN_CONG_QUY_TRINH_GAN_NHAN_VA_DO_IAA_2_NGUOI.md)** | **BẮT ĐẦU TỪ ĐÂY (Giai đoạn 1):** Phân công chi tiết cho **Thuận & Hưng** chạy 4 vòng Pilot IAA (`50 → 75 → 100 → 125` = `350` mẫu), rà soát `1,432` câu Anti-Greedy, đo Expert QC `< 5%`, kèm sẵn **2 Prompt chuẩn Copy-Paste cho AI Agent**. |
+| **2 ★** | **[`CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md`](CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md)** | **Luật gán nhãn chính thức (v2.1 — Anti-Greedy):** Quy định Aspect, Opinion trọn ý chính (KHÔNG ép trần cứng `≤ 7` token, cấm kéo lấn qua dấu phẩy `,`/`;`), Cổng 4-Check tách đa triplet, Polarity, Case Studies & Adapter SemEval-V2. |
+| **3** | **[`QUY_TRINH_CHUAN_BAO_CAO_BAI_BAO_ASTE.md`](QUY_TRINH_CHUAN_BAO_CAO_BAI_BAO_ASTE.md)** | Khung **12 giai đoạn chuẩn quốc tế** (*Polish-ASTE*, *UIT-ViSD4SA*, *Vi-AbSQA*), bảng ánh xạ mục §3–§4 và ngân hàng trích dẫn học thuật. |
+| **4** | **[`ASTE_BENCHMARK_METRICS_AND_FORMULAS.md`](ASTE_BENCHMARK_METRICS_AND_FORMULAS.md)** | Công thức toán học chuẩn của Cohen's $\kappa$, Pairwise Span-F1, Strict/IoU-50 F1 và Empty-Rejection F1. |
+| **5** | **[`HUONG_DAN_CONG_CU_AUDIT_ASTE.md`](HUONG_DAN_CONG_CU_AUDIT_ASTE.md)** | Hướng dẫn sử dụng công cụ kiểm định chỉ số token 0-based và rà soát nhãn. |
+| **6** | **[`KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md`](KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md)** | **Lộ trình tổng thể cả 5 góp ý của Thầy** (dùng tiếp ở **Giai đoạn 2**: Phân tích lỗi, 6 phương pháp làm giàu, Bỏ 2k gán tay vs. LLM, và Baseline `FloodSpan-ASTE`). |
+
+---
+
+## 2. Vị trí Dữ liệu Master 12,749 Sạch & Scripts liên quan
+
+*(Dữ liệu nặng giữ nguyên trong `data/processed/` và mã nguồn giữ nguyên trong `scripts/dataset/` theo chuẩn cấu trúc repo — KHÔNG copy file data vào thư mục `documents/`.)*
+
+| Hạng mục | Đường dẫn chính xác | Ghi chú |
+| :--- | :--- | :--- |
+| **Master JSONL (Nguồn sự thật duy nhất)** | `data/processed/aste_frozen_real_plus_allsyn/master_frozen_12k7.jsonl` | `12,749` câu (`6,880` thật + `5,869` syn), thứ tự dòng khớp 1-1 `0..12,748` với `master_v4_12k7`, có sẵn `split`, `is_real`, `source_group`, `needs_anti_greedy_review` (`1,432` câu thật). |
+| **Master TXT (SemEval-V2 phẳng)** | `data/processed/aste_frozen_real_plus_allsyn/master_frozen_12k7_triplets.txt` | `12,749` dòng, `15,618` triplets, `0` hashtag rò rỉ, `0` lỗi index, thứ tự gốc `0..12,748`. |
+| **Tóm tắt thống kê Master** | `data/processed/aste_frozen_real_plus_allsyn/master_frozen_12k7_summary.json` | Thống kê phân bố `train/dev/test`, `news/social/synthetic`, cờ Anti-Greedy và SHA-256. |
+| **Các tập Split đóng băng Stage-0** | `data/processed/aste_frozen_real_only/` & `data/processed/aste_frozen_real_plus_allsyn/` | `{train, dev, test}_triplets.txt` + `split_ids.json` + `provenance_metadata.jsonl`. |
+| **4 Bộ Pilot mù IAA (`350` câu)** | `data/audit/iaa_4rounds/round_{1..4}/r{1..4}_blind_input.jsonl` | Văn bản trắng 100% (`50→75→100→125`), `0` trùng Stage-0, `0` câu `test` trong `R1–R3`, kèm `pilot_manifest.json`. |
+| **4 Hàng đợi Anti-Greedy Bước 2 (`1,432` câu)** | `data/audit/v2_reannotation/queues/{test_118,dev_146,train_part1_thuan_584,train_part2_hung_584}.jsonl` | Chia cân bằng 50–50 cho Thuận & Hưng kèm `queue_manifest.json` (SHA-256). |
+| **Scripts Quy trình Gán nhãn & IAA** | `scripts/dataset/sample_4round_pilot.py`, `scripts/dataset/compute_iaa_round.py`, `scripts/dataset/extract_v2_reannotation_queue.py`, `scripts/dataset/build_frozen_master_12k7.py`, `scripts/audit_index_integrity.py` | Trích mẫu 4 vòng mù, tính đủ 6 chỉ số IAA + CSV ca lệch, xuất hàng đợi Bước 2, và kiểm định chỉ số 0-based (`tests/test_iaa_round_tooling.py`). |

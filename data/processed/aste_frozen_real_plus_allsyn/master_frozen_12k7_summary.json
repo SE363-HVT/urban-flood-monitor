@@ -1,0 +1,55 @@
+{
+  "order": "Canonical 1-to-1 with master_v4_12k7_triplets.txt (master_00000..10248, phase4_00000..02499)",
+  "total_records": 12749,
+  "total_triplets": 15618,
+  "splits": {
+    "train": 11373,
+    "dev": 688,
+    "test": 688
+  },
+  "source_groups": {
+    "social": 4167,
+    "synthetic_expert": 2483,
+    "news": 2713,
+    "synthetic_phase4": 2500,
+    "synthetic_cda": 886
+  },
+  "polarity_real": {
+    "NEG": 6392,
+    "POS": 668,
+    "NEU": 1440
+  },
+  "polarity_all": {
+    "NEG": 8695,
+    "POS": 4108,
+    "NEU": 2815
+  },
+  "anti_greedy_review_real": {
+    "total_sentences": 6880,
+    "max_op_ge_10": 1153,
+    "max_op_ge_8": 1600,
+    "needs_anti_greedy_review": 1432,
+    "needs_review_train": 1168,
+    "has_comma_in_opinion": 1052,
+    "needs_review_dev": 146,
+    "needs_review_test": 118
+  },
+  "anti_greedy_review_synthetic": {
+    "total_sentences": 5869,
+    "max_op_ge_10": 2276,
+    "max_op_ge_8": 2466,
+    "needs_anti_greedy_review": 2291,
+    "needs_review_train": 2291,
+    "has_comma_in_opinion": 1275
+  },
+  "files": {
+    "master_frozen_12k7_triplets.txt": {
+      "sha256": "e507fcd0189067e1a26e6f2def7bcadb8ea61ae34329b8e324a50e5d24bb2600",
+      "bytes": 2888178
+    },
+    "master_frozen_12k7.jsonl": {
+      "sha256": "35a6a36f72a6e5ec919c1f7face68534c3eca339569390766f0bb2aa5fd016e1",
+      "bytes": 11506772
+    }
+  }
+}

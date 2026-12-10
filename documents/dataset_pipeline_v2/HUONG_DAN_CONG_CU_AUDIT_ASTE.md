@@ -1,6 +1,6 @@
 # Công cụ audit ASTE sau đợt sửa 18/11/2026
 
-Nguồn quy tắc: [cẩm nang gán nhãn](BI_QUYET_GAN_NHAN_VA_AUDIT_DATASET_ASTE.md).
+Nguồn quy tắc: [cẩm nang gán nhãn v2.1](CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md).
 Tài liệu này giải thích công cụ, không thay thế hoặc thay đổi quy ước gán nhãn.
 
 ## Phạm vi và kết quả

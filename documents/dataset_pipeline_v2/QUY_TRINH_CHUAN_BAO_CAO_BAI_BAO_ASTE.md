@@ -3,7 +3,7 @@
 > **Dự án:** RadiNet — Khai phá Bộ ba Khía cạnh – Ý kiến – Cảm xúc (ASTE) cho Giám sát Ngập lụt Đô thị TP.HCM  
 > **Ngày biên soạn:** 09/12/2026  
 > **Mục đích:** Chuẩn hóa quy trình xây dựng, kiểm định chất lượng (QA/QC), trích dẫn học thuật và trình bày **§3–§4** trong bài báo đóng góp bộ dữ liệu (*Resource / Dataset Paper*), đối chiếu trực tiếp với chuẩn thực hành quốc tế.  
-> **Tài liệu liên kết:** [KE_HOACH_XU_LY_REVIEW_VA_HOAN_THIEN_BAI_BAO_ASTE.md](KE_HOACH_XU_LY_REVIEW_VA_HOAN_THIEN_BAI_BAO_ASTE.md)
+> **Tài liệu liên kết:** [KE_HOACH_XU_LY_REVIEW_VA_HOAN_THIEN_BAI_BAO_ASTE.md](../KE_HOACH_XU_LY_REVIEW_VA_HOAN_THIEN_BAI_BAO_ASTE.md)
 
 ---
 
@@ -174,7 +174,7 @@ Bảng dưới đây đối chiếu trực diện **RadiNet** với các bộ d�
 
 ## Phần 6: Checklist Các Hạng Mục Bổ Sung Vào Lộ Trình Thực Thi
 
-*(Đồng bộ cùng [KE_HOACH_XU_LY_REVIEW_VA_HOAN_THIEN_BAI_BAO_ASTE.md](KE_HOACH_XU_LY_REVIEW_VA_HOAN_THIEN_BAI_BAO_ASTE.md)):*
+*(Đồng bộ cùng [KE_HOACH_XU_LY_REVIEW_VA_HOAN_THIEN_BAI_BAO_ASTE.md](../KE_HOACH_XU_LY_REVIEW_VA_HOAN_THIEN_BAI_BAO_ASTE.md)):*
 
 - [ ] **Kiểm chứng tái lập tiếng Anh (English ASTE-Data-V2 Sanity Check):** Chạy bộ code hiện tại (`XLM-R-base` / `ViT5-mT5`) trên `SemEval 14res` (hoặc `16res`) để xác nhận không có lỗi mã nguồn và đưa thêm 1 dòng *Sanity Check* vào §6.
 - [ ] **Kiểm toán Near-Duplicate (`SplitGuard` style):** Chạy TF-IDF / MinHash $\ge 0.90$ giữa `5,504` train thật và `688` dev / `688` test thật; xuất `split_ids.json` + SHA-256.

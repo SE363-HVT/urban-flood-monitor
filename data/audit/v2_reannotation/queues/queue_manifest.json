@@ -1,0 +1,52 @@
+{
+  "seed": 42,
+  "master_source": "data/processed/aste_frozen_real_plus_allsyn/master_frozen_12k7.jsonl",
+  "master_sha256": "35a6a36f72a6e5ec919c1f7face68534c3eca339569390766f0bb2aa5fd016e1",
+  "total_flagged_real": 1432,
+  "queues": {
+    "test_double_check": {
+      "path": "data/audit/v2_reannotation/queues/test_118.jsonl",
+      "count": 118,
+      "source_group_breakdown": {
+        "social": 82,
+        "news": 36
+      },
+      "has_comma_in_opinion": 86,
+      "max_opinion_ge_10": 92,
+      "sha256": "205fa8f2d671899e4461996ce6b78d4fbf40bb266998012df43c2d501fed8d51"
+    },
+    "dev_double_check": {
+      "path": "data/audit/v2_reannotation/queues/dev_146.jsonl",
+      "count": 146,
+      "source_group_breakdown": {
+        "social": 99,
+        "news": 47
+      },
+      "has_comma_in_opinion": 110,
+      "max_opinion_ge_10": 121,
+      "sha256": "6af645a15220d347a11a6688a878e1dcc0369619b1022d6db85c0047ba151569"
+    },
+    "train_part1_thuan": {
+      "path": "data/audit/v2_reannotation/queues/train_part1_thuan_584.jsonl",
+      "count": 584,
+      "source_group_breakdown": {
+        "social": 438,
+        "news": 146
+      },
+      "has_comma_in_opinion": 427,
+      "max_opinion_ge_10": 471,
+      "sha256": "304610496405444b4f8c9d512bffeaa8b1e10a49de62bed062e7b9c963c1e838"
+    },
+    "train_part2_hung": {
+      "path": "data/audit/v2_reannotation/queues/train_part2_hung_584.jsonl",
+      "count": 584,
+      "source_group_breakdown": {
+        "news": 146,
+        "social": 438
+      },
+      "has_comma_in_opinion": 429,
+      "max_opinion_ge_10": 469,
+      "sha256": "8f85f3df02a5bca33e3c88bb5518565004cdf50325663db4199e1f2546149a52"
+    }
+  }
+}
