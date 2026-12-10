@@ -20,10 +20,10 @@ Metrics computed:
   - Opinion length & comma diagnostics for Annotator A vs. Annotator B
 
 Usage:
-  .\\.venv\\Scripts\\python.exe scripts/dataset/compute_iaa_round.py \\
-      --round 1 \\
-      --file-a data/audit/iaa_4rounds/round_1/r1_thuan.txt \\
-      --file-b data/audit/iaa_4rounds/round_1/r1_hung.txt
+  # Auto-discovers round_1/thuan/r1_thuan.txt & round_1/hung/r1_hung.txt:
+  .\\.venv\\Scripts\\python.exe scripts/dataset/compute_iaa_round.py --round 1
+  # Or pass explicit paths:
+  .\\.venv\\Scripts\\python.exe scripts/dataset/compute_iaa_round.py --round 1 --file-a ... --file-b ...
 """
 
 import argparse
@@ -582,13 +582,37 @@ def write_disagreements_csv(
             )
 
 
+def resolve_annotator_file(
+    explicit_path: Optional[str], round_dir: str, prefix: str, annotator_name: str
+) -> str:
+    if explicit_path:
+        return explicit_path
+    nested = os.path.join(round_dir, annotator_name, f"{prefix}_{annotator_name}.txt")
+    flat = os.path.join(round_dir, f"{prefix}_{annotator_name}.txt")
+    if os.path.exists(nested):
+        return nested
+    if os.path.exists(flat):
+        return flat
+    raise FileNotFoundError(
+        f"Missing annotator '{annotator_name}' file. Expected:\n  {nested}\n  (or legacy: {flat})"
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Compute Round IAA (Cohen's Kappa + Pairwise Span-F1) and export disagreement CSV."
     )
     parser.add_argument("--round", type=int, default=None, help="Pilot round number (1, 2, 3, 4...)")
-    parser.add_argument("--file-a", required=True, help="Annotator A SemEval-V2 file (e.g., r1_thuan.txt)")
-    parser.add_argument("--file-b", required=True, help="Annotator B SemEval-V2 file (e.g., r1_hung.txt)")
+    parser.add_argument(
+        "--file-a",
+        default=None,
+        help="Annotator A SemEval-V2 file (auto-resolves to round_{k}/{name_a}/r{k}_{name_a}.txt if --round is set)",
+    )
+    parser.add_argument(
+        "--file-b",
+        default=None,
+        help="Annotator B SemEval-V2 file (auto-resolves to round_{k}/{name_b}/r{k}_{name_b}.txt if --round is set)",
+    )
     parser.add_argument("--name-a", default="thuan", help="Label for Annotator A (default: thuan)")
     parser.add_argument("--name-b", default="hung", help="Label for Annotator B (default: hung)")
     parser.add_argument("--blind-input", default=None, help="Path to r{k}_blind_input.jsonl")
@@ -596,12 +620,18 @@ def main() -> None:
     parser.add_argument("--output-csv", default=None, help="Output path for r{k}_disagreements.csv")
     args = parser.parse_args()
 
+    if args.round is None and (not args.file_a or not args.file_b):
+        parser.error("Either pass --round K (auto-discovering thuan/ & hung/) or pass both --file-a and --file-b.")
+
     round_dir = (
         os.path.join(ROOT_DIR, "data", "audit", "iaa_4rounds", f"round_{args.round}")
         if args.round is not None
         else os.path.dirname(os.path.abspath(args.file_a))
     )
     prefix = f"r{args.round}" if args.round is not None else "round"
+
+    file_a = resolve_annotator_file(args.file_a, round_dir, prefix, args.name_a)
+    file_b = resolve_annotator_file(args.file_b, round_dir, prefix, args.name_b)
 
     blind_path = args.blind_input
     if blind_path is None and args.round is not None:
@@ -613,8 +643,8 @@ def main() -> None:
     out_csv = args.output_csv or os.path.join(round_dir, f"{prefix}_disagreements.csv")
 
     blind_rows = load_blind_input(blind_path) if blind_path else None
-    ann_a = load_and_validate_annotations(args.file_a, args.name_a)
-    ann_b = load_and_validate_annotations(args.file_b, args.name_b)
+    ann_a = load_and_validate_annotations(file_a, args.name_a)
+    ann_b = load_and_validate_annotations(file_b, args.name_b)
 
     metrics, disagreements = compute_round_iaa(ann_a, ann_b, blind_rows=blind_rows)
 
@@ -623,13 +653,13 @@ def main() -> None:
         "computed_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "annotator_a": {
             "name": args.name_a,
-            "file": os.path.relpath(args.file_a, ROOT_DIR).replace("\\", "/"),
-            "sha256": sha256_file(args.file_a),
+            "file": os.path.relpath(file_a, ROOT_DIR).replace("\\", "/"),
+            "sha256": sha256_file(file_a),
         },
         "annotator_b": {
             "name": args.name_b,
-            "file": os.path.relpath(args.file_b, ROOT_DIR).replace("\\", "/"),
-            "sha256": sha256_file(args.file_b),
+            "file": os.path.relpath(file_b, ROOT_DIR).replace("\\", "/"),
+            "sha256": sha256_file(file_b),
         },
         "blind_input": (
             {

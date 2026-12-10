@@ -16,6 +16,7 @@ import unittest
 from scripts.dataset.compute_iaa_round import (
     compute_round_iaa,
     load_and_validate_annotations,
+    resolve_annotator_file,
     write_disagreements_csv,
 )
 
@@ -130,6 +131,9 @@ class TestIAARoundTooling(unittest.TestCase):
             self.assertGreaterEqual(r_info["anti_greedy_hard_pct"], 35.0)
             if r_name in ("round_1", "round_2", "round_3"):
                 self.assertNotIn("test", r_info["split_breakdown"])
+            round_dir = os.path.join(ROOT_DIR, "data", "audit", "iaa_4rounds", r_name)
+            self.assertTrue(os.path.isdir(os.path.join(round_dir, "thuan")))
+            self.assertTrue(os.path.isdir(os.path.join(round_dir, "hung")))
             blind_file = os.path.join(ROOT_DIR, r_info["blind_input_path"])
             with open(blind_file, "r", encoding="utf-8") as bf:
                 lines = [json.loads(line) for line in bf if line.strip()]
@@ -152,6 +156,25 @@ class TestIAARoundTooling(unittest.TestCase):
         self.assertEqual(qm["queues"]["dev_double_check"]["count"], 146)
         self.assertEqual(qm["queues"]["train_part1_thuan"]["count"], 584)
         self.assertEqual(qm["queues"]["train_part2_hung"]["count"], 584)
+        for sub in ("thuan", "hung", "adjudicated"):
+            self.assertTrue(
+                os.path.isdir(os.path.join(ROOT_DIR, "data", "audit", "v2_reannotation", sub))
+            )
+
+    def test_resolve_annotator_file_prefers_nested_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            nested_dir = os.path.join(tmp, "thuan")
+            os.makedirs(nested_dir, exist_ok=True)
+            nested_file = os.path.join(nested_dir, "r1_thuan.txt")
+            flat_file = os.path.join(tmp, "r1_thuan.txt")
+            with open(flat_file, "w", encoding="utf-8") as f:
+                f.write("flat\n")
+            self.assertEqual(resolve_annotator_file(None, tmp, "r1", "thuan"), flat_file)
+            with open(nested_file, "w", encoding="utf-8") as f:
+                f.write("nested\n")
+            self.assertEqual(resolve_annotator_file(None, tmp, "r1", "thuan"), nested_file)
+            with self.assertRaises(FileNotFoundError):
+                resolve_annotator_file(None, tmp, "r1", "hung")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,27 @@
 
 ---
 
+## PHẦN 0: TỔNG QUAN TÍCH HỢP STAGE-0 & KHUNG 12 GIAI ĐOẠN QUỐC TẾ (CHỐNG QUÊN)
+
+Quy trình gán nhãn hiện tại kế thừa **100% thành quả Stage-0** ([`data/audit/STAGE0_AUDIT_AND_FREEZE_REPORT.md`](../../data/audit/STAGE0_AUDIT_AND_FREEZE_REPORT.md)) và khớp nối trọn vẹn **12/12 giai đoạn chuẩn quốc tế** ([`QUY_TRINH_CHUAN_BAO_CAO_BAI_BAO_ASTE.md`](QUY_TRINH_CHUAN_BAO_CAO_BAI_BAO_ASTE.md)) — không làm lại thừa, không bỏ sót bước nào:
+
+| Khối 12 Giai đoạn Quốc tế | Trạng thái | Tích hợp & Bằng chứng đã khóa trong Repo |
+| :--- | :---: | :--- |
+| **`[0]` Task Spec & Schema** | ✅ Xong | Chốt **Location-Anchored Flood Impact ASTE** + Cẩm nang **v2.1 Anti-Greedy**; Stage-0 Audit 200 mẫu (`audit_200_drift_summary.json`) đạt **`2.50%` drift `≤ 10%` (Gate 1A PASS)** → không phải gán lại toàn bộ `6,880` câu thật. |
+| **`[1]` Acquire** | ✅ Xong | `6,880` câu thật từ 4 nền tảng, đã tách cờ nguồn `news` (`2,713` = `39.4%`) vs. `social` (`4,167` = `60.6%`). |
+| **`[2]` Normalize** | ✅ Xong | Đã bóc sạch **`5,457` hashtag provenance** ra metadata (`0` ký tự `#` còn lại), giữ nguyên 100% span (`0` lỗi index). |
+| **`[3]` Dedup** | ✅ Xong | Exact hash + `parent_id` (`3,114` nguồn) + TF-IDF/Jaccard `≥ 0.90` → **`0` cặp near-duplicate `train↔dev/test`**. |
+| **`[4]` Sample** | ✅ Xong | Đã trích sẵn **`350` mẫu Pilot 4 vòng** (loại trừ `200` mẫu Stage-0, `0` câu `test` trong `R1–R3`, `350/350` `parent_id` độc lập) + **`1,432` câu hàng đợi Bước 2**. |
+| **`[9]` Frozen Splits** | ✅ Đã khóa ID | Đóng băng duy nhất `train 5,504` / `dev 688` / `test 688` (`split_ids.json` + SHA-256 bất biến). |
+| **`[5]` Pilot IAA (4 vòng)** | 🟡 **ĐANG LÀM** | **Phần 3 tài liệu này:** 4 vòng mù (`50→75→100→125`). Mốc **Before v2.1** đã có sẵn từ Stage-0 (`iaa_200_metrics.json`: `Polarity κ = 0.9048`, `Op Strict = 39.91%`, `Triplet Strict = 31.16%`) để lập **Bảng 3 (Before vs. After v2.1)**. |
+| **`[6]`–`[7]` Standardize & QC `< 5%`** | ⏳ **Kế tiếp** | **Phần 4 tài liệu này:** Rà Anti-Greedy `1,432` câu thật (`dev/test` double-check 100%) + **vá luôn 5 ca drift Stage-0 (`A009`, `A066`, `A086`, `A100`, `A197`)** + đo Expert QC chéo `200` câu `< 5%`. |
+| **`[8]`, `[10]`, `[11]–[12]`** | ⏳ **Giai đoạn 2** | Nằm ở [`KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md`](KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md): Bỏ 2k Human vs. LLM, 6 phương pháp làm giàu `M0–M6`, Error Analysis `E1–E6`, `FloodSpan-ASTE` + Sanity check `SemEval`, Datasheet/Data Statement v2 & Zenodo DOI. |
+
+> **Ghi nhớ chống quên — 5 ca `3_true_annotation_drift` từ Stage-0 bắt buộc vá khi chốt `master_v2_clean_12k7.jsonl`:**  
+> `A009` (`dev`, `TPHCM` → `hệ thống thoát nước`), `A066` (`test`, `TP. HCM` → `Dự án chống ngập quy mô lớn nhất TP. HCM`), `A086` (`test`, `TP. HCM` → `hệ thống cống ngăn triều`), `A100` (`test`, `TPHCM` → `dự án chống ngập 10 . 000 tỷ đồng`), `A197` (`train`, `TPHCM` → `công trình chống ngập`). *(Chi tiết xem [`data/audit/audit_200_drift_summary.json`](../../data/audit/audit_200_drift_summary.json)).*
+
+---
+
 ## PHẦN 1: CHỐT FILE MASTER 12,749 MỚI NHẤT (NGUỒN SỰ THẬT DUY NHẤT)
 
 Bản Master tổng hợp sạch sau Stage-0 (đã bóc sạch **`5,457` hashtag**, khử `0` near-duplicate `train↔test`, `0` lỗi index) đã được tạo sẵn và kiểm định tại thư mục `data/processed/aste_frozen_real_plus_allsyn/` bằng script [`scripts/dataset/build_frozen_master_12k7.py`](../../scripts/dataset/build_frozen_master_12k7.py):
@@ -24,8 +45,8 @@ Bản Master tổng hợp sạch sau Stage-0 (đã bóc sạch **`5,457` hashtag
 Trong thực tế, **Thuận** và **Hưng** sử dụng **AI Agent để hỗ trợ gán nhãn nhanh và chuẩn hóa chỉ số**, sau đó **mỗi người trực tiếp dò soát và chịu trách nhiệm cuối cùng** trên bộ nhãn của mình trước khi tính chỉ số đồng thuận (*Human-Verified Independent Annotation*). Để chỉ số **Cohen's $\kappa$ và Pairwise Span-F1** trung thực, có giá trị khoa học và không bị sai lệch (*leakage* / *peer conformity*), **bắt buộc tuân thủ 5 quy tắc sắt**:
 
 1. **Cách ly 2 phiên độc lập (Strict Blind Isolation):**
-   - **Thuận** chạy **Agent A** trên máy/phiên của Thuận → tự dò lại kết quả → lưu file riêng `*_thuan.txt`.
-   - **Hưng** chạy **Agent B** trên máy/phiên của Hưng → tự dò lại kết quả → lưu file riêng `*_hung.txt`.
+   - **Thuận** chạy **Agent A** trên máy/phiên của Thuận → tự dò lại kết quả → lưu vào thư mục riêng `round_{k}/thuan/r{k}_thuan.txt`.
+   - **Hưng** chạy **Agent B** trên máy/phiên của Hưng → tự dò lại kết quả → lưu vào thư mục riêng `round_{k}/hung/r{k}_hung.txt`.
    - **CẤM TUYỆT ĐỐI:** Không dùng chung 1 file kết quả rồi sửa qua lại, không đưa nhãn cũ của tập Master vào input của 4 vòng Pilot IAA, không gửi file cho nhau xem trước khi cả 2 khóa vòng!
 2. **Input 4 vòng Pilot phải là Văn bản Trắng 100% (`*_blind_input.jsonl`):**
    - Chỉ chứa `pilot_id`, `record_id`, `text` (đã tách dấu câu sạch, **không có** cột `triplets`).
@@ -34,9 +55,18 @@ Trong thực tế, **Thuận** và **Hưng** sử dụng **AI Agent để hỗ t
    - **Lưu ý chuẩn phản biện quốc tế (Chống lỗi *Shared-LLM Correlation Bias*):** Ở **Vòng 4 (`R4 — Chốt chuẩn`, `125` câu)**, khuyến nghị mạnh mẽ **Thuận và Hưng tự quyết định span/cực tính 100% bằng tay** (chỉ dùng script Python `scripts/span_helper.py` để tự động tính chỉ số 0-based, KHÔNG dùng cùng 1 LLM đề xuất nhãn cho cả 2 bên). Như vậy con số IAA công bố ở §3.5 là **Pure Human Independent IAA** miễn nhiễm hoàn toàn trước câu hỏi phản biện *"IAA cao có phải do 2 bên chạy cùng 1 AI Agent không?"*.
 4. **Chỉ họp phân xử SAU KHI khóa số liệu vòng `k`:**
    - Chạy script tính IAA trước → lưu cố định `round_k_metrics.json` → **sau đó mới mở file `round_k_disagreements.csv`** để 2 người đối chiếu từng ca lệch, thống nhất đáp án vàng `round_k_gold.txt`, và cập nhật quy tắc biên vào Guideline trước khi bước sang vòng `k + 1`.
-5. **Tách rõ đường đi git / file để không đè lẫn nhau:**
-   - Mọi file của Thuận kết thúc bằng `_thuan.txt` / `_thuan.jsonl`.
-   - Mọi file của Hưng kết thúc bằng `_hung.txt` / `_hung.jsonl`.
+5. **Tách rõ thư mục `thuan/` & `hung/` trong từng vòng để 0 xung đột Git (Zero Merge Conflict):**
+   ```text
+   data/audit/iaa_4rounds/round_{1..4}/
+   ├── r{k}_blind_input.jsonl          # File mù chung (chỉ đọc)
+   ├── thuan/r{k}_thuan.txt            # Thuận chỉ commit/push vào đây
+   ├── hung/r{k}_hung.txt              # Hưng chỉ commit/push vào đây
+   ├── r{k}_metrics.json               # Tự sinh khi chạy compute_iaa_round.py --round {k}
+   ├── r{k}_disagreements.csv          # Tự sinh để 2 người mở Excel họp phân xử
+   ├── r{k}_gold.txt                   # Đáp án vàng chung sau họp
+   └── r{k}_adjudication_notes.md      # Ghi chú top 3 nguyên nhân lệch biên
+   ```
+   *(Bước 2 cũng tách y hệt: `data/audit/v2_reannotation/{queues,thuan,hung,adjudicated}/`.)*
 
 ---
 
@@ -60,22 +90,19 @@ Thay vì gán 1 cục `2,000` mẫu như `phase2.txt` trước đây, nhóm th�
 | Bước | Người phụ trách | Hành động cụ thể (Làm tuần tự từng vòng `R1`, xong mới sang `R2`...) | Đầu ra bắt buộc |
 | :-: | :---: | :--- | :--- |
 | **1.1** | **Thuận** *(ĐÃ XONG ✅)* | Đã chạy `scripts/dataset/sample_4round_pilot.py` trích sẵn 4 bộ mù `r1..r4_blind_input.jsonl` (`seed=42`, chỉ lấy câu thật `is_real=true`, xóa sạch cột `triplets`) và push lên repo cho Hưng kéo về. | `data/audit/iaa_4rounds/round_{1..4}/r{k}_blind_input.jsonl` + `pilot_manifest.json` ✅ |
-| **1.2A** | **Thuận + Agent A** | Giao `r{k}_blind_input.jsonl` + **Cẩm nang v2.1** + **Prompt #1 (Phần 5)** cho Agent A gán mù → **Thuận tự dò lại toàn bộ 50–125 câu** (đặc biệt các câu có dấu phẩy, câu `POS`, câu rỗng `[]`) → Chạy kiểm tra index `0` lỗi. | `data/audit/iaa_4rounds/round_{k}/r{k}_thuan.txt` |
-| **1.2B** | **Hưng + Agent B** | *(Song song, độc lập 100% với Thuận)* Giao đúng `r{k}_blind_input.jsonl` + **Cẩm nang v2.1** + **Prompt #1 (Phần 5)** cho Agent B gán mù → **Hưng tự dò lại toàn bộ 50–125 câu** → Chạy kiểm tra index `0` lỗi. | `data/audit/iaa_4rounds/round_{k}/r{k}_hung.txt` |
-| **1.3** | **Thuận** *(hoặc Hưng)* | Sau khi **cả 2 file `r{k}_thuan.txt` và `r{k}_hung.txt` đã nằm trên đĩa**, chạy script `scripts/dataset/compute_iaa_round.py` để tính đủ **6 chỉ số IAA** và xuất file ca lệch. | `r{k}_metrics.json` + `r{k}_disagreements.csv` |
+| **1.2A** | **Thuận + Agent A** | Giao `r{k}_blind_input.jsonl` + **Cẩm nang v2.1** + **Prompt #1 (Phần 5)** cho Agent A gán mù → **Thuận tự dò lại toàn bộ 50–125 câu** (đặc biệt các câu có dấu phẩy, câu `POS`, câu rỗng `[]`) → Chạy kiểm tra index `0` lỗi. | `data/audit/iaa_4rounds/round_{k}/thuan/r{k}_thuan.txt` |
+| **1.2B** | **Hưng + Agent B** | *(Song song, độc lập 100% với Thuận)* Giao đúng `r{k}_blind_input.jsonl` + **Cẩm nang v2.1** + **Prompt #1 (Phần 5)** cho Agent B gán mù → **Hưng tự dò lại toàn bộ 50–125 câu** → Chạy kiểm tra index `0` lỗi. | `data/audit/iaa_4rounds/round_{k}/hung/r{k}_hung.txt` |
+| **1.3** | **Thuận** *(hoặc Hưng)* | Sau khi **cả 2 file `thuan/r{k}_thuan.txt` và `hung/r{k}_hung.txt` đã nằm trên đĩa**, chạy đúng 1 lệnh `compute_iaa_round.py --round {k}` để tự động tính đủ **6 chỉ số IAA** và xuất file ca lệch. | `r{k}_metrics.json` + `r{k}_disagreements.csv` |
 | **1.4** | **Thuận & Hưng** *(họp 20–30 phút)* | Mở `r{k}_disagreements.csv`, phân xử 100% ca lệch thành đáp án vàng chung `r{k}_gold.txt`. Ghi rõ **top 3 nguyên nhân lệch biên** của vòng đó (ví dụ: có giữ từ `"nước"` đầu cụm `"nước ngập sâu"` không, có giữ `"phải"` trước `"dắt bộ"` không). | `r{k}_gold.txt` + `r{k}_adjudication_notes.md` |
 | **1.5** | **Thuận** *(chủ trì)* & **Hưng** *(duyệt)* | Bổ sung các quy ước vừa thống nhất ở Bước 1.4 vào mục FAQ / Bảng cắt tỉa rìa của [`CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md`](CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md) (`v2.1 → v2.2 → v2.3`), sau đó mới chuyển sang vòng `k + 1`. *(Riêng sau `R3`, **đóng băng Guideline** để đo `R4` khách quan!)* | Bản Guideline cập nhật (`v2.2` sau R1, `v2.3` sau R2, **Final Lock** sau R3) |
 
 **Lệnh PowerShell chạy sẵn cho mỗi vòng (Copy-Paste trực tiếp từ thư mục gốc repo):**
 ```powershell
-# 1) Tự kiểm tra 0 lỗi index trước khi nộp (thay r1_hung.txt hoặc r1_thuan.txt)
-.\.venv\Scripts\python.exe scripts/audit_index_integrity.py data/audit/iaa_4rounds/round_1/r1_hung.txt
+# 1) Tự kiểm tra 0 lỗi index trước khi nộp (thay hung/r1_hung.txt hoặc thuan/r1_thuan.txt)
+.\.venv\Scripts\python.exe scripts/audit_index_integrity.py data/audit/iaa_4rounds/round_1/hung/r1_hung.txt
 
-# 2) Khi CẢ 2 file đã có trên đĩa → Chạy chấm IAA & xuất file ca lệch CSV (mở trực tiếp bằng Excel)
-.\.venv\Scripts\python.exe scripts/dataset/compute_iaa_round.py `
-  --round 1 `
-  --file-a data/audit/iaa_4rounds/round_1/r1_thuan.txt `
-  --file-b data/audit/iaa_4rounds/round_1/r1_hung.txt
+# 2) Khi CẢ 2 file đã có trong thuan/ và hung/ → Chạy đúng 1 lệnh tự tìm file & chấm IAA + xuất CSV ca lệch:
+.\.venv\Scripts\python.exe scripts/dataset/compute_iaa_round.py --round 1
 ```
 
 ### 3.3. 6 Thông Số Bắt Buộc Ghi Nhận Sau Mỗi Vòng & Cổng Đạt Chuẩn (Stopping Gate)
@@ -99,10 +126,10 @@ Sau khi **Guideline Final** đã vượt cổng `R4`, nhóm áp dụng chính b�
 
 | Tập dữ liệu cần rà soát Anti-Greedy | Số câu bị gắn cờ | Phân công thực hiện | Hình thức kiểm định chất lượng |
 | :--- | :---: | :--- | :--- |
-| **`test` (ưu tiên sạch tuyệt đối)** | **`118` câu** | File sẵn: `data/audit/v2_reannotation/queues/test_118.jsonl` — **Thuận** & **Hưng** cùng rà soát độc lập → đối chiếu 100% ca khác nhau để chốt vàng. | **Double-checked 100%** (tính thêm chỉ số đồng thuận trên tập test đã làm sạch). |
-| **`dev`** | **`146` câu** | File sẵn: `data/audit/v2_reannotation/queues/dev_146.jsonl` — **Thuận** & **Hưng** cùng rà soát độc lập → đối chiếu 100% ca khác nhau. | **Double-checked 100%**. |
-| **`train` (Nửa đầu — `584` câu)** | **`584` câu** | File sẵn: `data/audit/v2_reannotation/queues/train_part1_thuan_584.jsonl` — **Thuận + Agent A** chạy **Prompt #2** → lưu `train_part1_thuan_done.jsonl`. | Auto-validator index `0` lỗi + lưu log số ca `KEEP` / `TRIM` / `SPLIT`. |
-| **`train` (Nửa sau — `584` câu)** | **`584` câu** | File sẵn: `data/audit/v2_reannotation/queues/train_part2_hung_584.jsonl` — **Hưng + Agent B** chạy **Prompt #2** → lưu `train_part2_hung_done.jsonl`. | Auto-validator index `0` lỗi + lưu log số ca `KEEP` / `TRIM` / `SPLIT`. |
+| **`test` (ưu tiên sạch tuyệt đối)** | **`118` câu** | Input: `queues/test_118.jsonl` → Thuận lưu `thuan/test_118_thuan.jsonl`, Hưng lưu `hung/test_118_hung.jsonl` → chốt vàng vào `adjudicated/test_118_gold.jsonl`. | **Double-checked 100%** (tính thêm chỉ số đồng thuận trên tập test đã làm sạch). |
+| **`dev`** | **`146` câu** | Input: `queues/dev_146.jsonl` → Thuận lưu `thuan/dev_146_thuan.jsonl`, Hưng lưu `hung/dev_146_hung.jsonl` → chốt vàng vào `adjudicated/dev_146_gold.jsonl`. | **Double-checked 100%**. |
+| **`train` (Nửa đầu — `584` câu)** | **`584` câu** | Input: `queues/train_part1_thuan_584.jsonl` — **Thuận + Agent A** chạy **Prompt #2** → lưu `thuan/train_part1_thuan_done.jsonl`. | Auto-validator index `0` lỗi + lưu log số ca `KEEP` / `TRIM` / `SPLIT`. |
+| **`train` (Nửa sau — `584` câu)** | **`584` câu** | Input: `queues/train_part2_hung_584.jsonl` — **Hưng + Agent B** chạy **Prompt #2** → lưu `hung/train_part2_hung_done.jsonl`. | Auto-validator index `0` lỗi + lưu log số ca `KEEP` / `TRIM` / `SPLIT`. |
 | **Tổng cộng (Dữ liệu thật)** | **`1,432` câu** | **Mỗi người chỉ phải dò `848` câu (`584 train + 264 dev/test`)** với độ khó chia phân tầng 50–50 cân bằng tuyệt đối (`438 social / 146 news` mỗi bên)! | Hợp nhất thành **`master_v2_clean_12k7.jsonl`** (giữ nguyên `split_ids.json` bất biến). |
 
 ### 4.2. Bước Khóa Chất Lượng Cuối — Đo Tỷ Lệ Chỉnh Sửa Chuyên Gia (*Expert QC Correction Rate*, Chuẩn Polish-ASTE `< 5%`)
@@ -124,7 +151,7 @@ Sau khi **Guideline Final** đã vượt cổng `R4`, nhóm áp dụng chính b�
 
 ```text
 VAI TRÒ: Bạn là Chuyên gia gán nhãn ASTE miền Ngập lụt Đô thị TP.HCM (RadiNet).
-NHIỆM VỤ: Gán nhãn MÙ 100% (từ văn bản trắng) cho toàn bộ các câu trong file `r{k}_blind_input.jsonl` theo đúng Cẩm nang v2.1 trong `documents/dataset_pipeline_v2/CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md`, xuất ra file `r{k}_{thuan|hung}.txt` đúng định dạng SemEval-V2.
+NHIỆM VỤ: Gán nhãn MÙ 100% (từ văn bản trắng) cho toàn bộ các câu trong file `data/audit/iaa_4rounds/round_{k}/r{k}_blind_input.jsonl` theo đúng Cẩm nang v2.1 trong `documents/dataset_pipeline_v2/CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md`, xuất ra file `data/audit/iaa_4rounds/round_{k}/{thuan|hung}/r{k}_{thuan|hung}.txt` đúng định dạng SemEval-V2.
 
 QUY TRÌNH BẮT BUỘC 6 BƯỚC CHO MỖI CÂU (KHÔNG BỎ SÓT BƯỚC NÀO):
 Bước 1 — TÁCH TOKEN 0-BASED:
@@ -208,9 +235,9 @@ YÊU CẦU BẮT BUỘC:
 
 Hoàn thành xong 6 gạch đầu dòng dưới đây nghĩa là **nhóm đã có trọn vẹn toàn bộ thông số chuẩn quốc tế cho phần Quy trình Gán nhãn (§3.5) của bài báo** và sẵn sàng chuyển sang Giai đoạn 2 (*Phân tích lỗi, Thử nghiệm 6 phương pháp làm giàu, Bỏ 2k gán tay vs. LLM, và Baseline `FloodSpan-ASTE`*):
 
-- [ ] **Master 12.7k sạch đã khóa:** `data/processed/aste_frozen_real_plus_allsyn/master_frozen_12k7.jsonl` (`12,749` câu, `0` hashtag, `0` rò rỉ, `0` lỗi index). ✅ *(Đã hoàn thành)*
-- [ ] **Cẩm nang v2.1 Anti-Greedy đã chốt:** Không ép trần cứng `≤ 7` token, quy tắc rõ ràng cho cả Người & AI Agent. ✅ *(Đã hoàn thành)*
+- [x] **Stage-0 nền móng đã khóa (`[0]–[4], [9]`):** Audit 200 mẫu (`2.50%` drift PASS Gate 1A, IAA mốc Before `31.16%`), bóc `5,457` hashtag, `0` near-duplicate `train↔test`, khóa `master_frozen_12k7.jsonl` & `split_ids.json`. ✅ *(Đã hoàn thành)*
+- [x] **Cẩm nang v2.1 Anti-Greedy & Bộ công cụ IAA đã chốt:** Không ép trần cứng `≤ 7` token, tạo sẵn 4 vòng mù (`350` câu), 4 hàng đợi Bước 2 (`1,432` câu), thư mục tách `thuan/` & `hung/` từng vòng, và script tự chấm `compute_iaa_round.py --round K`. ✅ *(Đã hoàn thành)*
 - [ ] **Đường cong IAA 4 vòng (`350` câu):** Đủ `r1..r4_metrics.json`, `r1..r4_gold.txt`, `R4` vượt Gate (`Aspect ≥ 85%`, `Op IoU-50 ≥ 80%`, `Triplet Strict ≥ 65%`, `Polarity κ ≥ 0.85`, `Empty κ ≥ 0.80`).
-- [ ] **Chuẩn hóa Anti-Greedy `1,432` câu thật:** `dev` (`146`) & `test` (`118`) double-checked 100%; `train` (`584` Thuận + `584` Hưng) hoàn tất + log tỷ lệ `KEEP / TRIM / SPLIT`.
-- [ ] **Expert QC Correction Rate `< 5%`:** Kiểm toán chéo ngẫu nhiên `200` câu cuối (Thuận kiểm 100 câu Hưng, Hưng kiểm 100 câu Thuận) lưu tại `data/audit/v2_reannotation/qc_200_metrics.json`.
+- [ ] **Chuẩn hóa Anti-Greedy `1,432` câu thật + Vá 5 ca drift Stage-0 (`A009`, `A066`, `A086`, `A100`, `A197`):** `dev` (`146`) & `test` (`118`) double-checked 100%; `train` (`584` Thuận + `584` Hưng) hoàn tất + log tỷ lệ `KEEP / TRIM / SPLIT`.
+- [ ] **Expert QC Correction Rate `< 5%`:** Kiểm toán chéo ngẫu nhiên `200` câu cuối (Thuận kiểm 100 câu Hưng, Hưng kiểm 100 câu Thuận) lưu tại `data/audit/v2_reannotation/adjudicated/qc_200_metrics.json`.
 - [ ] **Đóng băng Master v2 & Đồng bộ splits:** Xuất `master_v2_clean_12k7.jsonl` + cập nhật lại các tập `aste_frozen_v2_*` (giữ nguyên `split_ids.json` bất biến để so trực tiếp `v1-frozen` vs. `v2-clean`).
