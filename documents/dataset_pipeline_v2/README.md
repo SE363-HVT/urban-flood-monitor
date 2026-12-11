@@ -13,7 +13,8 @@
 | **3** | **[`QUY_TRINH_CHUAN_BAO_CAO_BAI_BAO_ASTE.md`](QUY_TRINH_CHUAN_BAO_CAO_BAI_BAO_ASTE.md)** | Khung **12 giai đoạn chuẩn quốc tế** (*Polish-ASTE*, *UIT-ViSD4SA*, *Vi-AbSQA*), bảng ánh xạ mục §3–§4 và ngân hàng trích dẫn học thuật. |
 | **4** | **[`ASTE_BENCHMARK_METRICS_AND_FORMULAS.md`](ASTE_BENCHMARK_METRICS_AND_FORMULAS.md)** | Công thức toán học chuẩn của Cohen's $\kappa$, Pairwise Span-F1, Strict/IoU-50 F1 và Empty-Rejection F1. |
 | **5** | **[`HUONG_DAN_CONG_CU_AUDIT_ASTE.md`](HUONG_DAN_CONG_CU_AUDIT_ASTE.md)** | Hướng dẫn sử dụng công cụ kiểm định chỉ số token 0-based và rà soát nhãn. |
-| **6** | **[`KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md`](KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md)** | **Lộ trình tổng thể cả 5 góp ý của Thầy** (dùng tiếp ở **Giai đoạn 2**: Phân tích lỗi, 6 phương pháp làm giàu, Bỏ 2k gán tay vs. LLM, và Baseline `FloodSpan-ASTE`). |
+| **6** | **[`KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md`](KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md)** | **Lộ trình tổng thể Giai đoạn 1 & Giai đoạn 2** (`2.1` Phân tích lỗi nền → `2.2` 6 PP làm giàu → `2.3` Phân tích lỗi đối chứng → `2.4` Bỏ mẫu gán tay vs. LLM). |
+| **7** | **[`BAO_CAO_TONG_QUAN_HE_THONG_RADINET.pdf`](BAO_CAO_TONG_QUAN_HE_THONG_RADINET.pdf)** & **[`BAO_CAO_QUY_TRINH_GAN_NHAN_VA_CHUAN_HOA_DATASET_RADINET_V2.pdf`](BAO_CAO_QUY_TRINH_GAN_NHAN_VA_CHUAN_HOA_DATASET_RADINET_V2.pdf)** | **Bộ 2 Báo cáo PDF đồng bộ gửi Giảng viên Hướng dẫn** (Tổng quan Hệ thống 2 trang + Quy trình Gán nhãn & IAA 3 trang). |
 
 ---
 

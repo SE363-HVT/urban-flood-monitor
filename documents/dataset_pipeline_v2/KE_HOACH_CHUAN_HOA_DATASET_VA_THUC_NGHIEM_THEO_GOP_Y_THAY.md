@@ -1,7 +1,7 @@
-# KẾ HOẠCH CHUẨN HÓA DATASET QUỐC TẾ & THỰC NGHIỆM TOÀN DIỆN (THEO 5 GÓP Ý CỦA THẦY)
+# KẾ HOẠCH CHUẨN HÓA DATASET QUỐC TẾ & LỘ TRÌNH THỰC NGHIỆM TOÀN DIỆN
 
 > **Dự án:** RadiNet — Khai phá Bộ ba Khía cạnh – Ý kiến – Cảm xúc (Location-Anchored Flood Impact ASTE) cho Giám sát Ngập lụt Đô thị TP.HCM  
-> **Phạm vi dữ liệu nền:** Kế thừa trọn vẹn kho **`12,749` câu** đã đóng băng sạch sau Stage-0 (**`6,880` câu thật** + **`5,869` câu synthetic cách ly train-only**, `0` hashtag rò rỉ, `0` near-duplicate `train↔test`) — **KHÔNG gán lại từ đầu**, mà **chuẩn hóa bài bản theo quy trình 12 giai đoạn quốc tế** để lấy đầy đủ bộ thông số (IAA đa vòng, tỷ lệ sửa chuyên gia, KS-test, Ablation Human vs. LLM, Đa phương pháp Làm giàu, Phân tích Lỗi, và Kiến trúc Baseline đề xuất).  
+> **Phạm vi dữ liệu nền:** Kế thừa trọn vẹn kho **`12,749` câu** đã đóng băng sạch sau Stage-0 (**`6,880` câu thật** + **`5,869` câu synthetic cách ly train-only**, `0` hashtag rò rỉ, `0` near-duplicate `train↔test`) — **KHÔNG gán lại từ đầu**, mà **chuẩn hóa bài bản theo quy trình 12 giai đoạn quốc tế** để lấy đầy đủ bộ thông số (IAA đa vòng, tỷ lệ sửa chuyên gia, Phân tích Lỗi trước & sau làm giàu, Đa phương pháp Làm giàu bảo toàn span, và Ablation Bỏ mẫu Gán tay vs. LLM trên dàn mô hình nền sẵn có).  
 > **Đội ngũ thực thi:** **2 thành viên (Thuận & Hưng)** — thiết kế tách luồng rõ ràng để bắt tay làm song song ngay lập tức.  
 > **Tài liệu liên kết:**  
 > - Quy trình 12 giai đoạn quốc tế: [`QUY_TRINH_CHUAN_BAO_CAO_BAI_BAO_ASTE.md`](QUY_TRINH_CHUAN_BAO_CAO_BAI_BAO_ASTE.md)  
@@ -12,13 +12,12 @@
 > **Cập nhật đồng bộ Lộ trình Thực thi (Khớp với Bộ 2 Báo cáo PDF gửi Giảng viên):**  
 > - **Giai đoạn 1 (Đang làm):** Giữ nguyên 100% quy trình 4 vòng Pilot IAA (`350` mẫu) → rà Anti-Greedy `1,432` câu → Expert QC `< 5%`. Ngưỡng R4 được gọi chuẩn xác là **Cổng Dừng Mục Tiêu** *(tham chiếu chuẩn Artstein & Poesio 2008, Landis & Koch 1977, UIT-ViSD4SA > 80%, Vi-AbSQA κ = 0.81, Polish-ASTE QC < 5%)*.  
 > - **Giai đoạn 2 (Chốt thứ tự 4 bước sau khi khóa Master v2):** **`2.1` Phân tích lỗi nền (`E1–E6`) → `2.2` Làm giàu dữ liệu bảo toàn span (`M0–M6`) → `2.3` Phân tích lỗi đối chứng (After Augmentation) + Sanity Check `SemEval` → `2.4` Thực nghiệm bỏ mẫu gán tay vs. LLM**.  
-> - **Khối E / Phần 6 (`FloodSpan-ASTE`):** **Tạm hoãn (Future Work ngoài phạm vi đợt này)** để tập trung hoàn thiện chất lượng dữ liệu, phân tích lỗi và thực nghiệm trên dàn mô hình nền đã xây (`PhoBERT`, `BARTpho`, `XLM-R/V`, `mT5`) kịp tiến độ.  
 > - **Báo cáo PDF đồng bộ:** [`BAO_CAO_TONG_QUAN_HE_THONG_RADINET.pdf`](BAO_CAO_TONG_QUAN_HE_THONG_RADINET.pdf) & [`BAO_CAO_QUY_TRINH_GAN_NHAN_VA_CHUAN_HOA_DATASET_RADINET_V2.pdf`](BAO_CAO_QUY_TRINH_GAN_NHAN_VA_CHUAN_HOA_DATASET_RADINET_V2.pdf).
 
 
 ---
 
-## TỔNG QUAN: ÁNH XẠ 5 GÓP Ý CỦA THẦY → 5 KHỐI CÔNG VIỆC & THÔNG SỐ ĐẦU RA
+## TỔNG QUAN: 4 KHỐI CÔNG VIỆC TRỌNG TÂM & THÔNG SỐ ĐẦU RA CHO BÀI BÁO
 
 | # | Góp ý trực tiếp của Thầy | Lỗ hổng của quy trình cũ | Khối giải pháp chuẩn quốc tế trong Kế hoạch này | Thông số & Bảng/Hình bắt buộc đưa vào Paper |
 | :-: | :--- | :--- | :--- | :--- |
@@ -26,7 +25,6 @@
 | **2** | **Phân tích lỗi (Error Analysis)** | Mới chỉ có tổng Strict F1 (`44.27%`) và độ dài Opinion, chưa có phân loại 6 nhóm lỗi, lát cắt `News` vs. `Social`, `Prefix` vs. `Non-Prefix`, ma trận nhầm lẫn cực tính và case study. | **Khối D (Phần 5):** Xây dựng script `error_analysis_aste.py` chạy tự động trên đầu ra của các mô hình tốt nhất tại tập test `688` câu. | • **Bảng 7:** Phân rã 6 nhóm lỗi (`E1–E6`) theo %<br>• **Hình 2:** Đường cong suy giảm F1 theo độ dài & dấu phẩy<br>• **Bảng 8:** Lát cắt `News` vs. `Social`, `Prefix` vs. `Non-Prefix`, Confusion Matrix & 10 Case Studies |
 | **3** | **Thử nhiều phương pháp làm giàu dữ liệu** | 2/3 nguồn synthetic cũ (`CDA` 13.51 tok, `Phase 4` 9.66 tok) bị phình Opinion, khiến `XLM-R POS F1` tụt `−14.03%`; chưa so sánh các kỹ thuật làm giàu bảo toàn span hiện đại. | **Khối C (Phần 4):** Benchmark **6 phương pháp tăng cường bảo toàn span** (*Expert Gazetteer*, *Minimal-Edit CDA v2*, *Entity Swap + PhoBERT-MLM*, *T2S/GenDA Label-to-Text*, *LLM + Self-Reflection Verifier*, *KS-Gated Mixture*), tất cả ràng buộc `len(O) ∈ [2, 6]` và **KS-test < 0.25**. | • **Bảng 6:** So sánh 6 phương pháp làm giàu (Strict, IoU-50, POS F1, KS-stat, Human Accept-Rate, Bootstrap $p$-value) |
 | **4** | **Thử bỏ `2,000` record gán nhãn tay để so sánh hiệu năng giữa LLM gán và gán nhãn tay** | Chưa định lượng được giá trị gia tăng của công sức gán tay (`Phase 1 + Phase 2 ≈ 2,027` mẫu thật trong train) so với để LLM gán tự động theo cùng Guideline. | **Khối B (Phần 3):** Thực nghiệm **6 nhánh đối chứng chặt** trên cùng test `688` câu: `Full Real (5,504)` vs. `Drop 2k Human (3,477)` vs. `Replace 2k by LLM (5,504)` + **đối đầu cùng kích thước `2,027 Human` vs. `2,027 LLM Raw` vs. `2,027 LLM+Verifier`**. | • **Bảng 5:** Ma trận Ablation Human vs. LLM (Strict, IoU-50, POS F1, Label Noise %, Chi phí/Giờ công Pareto) |
-| **5** | **Thử đề xuất 1 baseline** | Baseline hiện tại (`train_phobert_semeval_v2.py`) dùng BIO 5 nhãn phẳng (ghi đè span, lỗi `pad_id=0`, mean-pool mờ biên, thiếu hard-negative & empty-gate). | **Khối E (Phần 6):** Đề xuất kiến trúc **`FloodSpan-ASTE`** (*Boundary-Aware Span Encoder + Biaffine Distance Pair Scorer + Focal-Dice Loss + Hard-Negative Sampling + Empty-Sentence Gate*) + Sanity Check trên `SemEval 14res/16res`. | • **Hình 3:** Kiến trúc `FloodSpan-ASTE`<br>• **Bảng 9:** So sánh với SOTA baselines (`PhoBERT-BIO`, `XLM-R`, `ViT5`, `Gemma-4`, `FloodSpan-ASTE`)<br>• **Bảng 10:** Ablation 4 thành phần + Sanity Check tiếng Anh |
 
 ---
 
@@ -42,9 +40,9 @@ Trước khi thực thi, nhóm đối chiếu trực tiếp quy trình xây dự
 | **Huấn luyện & Pilot IAA** | **4 vòng lặp** × `30–70` mẫu/vòng; tính Pairwise F1 sau mỗi vòng; họp sửa guideline | **5 vòng lặp** hiệu chuẩn tới khi $\kappa = 0.81$ | Chuyên gia NLP viết guideline + Q&A; chấm lại `50` mẫu kiểm định (`78%` câu) | Họp thảo luận trực tiếp (`89%` ký tự — tự nhận yếu điểm *peer conformity*) | **4 vòng mù 100%** (`50 → 75 → 100 → 125` = `350` mẫu); tách hoàn toàn pha chấm mù & pha họp phân xử |
 | **Thước đo IAA & Stopping Gate** | Pairwise F1 *(Hripcsak & Rothschild, 2005)*, **Gate `> 80%`** | Cohen's $\kappa = 0.81$ | Sentence agreement `78%` + **Expert QC Correction `< 5%`** | Character agreement | **Pairwise Span-F1** (Aspect `≥ 85%`, Op IoU-50 `≥ 80%`, Triplet Strict `≥ 65%`) + **Polarity $\kappa \ge 0.85$** + **QC `< 5%`** |
 | **Chống rò rỉ & Khử trùng lặp** | Chia 7/1/2 | TF-IDF dedup + stratified 7/1/2 | Tách thông cáo báo chí thành OOD riêng; chia 60/20/20 | Lọc retweet | **Exact hash + `parent_id` + TF-IDF/Jaccard `≥ 0.90` (`0` rò rỉ)** + bóc `5,457` hashtag + tách cờ `News` vs. `Social` + `split_ids.json` SHA-256 |
-| **Kiểm chứng mô hình & Tài liệu** | BiLSTM / PhoBERT | ViT5 / mT5 | `EPISA` (`45.4%`), `GTS` + **Sanity check English SemEval** + CC BY-SA | BERT/RoBERTa (`46.9%` 2-tuple) | **`FloodSpan-ASTE` (đề xuất)** + `PhoBERT` + `XLM-R` + `ViT5` + `Gemma-4` + **Sanity check English `SemEval 14res/16res`** + Datasheet & Data Statement v2 |
+| **Kiểm chứng mô hình & Tài liệu** | BiLSTM / PhoBERT | ViT5 / mT5 | `EPISA` (`45.4%`), `GTS` + **Sanity check English SemEval** + CC BY-SA | BERT/RoBERTa (`46.9%` 2-tuple) | **`PhoBERT` + `BARTpho` + `XLM-R/V` + `mT5` + `Gemma-4`** + **Sanity check English `SemEval 14res/16res`** + Datasheet & Data Statement v2 |
 
-> **Kết luận chiến lược:** Khi hoàn tất 5 khối trong kế hoạch này, **RadiNet v2.0** sẽ **vượt chuẩn cả 4 paper tham chiếu** trên mọi tiêu chí phản biện của một *Resource + Evaluation Protocol Paper*.
+> **Kết luận chiến lược:** Khi hoàn tất 4 khối trong kế hoạch này, **RadiNet v2.0** sẽ **vượt chuẩn cả 4 paper tham chiếu** trên mọi tiêu chí phản biện của một *Resource + Evaluation Protocol Paper*.
 
 ---
 
@@ -116,7 +114,7 @@ Nếu chỉ bỏ đi `2,027` mẫu gán tay rồi thấy F1 giảm, phản biệ
 
 ### 3.3. Bộ Chỉ Số Bắt Buộc Ghi Nhận Cho Bảng 5 (Human vs. LLM)
 1. **Chất lượng đầu ra nhãn (Label Audit trên `2,027` câu):** So khớp nhãn LLM (`H5`, `H6`) với nhãn vàng người gán (`H4`): Aspect F1, Opinion Strict/IoU-50 F1, Triplet Strict F1, Polarity $\kappa$, tỷ lệ vi phạm index/verbatim, và tỷ lệ sai `POS`/`Empty`.
-2. **Hiệu năng mô hình hạ nguồn (Downstream Model F1 trên `test = 688`, 5 seeds, `mean ± std`):** Chạy trên ít nhất 2 kiến trúc (`PhoBERT-base-v2` và `FloodSpan-ASTE` hoặc `XLM-R-base`) + **Paired Bootstrap $p$-value (`10,000` lần, Koehn 2004)**.
+2. **Hiệu năng mô hình hạ nguồn (Downstream Model F1 trên `test = 688`, 5 seeds, `mean ± std`):** Chạy trên ít nhất 2 kiến trúc (`PhoBERT-base-v2`, `XLM-R-base`, `BARTpho`, `mT5-base`) + **Paired Bootstrap $p$-value (`10,000` lần, Koehn 2004)**.
 3. **Đường biên Chi phí – Chất lượng (Cost-Quality Pareto):** Ghi rõ **số giờ công người gán** vs. **thời gian/chi phí GPU-API của LLM** cho mỗi điểm F1 đạt được → tạo luận điểm cực sắc bén cho phần Discussion.
 
 ---
@@ -149,7 +147,7 @@ Phát hiện KS-test ở Stage-0 chứng minh nguyên nhân synthetic cũ làm h
 
 ## PHẦN 5 (GÓP Ý #2): QUY TRÌNH PHÂN TÍCH LỖI HỆ THỐNG (ERROR ANALYSIS PROTOCOL)
 
-Xây dựng bộ công cụ thống nhất `scripts/eval/error_analysis_aste.py` nhận vào `gold_test.txt` (`688` câu) và `pred_test.txt` của mọi mô hình (`PhoBERT-BIO`, `XLM-R`, `ViT5`, `Gemma-4`, `FloodSpan-ASTE`) để xuất tự động 4 nhóm bằng chứng cho §6:
+Xây dựng bộ công cụ thống nhất `scripts/eval/error_analysis_aste.py` nhận vào `gold_test.txt` (`688` câu) và `pred_test.txt` của mọi mô hình (`PhoBERT`, `BARTpho`, `XLM-R/V`, `mT5`, `Gemma-4`) để xuất tự động 4 nhóm bằng chứng cho §6:
 
 ### 5.1. Phân loại Định lượng 6 Nhóm Lỗi Nguyên Tử (*Error Taxonomy*)
 Mỗi lỗi *False Negative* / *False Positive* ở mức Strict Triplet được tự động phân vào đúng 1 trong 6 giỏ rời nhau (tổng `= 100%`):
@@ -167,94 +165,30 @@ Mỗi lỗi *False Negative* / *False Positive* ở mức Strict Triplet đượ
 1. **Đường cong suy giảm theo độ dài Opinion & Dấu phẩy:** Báo cáo Strict F1 & IoU-50 trên 4 thùng `1–2`, `3–4`, `5–7`, `8+` token và tách riêng câu `Có dấu phẩy` vs. `Không dấu phẩy` (đối chiếu trước & sau Guideline v2.0).
 2. **Phân rã theo Miền nguồn (`News` `39.4%` vs. `Social` `60.6%`):** Trả lời câu hỏi mô hình mạnh hơn ở tin báo chí chuẩn mực hay bình luận mạng xã hội đầy tiếng lóng/teencode (theo đúng tiền lệ tách thông cáo báo chí của *Polish-ASTE*).
 3. **Kiểm toán Đường tắt Tiền tố (`Prefix DOC_FALLBACK` vs. `Non-Prefix`):** Đo riêng F1 trên nhóm câu có tiền tố `Tại TP. Hồ Chí Minh , ...` vs. nhóm câu tự nhiên để chứng minh mô hình không gian lận bằng vị trí `[1,2,3,4]`.
-4. **Ma trận Nhầm lẫn 3 Cực tính (`NEG / NEU / POS`) + Bảng 10–12 Case Studies Định tính:** Mỗi nhóm lỗi `E1–E6` trích 2 câu thật điển hình (hiển thị nguyên văn câu, Gold, Pred của `PhoBERT-BIO` cũ vs. `FloodSpan-ASTE` đề xuất) để minh họa rõ cơ chế cải thiện.
+4. **Ma trận Nhầm lẫn 3 Cực tính (`NEG / NEU / POS`) + Bảng 10–12 Case Studies Định tính:** Mỗi nhóm lỗi `E1–E6` trích 2 câu thật điển hình (hiển thị nguyên văn câu, Gold, Pred trước và sau làm giàu trên `PhoBERT` / `XLM-R` / `mT5`) để minh họa rõ cơ chế cải thiện.
 
 ---
 
-## PHẦN 6 (FUTURE WORK — TẠM HOÃN ĐỢT NÀY): Ý TƯỞNG KIẾN TRÚC `FloodSpan-ASTE`
+## PHẦN 6: PHÂN CÔNG LỊCH TRÌNH CHI TIẾT CHO 2 NGƯỜI (THUẬN & HƯNG — 4 SPRINT)
 
-### 6.1. Chẩn đoán 5 Điểm Nghẽn Thực Tế Trong Baseline Hiện Tại
-Kiểm toán mã nguồn [`train_phobert_semeval_v2.py`](file:///D:/SE363_RAWDATA/AI/phobert/base_v2/semeval_v2/finetune/train_phobert_semeval_v2.py#L179-L256) chỉ ra **5 điểm yếu cấu trúc trực tiếp kìm hãm F1**:
-1. **Lỗi mã Padding (`L213`):** `semeval_collate_fn` khởi tạo `input_ids = torch.zeros(...)` → pad bằng ID `0` (là token mở câu `<s>` của PhoBERT, thay vì `pad_token_id = 1`!).
-2. **BIO 5 nhãn phẳng không có ràng buộc chuyển trạng thái (`L179–187`):** Ghi đè nhãn khi span chạm/chồng nhau và cho phép sinh chuỗi bất hợp lệ (`O → I-OPN`), thiếu tầng CRF hoặc đánh điểm cặp `(start, end)`.
-3. **Mean-Pooling làm mờ ranh giới & mất thông tin độ dài (`L253–256`):** `sequence_output[s:e+1].mean(dim=0)` xóa nhòa tín hiệu token đầu/cuối và độ rộng span — cực hại cho Opinion đa token tiếng Việt.
-4. **Exposure Bias & Mất cân bằng cực tính `7.8% POS` (`L249–251`):** Tầng ghép cặp chỉ huấn luyện trên *gold spans* (lúc suy luận phải ghép trên *predicted spans* bị nhiễu) và dùng Cross-Entropy thường với trọng số cứng `[1.0, 1.2, 1.8, 1.8]`.
-5. **Thiếu Cổng Lọc Câu Rỗng (`9.6%` tập thật là `[]`):** Mô hình không có nhánh phân loại mức câu để từ chối tin ngoài TP.HCM/quảng cáo, dẫn tới lỗi `E6` (ảo giác triplet).
-
-### 6.2. Kiến trúc Đề xuất: `FloodSpan-ASTE` (Boundary-Aware Span-Pair + Empty-Gate Network)
-
-Kế thừa có chọn lọc các ý tưởng đã được kiểm chứng từ *Span-ASTE* (Xu et al., ACL 2021), *SBN* (Chen et al., EMNLP 2022), *EPISA* (PAKDD 2023) và *ASTE-Transformer* (Naglik & Lango, Findings of EMNLP 2024), nhưng **tối ưu hóa trực tiếp cho 4 đặc thù của ngập lụt đô thị tiếng Việt**:
-
-```mermaid
-flowchart TD
-    IN["Câu tiếng Việt (đã sửa pad_token_id=1 & map Word↔BPE)"] --> ENC["Backbone Encoder: PhoBERT-base-v2 / XLM-R-base"]
-    ENC --> CLS["[CLS] / Mean-Pool Câu"]
-    ENC --> TOK["Biểu diễn mức Từ (Word-level h_1..h_n via First+Last BPE)"]
-
-    CLS --> EG["Mô-đun 4: Auxiliary Empty-Sentence Gate\np(has_triplet | x) — BCE Loss"]
-
-    TOK --> SP["Mô-đun 1: Dual-Channel Boundary-Aware Span Scorer\nStart/End Biaffine + Width Embedding e_w(j-i+1)\n+ Span Pruning Top-K_a (Aspect) & Top-K_o (Opinion)"]
-    SP --> REPR["Biểu diễn Span Giàu Biên:\ng_{i,j} = [h_i ; h_j ; AttnPool(h_{i:j}) ; e_w(j-i+1)]"]
-
-    REPR --> HN["Mô-đun 2: Distance-Aware Biaffine Pair Scorer\n+ Hard-Negative Sampling (Predicted Non-Gold Pairs)\nz(a,o) = [g_a ; g_o ; g_a ⊙ g_o ; e_dist(a,o)]"]
-    HN --> LOSS["Mô-đun 3: Class-Balanced Focal (γ=2.0) + Soft-Dice Loss\n(Cứu trực diện lớp hiếm POS 7.8% & NEU 16.9%)"]
-
-    EG --> DEC["Bộ Giải Mã Hậu Xử Lý (Conflict-Free Decoding)\nNgưỡng Gate τ_empty (tối ưu trên Dev) + NMS loại span chồng lấn"]
-    LOSS --> DEC
-    DEC --> OUT["Đầu ra chuẩn SemEval-V2:\n[([a_start..a_end], [o_start..o_end], 'POL'), ...] hoặc []"]
-```
-
-### 6.3. Công thức Hàm Mất Mát Tổng Hợp & 4 Thành Phần Có Thể Tách Ablation
-
-$$\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{span}} + \lambda_{\text{pair}}\,\mathcal{L}_{\text{pair}}^{\text{Focal+Dice}} + \lambda_{\text{empty}}\,\mathcal{L}_{\text{empty}}^{\text{BCE}}$$
-
-1. **Mô-đun 1 — Dual-Channel Boundary-Aware Span Encoder (`\mathcal{L}_{\text{span}}`):**
-   - Chiếu từ BPE về mức **từ/âm tiết gốc** bằng ghép `[h_first_bpe; h_last_bpe]` (khắc phục lỗi lệch subword của PhoBERT).
-   - Liệt kê các ứng viên span Aspect (độ dài tối đa `L_a = 8`) và Opinion (`L_o = 10`, phù hợp Guideline v2.0), biểu diễn mỗi span bằng $\mathbf{g}_{i,j} = [\mathbf{h}_i;\ \mathbf{h}_j;\ \text{AttnPool}(\mathbf{h}_{i:j});\ \mathbf{e}_{\text{width}}(j-i+1)]$.
-   - Tính điểm ứng viên bằng 2 kênh độc lập (Aspect Scorer & Opinion Scorer) với **Focal BCE Loss**, giữ Top-$K$ ứng viên tốt nhất theo độ dài câu ($K = \lceil \rho \cdot n \rceil$, với $\rho = 0.4$) tương tự *Span-ASTE*.
-2. **Mô-đun 2 — Distance-Aware Biaffine Pair Scorer + Hard-Negative Sampling:**
-   - Với mọi cặp ứng viên $(s_a, s_o) \in \mathcal{C}_a \times \mathcal{C}_o$, tạo đặc trưng $\mathbf{z}_{a,o} = [\mathbf{g}_a;\ \mathbf{g}_o;\ \mathbf{g}_a \odot \mathbf{g}_o;\ |\mathbf{g}_a - \mathbf{g}_o|;\ \mathbf{e}_{\text{dist}}(s_a, s_o)]$ (nhúng khoảng cách có dấu giữa hai span để chống lỗi `E4` ghép nhầm đường).
-   - Trong lúc huấn luyện, đưa **cả các span dự đoán sai có xác suất cao (Hard Negatives)** vào tập cặp với nhãn `NONE` để triệt tiêu *exposure bias*.
-3. **Mô-đun 3 — Class-Balanced Focal + Soft-Dice Loss (`\mathcal{L}_{\text{pair}}^{\text{Focal+Dice}}`):**
-   - Áp dụng **Focal Loss ($\gamma = 2.0$, $\alpha$ nghịch đảo căn bậc hai tần suất lớp)** cộng **Soft-Dice Loss** (theo *ASTE-Transformer*, EMNLP 2024) để tối ưu trực tiếp gần với F1 trên lớp thiểu số `POS (7.8%)` và `NEU (16.9%)`.
-4. **Mô-đun 4 — Auxiliary Empty-Sentence Gate (`\mathcal{L}_{\text{empty}}^{\text{BCE}}`) & NMS Decoding:**
-   - Đầu phân loại nhị phân trên `[CLS]` dự đoán $p(\text{empty} \mid x)$. Lúc suy luận, nếu $p(\text{empty} \mid x) > \tau_{\text{empty}}$ (chọn ngưỡng tối ưu `Empty F1 + Strict F1` trên `dev`), khóa cứng đầu ra về `[]`; ngược lại giải mã các triplet không xung đột (Non-Maximum Suppression ưu tiên cặp xác suất cao nhất).
-
-### 6.4. Kế hoạch Ablation & Kiểm Chứng Tái Lập (Sanity Check)
-* **Bảng 9 (So sánh liên họ mô hình — 5 seeds, `mean ± std`, Bootstrap `10,000` lần):**
-  1. `Rule/Heuristic Baseline` (`18.45%`)
-  2. `Gemma-4-26B` (`0-shot` & `5-shot`)
-  3. `PhoBERT-base-v2 + BIO` *(baseline hiện tại)*
-  4. `XLM-RoBERTa-base + BIO`
-  5. `ViT5-base / mT5-base` *(họ Generative Seq2Seq)*
-  6. **`FloodSpan-ASTE (PhoBERT-base-v2)` (Đề xuất)** & **`FloodSpan-ASTE (XLM-R-base)`**
-* **Bảng 10 (Ablation từng thành phần của `FloodSpan-ASTE`):**
-  - `PhoBERT-BIO (gốc)` → `+ Fix pad_token_id=1` → `+ Boundary Span Encoder (M1)` → `+ Distance Pair & Hard-Neg (M2)` → `+ Focal-Dice Loss (M3)` → `+ Empty-Sentence Gate (M4) = Full FloodSpan-ASTE`.
-* **English Sanity Check (1 dòng lá chắn phản biện — học *Polish-ASTE*):** Chạy nguyên mã nguồn **`FloodSpan-ASTE (RoBERTa-base)`** trên **`SemEval 14res`** và **`16res`** (định dạng `ASTE-Data-V2` giống hệt RadiNet). Đạt mốc ~`66–71%` Strict F1 sẽ chứng minh 100% kiến trúc không lỗi code và khoảng cách điểm trên RadiNet đến từ độ khó thực chất của miền ngập tiếng Việt.
-
----
-
-## PHẦN 7: PHÂN CÔNG LỊCH TRÌNH CHI TIẾT CHO 2 NGƯỜI (THUẬN & HƯNG — 4 SPRINT)
-
-Kế hoạch thiết kế theo **4 Sprint (mỗi Sprint 4–6 ngày, tổng ~3 tuần)**, chia rõ trách nhiệm chính (**Owner**) và vai trò đồng kiểm (**Co-Owner**) để 2 người chạy song song tối đa hiệu suất:
+Kế hoạch thiết kế theo **4 Sprint (mỗi Sprint 4–6 ngày, tổng ~3 tuần)**, bám đúng trình tự **Giai đoạn 1 → Giai đoạn 2 (`2.1 Phân tích lỗi nền → 2.2 Làm giàu → 2.3 Phân tích lỗi đối chứng → 2.4 Bỏ mẫu gán tay`)**:
 
 | Sprint | Mục tiêu trọng tâm | Công việc của **Thuận** | Công việc của **Hưng** | Script / Artifact đầu ra & Cổng Nghiệm Thu (DoD Gate) |
 | :-: | :--- | :--- | :--- | :--- |
-| **Sprint 1**<br>*(Ngày 1–5)* | **Khối A1: IAA 4 Vòng & Chốt Guideline v2.3** | • Viết script `sample_4round_pilot.py` & `compute_iaa_round.py`<br>• Chấm mù 4 vòng (`50→75→100→125` = `350` câu)<br>• Chủ trì cập nhật FAQ Guideline `v2.0 → v2.3` | • Chấm mù độc lập 4 vòng (`350` câu, cấm xem nhãn Thuận)<br>• Ghi log phân xử tranh chấp (`adjudication_log_r1..r4.csv`)<br>• Vẽ biểu đồ **Hình 1 (IAA Learning Curve)** | • `data/audit/iaa_4rounds/{r1..r4}_metrics.json`<br>• **GATE:** Vòng `R4` đạt Aspect `≥ 85%`, Op IoU-50 `≥ 80%`, Triplet Strict `≥ 65%`, Polarity $\kappa \ge 0.85$, Empty $\kappa \ge 0.80$. |
-| **Sprint 2**<br>*(Ngày 6–11)* | **Khối A2 (Chuẩn hóa v2.0 có mục tiêu) + Khối B (Ablation Bỏ 2k Human vs. LLM)** | • Chạy `extract_v2_reannotation_queue.py` lọc `~1,970` câu dài/dính phẩy<br>• Hậu kiểm v2.0 nửa đầu `train` (`~800` câu) + đối soát chéo `dev/test`<br>• Chạy LLM gán nhãn cho `2,027` câu (`H3`, `H5`, `H6`) + đo Label Noise | • Hậu kiểm v2.0 nửa sau `train` (`~800` câu) + đối soát chéo `dev/test`<br>• Đóng băng `aste_frozen_v2_real_only` + chạy audit QC `200` mẫu (`< 5%`)<br>• Train 6 nhánh Human vs. LLM (`H1–H6`, 5 seeds) trên GPU | • `data/processed/aste_frozen_v2_real_only/` + `split_ids.json`<br>• `results/ablation_human_vs_llm_2k.json`<br>• **GATE:** `0` lỗi index, `0` dấu phẩy trong Opinion v2, QC `< 5%`, hoàn thiện **Bảng 2, 3, 5**. |
-| **Sprint 3**<br>*(Ngày 12–17)* | **Khối C (6 Phương pháp Làm giàu) + Khối E (Code & Train `FloodSpan-ASTE`)** | • Thiết kế & sinh 4 nhánh làm giàu mới: `M2` (Minimal-Edit CDA v2), `M3` (Entity Swap + PhoBERT-MLM), `M4` (T2S/GenDA), `M5` (LLM + Verifier)<br>• Đo KS-test & chấm **Human Accept-Rate** trên `100` mẫu/phương pháp | • Code kiến trúc **`FloodSpan-ASTE`** (`AI/floodspan/train_floodspan_aste.py`) tích hợp đủ 4 mô-đun (M1–M4) & sửa `pad_token_id=1`<br>• Chạy Ablation 4 thành phần + **English Sanity Check `SemEval 14res/16res`** | • `data/processed/aste_v2_aug_{m1..m6}/`<br>• `AI/floodspan/train_floodspan_aste.py`<br>• `results/augmentation_benchmark.json`<br>• **GATE:** Mọi tập aug đạt `KS < 0.25`; `FloodSpan-ASTE` vượt `PhoBERT-BIO` có ý nghĩa thống kê ($p < 0.05$) và đạt `≥ 65%` trên `SemEval 14res`. |
-| **Sprint 4**<br>*(Ngày 18–22)* | **Khối D (Phân tích Lỗi) + Hoàn thiện Bảng/Hình & Datasheet** | • Viết & chạy `scripts/eval/error_analysis_aste.py` xuất 6 nhóm lỗi `E1–E6`, lát cắt `News/Social`, `Prefix/Non-Prefix`, Confusion Matrix & 12 Case Studies<br>• Soạn **Datasheet + Data Statement v2** & tuyên bố bản quyền báo chí | • Chạy vòng chốt 5 seeds cho cấu hình tốt nhất (`FloodSpan-ASTE` + `M6` Best Mixture vs. `PhoBERT`, `XLM-R`, `ViT5`, `Gemma-4`)<br>• Tính Bootstrap `10,000` lần & xuất toàn bộ bảng LaTeX cho §3–§6 | • `results/error_analysis_report.json`<br>• `documents/DATASHEET_AND_DATA_STATEMENT_RADINET.md`<br>• **GATE:** Đủ 100% số liệu cho **10 Bảng + 3 Hình** chuẩn nộp bài báo quốc tế, đóng gói GitHub + Zenodo DOI. |
+| **Sprint 1**<br>*(Ngày 1–5)* | **GĐ1 — Pilot IAA 4 Vòng & Chốt Guideline Final** | • Chạy `sample_4round_pilot.py` & `compute_iaa_round.py` *(đã xong)*<br>• Chấm mù 4 vòng (`50→75→100→125` = `350` câu)<br>• Chủ trì cập nhật FAQ Guideline `v2.1 → Final` | • Chấm mù độc lập 4 vòng (`350` câu, cấm xem nhãn Thuận)<br>• Ghi log phân xử tranh chấp (`r1..r4_adjudication_notes.md`)<br>• Vẽ biểu đồ **Hình 1 (IAA Learning Curve)** | • `data/audit/iaa_4rounds/round_{1..4}/r{k}_metrics.json`<br>• **Cổng Dừng Mục Tiêu (R4):** Aspect `≥ 85%`, Op IoU-50 `≥ 80%`, Triplet Strict `≥ 65%`, Polarity $\kappa \ge 0.85$, Empty $\kappa \ge 0.80$. |
+| **Sprint 2**<br>*(Ngày 6–11)* | **GĐ1 — Chuẩn hóa 1,432 câu + QC `< 5%` & Bước 2.1 (Phân tích lỗi nền)** | • Rà Anti-Greedy nửa đầu `train` (`584` câu) + đối soát kép `dev/test` (`264` câu) + vá 5 ca drift Stage-0<br>• Viết & chạy `scripts/eval/error_analysis_aste.py` phân rã `E1–E6` trên dàn baseline chạy Master v2 | • Rà Anti-Greedy nửa sau `train` (`584` câu) + đối soát kép `dev/test` (`264` câu)<br>• Đóng băng `master_v2_clean_12k7.jsonl` + hậu kiểm chéo `200` mẫu (`QC < 5%`)<br>• Train lại dàn baseline (`PhoBERT`, `BARTpho`, `XLM-R/V`, `mT5`) trên Master v2 | • `master_v2_clean_12k7.jsonl` + `qc_200_metrics.json`<br>• `results/error_analysis_before_aug.json`<br>• **GATE:** `0` lỗi index, QC `< 5%`, hoàn thiện **Bảng 2, 3, 7 (Before)**. |
+| **Sprint 3**<br>*(Ngày 12–17)* | **Bước 2.2 (6 PP Làm giàu) → Bước 2.3 (Phân tích lỗi đối chứng & Sanity Check)** | • Thiết kế & sinh các nhánh làm giàu bảo toàn span (`M1–M6`) nhắm đúng nhóm lỗi từ Bước 2.1<br>• Đo KS-test (`< 0.25`) & chấm **Human Accept-Rate** trên `100` mẫu/phương pháp | • Train dàn mô hình nền trên từng nhánh làm giàu (`M1–M6`) + chạy lại `error_analysis_aste.py` đối chứng Before vs. After<br>• Chạy **English Sanity Check `SemEval 14res/16res`** trên baseline sẵn có (`XLM-R` / `mT5`) | • `data/processed/aste_v2_aug_{m1..m6}/`<br>• `results/augmentation_benchmark.json` + `error_analysis_after_aug.json`<br>• **GATE:** Mọi tập aug đạt `KS < 0.25`; hoàn thiện **Bảng 6, 7 (After), 8 & Hình 2**. |
+| **Sprint 4**<br>*(Ngày 18–22)* | **Bước 2.4 (Ablation Bỏ mẫu Gán tay vs. LLM) + Tích hợp `:8001` & Datasheet** | • Chạy LLM gán nhãn cho `2,027` câu (`H3`, `H5`, `H6`) + đo Label Noise & chi phí Pareto<br>• Soạn **Datasheet + Data Statement v2** & đóng gói mô hình tốt nhất vào dịch vụ AI `:8001` | • Train 6 nhánh Human vs. LLM (`H1–H6`, 5 seeds) trên GPU + tính Bootstrap `10,000` lần<br>• Xuất toàn bộ bảng/hình LaTeX cho §3–§6 & kiểm thử End-to-End trên hệ thống RadiNet | • `results/ablation_human_vs_llm_2k.json`<br>• `documents/DATASHEET_AND_DATA_STATEMENT_RADINET.md`<br>• **GATE:** Hoàn thiện đủ **8 Bảng + 2 Hình** bài báo & tích hợp thành công mô hình vào hệ thống. |
 
 ---
 
-## CHECKLIST TỔNG HỢP 10 BẢNG & 3 HÌNH SẴN SÀNG CHO BÀI BÁO
+## CHECKLIST TỔNG HỢP 8 BẢNG & 2 HÌNH SẴN SÀNG CHO BÀI BÁO
 
-- [ ] **Bảng 1:** Thống kê toàn kho ngữ liệu `RadiNet v2.0` đối chiếu *Polish-ASTE*, *EmoGRACE*, *Vi-AbSQA*, *SemEval 14res/16res* (§3.8).
+- [ ] **Bảng 1:** Thống kê toàn kho ngữ liệu `RadiNet v2.1` đối chiếu *Polish-ASTE*, *EmoGRACE*, *Vi-AbSQA*, *SemEval 14res/16res* (§3.8).
 - [ ] **Hình 1 & Bảng 2:** Đường cong học IAA qua 4 vòng (`R1–R4`, `350` mẫu) + Tỷ lệ chỉnh sửa chuyên gia QC `< 5%` (§3.5).
-- [ ] **Bảng 3:** Hiệu quả chuẩn hóa Guideline `v1-frozen` → `v2-focused` (độ dài Opinion, % dấu phẩy, IAA, Strict F1) (§3.5 & §6).
-- [ ] **Bảng 4:** Thống kê khử trùng lặp, tách hashtag (`5,457`), và Protocol Changelog (`v3 → v4 Stage-0 → v5 Focused v2.0`) (§3.4 & §3.7).
-- [ ] **Bảng 5:** Thực nghiệm bỏ `2,000` mẫu gán tay — Đối chiếu 6 nhánh **Human vs. LLM Annotation** + Chi phí/Giờ công Pareto (§6).
-- [ ] **Bảng 6:** Benchmark **6 Phương pháp Làm giàu Bảo toàn Span** (`M0–M6`) kèm KS-test & Human Acceptance Rate (§6).
-- [ ] **Hình 2, Bảng 7 & Bảng 8:** Phân tích Lỗi 6 nhóm (`E1–E6`), đường cong độ dài Opinion, lát cắt `News` vs. `Social`, `Prefix` vs. `Non-Prefix`, Confusion Matrix & Case Studies (§6).
-- [ ] **Hình 3, Bảng 9 & Bảng 10:** Kiến trúc **`FloodSpan-ASTE`**, so sánh đa họ mô hình (5 seeds + Bootstrap $p$-value), Ablation 4 thành phần & **Sanity Check `SemEval 14res/16res`** (§5 & §6).
+- [ ] **Bảng 3:** Hiệu quả chuẩn hóa Guideline `v1-frozen` → `v2-clean` (độ dài Opinion, % dấu phẩy, IAA, Strict F1) (§3.5 & §6).
+- [ ] **Bảng 4:** Thống kê khử trùng lặp, tách hashtag (`5,457`), và Protocol Changelog (`v3 → Stage-0 → v2.1 Anti-Greedy`) (§3.4 & §3.7).
+- [ ] **Bảng 5:** Thực nghiệm bỏ nhóm mẫu gán tay — Đối chiếu 6 nhánh **Human vs. LLM Annotation** + Chi phí/Giờ công Pareto (Bước 2.4, §6).
+- [ ] **Bảng 6:** Benchmark **6 Phương pháp Làm giàu Bảo toàn Span** (`M0–M6`) kèm KS-test & Human Acceptance Rate (Bước 2.2, §6).
+- [ ] **Hình 2, Bảng 7 & Bảng 8:** Phân tích Lỗi 6 nhóm (`E1–E6`) **trước & sau làm giàu** (Bước 2.1 & 2.3), đường cong độ dài Opinion, lát cắt `News` vs. `Social`, Confusion Matrix, 12 Case Studies & **Sanity Check `SemEval 14res/16res`** (§6).
 - [ ] **Phụ lục A & B:** **Datasheet for Datasets** (*Gebru et al.*) + **Data Statement for NLP v2** (*Bender & Friedman, TACL 2018*) + Tuyên bố bản quyền phát hành.
