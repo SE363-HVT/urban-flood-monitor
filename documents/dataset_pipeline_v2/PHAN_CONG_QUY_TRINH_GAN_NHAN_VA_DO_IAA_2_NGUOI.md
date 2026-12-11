@@ -1,7 +1,8 @@
 # PHÂN CÔNG QUY TRÌNH GÁN NHÃN, ĐO IAA ĐA VÒNG & CHUẨN HÓA MASTER 12.7K (CHO THUẬN, HƯNG & AI AGENT)
 
-> **Phạm vi tài liệu này:** Tập trung **100% vào Giai đoạn 1 — Chuẩn hóa Quy trình Gán nhãn & Lấy trọn bộ Thông số IAA / QC chuẩn quốc tế** (theo góp ý #1 của Thầy và Quy trình 12 giai đoạn). Các hạng mục *Phân tích lỗi, Thử nhiều phương pháp làm giàu, Bỏ 2k gán tay vs. LLM, và Đề xuất Baseline* sẽ triển khai ở Giai đoạn 2 sau khi khóa xong bộ dữ liệu chuẩn này (xem tổng thể tại [`KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md`](KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md)).  
+> **Phạm vi tài liệu này:** Tập trung **100% vào Giai đoạn 1 — Chuẩn hóa Quy trình Gán nhãn & Lấy trọn bộ Thông số IAA / QC chuẩn quốc tế** (theo góp ý #1 của Thầy và Quy trình 12 giai đoạn). Các hạng mục Giai đoạn 2 sẽ triển khai theo đúng trình tự 4 bước *(2.1 Phân tích lỗi nền → 2.2 Làm giàu bảo toàn span → 2.3 Phân tích lỗi đối chứng → 2.4 Thực nghiệm bỏ mẫu gán tay vs. LLM)* sau khi khóa xong bộ dữ liệu chuẩn này (xem tổng thể tại [`KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md`](KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md)).  
 > **Quy tắc gán nhãn bắt buộc:** [`CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md`](CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md) *(Phiên bản v2.1 — Anti-Greedy Core Opinion: giữ trọn ý chính tự nhiên, KHÔNG ép trần cứng `≤ 7` token, chỉ chặn tham lam kéo lấn sau dấu phẩy và từ rìa thừa)*.
+> **Bộ Báo cáo PDF đồng bộ gửi Giảng viên:** [`BAO_CAO_TONG_QUAN_HE_THONG_RADINET.pdf`](BAO_CAO_TONG_QUAN_HE_THONG_RADINET.pdf) *(2 trang)* & [`BAO_CAO_QUY_TRINH_GAN_NHAN_VA_CHUAN_HOA_DATASET_RADINET_V2.pdf`](BAO_CAO_QUY_TRINH_GAN_NHAN_VA_CHUAN_HOA_DATASET_RADINET_V2.pdf) *(3 trang)*.
 
 ---
 
@@ -19,7 +20,7 @@ Quy trình gán nhãn hiện tại kế thừa **100% thành quả Stage-0** ([`
 | **`[9]` Frozen Splits** | ✅ Đã khóa ID | Đóng băng duy nhất `train 5,504` / `dev 688` / `test 688` (`split_ids.json` + SHA-256 bất biến). |
 | **`[5]` Pilot IAA (4 vòng)** | 🟡 **ĐANG LÀM** | **Phần 3 tài liệu này:** 4 vòng mù (`50→75→100→125`). Mốc **Before v2.1** đã có sẵn từ Stage-0 (`iaa_200_metrics.json`: `Polarity κ = 0.9048`, `Op Strict = 39.91%`, `Triplet Strict = 31.16%`) để lập **Bảng 3 (Before vs. After v2.1)**. |
 | **`[6]`–`[7]` Standardize & QC `< 5%`** | ⏳ **Kế tiếp** | **Phần 4 tài liệu này:** Rà Anti-Greedy `1,432` câu thật (`dev/test` double-check 100%) + **vá luôn 5 ca drift Stage-0 (`A009`, `A066`, `A086`, `A100`, `A197`)** + đo Expert QC chéo `200` câu `< 5%`. |
-| **`[8]`, `[10]`, `[11]–[12]`** | ⏳ **Giai đoạn 2** | Nằm ở [`KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md`](KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md): Bỏ 2k Human vs. LLM, 6 phương pháp làm giàu `M0–M6`, Error Analysis `E1–E6`, `FloodSpan-ASTE` + Sanity check `SemEval`, Datasheet/Data Statement v2 & Zenodo DOI. |
+| **`[8]`, `[10]`, `[11]–[12]`** | ⏳ **Giai đoạn 2** | Nằm ở [`KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md`](KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY.md): Trình tự 4 bước: `2.1` Phân tích lỗi nền (`E1–E6`) → `2.2` Làm giàu bảo toàn span (`M0–M6`) → `2.3` Phân tích lỗi đối chứng + Sanity check `SemEval` → `2.4` Ablation bỏ mẫu gán tay vs. LLM; Datasheet/Data Statement v2 & Zenodo DOI. |
 
 > **Ghi nhớ chống quên — 5 ca `3_true_annotation_drift` từ Stage-0 bắt buộc vá khi chốt `master_v2_clean_12k7.jsonl`:**  
 > `A009` (`dev`, `TPHCM` → `hệ thống thoát nước`), `A066` (`test`, `TP. HCM` → `Dự án chống ngập quy mô lớn nhất TP. HCM`), `A086` (`test`, `TP. HCM` → `hệ thống cống ngăn triều`), `A100` (`test`, `TPHCM` → `dự án chống ngập 10 . 000 tỷ đồng`), `A197` (`train`, `TPHCM` → `công trình chống ngập`). *(Chi tiết xem [`data/audit/audit_200_drift_summary.json`](../../data/audit/audit_200_drift_summary.json)).*
@@ -105,14 +106,14 @@ Thay vì gán 1 cục `2,000` mẫu như `phase2.txt` trước đây, nhóm th�
 .\.venv\Scripts\python.exe scripts/dataset/compute_iaa_round.py --round 1
 ```
 
-### 3.3. 6 Thông Số Bắt Buộc Ghi Nhận Sau Mỗi Vòng & Cổng Đạt Chuẩn (Stopping Gate)
+### 3.3. 6 Thông Số Bắt Buộc Ghi Nhận Sau Mỗi Vòng & Cổng Dừng Mục Tiêu (Target Stopping Gate)
 
 | Vòng | $N$ | `Empty κ` *(Câu rỗng vs Có nhãn)* | `Polarity κ` *(Trên cặp khớp)* | `Aspect Pairwise F1` | `Opinion Strict F1` | `Opinion IoU≥0.50 F1` | `Triplet Strict F1` | `Triplet IoU≥0.50 F1` | Ghi chú cập nhật Guideline |
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :--- |
 | **`R1`** | `50` | `___` | `___` | `___%` | `___%` | `___%` | `___%` | `___%` | Chẩn đoán điểm lệch đầu tiên → chốt `v2.2` |
 | **`R2`** | `75` | `___` | `___` | `___%` | `___%` | `___%` | `___%` | `___%` | Siết từ rìa & Cổng 4-Check → chốt `v2.3` |
 | **`R3`** | `100` | `___` | `___` | `___%` | `___%` | `___%` | `___%` | `___%` | Xử lý ngoại lệ cuối → **Khóa cứng Guideline** |
-| **`R4`** | `125` | **`≥ 0.80`** | **`≥ 0.85`** | **`≥ 85%`** | **`≥ 70%`** | **`≥ 80%`** | **`≥ 65%`** | **`≥ 75%`** | **PASS GATE QUỐC TẾ** (Công bố trong §3.5) |
+| **`R4`** | `125` | **`≥ 0.80`** | **`≥ 0.85`** | **`≥ 85%`** | **`≥ 70%`** | **`≥ 80%`** | **`≥ 65%`** | **`≥ 75%`** | **CỔNG DỪNG MỤC TIÊU** *(tham chiếu chuẩn quốc tế: Artstein & Poesio 2008, Landis & Koch 1977, UIT-ViSD4SA > 80%, Vi-AbSQA κ = 0.81, Polish-ASTE QC < 5%)* |
 
 > **Nếu Vòng 4 chưa vượt Gate?** Chạy thêm **Vòng 5 (`R5 = 100` câu)** — giống *Vi-AbSQA* (5 vòng) — cho đến khi `R_final` vượt đủ ngưỡng Gate rồi mới khóa Guideline và chuyển sang Phần 4!
 
@@ -233,7 +234,7 @@ YÊU CẦU BẮT BUỘC:
 
 ## PHẦN 6: CHECKLIST NGHIỆM THU GIAI ĐOẠN 1 (TRƯỚC KHI SANG GIAI ĐOẠN 2)
 
-Hoàn thành xong 6 gạch đầu dòng dưới đây nghĩa là **nhóm đã có trọn vẹn toàn bộ thông số chuẩn quốc tế cho phần Quy trình Gán nhãn (§3.5) của bài báo** và sẵn sàng chuyển sang Giai đoạn 2 (*Phân tích lỗi, Thử nghiệm 6 phương pháp làm giàu, Bỏ 2k gán tay vs. LLM, và Baseline `FloodSpan-ASTE`*):
+Hoàn thành xong 6 gạch đầu dòng dưới đây nghĩa là **nhóm đã có trọn vẹn toàn bộ thông số chuẩn quốc tế cho phần Quy trình Gán nhãn (§3.5) của bài báo** và sẵn sàng chuyển sang Giai đoạn 2 (*2.1 Phân tích lỗi nền → 2.2 Làm giàu bảo toàn span → 2.3 Phân tích lỗi đối chứng → 2.4 Thực nghiệm bỏ mẫu gán tay vs. LLM*):
 
 - [x] **Stage-0 nền móng đã khóa (`[0]–[4], [9]`):** Audit 200 mẫu (`2.50%` drift PASS Gate 1A, IAA mốc Before `31.16%`), bóc `5,457` hashtag, `0` near-duplicate `train↔test`, khóa `master_frozen_12k7.jsonl` & `split_ids.json`. ✅ *(Đã hoàn thành)*
 - [x] **Cẩm nang v2.1 Anti-Greedy & Bộ công cụ IAA đã chốt:** Không ép trần cứng `≤ 7` token, tạo sẵn 4 vòng mù (`350` câu), 4 hàng đợi Bước 2 (`1,432` câu), thư mục tách `thuan/` & `hung/` từng vòng, và script tự chấm `compute_iaa_round.py --round K`. ✅ *(Đã hoàn thành)*

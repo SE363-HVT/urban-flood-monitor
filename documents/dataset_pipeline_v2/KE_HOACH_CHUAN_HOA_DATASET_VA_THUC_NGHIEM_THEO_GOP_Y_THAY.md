@@ -9,6 +9,13 @@
 > - File phân công trực tiếp Giai đoạn 1 (Quy trình Gán nhãn & IAA 4 vòng + Prompt Agent): [`PHAN_CONG_QUY_TRINH_GAN_NHAN_VA_DO_IAA_2_NGUOI.md`](PHAN_CONG_QUY_TRINH_GAN_NHAN_VA_DO_IAA_2_NGUOI.md)  
 > - Tóm tắt số liệu Stage-0 hiện tại: [`BAO_CAO_TRINH_BAY_THAY_PAPER_ASTE.md`](../BAO_CAO_TRINH_BAY_THAY_PAPER_ASTE.md)
 
+> **Cập nhật đồng bộ Lộ trình Thực thi (Khớp với Bộ 2 Báo cáo PDF gửi Giảng viên):**  
+> - **Giai đoạn 1 (Đang làm):** Giữ nguyên 100% quy trình 4 vòng Pilot IAA (`350` mẫu) → rà Anti-Greedy `1,432` câu → Expert QC `< 5%`. Ngưỡng R4 được gọi chuẩn xác là **Cổng Dừng Mục Tiêu** *(tham chiếu chuẩn Artstein & Poesio 2008, Landis & Koch 1977, UIT-ViSD4SA > 80%, Vi-AbSQA κ = 0.81, Polish-ASTE QC < 5%)*.  
+> - **Giai đoạn 2 (Chốt thứ tự 4 bước sau khi khóa Master v2):** **`2.1` Phân tích lỗi nền (`E1–E6`) → `2.2` Làm giàu dữ liệu bảo toàn span (`M0–M6`) → `2.3` Phân tích lỗi đối chứng (After Augmentation) + Sanity Check `SemEval` → `2.4` Thực nghiệm bỏ mẫu gán tay vs. LLM**.  
+> - **Khối E / Phần 6 (`FloodSpan-ASTE`):** **Tạm hoãn (Future Work ngoài phạm vi đợt này)** để tập trung hoàn thiện chất lượng dữ liệu, phân tích lỗi và thực nghiệm trên dàn mô hình nền đã xây (`PhoBERT`, `BARTpho`, `XLM-R/V`, `mT5`) kịp tiến độ.  
+> - **Báo cáo PDF đồng bộ:** [`BAO_CAO_TONG_QUAN_HE_THONG_RADINET.pdf`](BAO_CAO_TONG_QUAN_HE_THONG_RADINET.pdf) & [`BAO_CAO_QUY_TRINH_GAN_NHAN_VA_CHUAN_HOA_DATASET_RADINET_V2.pdf`](BAO_CAO_QUY_TRINH_GAN_NHAN_VA_CHUAN_HOA_DATASET_RADINET_V2.pdf).
+
+
 ---
 
 ## TỔNG QUAN: ÁNH XẠ 5 GÓP Ý CỦA THẦY → 5 KHỐI CÔNG VIỆC & THÔNG SỐ ĐẦU RA
@@ -57,7 +64,7 @@ Trước khi thực thi, nhóm đối chiếu trực tiếp quy trình xây dự
 | **Vòng 1 (`R1`)** | **50 câu** | Đọc kỹ **Guideline v2.0** → Chấm **mù độc lập 100%** (cấm trao đổi trong lúc chấm) → Chạy script `compute_iaa_round.py` → Họp phân xử 100% ca lệch → Ghi biên bản *Error Log R1*. | Cập nhật **v2.0 → v2.1** (chốt các từ rìa hay lệch nhất như `phải`, `vẫn còn`, `nước`). | Chẩn đoán điểm lệch ban đầu *(không bắt buộc pass gate, dự kiến Triplet Strict ~`50–58%`, Polarity $\kappa \approx 0.78–0.85$)*. |
 | **Vòng 2 (`R2`)** | **75 câu** | Áp dụng **v2.1** → Chấm mù độc lập → Tính đủ 6 chỉ số IAA → Họp phân xử các ca lệch ranh giới & ca tách đa triplet (Cổng 4-Check). | Cập nhật **v2.1 → v2.2** (bổ sung bảng FAQ 15 ca biên khó). | Aspect F1 `≥ 82%`, Op IoU-50 `≥ 74%`, Triplet Strict `≥ 58%`, Polarity $\kappa \ge 0.82$. |
 | **Vòng 3 (`R3`)** | **100 câu** | Áp dụng **v2.2** → Chấm mù độc lập → Tính đủ 6 chỉ số IAA → Chốt toàn bộ ngoại lệ còn sót. | Đóng băng **Guideline v2.3 (Final)** — từ vòng này cấm sửa luật. | Aspect F1 `≥ 85%`, Op IoU-50 `≥ 78%`, Triplet Strict `≥ 63%`, Polarity $\kappa \ge 0.85$. |
-| **Vòng 4 (`R4 — Certification`)** | **125 câu** | **Vòng kiểm định khóa chuẩn** trên Guideline v2.3 đã đóng băng → Chấm mù độc lập hoàn toàn → Chốt con số IAA công bố chính thức trong §3.5. | **Không sửa guideline.** Tập vàng sau phân xử lưu làm `iaa_r4_gold.txt`. | **PASS GATE QUỐC TẾ:** Aspect F1 **`≥ 85%`**, Op IoU-50 **`≥ 80%`**, Op Strict **`≥ 70%`**, Triplet Strict **`≥ 65%`**, Polarity **$\kappa \ge 0.85$**, Empty **$\kappa \ge 0.80$**. |
+| **Vòng 4 (`R4 — Certification`)** | **125 câu** | **Vòng kiểm định khóa chuẩn** trên Guideline v2.3 đã đóng băng → Chấm mù độc lập hoàn toàn → Chốt con số IAA công bố chính thức trong §3.5. | **Không sửa guideline.** Tập vàng sau phân xử lưu làm `iaa_r4_gold.txt`. | **CỔNG DỪNG MỤC TIÊU (tham chiếu chuẩn quốc tế):** Aspect F1 **`≥ 85%`**, Op IoU-50 **`≥ 80%`**, Op Strict **`≥ 70%`**, Triplet Strict **`≥ 65%`**, Polarity **$\kappa \ge 0.85$**, Empty **$\kappa \ge 0.80$**. |
 
 > ⚠️ **Lưu ý quan trọng về đạo đức phương pháp (tránh lỗi *peer conformity* của EmoGRACE):**
 > - Hai người chấm **tuyệt đối không trao đổi** khi đang chạy một vòng; mọi thảo luận chỉ diễn ra **sau khi script đã khóa file `round_k_metrics.json` kèm timestamp và SHA-256**.
@@ -164,7 +171,7 @@ Mỗi lỗi *False Negative* / *False Positive* ở mức Strict Triplet đượ
 
 ---
 
-## PHẦN 6 (GÓP Ý #5): ĐỀ XUẤT KIẾN TRÚC BASELINE CHUYÊN BIỆT — `FloodSpan-ASTE`
+## PHẦN 6 (FUTURE WORK — TẠM HOÃN ĐỢT NÀY): Ý TƯỞNG KIẾN TRÚC `FloodSpan-ASTE`
 
 ### 6.1. Chẩn đoán 5 Điểm Nghẽn Thực Tế Trong Baseline Hiện Tại
 Kiểm toán mã nguồn [`train_phobert_semeval_v2.py`](file:///D:/SE363_RAWDATA/AI/phobert/base_v2/semeval_v2/finetune/train_phobert_semeval_v2.py#L179-L256) chỉ ra **5 điểm yếu cấu trúc trực tiếp kìm hãm F1**:
