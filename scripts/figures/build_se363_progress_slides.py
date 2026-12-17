@@ -61,7 +61,8 @@ def disable_shadow(shape):
 
 
 def add_blank_slide(prs: Presentation, notes: str = ""):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    blank_layout = next((l for l in prs.slide_layouts if l.name == "Blank"), prs.slide_layouts[46])
+    slide = prs.slides.add_slide(blank_layout)
     if notes:
         slide.notes_slide.notes_text_frame.text = notes
     return slide
