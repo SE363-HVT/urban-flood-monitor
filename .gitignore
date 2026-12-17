@@ -75,3 +75,15 @@ data/apify_token_pool.json.tmp
 .env
 .env.*
 !.env.example
+
+# Local submission staging, external reference papers & raw templates
+drive_submission/
+Paper/
+A. UIT Slide Mau Blue.pptx
+Template_Do_An_Mon_Hoc_VN (3).docx
+
+# Personal presentation speaker notes & defense cheat sheets
+documents/se363_final_report/KICH_BAN_THUYET_TRINH_VA_ON_TAP_SE363_RADINET.md
+documents/se363_final_report/KICH_BAN_THUYET_TRINH_VA_ON_TAP_SE363_RADINET.pdf
+documents/dataset_pipeline_v2/GHI_CHU_LY_GIAI_CO_MAU_N100_VA_DOI_SANH.md
+scripts/figures/build_se363_script_pdf.py

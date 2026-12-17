@@ -39,7 +39,7 @@ from collections import defaultdict, Counter
 import torch
 import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader
-from transformers import AutoTokenizer, AutoModel, get_linear_schedule_with_warmup
+from transformers import AutoConfig, AutoTokenizer, AutoModel, get_linear_schedule_with_warmup
 
 import hashlib
 import subprocess
@@ -280,9 +280,15 @@ def aste_collate_fn(batch: List[Dict[str, Any]]) -> Dict[str, Any]:
 # MODEL ARCHITECTURE: PhoBertForASTE
 # ==============================================================================
 class PhoBertForASTE(nn.Module):
-    def __init__(self, model_name: str = "vinai/phobert-base-v2", dropout_rate: float = 0.15):
+    def __init__(self, model_name: str = "vinai/phobert-base-v2", dropout_rate: float = 0.15, encoder_config=None):
         super().__init__()
-        self.encoder = AutoModel.from_pretrained(model_name)
+        if encoder_config is not None:
+            self.encoder = AutoModel.from_config(encoder_config)
+        else:
+            try:
+                self.encoder = AutoModel.from_pretrained(model_name, local_files_only=True)
+            except Exception:
+                self.encoder = AutoModel.from_pretrained(model_name)
         hidden_size = self.encoder.config.hidden_size  # 768 for phobert-base
 
         self.dropout = nn.Dropout(dropout_rate)
@@ -740,6 +746,7 @@ def train_phobert(args):
                 "args": vars(args)
             }, best_checkpoint_path)
             tokenizer.save_pretrained(args.output_dir)
+            model.encoder.config.save_pretrained(args.output_dir)
             print(f"  >>> ⭐ Best Model Checkpoint Saved (Triplet F1: {dev_triplet_f1:.2f}%, Asp F1: {dev_asp_f1:.2f}%, Opn F1: {dev_opn_f1:.2f}%) !\n")
 
     # ==============================================================================
@@ -809,7 +816,9 @@ class PhoBertASTEPredictor:
         model_name = checkpoint_args.get("model_name")
         if not model_name:
             model_name = "vinai/phobert-large" if "large" in checkpoint_dir else "vinai/phobert-base-v2"
-        self.model = PhoBertForASTE(model_name=model_name).to(self.device)
+        local_cfg = os.path.join(checkpoint_dir, "config.json")
+        encoder_config = AutoConfig.from_pretrained(checkpoint_dir) if os.path.exists(local_cfg) else None
+        self.model = PhoBertForASTE(model_name=model_name, encoder_config=encoder_config).to(self.device)
         self.model.load_state_dict(checkpoint["model_state_dict"])
         self.model.eval()
 

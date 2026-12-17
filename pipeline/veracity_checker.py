@@ -130,7 +130,14 @@ class VeracityChecker:
 
         is_video_link = any(v in raw_url.lower() for v in ["tiktok.com", "youtube.com", "youtu.be", "/reel/", "/videos/", "/video"]) or ("video" in raw_url.lower())
 
-        has_media = bool(
+        is_simulation = (
+            str(event.get("platform") or "").lower() in ("simulation", "sim")
+            or event.get("crawler_source") == "simulation_replayer"
+            or str(event.get("canonical_id") or "").startswith("sim_")
+        )
+        # Trong chế độ Simulation (phát lại kho sự kiện lịch sử), tránh gọi yt_dlp tải lại link TikTok/FB cũ
+        # gây nghẽn CPU -> luôn chạy trực tiếp nhánh Fast Path (PhoBERT-base-v2 thật ~35-50ms) trên nội dung chữ.
+        has_media = False if is_simulation else bool(
             media_urls or
             video_url or
             is_video_link or
@@ -139,8 +146,20 @@ class VeracityChecker:
             (isinstance(media_val, list) and len(media_val) > 0)
         )
 
-        # Dynamic Adaptive Timeout theo Đề xuất Chiến lược 1
-        ai_timeout = 3.5 if has_media else 0.5
+        # Dynamic Adaptive Timeout theo Đề xuất Chiến lược 1 (3.0s cho Fast Path trên CPU khi chạy song song 8 luồng)
+        ai_timeout = 3.5 if has_media else 3.0
+
+        def _invoke_ai(payload_dict: Dict[str, Any], timeout_s: float) -> Optional[Dict[str, Any]]:
+            req_data = json.dumps(payload_dict, ensure_ascii=False).encode("utf-8")
+            req = urllib.request.Request(
+                AI_MICROSERVICE_URL,
+                data=req_data,
+                headers={"Content-Type": "application/json", "User-Agent": "SE363-Veracity/2.5"}
+            )
+            with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+                if resp.status == 200:
+                    return json.loads(resp.read().decode("utf-8"))
+            return None
 
         # 1. Thử kết nối Microservice AI với Dynamic Timeout
         started = time.monotonic()
@@ -149,39 +168,31 @@ class VeracityChecker:
         try:
             if has_media and not acquired:
                 raise BlockingIOError("media_capacity")
-            effective_media = media_urls
-            if not effective_media and is_video_link:
+            effective_media = media_urls if has_media else []
+            if has_media and not effective_media and is_video_link:
                 effective_media = [raw_url]
 
             payload = {
                 "post_id": str(event.get("id") or event.get("canonical_id") or "event_raw"),
                 "text": event.get("text") or event.get("title", ""),
                 "media_urls": effective_media,
-                "video_url": video_url or (raw_url if is_video_link else None)
+                "video_url": (video_url or (raw_url if is_video_link else None)) if has_media else None
             }
-            req_data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-            req = urllib.request.Request(
-                AI_MICROSERVICE_URL,
-                data=req_data,
-                headers={"Content-Type": "application/json", "User-Agent": "SE363-Veracity/2.5"}
-            )
-            with urllib.request.urlopen(req, timeout=ai_timeout) as resp:
-                if resp.status == 200:
-                    ai_resp = json.loads(resp.read().decode("utf-8"))
-                    if ai_resp.get("status") == "success":
-                        v_pred = ai_resp.get("visual_prediction", {})
-                        triplets = ai_resp.get("aste_triplets") or ai_resp.get("triplets") or []
-                        branch = ai_resp.get("branch", "slow_path" if has_media else "fast_path")
-                        return {
-                            "source": "friend_multimodal_ai",
-                            "branch": branch,
-                            "visual_verified": v_pred.get("is_flood", False) if has_media else False,
-                            "content_score": round(float(ai_resp.get("content_confidence_score", 0.85)), 2),
-                            "triplets": triplets,
-                            "audio_transcript": ai_resp.get("audio_transcript", ""),
-                            "timeout_used": ai_timeout,
-                            "elapsed_ms": round((time.monotonic() - started) * 1000, 1),
-                        }
+            ai_resp = _invoke_ai(payload, ai_timeout)
+            if ai_resp and ai_resp.get("status") == "success":
+                v_pred = ai_resp.get("visual_prediction", {})
+                triplets = ai_resp.get("aste_triplets") or ai_resp.get("triplets") or []
+                branch = ai_resp.get("branch", "slow_path" if has_media else "fast_path")
+                return {
+                    "source": "friend_multimodal_ai",
+                    "branch": branch,
+                    "visual_verified": v_pred.get("is_flood", False) if has_media else False,
+                    "content_score": round(float(ai_resp.get("content_confidence_score", 0.85)), 2),
+                    "triplets": triplets,
+                    "audio_transcript": ai_resp.get("audio_transcript", ""),
+                    "timeout_used": ai_timeout,
+                    "elapsed_ms": round((time.monotonic() - started) * 1000, 1),
+                }
         except BlockingIOError:
             fallback_reason = "media_capacity"
         except TimeoutError:
@@ -193,6 +204,33 @@ class VeracityChecker:
         finally:
             if acquired:
                 self._media_slots.release()
+
+        # 1b. Nếu nhánh Slow Path (Video/Ảnh) bị quá tải/timeout trên CPU -> tự hạ xuống Fast Path (PhoBERT thật)
+        # thay vì rơi thẳng về Heuristic!
+        if has_media and fallback_reason in ("timeout", "media_capacity"):
+            try:
+                fast_payload = {
+                    "post_id": str(event.get("id") or event.get("canonical_id") or "event_raw"),
+                    "text": event.get("text") or event.get("title", ""),
+                    "media_urls": [],
+                    "video_url": None,
+                }
+                fast_resp = _invoke_ai(fast_payload, 3.0)
+                if fast_resp and fast_resp.get("status") == "success":
+                    triplets = fast_resp.get("aste_triplets") or fast_resp.get("triplets") or []
+                    return {
+                        "source": "friend_multimodal_ai",
+                        "branch": "fast_path",
+                        "visual_verified": False,
+                        "content_score": round(float(fast_resp.get("content_confidence_score", 0.85)), 2),
+                        "triplets": triplets,
+                        "audio_transcript": "",
+                        "timeout_used": 3.0,
+                        "slow_path_fallback": fallback_reason,
+                        "elapsed_ms": round((time.monotonic() - started) * 1000, 1),
+                    }
+            except Exception:
+                pass
 
         # 2. CƠ CHẾ DỰ PHÒNG (HEURISTIC BASELINE):
         text = str(event.get("text", "")).lower()
@@ -461,17 +499,38 @@ class VeracityChecker:
                 label = "Cảnh báo tin không xác thực"
 
             event_copy = dict(event)
-            if content_eval.get("triplets"):
-                prim = content_eval["triplets"][0]
-                if not event_copy.get("opinion"):
-                    event_copy["opinion"] = prim.get("opinion")
-                if not event_copy.get("polarity"):
-                    event_copy["polarity"] = prim.get("polarity")
-                if not event_copy.get("sentiment"):
-                    pol = str(prim.get("polarity", "NEG")).upper()
-                    event_copy["sentiment"] = "positive" if pol == "POS" else ("neutral" if pol == "NEU" else "negative")
-                if not event_copy.get("triplets"):
-                    event_copy["triplets"] = content_eval["triplets"]
+            raw_triplets = content_eval.get("triplets") or []
+            if raw_triplets:
+                # Ưu tiên triplet khớp trực tiếp trên văn bản (SPAN_MATCHED) trước DOC_FALLBACK
+                ordered_triplets = sorted(
+                    raw_triplets,
+                    key=lambda t: 1 if isinstance(t, dict) and t.get("grounding_provenance") == "DOC_FALLBACK" else 0,
+                )
+                prim = ordered_triplets[0]
+                use_live_ai = content_eval.get("source") == "friend_multimodal_ai"
+                if use_live_ai:
+                    # Ưu tiên hiển thị bộ ba từ AI thật lên Dashboard; KHÔNG đụng vào location/tọa độ GIS
+                    content_eval["triplets"] = ordered_triplets
+                    event_copy["triplets"] = ordered_triplets
+                    event_copy["aste_triplets"] = ordered_triplets
+                    if prim.get("aspect"):
+                        event_copy["aspect"] = prim.get("aspect")
+                    if prim.get("opinion"):
+                        event_copy["opinion"] = prim.get("opinion")
+                    if prim.get("polarity"):
+                        pol = str(prim.get("polarity", "NEG")).upper()
+                        event_copy["polarity"] = pol
+                        event_copy["sentiment"] = "positive" if pol == "POS" else ("neutral" if pol == "NEU" else "negative")
+                else:
+                    if not event_copy.get("opinion"):
+                        event_copy["opinion"] = prim.get("opinion")
+                    if not event_copy.get("polarity"):
+                        event_copy["polarity"] = prim.get("polarity")
+                    if not event_copy.get("sentiment"):
+                        pol = str(prim.get("polarity", "NEG")).upper()
+                        event_copy["sentiment"] = "positive" if pol == "POS" else ("neutral" if pol == "NEU" else "negative")
+                    if not event_copy.get("triplets"):
+                        event_copy["triplets"] = ordered_triplets
 
             event_copy["veracity"] = {
                 "confidence_score": total_confidence,

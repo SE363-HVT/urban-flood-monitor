@@ -376,17 +376,19 @@ def compute_throughput_metrics(events: List[Dict[str, Any]]) -> Dict[str, Any]:
         timestamp = _event_timestamp(ev)
         if timestamp is not None and now - 60 < timestamp <= now:
             recent += 1
-        p = (ev.get("platform") or "").lower()
+        p = (ev.get("source_platform") or ev.get("platform") or "").lower()
         src = (ev.get("source") or "").lower()
+        url = (ev.get("url") or "").lower()
+        eid = (ev.get("id") or "").lower()
         txt = (ev.get("text") or "").lower()
 
-        if "tiktok" in p or "tiktok" in src:
+        if "tiktok" in p or "tiktok" in src or "tiktok.com" in url or eid.startswith("tiktok_"):
             platforms["tiktok"] += 1
-        elif "facebook" in p or "facebook" in src:
+        elif "facebook" in p or p == "fb" or "facebook" in src or "facebook.com" in url or eid.startswith("fb_"):
             platforms["facebook"] += 1
-        elif "youtube" in p or "youtube" in src:
+        elif "youtube" in p or "youtube" in src or "youtube.com" in url or "youtu.be" in url or eid.startswith("youtube_"):
             platforms["youtube"] += 1
-        elif "1022" in txt or "citizen" in p or "1022" in src:
+        elif "1022" in txt or "citizen" in p or "1022" in src or eid.startswith("1022_"):
             platforms["citizen_report"] += 1
         else:
             platforms["news_rss"] += 1
@@ -434,7 +436,7 @@ def compute_dashboard_summary() -> Dict[str, Any]:
         loc = ev.get("location") or {}
         formatted_feed.append({
             "id": ev.get("id"),
-            "platform": ev.get("platform", "other"),
+            "platform": ev.get("source_platform") or ev.get("platform", "other"),
             "author": ev.get("author", "Cộng đồng"),
             "road": loc.get("street") or loc.get("display_name") or "Tuyến đường trung tâm",
             "ward": loc.get("ward") or "TP.HCM",
@@ -523,7 +525,7 @@ def fetch_events_from_redis(client) -> List[Dict[str, Any]]:
     if not client:
         return []
     try:
-        event_ids = client.zrevrange("flood:timeline:zset", 0, 300)
+        event_ids = client.zrevrange("flood:timeline:zset", 0, -1)
         if not event_ids:
             return []
         pipe = client.pipeline()

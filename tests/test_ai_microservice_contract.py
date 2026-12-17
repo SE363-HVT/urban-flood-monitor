@@ -225,6 +225,10 @@ class VeracityCheckerIntegrationTests(unittest.TestCase):
             [{"aspect": "Nguyễn Hữu Cảnh", "opinion": "ngập lút bánh xe", "polarity": "NEG", "confidence": 0.97}],
             [{"aspect": "Thảo Điền", "opinion": "nước rút khô ráo", "polarity": "POS", "confidence": 0.96}],
             [],  # spam / out-of-scope rejection
+            [
+                {"aspect": "TP. Hồ Chí Minh", "opinion": "ngập lút bánh xe", "polarity": "NEG", "grounding_provenance": "DOC_FALLBACK", "confidence": 0.99},
+                {"aspect": "Nguyễn Hữu Cảnh", "opinion": "ngập lút bánh xe", "polarity": "NEG", "grounding_provenance": "SPAN_MATCHED", "confidence": 0.97},
+            ],
         ]
         mock_bartpho = MagicMock()
         mock_bartpho.predict.return_value = {
@@ -302,6 +306,31 @@ class VeracityCheckerIntegrationTests(unittest.TestCase):
             self.assertTrue(cc_vid["visual_verified"])
             self.assertEqual(cc_vid["audio_transcript"], "ngập lút bánh xe trước chợ")
             self.assertEqual(cc_vid["triplets"][0]["aspect"], "Quốc lộ 13")
+
+            # 5. Pre-annotated Simulation event: live AI overrides display triplets while preserving pinned GIS location
+            pinned_loc = {
+                "street": "Đường Nguyễn Hữu Cảnh",
+                "ward": "Phường Thạnh Mỹ Tây",
+                "lat": 10.790123,
+                "lon": 106.718456,
+                "coordinate_kind": "osm_road_centerline",
+            }
+            ev_sim = checker.verify_event({
+                "id": "sim_1",
+                "platform": "simulation",
+                "text": "Đường Nguyễn Hữu Cảnh ngập lút bánh xe",
+                "create_time": now,
+                "aspect": "Old Label",
+                "opinion": "ngập nhẹ cũ",
+                "polarity": "NEU",
+                "triplets": [{"aspect": "Old Label", "opinion": "ngập nhẹ cũ", "polarity": "NEU"}],
+                "location": dict(pinned_loc),
+            })
+            self.assertEqual(ev_sim["aspect"], "Nguyễn Hữu Cảnh")
+            self.assertEqual(ev_sim["opinion"], "ngập lút bánh xe")
+            self.assertEqual(ev_sim["polarity"], "NEG")
+            self.assertEqual(ev_sim["triplets"][0]["opinion"], "ngập lút bánh xe")
+            self.assertEqual(ev_sim["location"], pinned_loc)
 
     def test_veracity_checker_falls_back_cleanly_when_service_unreachable(self):
         checker = VeracityChecker(enable_weather_check=False)

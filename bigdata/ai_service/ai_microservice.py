@@ -56,6 +56,8 @@ PORT = int(os.environ.get("AI_SERVICE_PORT", 8001))
 DEVICE_STR = os.environ.get("AI_SERVICE_DEVICE") or ("cuda:0" if torch.cuda.is_available() else "cpu")
 DEVICE = torch.device(DEVICE_STR)
 _MODEL_LOCK = threading.Lock()
+_FAST_PATH_LOCK = threading.Lock()
+_SLOW_PATH_LOCK = threading.Lock()
 
 # Global Model Registry
 MODELS = {
@@ -142,12 +144,18 @@ def load_all_models():
         print(f"    [-] Warning: Could not load PhoWhisper model: {e}")
 
     # 4. Slow Path: BARTpho-syllable Generative ASTE (semeval_v2 checkpoint first, legacy fallback)
+    def _has_hf_weights(ckpt_dir: str) -> bool:
+        return any(
+            os.path.exists(os.path.join(ckpt_dir, fname))
+            for fname in ("model.safetensors", "pytorch_model.bin")
+        )
+
     try:
         semeval_bart_ckpt = os.environ.get("AI_BARTPHO_CHECKPOINT_DIR") or os.path.join(
             ROOT_DIR, "AI", "bartpho", "syllable_base", "semeval_v2", "finetune", "checkpoints", "best_aste_model"
         )
         legacy_bart_ckpt = os.path.join(ROOT_DIR, "AI", "bartpho", "syllable_base", "finetune", "checkpoints", "best_aste_model")
-        if os.path.exists(semeval_bart_ckpt):
+        if _has_hf_weights(semeval_bart_ckpt):
             from bigdata.ai_service.semeval_v2_adapter import BartphoSemEvalAdapter
 
             pred = BartphoSemEvalAdapter(
@@ -158,7 +166,7 @@ def load_all_models():
             MODELS["bartpho_predictor"] = pred
             precision_tag = "FP16" if DEVICE.type == "cuda" else "FP32"
             print(f"    [+] Branch 2 (ASTE Fusion): BARTpho-syllable semeval_v2 ({precision_tag}) loaded successfully.")
-        elif os.path.exists(legacy_bart_ckpt):
+        elif _has_hf_weights(legacy_bart_ckpt):
             from AI.bartpho.test.inference import ASTEPredictor
 
             pred = ASTEPredictor(checkpoint_dir=legacy_bart_ckpt, device=DEVICE_STR)
@@ -231,7 +239,7 @@ def execute_fast_path(text: str) -> List[Dict[str, Any]]:
     phobert = MODELS.get("phobert_fast")
     if phobert is not None:
         try:
-            with _MODEL_LOCK, torch.inference_mode():
+            with _FAST_PATH_LOCK, torch.inference_mode():
                 return phobert.predict(text)
         except Exception as e:
             print(f"[FastPath] PhoBERT error: {e}")
@@ -266,7 +274,7 @@ def execute_slow_path(text: str, video_url: Optional[str]) -> Dict[str, Any]:
                     return_tensors="pt",
                     padding=True
                 ).to(DEVICE)
-                with _MODEL_LOCK, torch.inference_mode():
+                with _SLOW_PATH_LOCK, torch.inference_mode():
                     outputs = MODELS["clip_model"](**inputs)
                     probs = outputs.logits_per_image.softmax(dim=1).squeeze().tolist()
                 
@@ -290,7 +298,7 @@ def execute_slow_path(text: str, video_url: Optional[str]) -> Dict[str, Any]:
 
                 inputs = MODELS["whisper_processor"](raw_audio, sampling_rate=16000, return_tensors="pt")
                 feat = inputs.input_features.to(device=DEVICE, dtype=MODELS["whisper_model"].dtype)
-                with _MODEL_LOCK, torch.inference_mode():
+                with _SLOW_PATH_LOCK, torch.inference_mode():
                     pred_ids = MODELS["whisper_model"].generate(feat, language="vi", task="transcribe")
                 audio_transcript = MODELS["whisper_processor"].batch_decode(pred_ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)[0].strip()
         except Exception as e:
@@ -300,7 +308,7 @@ def execute_slow_path(text: str, video_url: Optional[str]) -> Dict[str, Any]:
     fused_text = f"{text} . Lời thoại: {audio_transcript}" if audio_transcript else text
     if fused_text and MODELS.get("bartpho_predictor") is not None:
         try:
-            with _MODEL_LOCK, torch.inference_mode():
+            with _SLOW_PATH_LOCK, torch.inference_mode():
                 res = MODELS["bartpho_predictor"].predict(fused_text)
             triplets = res.get("triplets", [])
         except Exception as e:

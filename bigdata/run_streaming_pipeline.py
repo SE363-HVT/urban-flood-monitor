@@ -142,6 +142,33 @@ def main():
         except Exception:
             r = None
 
+        # 2. Khởi động AI Microservice TRƯỚC bước warmup để mọi tin đầu tiên đều có bộ ba AI thật
+        if args.enable_ai:
+            print("\n[2/5] Khởi động Multimodal AI Microservice (Port 8001)...")
+            ai_script = os.path.join(ROOT_DIR, "bigdata", "ai_service", "ai_microservice.py")
+            p_ai = subprocess.Popen([PYTHON_EXE, ai_script], cwd=ROOT_DIR)
+            processes.append(("AI Microservice", p_ai))
+            import urllib.request
+            ai_ready = False
+            for _ in range(30):
+                if p_ai.poll() is not None:
+                    break
+                try:
+                    with urllib.request.urlopen("http://127.0.0.1:8001/health", timeout=0.5) as resp:
+                        resp.read()
+                        if resp.status == 200:
+                            ai_ready = True
+                            break
+                except Exception:
+                    pass
+                time.sleep(0.5)
+            if ai_ready:
+                print("   ✅ AI Microservice đã sẵn sàng (4/4 mô hình) tại: http://localhost:8001")
+            else:
+                print("   ✅ AI Microservice đang khởi động nền tại: http://localhost:8001")
+        else:
+            print("\n[2/5] Multimodal AI Microservice: TẮT (Tiết kiệm RAM & CPU, dùng Heuristic Baseline)")
+
         if same_mode:
             print("   ✓ Giữ các sự kiện hiện có khi khởi động lại cùng chế độ.")
         elif args.mode == "live":
@@ -156,22 +183,27 @@ def main():
                 }, sf, ensure_ascii=False, indent=2)
             print("   ✓ [Live Mode Clean Init] Đã dọn sạch bộ nhớ cache. Sẵn sàng thu nạp Near Real-Time thực tế.")
         else:
-            # CHẾ ĐỘ SIMULATION: Nạp tập sự kiện kiểm thử từ SimulationReplayer
+            # CHẾ ĐỘ SIMULATION: Nạp nhanh song song 8 luồng tập sự kiện khởi đầu từ SimulationReplayer
             try:
+                from concurrent.futures import ThreadPoolExecutor
                 from pipeline.simulation_replayer import SimulationReplayer
                 from pipeline.veracity_checker import VeracityChecker
                 from pipeline.spatio_temporal_clusterer import SpatioTemporalClusterer
-                
+
                 replayer = SimulationReplayer.get_instance()
                 warmup_raw, stats = replayer.poll(batch_size=15)
                 vc = VeracityChecker()
                 cl = SpatioTemporalClusterer()
-                verified_warmup = []
-                for ev in warmup_raw:
+
+                def _verify_warmup_item(ev):
+                    ev["crawler_source"] = "simulation_replayer"
                     ref_t = ev.get("historical_timestamp") or ev.get("create_time")
-                    verified_warmup.append(vc.verify_event(ev, reference_time=ref_t))
+                    return vc.verify_event(ev, reference_time=ref_t)
+
+                with ThreadPoolExecutor(max_workers=8) as pool:
+                    verified_warmup = list(pool.map(_verify_warmup_item, warmup_raw))
                 clustered_warmup = cl.cluster_events(verified_warmup)
-                
+
                 with open(state_file, "w", encoding="utf-8") as sf:
                     json.dump({
                         "mode": args.mode,
@@ -180,7 +212,7 @@ def main():
                         "events": clustered_warmup
                     }, sf, ensure_ascii=False, indent=2)
                 print(f"   ✓ [Simulation Ingestion] Đã nạp trước {len(clustered_warmup)} sự kiện mô phỏng vào Heatmap.")
-                
+
                 if r and r.ping():
                     pipe = r.pipeline()
                     for ev in clustered_warmup:
@@ -197,17 +229,6 @@ def main():
                     print(f"   ✓ [Redis Store] Đã đồng bộ {len(clustered_warmup)} sự kiện vào In-Memory Redis Hot Store.")
             except Exception as e:
                 print(f"   ! Lỗi khởi tạo mô phỏng: {e}")
-
-        # 2. Khởi động AI Microservice nếu được yêu cầu
-        if args.enable_ai:
-            print("\n[2/5] Khởi động Multimodal AI Microservice (Port 8001)...")
-            ai_script = os.path.join(ROOT_DIR, "bigdata", "ai_service", "ai_microservice.py")
-            p_ai = subprocess.Popen([PYTHON_EXE, ai_script], cwd=ROOT_DIR)
-            processes.append(("AI Microservice", p_ai))
-            time.sleep(1.5)
-            print("   ✅ AI Microservice đang chạy tại: http://localhost:8001")
-        else:
-            print("\n[2/5] Multimodal AI Microservice: TẮT (Tiết kiệm RAM & CPU, dùng Heuristic Baseline)")
 
         # 3. Khởi động Dashboard Server nếu không skip
         if not args.skip_dashboard:

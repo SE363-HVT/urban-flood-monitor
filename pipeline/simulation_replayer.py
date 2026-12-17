@@ -197,6 +197,12 @@ class SimulationReplayer:
         pattern_admin = re.compile(
             r'(?:\b|^|\s)(' + '|'.join(re.escape(k) for k in sorted_admin_kws) + r')(?:\b|$|[\s.,!?])'
         )
+        pattern_region_phrases = re.compile(
+            r'\b(di an binh duong|binh duong|dong nai|ba ria|vung tau|ho chi minh|long an|tay ninh)\b'
+        )
+        road_prefix_re = re.compile(
+            r'(?:duong|cau|nga tu|nga ba|hem|quoc lo|ql|tinh lo|tl|dai lo|xa lo|vong xoay|ham)\s+$'
+        )
 
         with open(ANNOTATED_FILE, "r", encoding="utf-8") as f:
             raw_data = json.load(f)
@@ -237,10 +243,29 @@ class SimulationReplayer:
             # BƯỚC 1: TÌM KIẾM ĐƯỜNG CHUẨN TRONG DANH MỤC CSGT & SEED HOTSPOTS
             # Ưu tiên giao lộ / thực thể cụ thể nhất (Longest-Entity Matching)
             # ví dụ: 'Ngã tư Phạm Văn Đồng - Tô Ngọc Vân' > 'Phạm Văn Đồng'
+            # Đồng thời chặn bắt nhầm tên đường cắt ngang cụm địa danh (vd: 'dĩ [an bình] dương').
             # -----------------------------------------------------------------
-            all_fast_hits = [m.group(1).strip() for m in pattern_fast.finditer(clean_t)]
+            protected_spans = [
+                (m.start(1), m.end(1)) for m in pattern_admin.finditer(clean_t)
+            ] + [
+                (m.start(1), m.end(1)) for m in pattern_region_phrases.finditer(clean_t)
+            ]
+            all_fast_hits = []
+            fast_hit_has_road_prefix = False
+            for m in pattern_fast.finditer(clean_t):
+                kw = m.group(1).strip()
+                s_idx, e_idx = m.start(1), m.end(1)
+                prefix_ctx = clean_t[max(0, s_idx - 16):s_idx]
+                has_prefix = bool(road_prefix_re.search(prefix_ctx))
+                # Bỏ qua nếu cụm trùng tên đường nằm cắt ngang 1 địa danh hành chính / tên tỉnh mà không có chữ 'đường/cầu...'
+                if not has_prefix and any(
+                    s_idx < pe and e_idx > ps and not (s_idx <= ps and e_idx >= pe)
+                    for ps, pe in protected_spans
+                ):
+                    continue
+                all_fast_hits.append((kw, has_prefix))
             if all_fast_hits:
-                matched_kw = max(all_fast_hits, key=lambda k: len(k))
+                matched_kw, fast_hit_has_road_prefix = max(all_fast_hits, key=lambda item: len(item[0]))
                 st_cand, matched_spot = road_keywords_dict[matched_kw]
 
             # -----------------------------------------------------------------
@@ -332,6 +357,17 @@ class SimulationReplayer:
             m_adm = pattern_admin.search(clean_t)
             if m_adm:
                 off_w = admin_kws_dict[m_adm.group(1).strip()]
+
+            # Hậu kiểm nhất quán địa bàn: nếu tên đường không có tiền tố 'đường/cầu/QL...' mà tọa độ
+            # lệch > 8km so với phường/xã được nhắc trực tiếp trong bài -> bỏ ghép nhầm tên đường khác quận!
+            if (
+                st_cand and matched_spot and m_adm and off_w in admin_coords
+                and not fast_hit_has_road_prefix
+                and matched_spot.get("lat") is not None and matched_spot.get("lon") is not None
+            ):
+                if distance_m((matched_spot["lat"], matched_spot["lon"]), admin_coords[off_w]) > 8000:
+                    st_cand = ""
+                    matched_spot = None
 
             # =================================================================
             # PHÂN BỔ TỌA ĐỘ VÀ GIAO DIỆN THEO 3 CẤP ĐỘ ƯU TIÊN (PRIORITY 1 -> 3)
@@ -527,24 +563,48 @@ class SimulationReplayer:
             else:
                 citywide_events.append(ev)
 
-        # Phân bổ xen kẽ các phường/xã để tạo độ bao phủ rộng khắp TP.HCM
-        by_ward = {}
-        for ev in localized_events:
-            w = ev["location"]["ward"]
-            by_ward.setdefault(w, []).append(ev)
+        # Phân bổ xen kẽ ĐỀU theo NỀN TẢNG (tiktok / facebook / news) và PHƯỜNG/XÃ
+        # để mỗi lô mô phỏng 10–15 tin luôn phủ cân đối đa nguồn + đa khu vực TP.HCM
+        def _interleave_by_platform_and_ward(events_list: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+            plat_buckets: Dict[str, List[Dict[str, Any]]] = {}
+            for ev in events_list:
+                p_key = str(ev.get("platform") or "news").lower()
+                plat_buckets.setdefault(p_key, []).append(ev)
 
-        interleaved_localized = []
-        while any(by_ward.values()):
-            for w in list(by_ward.keys()):
-                if by_ward[w]:
-                    interleaved_localized.append(by_ward[w].pop(0))
+            # Trong từng nền tảng, trộn xen kẽ theo phường/xã trước
+            ordered_buckets: Dict[str, List[Dict[str, Any]]] = {}
+            for p_key, p_events in plat_buckets.items():
+                by_ward: Dict[str, List[Dict[str, Any]]] = {}
+                for ev in p_events:
+                    by_ward.setdefault(ev["location"]["ward"], []).append(ev)
+                ward_mixed = []
+                while any(by_ward.values()):
+                    for w in list(by_ward.keys()):
+                        if by_ward[w]:
+                            ward_mixed.append(by_ward[w].pop(0))
+                ordered_buckets[p_key] = ward_mixed
+
+            # Xoay vòng đều giữa các nền tảng (tiktok -> facebook -> news -> khác)
+            preferred_order = ["tiktok", "facebook", "news"]
+            plat_order = [p for p in preferred_order if p in ordered_buckets] + [
+                p for p in ordered_buckets if p not in preferred_order
+            ]
+            mixed = []
+            while any(ordered_buckets[p] for p in plat_order):
+                for p in plat_order:
+                    if ordered_buckets[p]:
+                        mixed.append(ordered_buckets[p].pop(0))
+            return mixed
+
+        interleaved_localized = _interleave_by_platform_and_ward(localized_events)
+        interleaved_citywide = _interleave_by_platform_and_ward(citywide_events)
 
         # Trộn xen kẽ 4 điểm cục bộ (đường/phường) : 1 tin diện rộng TP.HCM
         final_pool = []
         loc_idx = 0
         cw_idx = 0
         total_loc = len(interleaved_localized)
-        total_cw = len(citywide_events)
+        total_cw = len(interleaved_citywide)
 
         while loc_idx < total_loc or cw_idx < total_cw:
             for _ in range(4):
@@ -552,7 +612,7 @@ class SimulationReplayer:
                     final_pool.append(interleaved_localized[loc_idx])
                     loc_idx += 1
             if cw_idx < total_cw:
-                final_pool.append(citywide_events[cw_idx])
+                final_pool.append(interleaved_citywide[cw_idx])
                 cw_idx += 1
 
         SimulationReplayer._events_pool = final_pool

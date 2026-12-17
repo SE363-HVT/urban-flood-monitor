@@ -1027,7 +1027,26 @@
             border-top: 1px solid rgba(255, 255, 255, 0.05);
             padding-top: 6px;
         }
-        .card-veracity-text { color: #34d399; font-weight: 600; }
+        .card-veracity-text { color: #34d399; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+        .card-time-tag { display: inline-flex; align-items: center; gap: 4px; }
+        .card-pin { display: inline-flex; align-items: center; color: #f43f5e; }
+        .status-pill { display: inline-flex; align-items: center; gap: 5px; }
+        .mode-pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .health-node-title { display: inline-flex; align-items: center; gap: 7px; }
+        .drawer-title { display: inline-flex; align-items: center; gap: 6px; }
+        .modal-title { display: inline-flex; align-items: center; gap: 7px; }
+        .prox-section-title { display: inline-flex; align-items: center; gap: 6px; }
+        .citywide-title { display: inline-flex; align-items: center; gap: 6px; }
+        .rank-badge, .region-chip { display: inline-flex; align-items: center; gap: 4px; }
+        .ui-ic { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex-shrink: 0; }
+        .sdot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; vertical-align: middle; }
+        .sdot.red { background: #ef4444; box-shadow: 0 0 5px rgba(239, 68, 68, 0.7); }
+        .sdot.green { background: #22c55e; box-shadow: 0 0 5px rgba(34, 197, 94, 0.7); }
+        .sdot.amber { background: #f59e0b; box-shadow: 0 0 5px rgba(245, 158, 11, 0.7); }
+        .sdot.orange { background: #f97316; box-shadow: 0 0 5px rgba(249, 115, 22, 0.7); }
+        .sdot.blue { background: #38bdf8; box-shadow: 0 0 5px rgba(56, 189, 248, 0.7); }
+        @keyframes ui-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .ui-spin { animation: ui-spin 1s linear infinite; }
         .card-link { color: #60a5fa; font-weight: 600; text-decoration: none; }
 
         /* ================= PANEL 2: WARDS ANALYTICS ================= */
@@ -1701,20 +1720,24 @@
                     <!-- Leaflet Mount Point -->
                     <div id="map"></div>
 
-                    <!-- Map Legend (Clean positioning, no Threads) -->
+                    <!-- Map Legend (Complete 4-color legend: Red, Purple, Blue, Amber) -->
                     <div id="map-legend-box" class="legend drawer-open">
                         <div class="legend-title">Phân biệt Điểm ngập trên bản đồ</div>
                         <div class="legend-row">
-                            <div style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444; border: 2px solid white; box-shadow: 0 0 6px #ef4444;"></div>
-                            <span><b>🔴 Sự cố MXH (TikTok, Facebook, YouTube):</b> Video & bài đăng hiện trường</span>
+                            <div style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444; border: 2px solid white; box-shadow: 0 0 6px #ef4444; flex-shrink: 0;"></div>
+                            <span><b>Sự cố MXH &amp; Báo chí (tên đường):</b> Video &amp; bài đăng tại tuyến đường cụ thể</span>
                         </div>
                         <div class="legend-row">
-                            <div style="width: 12px; height: 12px; border-radius: 50%; background: #0ea5e9; border: 2px solid white; box-shadow: 0 0 6px #38bdf8;"></div>
-                            <span><b>🏛️ Cổng 1022 TP.HCM:</b> Phản ánh chính thống của người dân</span>
+                            <div style="width: 12px; height: 12px; border-radius: 50%; background: #6366f1; border: 2px solid white; box-shadow: 0 0 6px #6366f1; flex-shrink: 0;"></div>
+                            <span><b>Khu vực Phường/Xã &amp; Diện rộng:</b> Điểm đại diện địa bàn chưa nêu tên đường</span>
                         </div>
                         <div class="legend-row">
-                            <div style="width: 12px; height: 12px; background: #f59e0b; border-radius: 3px; border: 1px solid white;"></div>
-                            <span><b>⚠️ Cảnh báo CSGT PC08:</b> Điểm đen nguy cơ ngập thường xuyên</span>
+                            <div style="width: 12px; height: 12px; border-radius: 50%; background: #0ea5e9; border: 2px solid white; box-shadow: 0 0 6px #38bdf8; flex-shrink: 0;"></div>
+                            <span><b>Cổng 1022 TP.HCM:</b> Phản ánh chính thống của người dân</span>
+                        </div>
+                        <div class="legend-row">
+                            <div style="width: 12px; height: 12px; background: #f59e0b; border-radius: 3px; border: 1px solid white; flex-shrink: 0;"></div>
+                            <span><b>Cảnh báo CSGT PC08:</b> Điểm đen nguy cơ ngập thường xuyên</span>
                         </div>
                     </div>
 
@@ -1722,10 +1745,12 @@
                     <aside id="map-live-drawer" class="open">
                         <div class="drawer-header">
                             <span class="drawer-title">
-                                <span>⚡</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                                 <span>Tin Tức Cào Về Mới Nhất</span>
                             </span>
-                            <button class="drawer-close-btn" onclick="toggleMapLiveDrawer()" title="Đóng cột tin">✕</button>
+                            <button class="drawer-close-btn" onclick="toggleMapLiveDrawer()" title="Đóng cột tin">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            </button>
                         </div>
                         <div id="map-drawer-feed-list" class="drawer-body">
                             <!-- Populated with framed cards -->
@@ -1786,7 +1811,7 @@
                             </div>
                             <div id="leaderboard-list" class="table-grid"></div>
                             <div id="citywide-container" class="citywide-card" style="display: none;">
-                                <div class="citywide-title">🌐 Tin phản ánh diện rộng toàn TP</div>
+                                <div class="citywide-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Tin phản ánh diện rộng toàn TP</span></div>
                                 <div id="citywide-text">0 tin phản ánh nói chung.</div>
                             </div>
                         </div>
@@ -1883,7 +1908,7 @@
                         <div class="health-node-card">
                             <div class="health-node-top">
                                 <div class="health-node-info">
-                                    <span class="health-node-title">🤖 AI Microservice</span>
+                                    <span class="health-node-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg><span>AI Microservice</span></span>
                                     <span class="health-node-desc">PhoBERT Aspect Extraction & PhoWhisper Audio Transcription</span>
                                 </div>
                                 <span id="health-badge-ai" class="health-status-badge offline">UNKNOWN</span>
@@ -1903,7 +1928,7 @@
                         <div class="health-node-card">
                             <div class="health-node-top">
                                 <div class="health-node-info">
-                                    <span class="health-node-title">⚡ Redis In-Memory Hot Store</span>
+                                    <span class="health-node-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg><span>Redis In-Memory Hot Store</span></span>
                                     <span class="health-node-desc">GEO Radius Queries & ZSET Sliding Window Storage</span>
                                 </div>
                                 <span id="health-badge-redis" class="health-status-badge offline">UNKNOWN</span>
@@ -1923,7 +1948,7 @@
                         <div class="health-node-card">
                             <div class="health-node-top">
                                 <div class="health-node-info">
-                                    <span class="health-node-title">📬 Kafka Streaming Broker</span>
+                                    <span class="health-node-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>Kafka Streaming Broker</span></span>
                                     <span class="health-node-desc">Distributed Event Ingestion & Dead Letter Queue</span>
                                 </div>
                                 <span id="health-badge-kafka" class="health-status-badge offline">UNKNOWN</span>
@@ -1943,7 +1968,7 @@
                         <div class="health-node-card">
                             <div class="health-node-top">
                                 <div class="health-node-info">
-                                    <span class="health-node-title">🕷️ Multi-Platform Social Crawler</span>
+                                    <span class="health-node-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Multi-Platform Social Crawler</span></span>
                                     <span class="health-node-desc">TikTok Poller, Facebook Public Feeds, YouTube & 1022 TP.HCM API</span>
                                 </div>
                                 <span id="health-badge-crawler" class="health-status-badge offline">UNKNOWN</span>
@@ -1962,7 +1987,7 @@
                         <div class="health-node-card">
                             <div class="health-node-top">
                                 <div class="health-node-info">
-                                    <span class="health-node-title">Chỉ mục OpenStreetMap</span>
+                                    <span class="health-node-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg><span>Chỉ mục OpenStreetMap</span></span>
                                     <span id="health-osm-extract" class="health-node-desc">—</span>
                                 </div>
                                 <span id="health-badge-osm" class="health-status-badge offline">UNKNOWN</span>
@@ -2087,17 +2112,17 @@
     <div id="proximity-modal" class="modal-overlay" onclick="closeModalOnOverlay(event)">
         <div class="modal-box">
             <div class="modal-header">
-                <div class="modal-title">📍 Quét Nguy Cơ Quanh Tôi (Bán kính 1.5 km)</div>
+                <div class="modal-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Quét Nguy Cơ Quanh Tôi (Bán kính 1.5 km)</span></div>
                 <button class="modal-close" onclick="closeProximityModal()">×</button>
             </div>
             <div class="modal-body">
                 <div id="prox-user-loc" style="font-size: 11px; color: #94a3b8; margin-bottom: 4px;">Đang xác định vị trí của bạn...</div>
                 <div>
-                    <div class="prox-section-title red">🔴 Sự Cố Ngập Đang Diễn Ra (Live Events)</div>
+                    <div class="prox-section-title red"><span class="sdot red"></span><span>Sự Cố Ngập Đang Diễn Ra (Live Events)</span></div>
                     <div id="prox-live-list"></div>
                 </div>
                 <div style="margin-top: 10px;">
-                    <div class="prox-section-title amber">🟡 Điểm Cảnh Báo Nguy Cơ Thường Xuyên (CSGT)</div>
+                    <div class="prox-section-title amber"><span class="sdot amber"></span><span>Điểm Cảnh Báo Nguy Cơ Thường Xuyên (CSGT)</span></div>
                     <div id="prox-csgt-list"></div>
                 </div>
             </div>
@@ -2106,6 +2131,40 @@
 
     <!-- ORIGINAL SCRIPT SECTION WITH V4 EXTENSIONS -->
     <script>
+        // Standard Lucide SVG icon set (100% offline-safe, uniform thin-stroke design)
+        const _svg = (body, sz = 13, color = 'currentColor', cls = '') =>
+            `<svg class="ui-ic ${cls}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+        const IC = {
+            zap: (s = 13, c = 'currentColor') => _svg('<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>', s, c),
+            flask: (s = 13, c = 'currentColor') => _svg('<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>', s, c),
+            clock: (s = 12, c = '#94a3b8') => _svg('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>', s, c),
+            pin: (s = 13, c = 'currentColor') => _svg('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>', s, c),
+            cpu: (s = 12, c = '#38bdf8') => _svg('<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>', s, c),
+            tag: (s = 12, c = '#38bdf8') => _svg('<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>', s, c),
+            shield: (s = 13, c = '#10b981') => _svg('<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>', s, c),
+            rain: (s = 13, c = '#0284c7') => _svg('<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>', s, c),
+            waves: (s = 12, c = 'currentColor') => _svg('<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>', s, c),
+            users: (s = 13, c = 'currentColor') => _svg('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>', s, c),
+            alert: (s = 13, c = 'currentColor') => _svg('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>', s, c),
+            landmark: (s = 12, c = 'currentColor') => _svg('<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>', s, c),
+            globe: (s = 13, c = 'currentColor') => _svg('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>', s, c),
+            crosshair: (s = 13, c = 'currentColor') => _svg('<circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/>', s, c),
+            play: (s = 12, c = 'currentColor') => _svg('<polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/>', s, c),
+            pause: (s = 12, c = 'currentColor') => _svg('<rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/>', s, c),
+            loader: (s = 12, c = 'currentColor') => _svg('<path d="M21 12a9 9 0 1 1-6.219-8.56"/>', s, c, 'ui-spin'),
+            link: (s = 12, c = 'currentColor') => _svg('<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>', s, c),
+            info: (s = 12, c = '#64748b') => _svg('<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>', s, c),
+            sun: (s = 32, c = '#f59e0b') => _svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>', s, c),
+            droplet: (s = 24, c = '#38bdf8') => _svg('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>', s, c),
+            award: (s = 12, c = 'currentColor') => _svg('<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>', s, c),
+            building: (s = 11, c = 'currentColor') => _svg('<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>', s, c),
+            anchor: (s = 11, c = 'currentColor') => _svg('<circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>', s, c),
+            check: (s = 13, c = '#4ade80') => _svg('<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>', s, c),
+            plus: (s = 12, c = 'currentColor') => _svg('<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>', s, c),
+            thumbtack: (s = 11, c = 'currentColor') => _svg('<line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/>', s, c),
+            arrowRight: (s = 11, c = '#64748b') => _svg('<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>', s, c),
+            refresh: (s = 11, c = 'currentColor') => _svg('<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>', s, c),
+        };
 
         // Khởi tạo bản đồ trung tâm TP.HCM với Renderer Canvas tối ưu chống lag
         const map = L.map('map', {
@@ -2173,17 +2232,17 @@
             const txt = document.getElementById('txt-autopoll');
             if (isAutoPollActive) {
                 btn.classList.add('active');
-                txt.innerText = '🟢 Tự động nạp (3s)';
+                txt.innerHTML = '<span class="pulse-dot-green"></span><span>Tự động (3s)</span>';
             } else {
                 btn.classList.remove('active');
-                txt.innerText = '⏸️ Đã dừng nạp';
+                txt.innerHTML = `${IC.pause(12, '#94a3b8')}<span>Đã dừng nạp</span>`;
             }
         }
 
         async function resetStreamState() {
             const btn = document.getElementById('btn-reset');
             const orig = btn.innerHTML;
-            btn.innerHTML = '<span>⏳ Đang reset...</span>';
+            btn.innerHTML = `${IC.loader(12)}<span>Đang reset...</span>`;
             btn.disabled = true;
             try {
                 await fetch('/api/reset-state', { method: 'POST' });
@@ -2259,19 +2318,19 @@
         function formatModeLabel(mode) {
             const m = (mode || '').toLowerCase();
             if (m.includes('spark') || m.includes('stream')) {
-                return '⚡ SPARK STREAMING';
+                return `${IC.zap(13, '#38bdf8')}<span>SPARK STREAMING</span>`;
             }
             if (m === 'live') {
-                return '🔴 REALTIME LIVE';
+                return `<span class="sdot red"></span><span>REALTIME LIVE</span>`;
             }
-            return '🧪 DEMO SIMULATION';
+            return `${IC.flask(13, '#38bdf8')}<span>DEMO SIMULATION</span>`;
         }
 
         function updateModeBadgeUI(mode) {
             const badgeModeEl = document.getElementById('badge-mode');
             if (!badgeModeEl) return;
             const m = (mode || '').toLowerCase();
-            badgeModeEl.innerText = formatModeLabel(m);
+            badgeModeEl.innerHTML = formatModeLabel(m);
             badgeModeEl.className = 'mode-pill ' + (m.includes('spark') ? 'spark' : (m === 'live' ? 'live' : ''));
         }
 
@@ -2289,7 +2348,7 @@
 
         async function toggleServerMode() {
             const btn = document.getElementById('btn-toggle-mode');
-            btn.innerHTML = '<span>⏳ Đang đổi...</span>';
+            btn.innerHTML = `${IC.loader(12)}<span>Đang đổi...</span>`;
             btn.disabled = true;
 
             try {
@@ -2308,7 +2367,7 @@
         async function triggerPoll() {
             const btn = document.getElementById('btn-poll');
             const originalHtml = btn.innerHTML;
-            btn.innerHTML = '<span>⏳ Đang quét...</span>';
+            btn.innerHTML = `${IC.loader(12)}<span>Đang quét...</span>`;
             btn.disabled = true;
 
             try {
@@ -2325,7 +2384,7 @@
         async function triggerApifyPoll() {
             const btn = document.getElementById('btn-apify');
             const originalHtml = btn.innerHTML;
-            btn.innerHTML = '<span>⏳ Đang gọi Apify...</span>';
+            btn.innerHTML = `${IC.loader(12)}<span>Đang gọi Apify...</span>`;
             btn.disabled = true;
 
             try {
@@ -2390,12 +2449,14 @@
         function renderCsgtMarkers() {
             csgtMarkersGroup.clearLayers();
             csgtHotspots.forEach(spot => {
-                const causeBadge = spot.cause === 'tide' ? '🌊 Triều cường dâng cao' : '🌧️ Mưa lớn thoát nước chậm';
+                const causeBadge = spot.cause === 'tide'
+                    ? `${IC.waves(11, '#92400e')} Triều cường dâng cao`
+                    : `${IC.rain(11, '#92400e')} Mưa lớn thoát nước chậm`;
                 
                 const popupContent = `
                     <div style="font-family: sans-serif; font-size: 12px; min-width: 270px; max-width: 320px; color: #1e293b;">
-                        <div style="background: #f59e0b; color: white; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; margin-bottom: 6px; display: flex; justify-content: space-between;">
-                            <span>⚠️ ĐIỂM CẢNH BÁO NGUY CƠ (PC08 CSGT)</span>
+                        <div style="background: #f59e0b; color: white; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="display: inline-flex; align-items: center; gap: 5px;">${IC.alert(12, '#ffffff')} ĐIỂM CẢNH BÁO NGUY CƠ (PC08 CSGT)</span>
                             <span style="font-size: 10px; opacity: 0.9;">Cố định</span>
                         </div>
                         <div style="font-weight: bold; font-size: 14px; margin-bottom: 4px; color: #0f172a;">${spot.street}</div>
@@ -2406,23 +2467,24 @@
                             <b>ĐVHC mới:</b> <span style="color: #0284c7; font-weight: 600;">${spot.ward}</span> (TP.HCM)
                         </div>
                         <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 6px;">
-                            <span style="background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold;">
+                            <span style="background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; display: inline-flex; align-items: center; gap: 4px;">
                                 ${causeBadge}
                             </span>
                             <span style="background: #e2e8f0; color: #475569; padding: 2px 6px; border-radius: 4px; font-size: 10px;">
                                 CSGT PC08 TP.HCM
                             </span>
                         </div>
-                        <div style="font-size: 10px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 5px;">
-                            💡 Khuyến nghị CSGT: Toàn tuyến đường trên là vùng trũng thấp thường xuyên ngập nước khi triều cường hoặc mưa to. Người tham gia giao thông nên chủ động chọn lộ trình thay thế.
+                        <div style="font-size: 10px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 5px; display: flex; align-items: flex-start; gap: 5px;">
+                            ${IC.info(12, '#64748b')}
+                            <span>Khuyến nghị CSGT: Toàn tuyến đường trên là vùng trũng thấp thường xuyên ngập nước khi triều cường hoặc mưa to. Người tham gia giao thông nên chủ động chọn lộ trình thay thế.</span>
                         </div>
                     </div>
                 `;
 
-                // Ghim icon khiên cảnh báo chuẩn xác tại tọa độ điểm ngập CSGT
+                // Ghim icon cảnh báo vector chuẩn tại tọa độ điểm ngập CSGT
                 const icon = L.divIcon({
                     className: 'csgt-custom-div-icon',
-                    html: `<div class="csgt-marker-pin" title="${spot.street}">⚠️</div>`,
+                    html: `<div class="csgt-marker-pin" title="${spot.street}">${IC.alert(13, '#ffffff')}</div>`,
                     iconSize: [26, 26],
                     iconAnchor: [13, 13]
                 });
@@ -2463,16 +2525,16 @@
         // Helper phân loại 3 nhãn chuẩn xác: <2h, 2-4h, <=24h (Loại bỏ tuyệt đối bài >24h)
         function getExactTimeClassification(unixTimestamp) {
             if (!unixTimestamp) {
-                return { tag: '🔴 ĐANG DIỄN RA (< 2 GIỜ)', freshness: 'strict_2h', badgeClass: 'high', color: '#ef4444' };
+                return { tag: 'ĐANG DIỄN RA (< 2 GIỜ)', freshness: 'strict_2h', badgeClass: 'high', color: '#ef4444' };
             }
             const now = Math.floor(Date.now() / 1000);
             const diff = Math.max(0, now - unixTimestamp);
             if (diff <= 7200) {
-                return { tag: '🔴 ĐANG DIỄN RA (< 2 GIỜ)', freshness: 'strict_2h', badgeClass: 'high', color: '#ef4444' };
+                return { tag: 'ĐANG DIỄN RA (< 2 GIỜ)', freshness: 'strict_2h', badgeClass: 'high', color: '#ef4444' };
             } else if (diff <= 14400) {
-                return { tag: '🟠 ĐỢT MƯA VỪA DỨT (2-4 GIỜ)', freshness: 'recent_4h', badgeClass: 'medium', color: '#ea580c' };
+                return { tag: 'ĐỢT MƯA VỪA DỨT (2-4 GIỜ)', freshness: 'recent_4h', badgeClass: 'medium', color: '#ea580c' };
             } else if (diff <= 86400) {
-                return { tag: '🟡 CẢNH BÁO TRONG NGÀY (4-24 GIỜ)', freshness: 'within_24h', badgeClass: 'amber', color: '#d97706' };
+                return { tag: 'CẢNH BÁO TRONG NGÀY (4-24 GIỜ)', freshness: 'within_24h', badgeClass: 'amber', color: '#d97706' };
             }
             return null; // Bỏ hoàn toàn các bài cũ quá 24 giờ
         }
@@ -2506,7 +2568,7 @@
             if (events.length === 0) {
                 feedList.innerHTML = `
                     <div style="padding: 48px 20px; text-align: center; color: #94a3b8; font-size: 13px;">
-                        <div style="font-size: 36px; margin-bottom: 12px;">☀️</div>
+                        <div style="margin-bottom: 12px; display: flex; justify-content: center;">${IC.sun(34, '#f59e0b')}</div>
                         <b style="color: #f8fafc; font-size: 15px; display: block; margin-bottom: 8px;">Không có điểm ngập mới trong cửa sổ thời gian</b>
                         <p style="font-size: 12px; color: #64748b; line-height: 1.5;">
                             Chế độ thời gian thực chỉ hiển thị sự cố phát sinh gần nhất. Hiện tại thời tiết đang an toàn.
@@ -2528,7 +2590,7 @@
                     return;
                 }
 
-                const timeTag = timeClass ? timeClass.tag : (ev.status_tag || '🔴 ĐANG DIỄN RA (< 2 GIỜ)');
+                const timeTag = timeClass ? timeClass.tag : (String(ev.status_tag || 'ĐANG DIỄN RA (< 2 GIỜ)').replace(/^[🔴🟠🟡]\s*/, ''));
                 const timeColor = timeClass ? timeClass.color : '#ef4444';
                 const badgeClass = timeClass ? timeClass.badgeClass : 'high';
                 const relativeTimeStr = formatExactRelativeTime(ctime, ev.relative_time);
@@ -2537,7 +2599,17 @@
                 const rawWard = loc.ward || '';
                 const rawDistrict = loc.district || '';
                 const isCitywide = loc.precision === 'city' || rawWard.includes('Toàn thành phố') || (!rawStreet && !rawWard) || loc.display_name === 'Khu vực Toàn TP. Hồ Chí Minh (Diện rộng)';
-                const platform = (ev.platform || 'facebook').toLowerCase();
+                const rawPlat = (ev.source_platform || ev.platform || '').toLowerCase();
+                const evUrlLow = (ev.url || '').toLowerCase();
+                const evIdLow = String(ev.id || '').toLowerCase();
+                let platform = rawPlat;
+                if (!platform || platform === 'simulation' || platform === 'sim') {
+                    if (evUrlLow.includes('tiktok.com') || evIdLow.startsWith('tiktok_')) platform = 'tiktok';
+                    else if (evUrlLow.includes('facebook.com') || evIdLow.startsWith('fb_')) platform = 'facebook';
+                    else if (evUrlLow.includes('youtube.com') || evUrlLow.includes('youtu.be') || evIdLow.startsWith('youtube_')) platform = 'youtube';
+                    else if (evIdLow.startsWith('1022_')) platform = 'citizen_report';
+                    else platform = 'news';
+                }
                 const isHigh = ev.severity === 'high';
 
                 // Phân cấp thực thể địa lý chuẩn:
@@ -2641,23 +2713,24 @@
                     pts.forEach(p => heatPoints.push([p[0], p[1], isHigh ? 1.0 : 0.6]));
                 }
 
-                // Marker icon
+                // Marker icon (Crisp Lucide SVGs)
                 let markerHtml = '';
                 if (isCitywide) {
-                    markerHtml = `<div class="citywide-marker-pin" title="Phản ánh diện rộng">🌐</div>`;
+                    markerHtml = `<div class="citywide-marker-pin" title="Phản ánh diện rộng">${IC.globe(13, '#ffffff')}</div>`;
                 } else if (!hasStreet) {
-                    markerHtml = '<div class="citywide-marker-pin" title="Vị trí đại diện phường/xã">◎</div>';
+                    markerHtml = `<div class="citywide-marker-pin" title="Vị trí đại diện phường/xã">${IC.crosshair(13, '#ffffff')}</div>`;
                 } else if (platform === 'youtube') {
-                    markerHtml = `<div class="live-marker-pin youtube-marker-pin" title="${loc.display_name || 'YouTube'}">▶</div>`;
+                    markerHtml = `<div class="live-marker-pin youtube-marker-pin" title="${loc.display_name || 'YouTube'}">${IC.play(11, '#ffffff')}</div>`;
                 } else if (platform === 'citizen_report' || (ev.text && ev.text.includes('1022'))) {
-                    markerHtml = `<div class="live-marker-pin c1022-marker-pin" title="${loc.display_name || 'Cổng 1022'}">🏛️</div>`;
+                    markerHtml = `<div class="live-marker-pin c1022-marker-pin" title="${loc.display_name || 'Cổng 1022'}">${IC.landmark(12, '#ffffff')}</div>`;
                 } else {
-                    markerHtml = `<div class="live-marker-pin" title="${loc.display_name || 'Ngập lụt'}">${isHigh ? '⚠️' : '🌊'}</div>`;
+                    markerHtml = `<div class="live-marker-pin" title="${loc.display_name || 'Ngập lụt'}">${isHigh ? IC.alert(13, '#ffffff') : IC.waves(13, '#ffffff')}</div>`;
                 }
 
-                // Trích xuất ASTE Triplet cho Đề xuất 3
+                // Trích xuất ASTE Triplet cho Đề xuất 3 (ưu tiên bộ ba từ AI Microservice thật nếu có)
                 const contentCheck = v.content_check || {};
-                const tripletsList = [ev.aste_triplets, ev.triplets, contentCheck.triplets]
+                const aiLiveTriplets = contentCheck.source === 'friend_multimodal_ai' ? contentCheck.triplets : null;
+                const tripletsList = [aiLiveTriplets, ev.aste_triplets, ev.triplets, contentCheck.triplets]
                     .find(triplets => Array.isArray(triplets) && triplets.length > 0) || [];
                 const primaryTriplet = tripletsList[0] || {};
 
@@ -2665,28 +2738,28 @@
                 const opinionSpan = primaryTriplet.opinion || ev.opinion || 'ngập nước';
                 const polarityRaw = eventDisplayPolarity(ev, primaryTriplet);
                 
-                let modelSource = 'PhoBERT Fast Path';
+                let modelSource = 'Heuristic Fallback';
                 if (contentCheck.source === 'friend_multimodal_ai') {
                     modelSource = contentCheck.branch === 'slow_path' ? 'BARTpho Slow Path' : 'PhoBERT Fast Path';
                 } else if (contentCheck.source === 'heuristic_baseline') {
-                    modelSource = 'PhoBERT ASTE';
+                    modelSource = 'Heuristic Fallback';
                 }
                 const tripletConf = primaryTriplet.confidence !== undefined 
                     ? Math.round(primaryTriplet.confidence * 100) 
                     : (vScore || 99);
 
-                let polarityLabel = '🔴 Cực kỳ tiêu cực';
+                let polarityLabel = '<span class="sdot red"></span> Cực kỳ tiêu cực';
                 let polBadgeBg = 'rgba(239, 68, 68, 0.2)';
                 let polBadgeColor = '#f87171';
                 let polBadgeBorder = 'rgba(239, 68, 68, 0.4)';
 
                 if (polarityRaw === 'POS') {
-                    polarityLabel = '🟢 Tích cực (Khô ráo)';
+                    polarityLabel = '<span class="sdot green"></span> Tích cực (Khô ráo)';
                     polBadgeBg = 'rgba(34, 197, 94, 0.2)';
                     polBadgeColor = '#4ade80';
                     polBadgeBorder = 'rgba(34, 197, 94, 0.4)';
                 } else if (polarityRaw === 'NEU') {
-                    polarityLabel = '🟡 Trung tính (Dự báo)';
+                    polarityLabel = '<span class="sdot amber"></span> Trung tính (Dự báo)';
                     polBadgeBg = 'rgba(234, 179, 8, 0.2)';
                     polBadgeColor = '#fde047';
                     polBadgeBorder = 'rgba(234, 179, 8, 0.4)';
@@ -2718,13 +2791,13 @@
 
                 const popupContent = `
                     <div style="font-family: sans-serif; font-size: 12px; min-width: 290px; max-width: 340px; color: #1e293b;">
-                        <div style="background: ${timeColor}; color: white; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; margin-bottom: 6px; display: flex; justify-content: space-between;">
-                            <span>${timeTag}</span>
+                        <div style="background: ${timeColor}; color: white; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="display: inline-flex; align-items: center; gap: 5px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #ffffff; display: inline-block;"></span>${timeTag}</span>
                             <span>${relativeTimeStr}</span>
                         </div>
                         ${ev.report_count && ev.report_count > 1 ? `
-                        <div style="background: linear-gradient(135deg, #7c3aed, #4f46e5); color: white; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; margin-bottom: 6px; display: flex; align-items: center; gap: 4px;">
-                            <span>👥</span>
+                        <div style="background: linear-gradient(135deg, #7c3aed, #4f46e5); color: white; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; margin-bottom: 6px; display: flex; align-items: center; gap: 5px;">
+                            ${IC.users(12, '#ffffff')}
                             <span>${ev.report_count} báo cáo về sự cố</span>
                         </div>
                         ` : ''}
@@ -2735,24 +2808,24 @@
 
                         <!-- ĐỀ XUẤT 3: THẺ NHẬN DIỆN ASTE TRIPLET CHUYÊN SÂU CỦA AI -->
                         <div style="background: #0f172a; border: 1px solid #38bdf8; border-radius: 6px; padding: 7px 9px; margin-bottom: 6px; box-shadow: inset 0 0 8px rgba(56, 189, 248, 0.15);">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                                <span style="font-size: 10px; font-weight: 800; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 4px;">
-                                    <span>🏷️</span> NHẬN DIỆN AI (ASTE TRIPLET)
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 6px;">
+                                <span style="font-size: 10px; font-weight: 800; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 5px;">
+                                    ${IC.tag(12, '#38bdf8')} <span>NHẬN DIỆN AI (ASTE TRIPLET)</span>
                                 </span>
-                                <span style="background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); padding: 1px 6px; border-radius: 4px; font-size: 9.5px; font-weight: 700;">
+                                <span style="background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); padding: 1px 6px; border-radius: 4px; font-size: 9.5px; font-weight: 700; white-space: nowrap;">
                                     ${modelSource} - ${tripletConf}%
                                 </span>
                             </div>
                             <div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 11px;">
-                                <span style="background: #1e293b; color: #38bdf8; border: 1px solid #0284c7; padding: 2px 6px; border-radius: 4px; font-weight: 600;" title="Thực thể Địa lý (Aspect Entity)">
-                                    📍 [${aspectSpan}]
+                                <span style="background: #1e293b; color: #38bdf8; border: 1px solid #0284c7; padding: 2px 6px; border-radius: 4px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;" title="Thực thể Địa lý (Aspect Entity)">
+                                    ${IC.pin(11, '#38bdf8')} [${aspectSpan}]
                                 </span>
                                 <span style="color: #64748b; font-weight: bold;">|</span>
-                                <span style="background: #1e293b; color: #facc15; border: 1px solid #ca8a04; padding: 2px 6px; border-radius: 4px; font-weight: 600;" title="Trạng thái ngập (Opinion Term)">
-                                    🌊 [${opinionSpan}]
+                                <span style="background: #1e293b; color: #facc15; border: 1px solid #ca8a04; padding: 2px 6px; border-radius: 4px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;" title="Trạng thái ngập (Opinion Term)">
+                                    ${IC.waves(11, '#facc15')} [${opinionSpan}]
                                 </span>
                                 <span style="color: #64748b; font-weight: bold;">|</span>
-                                <span style="background: ${polBadgeBg}; color: ${polBadgeColor}; border: 1px solid ${polBadgeBorder}; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 10px;" title="Cực tính">
+                                <span style="background: ${polBadgeBg}; color: ${polBadgeColor}; border: 1px solid ${polBadgeBorder}; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 10px; display: inline-flex; align-items: center; gap: 5px;" title="Cực tính">
                                     ${polarityLabel}
                                 </span>
                             </div>
@@ -2763,14 +2836,14 @@
                         <!-- KHUNG XÁC THỰC VERACITY ĐẦY ĐỦ -->
                         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                                <span style="font-weight: 700; color: #475569; font-size: 11px;">🛡️ XÁC THỰC DỮ LIỆU:</span>
+                                <span style="font-weight: 700; color: #475569; font-size: 11px; display: inline-flex; align-items: center; gap: 5px;">${IC.shield(13, '#0284c7')} XÁC THỰC DỮ LIỆU:</span>
                                 <span style="background: ${vStatus === 'confirmed' ? '#dcfce7' : (vStatus === 'suspect' ? '#fef9c3' : '#f1f5f9')}; color: ${vStatus === 'confirmed' ? '#166534' : (vStatus === 'suspect' ? '#854d0e' : '#475569')}; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold;">
                                     ${vLabel} (${vScore}%)
                                 </span>
                             </div>
-                            <div style="font-size: 11px; color: #334155; line-height: 1.4;">
-                                <div>🌧️ <b>Lượng mưa thực tế:</b> <span style="color: #0284c7; font-weight: 600;">${weatherReason}</span></div>
-                                <div>👥 <b>Đồng thuận 60 phút:</b> <span style="color: #b45309; font-weight: 600;">${evidenceCount} nguồn cùng báo cáo</span> (bán kính 500m)</div>
+                            <div style="font-size: 11px; color: #334155; line-height: 1.45; display: flex; flex-direction: column; gap: 3px;">
+                                <div style="display: flex; align-items: flex-start; gap: 5px;">${IC.rain(13, '#0284c7')}<span><b>Lượng mưa thực tế:</b> <span style="color: #0284c7; font-weight: 600;">${weatherReason}</span></span></div>
+                                <div style="display: flex; align-items: flex-start; gap: 5px;">${IC.users(13, '#b45309')}<span><b>Đồng thuận 60 phút:</b> <span style="color: #b45309; font-weight: 600;">${evidenceCount} nguồn cùng báo cáo</span> (bán kính 500m)</span></div>
                             </div>
                         </div>
 
@@ -2779,7 +2852,7 @@
                             <span style="background: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; color: #334155;">
                                 Nền tảng: ${platform.toUpperCase()}
                             </span>
-                            ${originalUrl ? `<a href="${originalUrl}" target="_blank" style="color: #0284c7; text-decoration: underline; font-weight: 700; font-size: 11px;">🔗 Xem bài đăng gốc ↗</a>` : ''}
+                            ${originalUrl ? `<a href="${originalUrl}" target="_blank" style="color: #0284c7; text-decoration: underline; font-weight: 700; font-size: 11px; display: inline-flex; align-items: center; gap: 4px;">${IC.link(11, '#0284c7')} Xem bài đăng gốc</a>` : ''}
                         </div>
 
                         ${incidentNote ? `<div style="font-size: 11px; color: #475569; font-weight: bold;">${incidentNote}</div>` : ''}
@@ -2813,17 +2886,17 @@
                     
                     // Xác định màu highlight viền trái và nhãn trạng thái
                     let borderHighlightClass = 'hl-red';
-                    let sevBadge = '<span class="status-pill neg">🔴 Đang ngập</span>';
+                    let sevBadge = '<span class="status-pill neg"><span class="sdot red"></span> Đang ngập</span>';
                     
                     if (ev.severity === 'POS' || primaryTitle.includes('rút')) {
                         borderHighlightClass = 'hl-green';
-                        sevBadge = '<span class="status-pill pos">🟢 Nước đã rút</span>';
+                        sevBadge = '<span class="status-pill pos"><span class="sdot green"></span> Nước đã rút</span>';
                     } else if (primaryTitle.includes('1022') || (ev.text && ev.text.includes('1022'))) {
                         borderHighlightClass = 'hl-blue';
-                        sevBadge = '<span class="status-pill blue">🏛️ 1022 TP.HCM</span>';
+                        sevBadge = `<span class="status-pill blue">${IC.landmark(11, '#60a5fa')} 1022 TP.HCM</span>`;
                     } else if (ev.severity === 'NEU' || timeTag.includes('2-4')) {
                         borderHighlightClass = 'hl-amber';
-                        sevBadge = '<span class="status-pill neu">🟡 Cảnh báo ngập</span>';
+                        sevBadge = '<span class="status-pill neu"><span class="sdot amber"></span> Cảnh báo ngập</span>';
                     }
 
                     card.className = `framed-incident-card ${borderHighlightClass}`;
@@ -2868,13 +2941,13 @@
                         <div class="card-top-row">
                             <div class="card-source-box">
                                 ${platformTag}
-                                <span class="card-time-tag">⏱️ ${relativeTimeStr}</span>
+                                <span class="card-time-tag">${IC.clock(12, '#94a3b8')}<span>${relativeTimeStr}</span></span>
                             </div>
                             ${sevBadge}
                         </div>
 
                         <div class="card-title-row">
-                            <span class="card-pin">📍</span>
+                            <span class="card-pin">${IC.pin(14, '#f43f5e')}</span>
                             <span class="card-street-name">${escapeHtml(primaryTitle)}</span>
                         </div>
                         <div class="card-ward-sub">${secondarySubtitle}</div>
@@ -2885,16 +2958,16 @@
 
                         <!-- HỘP THÔNG TIN AI TRIPLET -->
                         <div class="card-triplet-box">
-                            <span style="color: #64748b; font-weight: 600;">🎯 AI:</span>
+                            <span style="color: #94a3b8; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">${IC.cpu(12, '#38bdf8')} AI:</span>
                             <span style="color: #38bdf8; font-weight: 600;">[${aspectSpan}]</span>
-                            <span style="color: #64748b;">➔</span>
+                            ${IC.arrowRight(11, '#64748b')}
                             <span style="color: #f59e0b; font-weight: 600;">[${opinionSpan}]</span>
-                            <span style="color: ${polBadgeColor}; font-weight: 700; margin-left: auto;">${polarityLabel}</span>
+                            <span style="color: ${polBadgeColor}; font-weight: 700; margin-left: auto; display: inline-flex; align-items: center; gap: 5px;">${polarityLabel}</span>
                         </div>
 
                         <div class="card-footer-row">
-                            <span class="card-veracity-text">🛡️ Xác thực ${vScore}% (${evidenceCount} nguồn)</span>
-                            ${originalUrl ? `<a href="${originalUrl}" target="_blank" class="card-link" onclick="event.stopPropagation();">Gốc ↗</a>` : `<span class="card-link">Xem trên map ➔</span>`}
+                            <span class="card-veracity-text">${IC.shield(13, '#34d399')}<span>Xác thực ${vScore}% (${evidenceCount} nguồn)</span></span>
+                            ${originalUrl ? `<a href="${originalUrl}" target="_blank" class="card-link" onclick="event.stopPropagation();" style="display: inline-flex; align-items: center; gap: 3px;">Gốc ${IC.link(11, 'currentColor')}</a>` : `<span class="card-link" style="display: inline-flex; align-items: center; gap: 3px;">Xem trên map ${IC.arrowRight(11, 'currentColor')}</span>`}
                         </div>
                     `;
                     return card;
@@ -2975,7 +3048,7 @@
             if (filteredWards.length === 0) {
                 listEl.innerHTML = `
                     <div style="grid-column: 1 / -1; padding: 32px; text-align: center; color: #64748b; background: rgba(17, 24, 39, 0.4); border-radius: 12px; border: 1px dashed #1e293b;">
-                        <div style="font-size: 26px; margin-bottom: 6px;">💧</div>
+                        <div style="margin-bottom: 6px; display: flex; justify-content: center;">${IC.droplet(24, '#38bdf8')}</div>
                         <div style="font-size: 13px; font-weight: 600; color: #94a3b8;">Không ghi nhận điểm ngập nào thuộc khu vực này</div>
                         <div style="font-size: 11px; margin-top: 4px;">Hệ thống liên tục quét dữ liệu thời gian thực từ mạng xã hội, 1022 và CSGT</div>
                     </div>
@@ -2987,13 +3060,13 @@
                     let cardClass = 'rank-normal';
 
                     if (rank === 1) {
-                        rankBadge = '<span class="rank-badge gold">🥇 TOP 1</span>';
+                        rankBadge = `<span class="rank-badge gold">${IC.award(11, 'currentColor')} TOP 1</span>`;
                         cardClass = 'rank-gold';
                     } else if (rank === 2) {
-                        rankBadge = '<span class="rank-badge silver">🥈 TOP 2</span>';
+                        rankBadge = `<span class="rank-badge silver">${IC.award(11, 'currentColor')} TOP 2</span>`;
                         cardClass = 'rank-silver';
                     } else if (rank === 3) {
-                        rankBadge = '<span class="rank-badge bronze">🥉 TOP 3</span>';
+                        rankBadge = `<span class="rank-badge bronze">${IC.award(11, 'currentColor')} TOP 3</span>`;
                         cardClass = 'rank-bronze';
                     } else {
                         rankBadge = `<span class="rank-badge normal">#${rank}</span>`;
@@ -3001,13 +3074,13 @@
 
                     let regionTag = '';
                     if (item.cluster.includes('Bình Dương')) {
-                        regionTag = '<span class="region-chip bd">🏭 Bình Dương (NQ 1685)</span>';
+                        regionTag = `<span class="region-chip bd">${IC.building(11, 'currentColor')} Bình Dương (NQ 1685)</span>`;
                     } else if (item.cluster.includes('Bà Rịa') || item.cluster.includes('Vũng Tàu')) {
-                        regionTag = '<span class="region-chip vt">⚓ Vũng Tàu (NQ 1685)</span>';
+                        regionTag = `<span class="region-chip vt">${IC.anchor(11, 'currentColor')} Vũng Tàu (NQ 1685)</span>`;
                     } else if (item.cluster.includes('Thủ Đức')) {
-                        regionTag = '<span class="region-chip td">🚀 TP. Thủ Đức</span>';
+                        regionTag = `<span class="region-chip td">${IC.pin(11, 'currentColor')} TP. Thủ Đức</span>`;
                     } else {
-                        regionTag = '<span class="region-chip hcm">🏛️ Nội thành TP.HCM</span>';
+                        regionTag = `<span class="region-chip hcm">${IC.landmark(11, 'currentColor')} Nội thành TP.HCM</span>`;
                     }
 
                     const pct = Math.round((item.count / maxCount) * 100);
@@ -3093,7 +3166,7 @@
                     results.push({
                         type: 'live',
                         title: searchTitle,
-                        subtitle: `🔴 Sự cố Live • ĐVHC: ${(rawWd && rawWd.includes('24') ? 'Phường Bình Thạnh' : (rawWd || 'Toàn TP.HCM'))} (TP.HCM)`,
+                        subtitle: `Sự cố Live • ĐVHC: ${(rawWd && rawWd.includes('24') ? 'Phường Bình Thạnh' : (rawWd || 'Toàn TP.HCM'))} (TP.HCM)`,
                         lat: loc.lat || ev.lat,
                         lon: loc.lon || ev.lon
                     });
@@ -3109,7 +3182,7 @@
                     results.push({
                         type: 'csgt',
                         title: spot.street,
-                        subtitle: `⚠️ Cảnh báo CSGT • ${spot.ward} (${spot.segment || ''})`,
+                        subtitle: `Cảnh báo CSGT • ${spot.ward} (${spot.segment || ''})`,
                         lat: spot.lat,
                         lon: spot.lon
                     });
@@ -3123,7 +3196,7 @@
                     results.push({
                         type: 'unit',
                         title: u.name,
-                        subtitle: `🏛️ ĐVHC mới (NQ 1685) • ${u.cluster_detail || u.region_cluster}`,
+                        subtitle: `ĐVHC mới (NQ 1685) • ${u.cluster_detail || u.region_cluster}`,
                         lat: u.lat,
                         lon: u.lon
                     });
@@ -3176,7 +3249,7 @@
         function openProximityScanner() {
             document.getElementById('proximity-modal').style.display = 'flex';
             const locEl = document.getElementById('prox-user-loc');
-            locEl.innerText = "⏳ Đang kết nối GPS vị trí của bạn...";
+            locEl.innerHTML = `<span style="display: inline-flex; align-items: center; gap: 5px;">${IC.loader(11, '#94a3b8')} Đang kết nối GPS vị trí của bạn...</span>`;
 
             if ("geolocation" in navigator) {
                 navigator.geolocation.getCurrentPosition(
@@ -3232,8 +3305,9 @@
             liveListEl.innerHTML = '';
             if (nearbyLive.length === 0) {
                 liveListEl.innerHTML = `
-                    <div style="font-size: 11px; color: #4ade80; background: rgba(34, 197, 94, 0.1); padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(34, 197, 94, 0.2);">
-                        ✅ Khu vực quanh bạn (1.5 km) an toàn, hiện chưa ghi nhận sự cố ngập nào từ cộng đồng trong khung giờ qua.
+                    <div style="font-size: 11px; color: #4ade80; background: rgba(34, 197, 94, 0.1); padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(34, 197, 94, 0.2); display: flex; align-items: center; gap: 6px;">
+                        ${IC.check(14, '#4ade80')}
+                        <span>Khu vực quanh bạn (1.5 km) an toàn, hiện chưa ghi nhận sự cố ngập nào từ cộng đồng trong khung giờ qua.</span>
                     </div>
                 `;
             } else {
@@ -3950,7 +4024,9 @@
             const isAuto = (data.mode === 'auto');
             const modeBadge = document.getElementById('pool-mode-badge');
             if (modeBadge) {
-                modeBadge.innerText = isAuto ? '🟢 ĐANG TỰ ĐỘNG XOAY' : '📌 ĐANG GHIM THỦ CÔNG';
+                modeBadge.innerHTML = isAuto
+                    ? `<span style="display: inline-flex; align-items: center; gap: 5px;">${IC.refresh(11, '#10b981')} ĐANG TỰ ĐỘNG XOAY</span>`
+                    : `<span style="display: inline-flex; align-items: center; gap: 5px;">${IC.thumbtack(11, '#c084fc')} ĐANG GHIM THỦ CÔNG</span>`;
                 modeBadge.style.color = isAuto ? '#10b981' : '#c084fc';
                 modeBadge.style.borderColor = isAuto ? 'rgba(16, 185, 129, 0.4)' : 'rgba(192, 132, 252, 0.4)';
                 modeBadge.style.background = isAuto ? 'rgba(16, 185, 129, 0.12)' : 'rgba(192, 132, 252, 0.15)';
@@ -3995,13 +4071,13 @@
             const elStatus = document.getElementById('kpi-pool-status');
             if (elStatus) {
                 if (data.total_remaining_usd > 1.0) {
-                    elStatus.innerText = '🟢 Dồi dào, sẵn sàng cào sâu';
+                    elStatus.innerHTML = '<span style="display: inline-flex; align-items: center; gap: 5px;"><span class="sdot green"></span> Dồi dào, sẵn sàng cào sâu</span>';
                     elStatus.style.color = '#10b981';
                 } else if (data.total_remaining_usd > 0.1) {
-                    elStatus.innerText = '🟡 Sắp hết, nên bổ sung thêm key';
+                    elStatus.innerHTML = '<span style="display: inline-flex; align-items: center; gap: 5px;"><span class="sdot amber"></span> Sắp hết, nên bổ sung thêm key</span>';
                     elStatus.style.color = '#f59e0b';
                 } else {
-                    elStatus.innerText = '🔴 Toàn bộ đã cạn $5/tháng';
+                    elStatus.innerHTML = '<span style="display: inline-flex; align-items: center; gap: 5px;"><span class="sdot red"></span> Toàn bộ đã cạn $5/tháng</span>';
                     elStatus.style.color = '#ef4444';
                 }
             }
@@ -4037,7 +4113,7 @@
 
                 let statusBadge = '';
                 if (acc.status === 'EXHAUSTED') {
-                    statusBadge = '<span class="health-status-badge offline" style="font-size: 10px;">🔴 HẾT $5</span>';
+                    statusBadge = '<span class="health-status-badge offline" style="font-size: 10px; display: inline-flex; align-items: center; gap: 4px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #ef4444;"></span>HẾT $5</span>';
                 } else if (acc.status === 'INVALID') {
                     statusBadge = '<span class="health-status-badge offline" style="font-size: 10px; display: inline-flex; align-items: center; gap: 4px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #ef4444;"></span>LỖI KEY</span>';
                 } else if (isAct) {
@@ -4146,7 +4222,7 @@
             }
 
             btn.disabled = true;
-            btn.innerHTML = '<span>⏳ Đang kiểm tra...</span>';
+            btn.innerHTML = `${IC.loader(12)}<span>Đang kiểm tra...</span>`;
 
             try {
                 const res = await fetch('/api/apify-pool/add', {
@@ -4168,7 +4244,7 @@
                 alert("Lỗi kết nối khi thêm Token.");
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<span>➕ Thêm & Kiểm Tra</span>';
+                btn.innerHTML = `${IC.plus(12)}<span>Thêm &amp; Kiểm Tra</span>`;
             }
         }
 

@@ -652,7 +652,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <tr>
         <td><strong>5. Bộ Dữ liệu ASTE v2</strong><br/><code>12,749 câu (6,880 thật)</code></td>
         <td class="tc"><span class="pill pill-active">Đang chuẩn hóa</span></td>
-        <td>Đã xong kiểm toán nền Stage-0 (độ lệch <code>2.50% &le; 10%</code>, sạch 5,457 hashtag, <strong>0 rò rỉ</strong> train&harr;test). <strong>Chưa xong:</strong> chạy 4 vòng Pilot IAA (350 mẫu), rà Anti-Greedy 1,432 câu và kiểm định chéo Expert QC &lt; 5% <em>(trình bày chi tiết tại Báo cáo Quy trình Gán nhãn gửi kèm)</em>.</td>
+        <td>Đã xong kiểm toán nền Stage-0 (độ lệch <code>2.50% &le; 10%</code>, sạch 5,457 hashtag, <strong>0 rò rỉ</strong> train&harr;test). <strong>Chưa xong:</strong> chạy 4 vòng Pilot IAA đều nhau (4 &times; 100 = 400 mẫu), rà Anti-Greedy 1,432 câu và kiểm định chéo Expert QC &lt; 5% <em>(trình bày chi tiết tại Báo cáo Quy trình Gán nhãn gửi kèm)</em>.</td>
       </tr>
       <tr>
         <td><strong>6. Model AI &amp; Gắn vào :8001</strong><br/><code>AI/ + ai_microservice.py</code></td>
@@ -675,7 +675,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="card dashed-top">
       <div class="card-title">3 Việc Chưa Hoàn thành &amp; Thứ tự Phụ thuộc</div>
       <ol>
-        <li><strong>Khóa Bộ Dữ liệu Chuẩn v2 (Đang làm):</strong> Hoàn tất 4 vòng đo đồng thuận IAA (350 mẫu), chuẩn hóa ranh giới Opinion trên 1,432 câu thật và đạt ngưỡng hậu kiểm chuyên gia &lt; 5%.</li>
+        <li><strong>Khóa Bộ Dữ liệu Chuẩn v2 (Đang làm):</strong> Hoàn tất 4 vòng đo đồng thuận IAA đều nhau (4 &times; 100 = 400 mẫu), chuẩn hóa ranh giới Opinion trên 1,432 câu thật và đạt ngưỡng hậu kiểm chuyên gia &lt; 5%.</li>
         <li><strong>Huấn luyện &amp; Thực nghiệm Mô hình ASTE (Chờ Bước 1):</strong> Huấn luyện dàn mô hình nền trên Dataset v2 theo trình tự: Phân tích lỗi nền &rarr; Làm giàu bảo toàn span &rarr; Phân tích lỗi đối chứng &rarr; Thực nghiệm bỏ mẫu gán tay vs. LLM.</li>
         <li><strong>Tích hợp AI vào Hệ thống &amp; Đo End-to-End (Chờ Bước 2):</strong> Triển khai mô hình đạt F1 cao nhất lên microservice <code>:8001</code>, đo độ trễ suy luận thực tế trên luồng Kafka&ndash;Spark và kiểm định chất lượng cảnh báo cuối trên bản đồ.</li>
       </ol>
@@ -702,7 +702,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <rect x="8" y="26" width="210" height="8" fill="#111827"/>
       <text x="113" y="26" text-anchor="middle" font-size="8.3" font-weight="700" fill="#ffffff">CHẶNG 1 (ĐANG THỰC HIỆN)</text>
       <text x="18" y="50" font-size="8.7" font-weight="700" fill="#111827">Khóa Dataset RadiNet v2</text>
-      <text x="18" y="66" font-size="7.6" fill="#1f2937">&bull; Chạy 4 vòng Pilot IAA (350 mẫu)</text>
+      <text x="18" y="66" font-size="7.6" fill="#1f2937">&bull; Chạy 4 vòng Pilot IAA (4 &times; 100 mẫu)</text>
       <text x="18" y="80" font-size="7.6" fill="#1f2937">&bull; Rà Anti-Greedy 1,432 câu thật</text>
       <text x="18" y="94" font-size="7.6" fill="#1f2937">&bull; Expert QC &lt; 5% &rarr; Master v2</text>
 

@@ -8,7 +8,11 @@ from threading import Lock
 from kafka.structs import OffsetAndMetadata, TopicPartition
 
 from bigdata.lakehouse.delta_reports import record_row
-from bigdata.streaming.structured_flood_stream import StructuredFloodStream, legacy_starting_offsets
+from bigdata.streaming.structured_flood_stream import (
+    StructuredFloodStream,
+    clamp_expired_offsets,
+    legacy_starting_offsets,
+)
 
 
 class StructuredFloodTests(unittest.TestCase):
@@ -92,3 +96,34 @@ class StructuredFloodTests(unittest.TestCase):
         self.assertEqual(row[-2], 0.0)
         self.assertEqual(json.loads(row[-1]), report)
         self.assertIsNone(record_row({**report, "veracity": {}})[-2])
+
+    def test_resets_expired_checkpoint_and_clamps_expired_offsets(self):
+        with tempfile.TemporaryDirectory() as folder:
+            stream = StructuredFloodStream.__new__(StructuredFloodStream)
+            stream.checkpoint = Path(folder)
+            offsets_dir = stream.checkpoint / "query" / "offsets"
+            commits_dir = stream.checkpoint / "query" / "commits"
+            offsets_dir.mkdir(parents=True)
+            commits_dir.mkdir(parents=True)
+            (offsets_dir / "16").write_text('v1\n{}\n{"social.sim.raw":{"0":876}}\n', encoding="utf-8")
+            (offsets_dir / "17").write_text('v1\n{}\n{"social.sim.raw":{"0":906}}\n', encoding="utf-8")
+            (commits_dir / "16").write_text("v1\n{}\n", encoding="utf-8")
+            (stream.checkpoint / "bootstrap.json").write_text(
+                json.dumps({"offsets": {"social.sim.raw": {"0": 800}}}), encoding="utf-8"
+            )
+
+            # In-range Kafka beginning offset (800 <= 876): must NOT reset
+            self.assertFalse(stream._reset_expired_checkpoint_if_needed({("social.sim.raw", 0): 800}))
+            self.assertTrue((stream.checkpoint / "query").exists())
+
+            # Expired Kafka beginning offset (916 > 876): must cleanly reset stale query & bootstrap
+            self.assertTrue(stream._reset_expired_checkpoint_if_needed({("social.sim.raw", 0): 916}))
+            self.assertFalse((stream.checkpoint / "query").exists())
+            self.assertFalse((stream.checkpoint / "bootstrap.json").exists())
+
+            clamped, changed = clamp_expired_offsets(
+                {"social.sim.raw": {"0": 876, "1": 950}},
+                {("social.sim.raw", 0): 916, ("social.sim.raw", 1): 916},
+            )
+            self.assertTrue(changed)
+            self.assertEqual(clamped, {"social.sim.raw": {"0": -2, "1": 950}})

@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -15,6 +16,7 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from kafka import KafkaConsumer
 from kafka.admin import KafkaAdminClient
 from kafka.errors import GroupIdNotFoundError, KafkaError
 from kafka.structs import TopicPartition
@@ -105,6 +107,53 @@ def legacy_starting_offsets(bootstrap_servers, topics, group_id):
     return offsets
 
 
+def kafka_beginning_offsets(bootstrap_servers, topics):
+    """Fetch earliest available offset per (topic, partition) from Kafka."""
+    consumer = KafkaConsumer(bootstrap_servers=bootstrap_servers)
+    try:
+        partitions = []
+        for topic in topics:
+            for part in (consumer.partitions_for_topic(topic) or []):
+                partitions.append(TopicPartition(topic, part))
+        if not partitions:
+            return {}
+        raw = consumer.beginning_offsets(partitions)
+        return {(tp.topic, tp.partition): int(offset) for tp, offset in raw.items()}
+    finally:
+        consumer.close()
+
+
+def _parse_spark_offset_file(path):
+    """Parse JSON topic->partition->offset map from a Spark Structured Streaming offset file."""
+    lines = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    for line in reversed(lines):
+        if line.startswith("{"):
+            try:
+                data = json.loads(line)
+                if isinstance(data, dict) and all(isinstance(v, dict) for v in data.values()):
+                    return data
+            except ValueError:
+                pass
+    return {}
+
+
+def clamp_expired_offsets(offsets, beginning_offsets):
+    """Replace any starting offset expired past Kafka retention (< earliest) with -2 (earliest)."""
+    clamped = {}
+    changed = False
+    for topic, parts in (offsets or {}).items():
+        new_parts = {}
+        for part_str, offset in (parts or {}).items():
+            earliest = beginning_offsets.get((topic, int(part_str)))
+            if isinstance(offset, int) and offset >= 0 and earliest is not None and offset < earliest:
+                new_parts[str(part_str)] = -2
+                changed = True
+            else:
+                new_parts[str(part_str)] = offset
+        clamped[topic] = new_parts
+    return clamped, changed
+
+
 class StructuredFloodStream(processing.SparkFloodProcessor):
     def __init__(self, mode="live", *, history_only=False):
         lakehouse = Path(processing.LAKEHOUSE_DIR).parent
@@ -175,6 +224,73 @@ class StructuredFloodStream(processing.SparkFloodProcessor):
         history.write(batch)
         return total
 
+    def _reset_expired_checkpoint_if_needed(self, beginning_offsets):
+        """Auto-reset Spark checkpoint when saved Kafka offsets were purged by 24h retention."""
+        if not beginning_offsets:
+            return False
+        query_dir = self.checkpoint / "query"
+        offsets_dir = query_dir / "offsets"
+        commits_dir = query_dir / "commits"
+        candidates = []
+
+        if offsets_dir.is_dir():
+            batch_ids = sorted(
+                (int(p.name) for p in offsets_dir.iterdir() if p.is_file() and p.name.isdigit()),
+            )
+            if batch_ids:
+                # Kiểm tra cả batch cuối cùng và batch đã commit trước đó (điểm bắt đầu đọc lại của Spark)
+                check_ids = {batch_ids[-1]}
+                if commits_dir.is_dir():
+                    committed_ids = sorted(
+                        (int(p.name) for p in commits_dir.iterdir() if p.is_file() and p.name.isdigit()),
+                    )
+                    if committed_ids:
+                        check_ids.add(committed_ids[-1])
+                elif len(batch_ids) >= 2:
+                    check_ids.add(batch_ids[-2])
+                for bid in sorted(check_ids):
+                    off_file = offsets_dir / str(bid)
+                    if off_file.is_file():
+                        candidates.append(_parse_spark_offset_file(off_file))
+
+        plan_path = self.checkpoint / "bootstrap.json"
+        if not candidates and plan_path.is_file():
+            try:
+                candidates.append(json.loads(plan_path.read_text(encoding="utf-8")).get("offsets") or {})
+            except (OSError, ValueError):
+                pass
+
+        expired_detail = None
+        for offset_map in candidates:
+            for topic, parts in (offset_map or {}).items():
+                for part_str, offset in (parts or {}).items():
+                    earliest = beginning_offsets.get((topic, int(part_str)))
+                    if isinstance(offset, int) and offset >= 0 and earliest is not None and offset < earliest:
+                        expired_detail = (topic, part_str, offset, earliest)
+                        break
+                if expired_detail:
+                    break
+            if expired_detail:
+                break
+
+        if not expired_detail:
+            return False
+
+        topic, part_str, saved_off, earliest = expired_detail
+        print(
+            f"[Structured Streaming] Checkpoint cũ ({topic}[{part_str}] offset={saved_off}) "
+            f"đã hết hạn lưu giữ trên Kafka (earliest={earliest}). "
+            f"Tự động làm mới checkpoint để đọc tiếp dữ liệu khả dụng."
+        )
+        if query_dir.exists():
+            shutil.rmtree(query_dir, ignore_errors=True)
+        if plan_path.exists():
+            try:
+                plan_path.unlink()
+            except OSError:
+                pass
+        return True
+
     def _get_starting_offsets(self, bootstrap_servers, topics, legacy_group):
         plan_path = self.checkpoint / "bootstrap.json"
         if plan_path.exists():
@@ -208,13 +324,25 @@ class StructuredFloodStream(processing.SparkFloodProcessor):
         return frame_from_records(self.spark, records, processing.EVENT_SCHEMA, partitions=4)
 
     def start_query(self, bootstrap_servers, topics, legacy_group, *, available_now=False):
+        try:
+            beginning = kafka_beginning_offsets(bootstrap_servers, topics)
+        except Exception:
+            beginning = {}
+        self._reset_expired_checkpoint_if_needed(beginning)
         offsets = self._get_starting_offsets(bootstrap_servers, topics, legacy_group)
+        if beginning:
+            offsets, clamped = clamp_expired_offsets(offsets, beginning)
+            if clamped:
+                write_json_atomic(self.checkpoint / "bootstrap.json", {
+                    "topics": list(topics), "legacy_group": legacy_group, "offsets": offsets,
+                    "bootstrap_servers": bootstrap_servers,
+                }, durable=True)
         source = (self.spark.readStream.format("kafka")
                   .option("kafka.bootstrap.servers", bootstrap_servers)
                   .option("subscribe", ",".join(topics))
                   .option("startingOffsets", json.dumps(offsets))
                   .option("maxOffsetsPerTrigger", MAX_OFFSETS)
-                  .option("failOnDataLoss", "true")
+                  .option("failOnDataLoss", "false" if self.mode == "simulation" else "true")
                   .load())
         writer = (source.select("topic", "partition", "offset", "value").writeStream
                   .option("checkpointLocation", (self.checkpoint / "query").resolve().as_uri())

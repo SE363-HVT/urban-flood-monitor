@@ -452,7 +452,7 @@ class SparkFloodProcessor:
     def _preserve_source_fields(self, event, original, resolved):
         for field in ("aspect", "opinion", "polarity", "sentiment", "triplets", "aste_triplets",
                       "media_urls", "video_url", "media", "historical_timestamp", "crawler_source",
-                      "ingested_at_iso"):
+                      "source_platform", "ingested_at_iso"):
             if original.get(field) is not None:
                 event[field] = original[field]
         location = event["location"]
@@ -575,7 +575,9 @@ class SparkFloodProcessor:
         else:
             filtered_candidates = [
                 ev for ev in all_candidate_events
-                if ev.get("platform") in ["simulation", "sim"] or str(ev.get("canonical_id", "")).startswith("sim_")
+                if ev.get("platform") in ["simulation", "sim"]
+                or str(ev.get("canonical_id", "")).startswith("sim_")
+                or ev.get("crawler_source") == "simulation_replayer"
             ]
 
         for ev in filtered_candidates:

@@ -1,0 +1,75 @@
+<svg viewBox="0 0 740 162" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="740" height="162" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#111827"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#4b5563"/>
+    </marker>
+    <style>
+      .phase-box   { fill: #fafafa; stroke: #9ca3af; stroke-width: 0.9; stroke-dasharray: 3.5,2.5; }
+      .phase-lbl   { font-size: 6.7px; font-weight: 700; fill: #4b5563; letter-spacing: 0.45px; }
+      .node        { fill: #ffffff; stroke: #1f2937; stroke-width: 1.15; }
+      .node-core   { fill: #f3f4f6; stroke: #111827; stroke-width: 1.45; }
+      .node-dashed { fill: #ffffff; stroke: #4b5563; stroke-width: 1.05; stroke-dasharray: 3.5,2; }
+      .cyl-body    { fill: #ffffff; stroke: #1f2937; stroke-width: 1.15; }
+      .cyl-top     { fill: #f3f4f6; stroke: #1f2937; stroke-width: 1.15; }
+      .diamond     { fill: #ffffff; stroke: #111827; stroke-width: 1.35; }
+      .t-title     { font-size: 7.7px; font-weight: 700; fill: #111827; text-anchor: middle; }
+      .t-sub       { font-size: 6.65px; font-weight: 400; fill: #374151; text-anchor: middle; }
+      .t-sub-b     { font-size: 6.65px; font-weight: 700; fill: #111827; text-anchor: middle; }
+      .t-edge      { font-size: 6.5px; font-weight: 700; fill: #111827; }
+      .t-note      { font-size: 6.5px; font-style: italic; fill: #4b5563; }
+      .edge        { fill: none; stroke: #111827; stroke-width: 1.15; }
+      .edge-dash   { fill: none; stroke: #4b5563; stroke-width: 1.05; stroke-dasharray: 3.5,2; }
+    </style>
+  </defs>
+
+  <rect x="6" y="5" width="224" height="151" rx="4" class="phase-box"/>
+  <text x="12" y="16.5" class="phase-lbl">I. SOURCE &amp; EXPERT GUIDELINES</text>
+  <rect x="238" y="5" width="162" height="151" rx="4" class="phase-box"/>
+  <text x="244" y="16.5" class="phase-lbl">II. ANNOTATION (DOCCANO)</text>
+  <rect x="408" y="5" width="326" height="151" rx="4" class="phase-box"/>
+  <text x="414" y="16.5" class="phase-lbl">III. EXPERT QC, IAA CHECK &amp; RELEASE</text>
+  <path d="M 14,35.5 L 14,78.5 A 44.0,5.5 0 0 0 102,78.5 L 102,35.5 Z" class="cyl-body"/>
+  <ellipse cx="58.0" cy="35.5" rx="44.0" ry="5.5" class="cyl-top"/>
+  <text x="58.0" y="51.1" class="t-title">WCCRS Train</text>
+  <text x="58.0" y="64.1" class="t-sub">Hotels &amp; Prod.</text>
+  <text x="58.0" y="77.1" class="t-sub">(Strip doc lbl)</text>
+  <path d="M 102,57 L 114,57" class="edge" marker-end="url(#arr)"/>
+  <rect x="114" y="30" width="108" height="54" rx="3.5" class="node"/>
+  <text x="168.0" y="50.2" class="t-title">Guidelines &amp; Q&amp;A</text>
+  <text x="168.0" y="59.6" class="t-sub">NLP Expert rules</text>
+  <text x="168.0" y="69.0" class="t-sub">(A, O, P) triplets</text>
+  <path d="M 222,57 L 248,57" class="edge" marker-end="url(#arr)"/>
+  <rect x="248" y="30" width="142" height="54" rx="3.5" class="node-core"/>
+  <text x="319.0" y="50.2" class="t-title">Manual Annotation</text>
+  <text x="319.0" y="59.6" class="t-sub">Doccano • Native speakers</text>
+  <text x="319.0" y="69.0" class="t-sub">Flag press releases (OOD)</text>
+  <path d="M 390,57 L 418,57" class="edge" marker-end="url(#arr)"/>
+  <path d="M 390,68 L 402,68 L 402,124 L 418,124" class="edge-dash" marker-end="url(#arr-muted)"/>
+  <rect x="418" y="30" width="96" height="54" rx="3.5" class="node"/>
+  <text x="466.0" y="50.2" class="t-title">Expert QC</text>
+  <text x="466.0" y="59.6" class="t-sub">NLP expert review</text>
+  <text x="466.0" y="69.0" class="t-sub-b">Correction &lt; 5%</text>
+  <rect x="418" y="102" width="134" height="44" rx="3.5" class="node-dashed"/>
+  <text x="485.0" y="121.6" class="t-title">IAA Measurement</text>
+  <text x="485.0" y="131.6" class="t-sub">Re-annotate 50 Hotels → 78% same</text>
+  <path d="M 514,57 L 528,57" class="edge" marker-end="url(#arr)"/>
+  <rect x="528" y="30" width="88" height="54" rx="3.5" class="node"/>
+  <text x="572.0" y="50.2" class="t-title">OOD Exclusion</text>
+  <text x="572.0" y="59.6" class="t-sub">Exclude flagged</text>
+  <text x="572.0" y="69.0" class="t-sub">press releases</text>
+  <path d="M 616,57 L 630,57" class="edge" marker-end="url(#arr)"/>
+  <path d="M 630,35.5 L 630,78.5 A 48.0,5.5 0 0 0 726,78.5 L 726,35.5 Z" class="cyl-body"/>
+  <ellipse cx="678.0" cy="35.5" rx="48.0" ry="5.5" class="cyl-top"/>
+  <text x="678.0" y="51.1" class="t-title">Polish-ASTE</text>
+  <text x="678.0" y="64.1" class="t-sub">590 Hot. / 511 Prod.</text>
+  <text x="678.0" y="77.1" class="t-sub">Split 60 / 20 / 20</text>
+  <path d="M 572,84 L 572,124 L 586,124" class="edge-dash" marker-end="url(#arr-muted)"/>
+  <rect x="586" y="108" width="140" height="32" rx="3.5" class="node-dashed"/>
+  <text x="656.0" y="121.6" class="t-title">OOD Auxiliary Set</text>
+  <text x="656.0" y="131.6" class="t-sub">Released separately</text>
+</svg>

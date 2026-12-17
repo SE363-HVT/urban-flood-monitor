@@ -18,10 +18,13 @@ Output:
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_annotation_comparison_pdf import svg_radinet_v2  # noqa: E402
 OUT_PDF = (
     ROOT_DIR
     / "documents"
@@ -586,155 +589,93 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   </div>
 
   <div class="scope-box">
-    <strong>Tóm tắt mục tiêu &amp; phạm vi:</strong> Thay vì gán lại từ đầu toàn bộ 6,880 câu thật, kiểm toán nền Stage-0 (200 mẫu) xác nhận tỷ lệ lệch schema chỉ <strong>2.50%</strong> (đạt ngưỡng &le; 10%), <strong>0</strong> cặp gần trùng lặp <code>train&harr;dev/test</code> và đã bóc sạch <strong>5,457 hashtag</strong>. Giai đoạn 1 tập trung chạy <strong>4 vòng Pilot mù tăng dần (350 mẫu)</strong> để hiệu chuẩn luật và đo đường cong IAA, sau đó chuẩn hóa có mục tiêu trên <strong>1,432 câu thật</strong> bị gắn cờ dấu phẩy/dài và chốt kiểm định chéo chuyên gia (<strong>Expert QC &lt; 5%</strong> [6]). <em>Các thuật ngữ &amp; thước đo (IAA, Cohen's &kappa;, Pairwise Span-F1, Jaccard, KS-test...) được giải thích đầy đủ tại Mục 6 (Trang 3).</em>
+    <strong>Tóm tắt mục tiêu &amp; phạm vi:</strong> Thay vì gán lại từ đầu toàn bộ 6,880 câu thật, kiểm toán nền Stage-0 (200 mẫu) xác nhận tỷ lệ lệch schema chỉ <strong>2.50%</strong> (đạt ngưỡng &le; 10%), <strong>0</strong> cặp gần trùng lặp <code>train&harr;dev/test</code> và đã bóc sạch <strong>5,457 hashtag</strong>. Giai đoạn 1 tập trung chạy <strong>4 vòng Pilot mù cỡ mẫu đều nhau (4 &times; N = 100 = 400 câu)</strong> để hiệu chuẩn bộ luật và đo đường cong IAA đồng nhất phương sai, sau đó chuẩn hóa có mục tiêu trên <strong>1,432 câu thật</strong> bị gắn cờ dấu phẩy/dài và chốt kiểm định chéo chuyên gia (<strong>Expert QC &lt; 5%</strong> [6]). <em>Bản đối sánh sơ đồ chi tiết với 4 công trình quốc tế [4&ndash;7] được trình bày trong tài liệu gửi kèm.</em>
   </div>
 
   <div class="sec-title">
     <span class="sec-num">1</span>
-    <h2>Sơ đồ Quy trình Gán nhãn &amp; Kiểm định Chất lượng (5 Bước &harr; 12 Giai đoạn)</h2>
+    <h2>Sơ đồ Quy trình Gán nhãn &amp; Kiểm định Chất lượng RadiNet v2.1 (Chuẩn Bài báo)</h2>
     <span class="sec-tag">Giai đoạn 1: Khóa Dataset Chuẩn</span>
   </div>
 
-  <div class="diagram-box">
-    <!-- Minimalist Monochrome Vector Flowchart SVG -->
-    <svg viewBox="0 0 700 444" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Calibri, Arial, sans-serif">
-      <defs>
-        <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
-        </marker>
-        <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4b5563"/>
-        </marker>
-      </defs>
+  <div class="diagram-box" style="padding: 9px 8px 7px 8px;">
+    __RADINET_WORKFLOW_SVG__
 
-      <!-- Column Header Strip -->
-      <rect x="8" y="4" width="516" height="21" rx="3" fill="#f3f4f6" stroke="#d1d5db" stroke-width="0.8"/>
-      <text x="266" y="18" text-anchor="middle" font-size="8.2" font-weight="700" fill="#111827" letter-spacing="0.4">LUỒNG THỰC THI CHÍNH (5 BƯỚC + CỔNG DỪNG MỤC TIÊU)</text>
-      <rect x="534" y="4" width="158" height="21" rx="3" fill="#f3f4f6" stroke="#d1d5db" stroke-width="0.8"/>
-      <text x="613" y="18" text-anchor="middle" font-size="8.2" font-weight="700" fill="#111827" letter-spacing="0.4">ÁNH XẠ 12 GIAI ĐOẠN</text>
-
-      <!-- STEP 1 (Done: solid dark left badge + crisp border) -->
-      <rect x="18" y="36" width="500" height="49" rx="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.3"/>
-      <rect x="18" y="36" width="56" height="49" rx="5" fill="#1f2937"/>
-      <rect x="66" y="36" width="8" height="49" fill="#1f2937"/>
-      <text x="46" y="56" text-anchor="middle" font-size="7.3" font-weight="700" fill="#d1d5db">BƯỚC</text>
-      <text x="46" y="73" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ffffff">1</text>
-      <text x="86" y="57" font-size="9.6" font-weight="700" fill="#111827">Kiểm toán Nền (Stage-0) &amp; Ban hành Cẩm nang v2.1</text>
-      <text x="86" y="73" font-size="7.7" fill="#4b5563">Audit 200 mẫu (2.50% drift) &bull; Bóc 5,457 hashtag &bull; Khóa master_frozen_12k7.jsonl</text>
-      <rect x="434" y="44" width="76" height="16" rx="3" fill="#111827"/>
-      <text x="472" y="55" text-anchor="middle" font-size="6.9" font-weight="700" fill="#ffffff">ĐÃ HOÀN TẤT</text>
-
-      <line x1="518" y1="60.5" x2="534" y2="60.5" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="3,2"/>
-      <rect x="534" y="36" width="158" height="49" rx="4" fill="#f9fafb" stroke="#9ca3af" stroke-width="1"/>
-      <text x="613" y="56" text-anchor="middle" font-size="8.2" font-weight="700" fill="#111827">Giai đoạn [0]&ndash;[3], [9]</text>
-      <text x="613" y="71" text-anchor="middle" font-size="7.3" fill="#4b5563">Spec, Norm, Dedup &amp; Split</text>
-
-      <!-- Arrow 1 -> 2 -->
-      <line x1="268" y1="85" x2="268" y2="103" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr-k)"/>
-
-      <!-- STEP 2 (Done) -->
-      <rect x="18" y="106" width="500" height="49" rx="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.3"/>
-      <rect x="18" y="106" width="56" height="49" rx="5" fill="#1f2937"/>
-      <rect x="66" y="106" width="8" height="49" fill="#1f2937"/>
-      <text x="46" y="126" text-anchor="middle" font-size="7.3" font-weight="700" fill="#d1d5db">BƯỚC</text>
-      <text x="46" y="143" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ffffff">2</text>
-      <text x="86" y="127" font-size="9.6" font-weight="700" fill="#111827">Lấy mẫu Phân tầng 4 Vòng Pilot Mù &amp; Hàng đợi Bước 4</text>
-      <text x="86" y="143" font-size="7.7" fill="#4b5563">350 câu văn bản trắng (50&rarr;75&rarr;100&rarr;125, 0 test ở R1&ndash;R3) &bull; Tách thư mục thuan/ &amp; hung/</text>
-      <rect x="434" y="114" width="76" height="16" rx="3" fill="#111827"/>
-      <text x="472" y="125" text-anchor="middle" font-size="6.9" font-weight="700" fill="#ffffff">ĐÃ HOÀN TẤT</text>
-
-      <line x1="518" y1="130.5" x2="534" y2="130.5" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="3,2"/>
-      <rect x="534" y="106" width="158" height="49" rx="4" fill="#f9fafb" stroke="#9ca3af" stroke-width="1"/>
-      <text x="613" y="126" text-anchor="middle" font-size="8.2" font-weight="700" fill="#111827">Giai đoạn [4] &mdash; Sample</text>
-      <text x="613" y="141" text-anchor="middle" font-size="7.3" fill="#4b5563">28/28 unit tests PASS</text>
-
-      <!-- Arrow 2 -> 3 -->
-      <line x1="268" y1="155" x2="268" y2="173" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr-k)"/>
-
-      <!-- STEP 3 (Active: light gray fill + bold 2px black border) -->
-      <rect x="18" y="176" width="500" height="53" rx="5" fill="#f3f4f6" stroke="#111827" stroke-width="2"/>
-      <rect x="18" y="176" width="56" height="53" rx="5" fill="#374151"/>
-      <rect x="66" y="176" width="8" height="53" fill="#374151"/>
-      <text x="46" y="198" text-anchor="middle" font-size="7.3" font-weight="700" fill="#e5e7eb">BƯỚC</text>
-      <text x="46" y="215" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ffffff">3</text>
-      <text x="86" y="198" font-size="9.6" font-weight="700" fill="#111827">Chấm Mù Độc lập 2 Người, Đo IAA 4 Vòng &amp; Hiệu chuẩn Luật</text>
-      <text x="86" y="215" font-size="7.7" fill="#374151">Chấm độc lập &rarr; compute_iaa_round.py (Pairwise F1 + &kappa;) &rarr; Họp phân xử &rarr; Khóa Luật sau R3</text>
-      <rect x="422" y="183" width="88" height="16" rx="3" fill="#ffffff" stroke="#111827" stroke-width="1.3"/>
-      <text x="466" y="194" text-anchor="middle" font-size="6.9" font-weight="700" fill="#111827">&bull; ĐANG TRIỂN KHAI</text>
-
-      <line x1="518" y1="202.5" x2="534" y2="202.5" stroke="#111827" stroke-width="1.2" stroke-dasharray="3,2"/>
-      <rect x="534" y="176" width="158" height="53" rx="4" fill="#f3f4f6" stroke="#111827" stroke-width="1.4"/>
-      <text x="613" y="198" text-anchor="middle" font-size="8.2" font-weight="700" fill="#111827">Giai đoạn [5] &mdash; Pilot IAA</text>
-      <text x="613" y="213" text-anchor="middle" font-size="7.3" fill="#374151">Đường cong học IAA (&sect;3.5)</text>
-
-      <!-- Arrow 3 -> Gate -->
-      <line x1="268" y1="229" x2="268" y2="245" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr-k)"/>
-
-      <!-- TARGET STOPPING GATE (Solid Charcoal Pill) -->
-      <rect x="68" y="248" width="414" height="34" rx="17" fill="#111827" stroke="#111827" stroke-width="1.2"/>
-      <text x="275" y="262.5" text-anchor="middle" font-size="8.1" font-weight="700" fill="#e5e7eb">CỔNG DỪNG MỤC TIÊU TẠI R4 (THAM CHIẾU CHUẨN QUỐC TẾ [1,2,4,5,6])</text>
-      <text x="275" y="275.5" text-anchor="middle" font-size="7.4" font-weight="600" fill="#ffffff">Empty &kappa; &ge; 0.80  |  Polarity &kappa; &ge; 0.85  |  Aspect &ge; 85%  |  Op IoU-50 &ge; 80%  |  Triplet Strict &ge; 65%</text>
-
-      <!-- Loopback arrow Gate -> Step 3 -->
-      <path d="M 68 265 L 10 265 L 10 202.5 L 15 202.5" fill="none" stroke="#4b5563" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-g)"/>
-      <rect x="13" y="236" width="48" height="22" rx="3" fill="#ffffff" stroke="#6b7280" stroke-width="0.9"/>
-      <text x="37" y="246" text-anchor="middle" font-size="6.4" font-weight="700" fill="#374151">Chưa đạt</text>
-      <text x="37" y="255" text-anchor="middle" font-size="6.4" font-weight="700" fill="#374151">Chạy R5</text>
-
-      <!-- Arrow Gate -> Step 4 -->
-      <line x1="268" y1="282" x2="268" y2="301" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr-k)"/>
-      <rect x="276" y="284.5" width="90" height="13.5" rx="3" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
-      <text x="321" y="294" text-anchor="middle" font-size="6.65" font-weight="700" fill="#111827">ĐẠT MỤC TIÊU &rarr; Khóa</text>
-
-      <!-- STEP 4 (Next: dashed border + white/gray badge) -->
-      <rect x="18" y="304" width="500" height="47" rx="5" fill="#fafafa" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5,3"/>
-      <rect x="18" y="304" width="56" height="47" rx="5" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
-      <text x="46" y="323" text-anchor="middle" font-size="7.3" font-weight="700" fill="#4b5563">BƯỚC</text>
-      <text x="46" y="340" text-anchor="middle" font-size="13.5" font-weight="800" fill="#111827">4</text>
-      <text x="86" y="324" font-size="9.6" font-weight="700" fill="#111827">Chuẩn hóa Có Mục Tiêu trên 1,432 Câu Thật &amp; Vá 5 Ca Drift</text>
-      <text x="86" y="340" font-size="7.7" fill="#4b5563">dev (146) &amp; test (118) kiểm kép 100% &bull; train chia 50&ndash;50 &bull; Ghi nhận tỷ lệ KEEP / TRIM / SPLIT</text>
-      <rect x="448" y="311" width="62" height="16" rx="3" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" stroke-dasharray="3,2"/>
-      <text x="479" y="322" text-anchor="middle" font-size="6.9" font-weight="700" fill="#374151">KẾ TIẾP</text>
-
-      <line x1="518" y1="327.5" x2="534" y2="327.5" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="3,2"/>
-      <rect x="534" y="304" width="158" height="47" rx="4" fill="#fafafa" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4,2"/>
-      <text x="613" y="323" text-anchor="middle" font-size="8.2" font-weight="700" fill="#374151">Giai đoạn [6] &mdash; Annotate</text>
-      <text x="613" y="338" text-anchor="middle" font-size="7.3" fill="#6b7280">Mỗi người rà 848 câu</text>
-
-      <!-- Arrow 4 -> 5 -->
-      <line x1="268" y1="351" x2="268" y2="367" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arr-g)"/>
-
-      <!-- STEP 5 (Next) -->
-      <rect x="18" y="370" width="500" height="47" rx="5" fill="#fafafa" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5,3"/>
-      <rect x="18" y="370" width="56" height="47" rx="5" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
-      <text x="46" y="389" text-anchor="middle" font-size="7.3" font-weight="700" fill="#4b5563">BƯỚC</text>
-      <text x="46" y="406" text-anchor="middle" font-size="13.5" font-weight="800" fill="#111827">5</text>
-      <text x="86" y="390" font-size="9.6" font-weight="700" fill="#111827">Hậu kiểm Chéo Chuyên gia (Expert QC &lt; 5% [6]) &amp; Đóng băng Master v2</text>
-      <text x="86" y="406" font-size="7.7" fill="#4b5563">Kiểm chéo 200 câu ngẫu nhiên &bull; Khóa master_v2_clean_12k7.jsonl (giữ nguyên split_ids.json)</text>
-      <rect x="448" y="377" width="62" height="16" rx="3" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" stroke-dasharray="3,2"/>
-      <text x="479" y="388" text-anchor="middle" font-size="6.9" font-weight="700" fill="#374151">KẾ TIẾP</text>
-
-      <line x1="518" y1="393.5" x2="534" y2="393.5" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="3,2"/>
-      <rect x="534" y="370" width="158" height="47" rx="4" fill="#fafafa" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4,2"/>
-      <text x="613" y="389" text-anchor="middle" font-size="8.2" font-weight="700" fill="#374151">Giai đoạn [7] &mdash; QC &lt; 5%</text>
-      <text x="613" y="404" text-anchor="middle" font-size="7.3" fill="#6b7280">Sẵn sàng Giai đoạn 2</text>
-
-      <!-- Phase 2 Handoff Bar -->
-      <rect x="18" y="423" width="674" height="19" rx="4" fill="#1f2937"/>
-      <text x="355" y="435.5" text-anchor="middle" font-size="7.45" font-weight="700" fill="#f9fafb">
-        LỘ TRÌNH GIAI ĐOẠN 2: (1) Phân tích Lỗi Nền &rarr; (2) Làm giàu Bảo toàn Span &rarr; (3) Phân tích Lỗi Đối chứng &rarr; (4) Ablation Bỏ mẫu Gán tay
-      </text>
-    </svg>
-
-    <div class="legend-row">
-      <span class="legend-item"><span class="sw sw-done"></span>Đã hoàn tất &amp; kiểm thử</span>
-      <span class="legend-item"><span class="sw sw-active"></span>Đang triển khai (Pilot R1&ndash;R4)</span>
-      <span class="legend-item"><span class="sw sw-next"></span>Kế tiếp (Bước 4&ndash;5)</span>
-      <span class="legend-item"><span class="sw sw-gate"></span>Cổng dừng mục tiêu / GĐ2</span>
+    <div class="legend-row" style="gap: 14px; margin-top: 5px; padding-top: 5px;">
+      <span class="legend-item">
+        <svg width="18" height="12" viewBox="0 0 20 13"><path d="M2,3 L2,10 A8,2.2 0 0 0 18,10 L18,3 Z" fill="#fff" stroke="#1f2937" stroke-width="1"/><ellipse cx="10" cy="3" rx="8" ry="2.2" fill="#f3f4f6" stroke="#1f2937" stroke-width="1"/></svg>
+        Kho ngữ liệu / Đầu ra
+      </span>
+      <span class="legend-item">
+        <svg width="18" height="11" viewBox="0 0 20 12"><rect x="1" y="1" width="18" height="10" rx="2" fill="#fff" stroke="#1f2937" stroke-width="1"/></svg>
+        Bước xử lý / Đánh giá
+      </span>
+      <span class="legend-item">
+        <svg width="18" height="11" viewBox="0 0 20 12"><rect x="1" y="1" width="18" height="10" rx="2" fill="#f3f4f6" stroke="#111827" stroke-width="1.3"/></svg>
+        Gán nhãn thủ công
+      </span>
+      <span class="legend-item">
+        <svg width="15" height="12" viewBox="0 0 16 13"><polygon points="8,1 15,6.5 8,12 1,6.5" fill="#fff" stroke="#111827" stroke-width="1.2"/></svg>
+        Cổng quyết định (IAA / QC)
+      </span>
+      <span class="legend-item">
+        <svg width="18" height="11" viewBox="0 0 20 12"><rect x="1" y="1" width="18" height="10" rx="2" fill="#fafafa" stroke="#9ca3af" stroke-width="0.9" stroke-dasharray="3,2"/></svg>
+        Phân pha quy trình
+      </span>
     </div>
   </div>
-  <div class="diagram-caption">
-    Hình 1. Sơ đồ tổng quan 5 bước chuẩn hóa và kiểm định chất lượng bộ dữ liệu RadiNet (TP.HCM), tích hợp Stage-0 và 12 giai đoạn chuẩn quốc tế.
+  <div class="diagram-caption" style="margin-bottom: 11px;">
+    Hình 1. Lưu đồ 4 pha chuẩn hóa và kiểm định chất lượng bộ dữ liệu ASTE RadiNet v2.1 (TP.HCM) theo phong cách bài báo quốc tế (ACL / LREC / ACM TALLIP).
+  </div>
+
+  <div class="sec-title">
+    <span class="sec-num" style="width:22px;font-size:7pt;">1.1</span>
+    <h2>Ánh xạ 4 Pha Quy trình &harr; Khung 12 Giai đoạn &amp; Cổng Dừng Mục tiêu tại R4</h2>
+    <span class="sec-tag">Tóm tắt Đầu vào / Đầu ra</span>
+  </div>
+
+  <table style="margin-bottom: 9px; font-size: 7.45pt;">
+    <thead>
+      <tr>
+        <th style="width:23%;">Pha trong Hình 1</th>
+        <th style="width:15%;" class="tc">Khung 12 GĐ</th>
+        <th style="width:39%;">Hoạt động Cốt lõi &amp; Cơ chế Kiểm soát</th>
+        <th style="width:23%;">Đầu ra / Ngưỡng Nghiệm thu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Pha I. Kiểm toán &amp; Bộ luật</strong></td>
+        <td class="tc">[0]&ndash;[3], [9]</td>
+        <td>Bóc 5,457 hashtag; kiểm định 0 gần trùng (TF-IDF/Jaccard &ge; 0.90); audit 200 mẫu đo Schema Drift; ban hành Cẩm nang v2.1.</td>
+        <td>Drift <strong>2.50% &le; 10%</strong>; khóa <code>master_frozen</code> &amp; chia tập 80/10/10.</td>
+      </tr>
+      <tr>
+        <td><strong>Pha II. Pilot Mù &amp; Đo IAA</strong></td>
+        <td class="tc">[4]&ndash;[5]</td>
+        <td>Lấy mẫu phân tầng <strong>4 vòng đều &times; N = 100</strong> (<code>0</code> câu <code>test</code> ở R1&ndash;R3); 2 người chấm mù cách ly; phân xử 100% ca lệch &amp; khóa luật sau R3.</td>
+        <td><strong>Cổng R4:</strong> &kappa; &ge; 0.80/0.85; Asp &ge; 85%; Op IoU-50 &ge; 80%; Trip &ge; 65%.</td>
+      </tr>
+      <tr>
+        <td><strong>Pha III. Chuẩn hóa Mục tiêu</strong></td>
+        <td class="tc">[6]</td>
+        <td>Rà soát <strong>1,432 câu thật</strong> bị cờ Opinion dấu phẩy/&ge;10 token trên luật đã khóa; kiểm kép 100% <code>dev/test</code> (264 câu), chia 50&ndash;50 <code>train</code>.</td>
+        <td>Vá 5 ca drift Stage-0; log tỷ lệ <code>KEEP / TRIM / SPLIT</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Pha IV. Hậu kiểm QC &amp; Khóa</strong></td>
+        <td class="tc">[7] &rarr; GĐ2</td>
+        <td>Kiểm chéo ngẫu nhiên <strong>200 câu</strong> (100 câu/bên) đo tỷ lệ chỉnh sửa hậu kỳ theo chuẩn <em>Polish-ASTE</em> [6]; đồng bộ splits bất biến.</td>
+        <td><strong>Expert QC &lt; 5.0%</strong>; khóa <code>master_v2_clean</code> (12,749 câu).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-bottom: 0;">
+    <div class="callout-title">Chuyển tiếp sang Giai đoạn 2 (Thực nghiệm Mô hình &amp; Làm giàu Dữ liệu)</div>
+    Sau khi hoàn tất Pha IV và khóa <code>master_v2_clean_12k7.jsonl</code>, nhóm thực hiện tuần tự 4 bước thực nghiệm trên cùng tập kiểm thử cố định (<code>test = 688</code>):
+    <strong>(2.1)</strong> Huấn luyện nền &amp; Phân tích lỗi E1&ndash;E6 &rarr; <strong>(2.2)</strong> Làm giàu dữ liệu bảo toàn span (M0&ndash;M6, KS &lt; 0.25) &rarr;
+    <strong>(2.3)</strong> Phân tích lỗi đối chứng &amp; Sanity Check SemEval &rarr; <strong>(2.4)</strong> Ablation bỏ mẫu gán tay vs. LLM <em>(chi tiết tại Mục 5, Trang 3)</em>.
   </div>
 
   <div class="page-footer">
@@ -776,11 +717,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="step-badge-num">2</div>
       <div>
         <div class="step-head">
-          <span class="step-name">Bước 2 &mdash; Lấy mẫu Phân tầng 4 Vòng Pilot Mù (350 câu) &amp; Hàng đợi Bước 4</span>
+          <span class="step-name">Bước 2 &mdash; Lấy mẫu Phân tầng 4 Vòng Pilot Mù (4 &times; N = 100 = 400 câu) &amp; Hàng đợi Bước 4</span>
           <span class="pill pill-done">ĐÃ HOÀN TẤT &bull; [4]</span>
         </div>
         <p class="step-body">
-          Script <code>sample_4round_pilot.py</code> trích sẵn 4 lô văn bản trắng 100% (<code>50 &rarr; 75 &rarr; 100 &rarr; 125 = 350</code> câu thật mới, loại trừ 200 mẫu Stage-0, <code>350/350</code> <code>parent_id</code> độc lập). Mỗi vòng ép <strong>40% câu khó</strong> (dính dấu phẩy/Opinion dài) và ~10% câu rỗng; cách ly <strong>0 câu test</strong> khỏi <code>R1&ndash;R3</code> để tránh rò rỉ vào quá trình sửa luật.
+          Script <code>sample_4round_pilot.py</code> trích 4 lô văn bản trắng 100% với <strong>cỡ mẫu đồng đều</strong> (<code>100 &ndash; 100 &ndash; 100 &ndash; 100 = 400</code> câu thật mới, loại trừ 200 mẫu Stage-0, tối đa hóa <code>parent_id</code> độc lập). Mỗi vòng cố định 7 tầng số nguyên tròn (<strong>40% câu khó</strong> dính dấu phẩy/Opinion dài, <strong>10% câu rỗng</strong>, 8% POS, 12% NEU); cách ly <strong>0 câu test</strong> khỏi <code>R1&ndash;R3</code> để tránh rò rỉ vào quá trình sửa luật.
         </p>
         <div class="step-meta"><strong>Khóa repo:</strong> <code>data/audit/iaa_4rounds/round_{1..4}/</code> (tách riêng <code>thuan/</code> &amp; <code>hung/</code>); <strong>28/28 unit tests PASS</strong>.</div>
       </div>
@@ -794,7 +735,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <span class="pill pill-active">&bull; ĐANG TRIỂN KHAI &bull; [5]</span>
         </div>
         <p class="step-body">
-          Hai thành viên chấm mù độc lập từng vòng vào thư mục riêng, chạy <code>compute_iaa_round.py --round {k}</code> khóa <code>r{k}_metrics.json</code> (timestamp &amp; SHA-256) và xuất <code>r{k}_disagreements.csv</code> để họp phân xử 100% ca lệch thành <code>r{k}_gold.txt</code>. Sau <code>R1&ndash;R3</code>, nhóm cập nhật quy ước rồi <strong>đóng băng Guideline trước vòng R4 (125 câu)</strong> để thu đường cong học IAA khách quan công bố trong &sect;3.5.
+          Hai thành viên chấm mù độc lập từng vòng vào thư mục riêng, chạy <code>compute_iaa_round.py --round {k}</code> khóa <code>r{k}_metrics.json</code> (timestamp &amp; SHA-256) và xuất <code>r{k}_disagreements.csv</code> để họp phân xử 100% ca lệch thành <code>r{k}_gold.txt</code>. Sau <code>R1&ndash;R3</code>, nhóm cập nhật quy ước rồi <strong>đóng băng Guideline trước vòng R4 (100 câu)</strong> để thu đường cong học IAA khách quan công bố trong &sect;3.5.
         </p>
       </div>
     </div>
@@ -828,8 +769,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   <div class="sec-title">
     <span class="sec-num">3</span>
-    <h2>Thiết kế Phân tầng 4 Vòng Pilot Mù (350 Mẫu) &amp; Cổng Dừng Mục tiêu</h2>
-    <span class="sec-tag">Tham chiếu [1, 2, 3, 4, 5, 6]</span>
+    <h2>Thiết kế Phân tầng 4 Vòng Pilot Mù Đồng đều (4 &times; N = 100 = 400 Mẫu) &amp; Cổng Dừng</h2>
+    <span class="sec-tag">Tham chiếu [1&ndash;6, 8, 9]</span>
   </div>
 
   <table>
@@ -854,45 +795,45 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </tr>
       <tr>
         <td class="tc"><strong>R1</strong></td>
-        <td class="tc">50</td>
-        <td>46 train / 4 dev / <strong>0 test</strong></td>
-        <td>19 News / 31 Social<br/><strong>20 câu khó (40%)</strong></td>
-        <td class="tc">5 (10.0%)</td>
+        <td class="tc"><strong>100</strong></td>
+        <td>90 train / 10 dev / <strong>0 test</strong></td>
+        <td>~40 News / ~60 Social<br/><strong>40 câu khó (40%)</strong></td>
+        <td class="tc">10 (10.0%)</td>
         <td>Chẩn đoán điểm lệch biên đầu tiên trên Cẩm nang v2.1 &rarr; Phân xử 100% ca lệch &rarr; Cập nhật <code>v2.1 &rarr; v2.2</code>.</td>
       </tr>
       <tr>
         <td class="tc"><strong>R2</strong></td>
-        <td class="tc">75</td>
-        <td>66 train / 9 dev / <strong>0 test</strong></td>
-        <td>31 News / 44 Social<br/><strong>30 câu khó (40%)</strong></td>
-        <td class="tc">8 (10.7%)</td>
+        <td class="tc"><strong>100</strong></td>
+        <td>90 train / 10 dev / <strong>0 test</strong></td>
+        <td>~40 News / ~60 Social<br/><strong>40 câu khó (40%)</strong></td>
+        <td class="tc">10 (10.0%)</td>
         <td>Siết quy ước cắt rìa &amp; tách đa triplet &rarr; Mục tiêu trung gian: Aspect &ge; 82%, Op IoU-50 &ge; 74%, Pol &kappa; &ge; 0.82 &rarr; <code>v2.3</code>.</td>
       </tr>
       <tr>
         <td class="tc"><strong>R3</strong></td>
-        <td class="tc">100</td>
+        <td class="tc"><strong>100</strong></td>
         <td>90 train / 10 dev / <strong>0 test</strong></td>
-        <td>41 News / 59 Social<br/><strong>40 câu khó (40%)</strong></td>
+        <td>~40 News / ~60 Social<br/><strong>40 câu khó (40%)</strong></td>
         <td class="tc">10 (10.0%)</td>
         <td>Xử lý ngoại lệ địa phương TP.HCM còn sót &rarr; <strong>ĐÓNG BĂNG GUIDELINE FINAL</strong> (cấm sửa luật sau R3).</td>
       </tr>
       <tr class="row-hl">
         <td class="tc"><strong>R4</strong><br/><span style="font-size:6.5pt;font-weight:700;color:#111827;">Chốt</span></td>
-        <td class="tc"><strong>125</strong></td>
-        <td><strong>75 train / 20 dev / 30 test</strong><br/><span style="font-size:6.5pt;color:#4b5563;">(Kiểm chứng tổng quát)</span></td>
-        <td><strong>49 News / 76 Social</strong><br/><strong>50 câu khó (40%)</strong></td>
-        <td class="tc"><strong>13 (10.4%)</strong></td>
+        <td class="tc"><strong>100</strong></td>
+        <td><strong>60 train / 15 dev / 25 test</strong><br/><span style="font-size:6.5pt;color:#4b5563;">(Kiểm chứng tổng quát)</span></td>
+        <td><strong>~40 News / ~60 Social</strong><br/><strong>40 câu khó (40%)</strong></td>
+        <td class="tc"><strong>10 (10.0%)</strong></td>
         <td><strong>CỔNG DỪNG MỤC TIÊU</strong> <em>([1,2,4,5,6])</em>: <strong>Empty &kappa; &ge; 0.80 &bull; Polarity &kappa; &ge; 0.85 &bull; Aspect &ge; 85%</strong> <em>([4] &gt; 80%)</em> &bull; <strong>Op Strict &ge; 70% / IoU-50 &ge; 80% &bull; Triplet Strict &ge; 65% / IoU-50 &ge; 75%</strong>.</td>
       </tr>
     </tbody>
   </table>
 
   <div class="callout" style="margin-bottom:0;">
-    <div class="callout-title">Cơ sở Khoa học của Cỡ mẫu (N = 350), Cổng Dừng Mục tiêu &amp; Cơ chế Chống Thiên lệch IAA</div>
+    <div class="callout-title">Cơ sở Khoa học của Cỡ mẫu Đồng đều (N = 100/vòng), Cổng Dừng &amp; Cơ chế Chống Thiên lệch IAA</div>
     <ul>
-      <li><strong>Cơ sở Cổng dừng mục tiêu:</strong> Ngưỡng <code>&kappa; &ge; 0.80&ndash;0.85</code> theo <em>Landis &amp; Koch</em> <span class="cite">[2]</span> &amp; <em>Artstein &amp; Poesio</em> <span class="cite">[1]</span> (khớp <em>Vi-AbSQA</em> <code>&kappa; = 0.81</code> <span class="cite">[5]</span>); <code>Aspect &ge; 85%</code> &amp; <code>IoU-50 &ge; 80%</code> là mục tiêu nội bộ siết chặt hơn ngưỡng <code>&gt; 80%</code> của <em>UIT-ViSD4SA</em> <span class="cite">[4]</span> (dùng Pairwise Span-F1 <span class="cite">[3]</span> cho biên span).</li>
-      <li><strong>Cơ sở cỡ mẫu N = 350 (5.1% tập thật):</strong> Cộng <code>200</code> mẫu Stage-0 đạt <strong>550 mẫu kiểm toán (8.0%)</strong>, cùng <code>264</code> câu <code>dev/test</code> kiểm kép và <code>200</code> câu Expert QC (<strong>&gt; 1,000 câu</strong> có 2 người đọc) &mdash; vượt tỷ lệ của <em>Polish-ASTE</em> (50 mẫu <span class="cite">[6]</span>) và <em>UIT-ViSD4SA</em> (~200&ndash;280 mẫu / 11.1k câu <span class="cite">[4]</span>).</li>
-      <li><strong>Chống thiên lệch (Peer Conformity &amp; Shared-LLM Bias):</strong> Đầu vào văn bản trắng 100%, cách ly tuyệt đối, chỉ họp sau khi khóa <code>r{k}_metrics.json</code> (SHA-256). Vòng chốt <strong>R4 (125 câu)</strong> khuyến nghị chấm tay 100% (chỉ dùng <code>span_helper.py</code> tính index) để số liệu &sect;3.5 là <em>Pure Human Independent Agreement</em>.</li>
+      <li><strong>Lý giải cỡ mẫu đồng đều N = 100/vòng (4 &times; 100 = 400 câu):</strong> Giữ phương sai ước lượng (&prop; 1/&radic;N) và tỷ lệ 7 tầng (<code>10+16+24+8+12+14+16 = 100</code>) bất biến giữa R1&ndash;R4. Theo công thức lực kiểm định &amp; độ rộng khoảng tin cậy của Cohen's &kappa; <span class="cite">[8, 9]</span>, lớp hiếm nhất (<code>[]</code>, <em>p</em> = 10%) cần <strong>N &ge; 89</strong> để đạt power 80% (&alpha; = 0.05, &kappa;<sub>0</sub> = 0.40 &rarr; &kappa;<sub>1</sub> = 0.80); tại <strong>N = 100</strong>, biên 95% CI hội tụ đồng thời (Polarity &kappa;: <code>&plusmn;0.103</code>, Span-F1: <code>&plusmn;0.070</code>, Empty &kappa;: <code>&plusmn;0.200</code>) và tổng 400/6,880 (<strong>5.81%</strong>; cộng Stage-0 đạt <strong>8.72%</strong>) khớp chuẩn kiểm định kép 5&ndash;10% <span class="cite">[1]</span>.</li>
+      <li><strong>Cơ sở Cổng dừng mục tiêu:</strong> Ngưỡng <code>&kappa; &ge; 0.80&ndash;0.85</code> theo <em>Landis &amp; Koch</em> <span class="cite">[2]</span> &amp; <em>Artstein &amp; Poesio</em> <span class="cite">[1]</span> (khớp <em>Vi-AbSQA</em> <code>&kappa; = 0.81</code> <span class="cite">[5]</span>); <code>Aspect &ge; 85%</code> &amp; <code>IoU-50 &ge; 80%</code> siết chặt hơn ngưỡng <code>&gt; 80%</code> của <em>UIT-ViSD4SA</em> <span class="cite">[4]</span> (dùng Pairwise Span-F1 <span class="cite">[3]</span>).</li>
+      <li><strong>Chống thiên lệch (Peer Conformity &amp; Shared-LLM Bias):</strong> Văn bản trắng 100%, cách ly tuyệt đối, khóa <code>r{k}_metrics.json</code> (SHA-256) trước khi họp phân xử. Vòng chốt <strong>R4 (100 câu)</strong> khuyến nghị chấm tay 100% để số liệu &sect;3.5 là <em>Pure Human Independent Agreement</em>.</li>
     </ul>
   </div>
 
@@ -940,24 +881,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <td><strong>Vòng Pilot IAA</strong></td>
         <td>4 vòng &times; 30&ndash;70 mẫu</td>
         <td>5 vòng hiệu chuẩn</td>
-        <td>1 vòng kiểm định 50 mẫu</td>
-        <td>Họp trực tiếp (dễ peer conformity)</td>
-        <td><strong>4 vòng mù 100% (350 mẫu)</strong>;<br/><code>0</code> câu test trong R1&ndash;R3</td>
+        <td>Hậu kiểm 1 lô 50 mẫu</td>
+        <td>1 pilot 50 mẫu + họp trực tiếp</td>
+        <td><strong>4 vòng mù đều (4 &times; 100 = 400)</strong>;<br/><code>0</code> câu test trong R1&ndash;R3</td>
       </tr>
       <tr>
         <td><strong>Thước đo &amp; Gate</strong></td>
-        <td>Pairwise F1 &gt; 80%</td>
+        <td>Pairwise F1 &gt; 80% (80.9%)</td>
         <td>Cohen's &kappa; = 0.81</td>
         <td>Sentence agree 78% + <strong>QC &lt; 5%</strong></td>
-        <td>Character agreement</td>
+        <td>Biểu quyết ký tự &ge; 2/3 (89%)</td>
         <td><strong>Pairwise Span-F1 + Pol/Empty &kappa; + Expert QC &lt; 5%</strong></td>
       </tr>
       <tr>
         <td><strong>Chống rò rỉ &amp; Nguồn</strong></td>
         <td>Chia 7/1/2</td>
-        <td>TF-IDF dedup</td>
-        <td>Tách báo chí OOD riêng</td>
-        <td>Lọc retweet</td>
+        <td>TF-IDF dedup; 7/1/2</td>
+        <td>Tách báo chí OOD; 6/2/2</td>
+        <td>75% rand / 25% disaster; 7/1/2</td>
         <td><strong>0 near-dup</strong> (TF-IDF/Jaccard &ge; 0.90) + tách cờ <code>news/social</code></td>
       </tr>
     </tbody>
@@ -1094,9 +1035,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <p class="ref-item"><span class="ref-num">[2]</span> J. R. Landis &amp; G. G. Koch (1977). <em>The Measurement of Observer Agreement for Categorical Data</em>. Biometrics, 33(1):159&ndash;174.</p>
       <p class="ref-item"><span class="ref-num">[3]</span> G. Hripcsak &amp; A. S. Rothschild (2005). <em>Agreement, the F-Measure, and Reliability in Information Retrieval</em>. JAMIA, 12(3):296&ndash;298.</p>
       <p class="ref-item"><span class="ref-num">[4]</span> K. T.-T. Nguyen et al. (2021). <em>Span Detection for Aspect-Based Sentiment Analysis in Vietnamese (UIT-ViSD4SA)</em>. Proc. PACLIC 35, pp. 318&ndash;328.</p>
-      <p class="ref-item"><span class="ref-num">[5]</span> T. V. Dang, D. N. Hao &amp; N. L.-T. Nguyen (2024). <em>Vi-AbSQA: Multi-task Prompt Instruction Tuning Model for Vietnamese Aspect-based Sentiment Quadruple Analysis</em>. ACM TALLIP, DOI: 10.1145/3676886.</p>
+      <p class="ref-item"><span class="ref-num">[5]</span> T. V. Dang, D. Hao &amp; N. Nguyen (2024). <em>Vi-AbSQA: Multi-task Prompt Instruction Tuning Model for Vietnamese Aspect-based Sentiment Quadruple Analysis</em>. ACM TALLIP, DOI: 10.1145/3676886.</p>
       <p class="ref-item"><span class="ref-num">[6]</span> M. Lango, B. Naglik, M. Lango &amp; I. Naglik (2024). <em>Polish-ASTE: Aspect-Sentiment Triplet Extraction Datasets for Polish</em>. Proc. LREC-COLING 2024, pp. 12821&ndash;12828.</p>
-      <p class="ref-item" style="grid-column: 1 / -1;"><span class="ref-num">[7]</span> C. Zorenb&ouml;hmer, S. Schmidt, D. Hanny &amp; B. Resch (2026). <em>EmoGRACE: Aspect-Based Emotion Analysis for Social Media Data</em>. Social Network Analysis and Mining (SNAM), 16(1):42, DOI: 10.1007/s13278-026-01585-5.</p>
+      <p class="ref-item"><span class="ref-num">[7]</span> C. Zorenb&ouml;hmer, S. Schmidt &amp; B. Resch (2026). <em>EmoGRACE: Aspect-based emotion analysis for social media data</em>. Social Network Analysis and Mining (SNAM), DOI: 10.1007/s13278-026-01585-5.</p>
+      <p class="ref-item"><span class="ref-num">[8]</span> J. Sim &amp; C. C. Wright (2005). <em>The Kappa Statistic in Reliability Studies: Use, Interpretation, and Sample Size Requirements</em>. Physical Therapy, 85(3):257&ndash;268 (cùng A. B. Cantor 1996; Fleiss et al. 1969).</p>
+      <p class="ref-item" style="grid-column: 1 / -1;"><span class="ref-num">[9]</span> A. Donner &amp; M. A. Rotondi (2010). <em>Sample Size Requirements for Interval Estimation of the Kappa Statistic for Interobserver Agreement Studies</em>. Int. J. Biostatistics, 6(1):Article 31.</p>
     </div>
   </div>
 
@@ -1118,7 +1061,8 @@ def build_pdf() -> None:
 
     with tempfile.TemporaryDirectory(prefix="radinet_pdf_") as tmpdir:
         html_path = Path(tmpdir) / "report.html"
-        html_path.write_text(HTML_TEMPLATE, encoding="utf-8")
+        rendered_html = HTML_TEMPLATE.replace("__RADINET_WORKFLOW_SVG__", svg_radinet_v2())
+        html_path.write_text(rendered_html, encoding="utf-8")
 
         cmd = [
             browser,

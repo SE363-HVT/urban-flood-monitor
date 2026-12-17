@@ -276,6 +276,9 @@ class SocialKafkaProducer:
             ev["historical_timestamp"] = hist_time
             ev["published_at"] = pub_at
             ev["crawler_source"] = "simulation_replayer"
+            orig_plat = str(ev.get("source_platform") or ev.get("platform") or "news").lower()
+            if orig_plat not in ("simulation", "sim"):
+                ev["source_platform"] = orig_plat
             ev["platform"] = "simulation"
             if self.publish_event(TOPIC_SIM_RAW, ev):
                 published_count += 1
