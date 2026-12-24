@@ -264,3 +264,16 @@ Tại TP. Hồ Chí Minh , Sáng 11/9 , khi nước bắt đầu rút , chị tr
 ⚠️ **Lưu ý kiểm soát chất lượng tự động (Auto-Validator QA):**
 1. **Reverse Assertion 100%:** Ghép các token tại `[start, ..., end]` phải trùng khớp nguyên văn từng ký tự với Aspect/Opinion gốc.
 2. **Anti-Greedy Soft Guard v2.1:** Script kiểm định chỉ **gắn cờ rà soát (`needs_anti_greedy_review`)** khi Opinion chứa dấu `,`/`;` hoặc dài `≥ 10` token — **KHÔNG xóa hay tự động cắt cụt** các câu Opinion dài hợp nghĩa.
+
+---
+
+## VIII. LỊCH SỬ CẬP NHẬT GUIDELINE & FAQ THEO 4 VÒNG PILOT (`v2.1 → v2.3-final`)
+
+> **Quy tắc cập nhật:** Sau khi cả 2 đã nộp bài, chấm IAA và họp phân xử 100% dòng lệch trong `r{k}_disagreements.csv`, Thuận chủ trì (Hưng duyệt) cập nhật trực tiếp các quy ước vừa thống nhất vào bảng dưới đây **TRƯỚC** khi bắt đầu vòng tiếp theo. Riêng sau `R3`, **ĐÓNG BĂNG `v2.3-final`** và **KHÔNG sửa** trong suốt quá trình chạy `R4` và GĐ `[6]`!
+
+| Phiên bản | Thời điểm áp dụng | Nguồn phân xử | Các quy ước / FAQ bổ sung & Ví dụ chốt cứng | Trạng thái |
+| :---: | :--- | :--- | :--- | :---: |
+| **`v2.1`** | Trước **`R1`** (`100` câu) | Thiết kế nền sau Stage-0 | Ban hành Anti-Greedy Core Opinion (không ép trần cứng `≤ 7` token, cấm kéo qua dấu `,`/`;`), Bảng cắt tỉa rìa, quy ước chữ `nước` ở rìa trái, và Cổng 4-Check tách đa triplet. | ✅ Đang dùng |
+| **`v2.2`** | Sau phân xử **`R1`** → áp dụng cho **`R2`** (`100` câu) | `data/audit/iaa_4rounds/round_1/r1_adjudication_notes.md` | *(Chờ điền sau khi họp phân xử `R1` — ghi rõ Top 3 lỗi lệch biên & cách xử lý thống nhất)* | ⏳ Chờ `R1` |
+| **`v2.3`** | Sau phân xử **`R2`** → áp dụng cho **`R3`** (`100` câu) | `data/audit/iaa_4rounds/round_2/r2_adjudication_notes.md` | *(Chờ điền sau khi họp phân xử `R2` — bổ sung các ngoại lệ biên còn lệch)* | ⏳ Chờ `R2` |
+| **`v2.3-final`** | Sau phân xử **`R3`** → **ĐÓNG BĂNG** cho **`R4`** (`100` câu) & GĐ **`[6]`** (`1,432` câu) | `data/audit/iaa_4rounds/round_3/r3_adjudication_notes.md` | *(Chờ điền sau khi họp phân xử `R3` — chốt toàn bộ ngoại lệ cuối và khóa cứng luật!)* | ⏳ Chờ `R3` |

@@ -538,6 +538,56 @@ def compute_round_iaa(
     return metrics, disagreements
 
 
+def classify_teacher_kappa(kappa: Optional[float]) -> str:
+    if kappa is None:
+        return "NA"
+    if kappa >= 0.80:
+        return "HIGH_GE_0.8"
+    if kappa >= 0.60:
+        return "ACCEPTABLE_0.6_TO_0.8"
+    return "BELOW_0.6_REVISE_GUIDELINE"
+
+
+def write_annotator_csv(
+    csv_path: str,
+    ann: List[Tuple[str, List[str], List[Triplet]]],
+    blind_rows: Optional[List[Dict[str, str]]],
+    annotator_name: str,
+    annotated_date: str,
+    guideline_version: str,
+) -> None:
+    os.makedirs(os.path.dirname(os.path.abspath(csv_path)), exist_ok=True)
+    fieldnames = [
+        "ma_mau",
+        "record_id",
+        "nguoi_gan",
+        "text",
+        "nhan_doc_duoc",
+        "nhan_semeval_v2",
+        "ngay_gan",
+        "phien_ban_guideline",
+    ]
+    # Use utf-8-sig so Microsoft Excel displays Vietnamese diacritics cleanly
+    with open(csv_path, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        for idx, (sent, toks, triplets) in enumerate(ann):
+            pilot_id = blind_rows[idx]["pilot_id"] if blind_rows else f"L{idx + 1:03d}"
+            record_id = blind_rows[idx]["record_id"] if blind_rows else ""
+            writer.writerow(
+                {
+                    "ma_mau": pilot_id,
+                    "record_id": record_id,
+                    "nguoi_gan": annotator_name,
+                    "text": sent,
+                    "nhan_doc_duoc": format_readable_triplets(toks, triplets),
+                    "nhan_semeval_v2": format_semeval_triplets(triplets),
+                    "ngay_gan": annotated_date,
+                    "phien_ban_guideline": guideline_version,
+                }
+            )
+
+
 def write_disagreements_csv(
     csv_path: str,
     disagreements: List[Dict[str, Any]],
@@ -618,6 +668,26 @@ def main() -> None:
     parser.add_argument("--blind-input", default=None, help="Path to r{k}_blind_input.jsonl")
     parser.add_argument("--output-json", default=None, help="Output path for r{k}_metrics.json")
     parser.add_argument("--output-csv", default=None, help="Output path for r{k}_disagreements.csv")
+    parser.add_argument(
+        "--guideline-version",
+        default="v2.1",
+        help="Guideline version recorded in metrics JSON and annotator CSVs (default: v2.1)",
+    )
+    parser.add_argument(
+        "--date-a",
+        default=None,
+        help="Annotation date YYYY-MM-DD for Annotator A (default: file mtime date)",
+    )
+    parser.add_argument(
+        "--date-b",
+        default=None,
+        help="Annotation date YYYY-MM-DD for Annotator B (default: file mtime date)",
+    )
+    parser.add_argument(
+        "--no-export-csv",
+        action="store_true",
+        help="Skip auto-exporting per-annotator evidence CSVs next to each .txt file",
+    )
     args = parser.parse_args()
 
     if args.round is None and (not args.file_a or not args.file_b):
@@ -646,21 +716,54 @@ def main() -> None:
     ann_a = load_and_validate_annotations(file_a, args.name_a)
     ann_b = load_and_validate_annotations(file_b, args.name_b)
 
+    date_a = args.date_a or dt.datetime.fromtimestamp(os.path.getmtime(file_a)).strftime("%Y-%m-%d")
+    date_b = args.date_b or dt.datetime.fromtimestamp(os.path.getmtime(file_b)).strftime("%Y-%m-%d")
+
     metrics, disagreements = compute_round_iaa(ann_a, ann_b, blind_rows=blind_rows)
+
+    csv_a_path: Optional[str] = None
+    csv_b_path: Optional[str] = None
+    if not args.no_export_csv:
+        csv_a_path = os.path.splitext(file_a)[0] + ".csv"
+        csv_b_path = os.path.splitext(file_b)[0] + ".csv"
+        write_annotator_csv(csv_a_path, ann_a, blind_rows, args.name_a, date_a, args.guideline_version)
+        write_annotator_csv(csv_b_path, ann_b, blind_rows, args.name_b, date_b, args.guideline_version)
+
+    emp_k = metrics["empty_rejection_kappa"]["kappa"]
+    pol_k = metrics["polarity_kappa_iou50_matched"]["kappa"]
+    teacher_kappa_thresholds = {
+        "empty_kappa": {
+            "value": emp_k,
+            "status": classify_teacher_kappa(emp_k),
+        },
+        "polarity_kappa_iou50": {
+            "value": pol_k,
+            "status": classify_teacher_kappa(pol_k),
+        },
+    }
 
     report = {
         "round": args.round,
+        "guideline_version": args.guideline_version,
         "computed_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "annotator_a": {
             "name": args.name_a,
             "file": os.path.relpath(file_a, ROOT_DIR).replace("\\", "/"),
+            "annotated_date": date_a,
             "sha256": sha256_file(file_a),
         },
         "annotator_b": {
             "name": args.name_b,
             "file": os.path.relpath(file_b, ROOT_DIR).replace("\\", "/"),
+            "annotated_date": date_b,
             "sha256": sha256_file(file_b),
         },
+        "annotator_a_csv": (
+            os.path.relpath(csv_a_path, ROOT_DIR).replace("\\", "/") if csv_a_path else None
+        ),
+        "annotator_b_csv": (
+            os.path.relpath(csv_b_path, ROOT_DIR).replace("\\", "/") if csv_b_path else None
+        ),
         "blind_input": (
             {
                 "file": os.path.relpath(blind_path, ROOT_DIR).replace("\\", "/"),
@@ -669,6 +772,7 @@ def main() -> None:
             if blind_path
             else None
         ),
+        "teacher_kappa_thresholds": teacher_kappa_thresholds,
         **metrics,
     }
 
@@ -678,10 +782,8 @@ def main() -> None:
 
     write_disagreements_csv(out_csv, disagreements, args.name_a, args.name_b)
 
-    # Pretty console summary
+    # Pretty console summary (Triplet Strict F1 listed FIRST per advisor feedback §3.1)
     r_tag = f"R{args.round}" if args.round is not None else "ROUND"
-    emp_k = metrics["empty_rejection_kappa"]["kappa"]
-    pol_k = metrics["polarity_kappa_iou50_matched"]["kappa"]
     asp_f1 = metrics["aspect_span_strict"]["f1"]
     op_s = metrics["opinion_span_strict"]["f1"]
     op_i = metrics["opinion_span_iou_50"]["f1"]
@@ -690,33 +792,42 @@ def main() -> None:
     len_a = metrics["diagnostics_annotator_a"]["mean_opinion_len"]
     len_b = metrics["diagnostics_annotator_b"]["mean_opinion_len"]
 
-    print(f"\n=== IAA REPORT ({r_tag} | N={metrics['n_sentences']} | {args.name_a} vs. {args.name_b}) ===")
+    print(
+        f"\n=== IAA REPORT ({r_tag} | guideline={args.guideline_version} | "
+        f"N={metrics['n_sentences']} | {args.name_a} vs. {args.name_b}) ==="
+    )
+    print(f"  Triplet Pairwise F1      : Strict={tr_s}% | IoU-50={tr_i}% | Relaxed={metrics['triplet_relaxed_overlap']['f1']}%")
+    print(f"  Opinion Pairwise F1      : Strict={op_s}% | IoU-50={op_i}%")
+    print(f"  Aspect Pairwise F1       : Strict={asp_f1}% | IoU-50={metrics['aspect_span_iou_50']['f1']}%")
+    print(
+        f"  Empty Rejection Kappa    : {emp_k} ({teacher_kappa_thresholds['empty_kappa']['status']}) "
+        f"(F1={metrics['empty_rejection_f1']['f1']}%)"
+    )
+    print(
+        f"  Polarity Kappa (IoU>=50) : {pol_k} ({teacher_kappa_thresholds['polarity_kappa_iou50']['status']}) "
+        f"(Strict={metrics['polarity_kappa_strict_matched']['kappa']}, "
+        f"Relaxed={metrics['polarity_kappa_relaxed_matched']['kappa']})"
+    )
     print(
         f"  Sentence Exact Agreement : {metrics['sentence_exact_agreement']['exact_matches']}/{metrics['n_sentences']} "
         f"({metrics['sentence_exact_agreement']['pct']}%) | Disagreements: {len(disagreements)}"
     )
-    print(f"  Empty Rejection Kappa    : {emp_k}  (F1={metrics['empty_rejection_f1']['f1']}%)")
-    print(
-        f"  Polarity Kappa (IoU>=50) : {pol_k}  "
-        f"(Strict={metrics['polarity_kappa_strict_matched']['kappa']}, "
-        f"Relaxed={metrics['polarity_kappa_relaxed_matched']['kappa']})"
-    )
-    print(f"  Aspect Pairwise F1       : Strict={asp_f1}% | IoU-50={metrics['aspect_span_iou_50']['f1']}%")
-    print(f"  Opinion Pairwise F1      : Strict={op_s}% | IoU-50={op_i}%")
-    print(f"  Triplet Pairwise F1      : Strict={tr_s}% | IoU-50={tr_i}% | Relaxed={metrics['triplet_relaxed_overlap']['f1']}%")
     print(
         f"  Mean Opinion Length      : {args.name_a}={len_a} tok (comma={metrics['diagnostics_annotator_a']['opinion_with_comma_pct']}%) | "
         f"{args.name_b}={len_b} tok (comma={metrics['diagnostics_annotator_b']['opinion_with_comma_pct']}%)"
     )
     print(f"  Disagreement Breakdown   : {metrics['sentence_exact_agreement']['disagreement_breakdown']}")
     print(f"  Certification Gate PASS  : {metrics['certification_gate']['all_passed']} -> {metrics['certification_gate']['checks']}")
-    print("\nMarkdown row ready for PHAN_CONG table:")
+    print("\nMarkdown row ready for summary table (Triplet Strict F1 first):")
     print(
-        f"| **`{r_tag}`** | `{metrics['n_sentences']}` | `{emp_k}` | `{pol_k}` | "
-        f"`{asp_f1}%` | `{op_s}%` | `{op_i}%` | `{tr_s}%` | `{tr_i}%` | ... |"
+        f"| **`{r_tag}`** | `{args.guideline_version}` | `{metrics['n_sentences']}` | **`{tr_s}%`** | "
+        f"`{tr_i}%` | `{op_s}%` | `{op_i}%` | `{asp_f1}%` | `{emp_k}` | `{pol_k}` | ... |"
     )
     print(f"\nSaved metrics JSON : {out_json}")
     print(f"Saved diff CSV     : {out_csv}")
+    if csv_a_path and csv_b_path:
+        print(f"Saved CSV A        : {csv_a_path}")
+        print(f"Saved CSV B        : {csv_b_path}")
 
 
 if __name__ == "__main__":

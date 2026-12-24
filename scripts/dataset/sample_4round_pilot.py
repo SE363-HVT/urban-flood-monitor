@@ -3,26 +3,27 @@
 """
 scripts/dataset/sample_4round_pilot.py
 --------------------------------------------------------------------------------
-Deterministically samples 4 disjoint stratified pilot rounds (50, 75, 100, 125 =
-350 unique real sentences) from the Stage-0 frozen Master 12.7k JSONL for
+Deterministically samples 4 disjoint stratified pilot rounds (4 × N=100 =
+400 unique real sentences) from the Stage-0 frozen Master 12.7k JSONL for
 strictly blind 2-annotator IAA calibration & certification.
 
 Guarantees:
   - Uses ONLY real sentences (`is_real == True`).
   - Excludes all 200 sentences previously audited in Stage-0 (`audit_200_manifest.json`).
   - Split hygiene:
-      * Rounds R1, R2, R3 (225 sentences — Guideline iteration) are drawn 100%
+      * Rounds R1, R2, R3 (300 sentences — Guideline iteration) are drawn 100%
         from `train` + `dev` (ZERO `test` exposure during guideline refinement).
-      * Round R4 (125 sentences — Certification on FROZEN guideline) includes
-        held-out `test` (~24%), `dev` (~16%), and `train` (~60%) to verify
+      * Round R4 (100 sentences — Certification on FROZEN guideline) includes
+        held-out `test` (25%), `dev` (15%), and `train` (60%) to verify
         certification IAA generalizes to eval splits.
-  - Stratification in EVERY round:
-      * ~10% empty (`[]`) sentences
-      * 40% (`>= 35%`) Anti-Greedy hard sentences (`needs_anti_greedy_review == True`),
-        balanced across `news` (16%) and `social` (24%)
-      * Guaranteed `POS` (8%) and `NEU` (12%) representation in every round
+  - Stratification in EVERY round (exact integer quotas, N=100):
+      * 10% empty (`[]`) sentences (10)
+      * 40% Anti-Greedy hard sentences (`needs_anti_greedy_review == True`),
+        balanced across `news` (16) and `social` (24)
+      * Guaranteed `POS` (8) and `NEU` (12) representation in every round
+      * `NORMAL_NEG_NEWS` (14) and `NORMAL_NEG_SOCIAL` (16)
       * ~40% News / ~60% Social overall
-  - Document diversity: prioritizes unique `parent_id` across all 350 samples.
+  - Document diversity: prioritizes unique `parent_id` across all 400 samples.
   - Strict blind output (`r{k}_blind_input.jsonl`): contains ONLY
     `pilot_id`, `record_id`, and `text` (ZERO labels or flags leaked).
 """
@@ -42,61 +43,32 @@ DEFAULT_MASTER = os.path.join(
 DEFAULT_STAGE0_AUDIT = os.path.join(ROOT_DIR, "data", "audit", "audit_200_manifest.json")
 DEFAULT_OUT_DIR = os.path.join(ROOT_DIR, "data", "audit", "iaa_4rounds")
 
-# Exact per-round quotas summing to (50, 75, 100, 125) = 350
+# Exact per-round uniform integer quotas: 4 rounds × N=100 = 400
+UNIFORM_100_QUOTAS: Dict[str, int] = {
+    "EMPTY": 10,
+    "HARD_NEWS": 16,
+    "HARD_SOCIAL": 24,
+    "NORMAL_POS": 8,
+    "NORMAL_NEU": 12,
+    "NORMAL_NEG_NEWS": 14,
+    "NORMAL_NEG_SOCIAL": 16,
+}
+
 ROUND_SPECS: List[Tuple[int, int, Dict[str, int]]] = [
-    (
-        1,
-        50,
-        {
-            "EMPTY": 5,
-            "HARD_NEWS": 8,
-            "HARD_SOCIAL": 12,
-            "NORMAL_POS": 4,
-            "NORMAL_NEU": 6,
-            "NORMAL_NEG_NEWS": 7,
-            "NORMAL_NEG_SOCIAL": 8,
-        },
-    ),
-    (
-        2,
-        75,
-        {
-            "EMPTY": 8,
-            "HARD_NEWS": 12,
-            "HARD_SOCIAL": 18,
-            "NORMAL_POS": 6,
-            "NORMAL_NEU": 9,
-            "NORMAL_NEG_NEWS": 10,
-            "NORMAL_NEG_SOCIAL": 12,
-        },
-    ),
-    (
-        3,
-        100,
-        {
-            "EMPTY": 10,
-            "HARD_NEWS": 16,
-            "HARD_SOCIAL": 24,
-            "NORMAL_POS": 8,
-            "NORMAL_NEU": 12,
-            "NORMAL_NEG_NEWS": 14,
-            "NORMAL_NEG_SOCIAL": 16,
-        },
-    ),
-    (
-        4,
-        125,
-        {
-            "EMPTY": 13,
-            "HARD_NEWS": 20,
-            "HARD_SOCIAL": 30,
-            "NORMAL_POS": 10,
-            "NORMAL_NEU": 15,
-            "NORMAL_NEG_NEWS": 17,
-            "NORMAL_NEG_SOCIAL": 20,
-        },
-    ),
+    (r, 100, dict(UNIFORM_100_QUOTAS)) for r in (1, 2, 3, 4)
 ]
+
+# Explicit R4 split quotas summing to exactly 25 test / 15 dev / 60 train (= 100)
+R4_SPLIT_QUOTAS: Dict[str, Tuple[int, int, int]] = {
+    # stratum: (q_test, q_dev, q_train)
+    "EMPTY": (2, 2, 6),
+    "HARD_NEWS": (4, 2, 10),
+    "HARD_SOCIAL": (6, 4, 14),
+    "NORMAL_POS": (2, 1, 5),
+    "NORMAL_NEU": (3, 2, 7),
+    "NORMAL_NEG_NEWS": (4, 2, 8),
+    "NORMAL_NEG_SOCIAL": (4, 2, 10),
+}
 
 
 def sha256_file(path: str) -> str:
@@ -198,7 +170,7 @@ def pick_from_pool(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Sample 4 disjoint stratified blind IAA pilot rounds (50/75/100/125 = 350)."
+        description="Sample 4 disjoint stratified blind IAA pilot rounds (4 x 100 = 400)."
     )
     parser.add_argument("--master", default=DEFAULT_MASTER, help="Path to master_frozen_12k7.jsonl")
     parser.add_argument(
@@ -242,7 +214,7 @@ def main() -> None:
         "excluded_stage0_audit_200": excluded_count,
         "split_hygiene_policy": {
             "rounds_1_to_3": "train + dev ONLY (zero test-set exposure during guideline calibration)",
-            "round_4_certification": "frozen guideline certification including held-out test (~24%), dev (~16%), train (~60%)",
+            "round_4_certification": "frozen guideline certification including held-out test (25%), dev (15%), train (60%)",
         },
         "total_pilot_sentences": sum(n for _, n, _ in ROUND_SPECS),
         "rounds": {},
@@ -267,15 +239,10 @@ def main() -> None:
                 )
                 round_records.extend(picked)
         else:
-            # R4 (Frozen Guideline Certification): include ~24% test (30), ~16% dev (20), ~60% train (75)
-            # Allocate ~24% of each stratum from `test`, ~16% from `dev`, rest from `train`
+            # R4 (Frozen Guideline Certification): exact 25 test / 15 dev / 60 train (= 100)
             for stratum, q in quotas.items():
-                q_test = max(1, round(q * 0.24))
-                q_dev = max(1, round(q * 0.16))
-                q_train = q - q_test - q_dev
-                if q_train < 0:
-                    q_dev = max(0, q - q_test)
-                    q_train = 0
+                q_test, q_dev, q_train = R4_SPLIT_QUOTAS[stratum]
+                assert q_test + q_dev + q_train == q, f"R4 split quota mismatch for {stratum}"
 
                 picked: List[Dict[str, Any]] = []
                 for split_name, sub_q in (("test", q_test), ("dev", q_dev), ("train", q_train)):

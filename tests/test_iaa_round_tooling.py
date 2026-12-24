@@ -17,6 +17,7 @@ from scripts.dataset.compute_iaa_round import (
     compute_round_iaa,
     load_and_validate_annotations,
     resolve_annotator_file,
+    write_annotator_csv,
     write_disagreements_csv,
 )
 
@@ -122,15 +123,17 @@ class TestIAARoundTooling(unittest.TestCase):
         with open(manifest_path, "r", encoding="utf-8") as f:
             pm = json.load(f)
 
-        self.assertEqual(pm["total_pilot_sentences"], 350)
+        self.assertEqual(pm["total_pilot_sentences"], 400)
         seen_ids = set()
-        expected_sizes = {"round_1": 50, "round_2": 75, "round_3": 100, "round_4": 125}
+        expected_sizes = {"round_1": 100, "round_2": 100, "round_3": 100, "round_4": 100}
         for r_name, exp_n in expected_sizes.items():
             r_info = pm["rounds"][r_name]
             self.assertEqual(r_info["n_sentences"], exp_n)
             self.assertGreaterEqual(r_info["anti_greedy_hard_pct"], 35.0)
             if r_name in ("round_1", "round_2", "round_3"):
                 self.assertNotIn("test", r_info["split_breakdown"])
+            else:
+                self.assertEqual(r_info["split_breakdown"], {"test": 25, "dev": 15, "train": 60})
             round_dir = os.path.join(ROOT_DIR, "data", "audit", "iaa_4rounds", r_name)
             self.assertTrue(os.path.isdir(os.path.join(round_dir, "thuan")))
             self.assertTrue(os.path.isdir(os.path.join(round_dir, "hung")))
@@ -143,7 +146,7 @@ class TestIAARoundTooling(unittest.TestCase):
                 self.assertEqual(set(item.keys()), {"pilot_id", "record_id", "text"})
                 self.assertNotIn(item["record_id"], seen_ids)
                 seen_ids.add(item["record_id"])
-        self.assertEqual(len(seen_ids), 350)
+        self.assertEqual(len(seen_ids), 400)
 
         q_manifest_path = os.path.join(
             ROOT_DIR, "data", "audit", "v2_reannotation", "queues", "queue_manifest.json"
@@ -175,6 +178,42 @@ class TestIAARoundTooling(unittest.TestCase):
             self.assertEqual(resolve_annotator_file(None, tmp, "r1", "thuan"), nested_file)
             with self.assertRaises(FileNotFoundError):
                 resolve_annotator_file(None, tmp, "r1", "hung")
+
+    def test_write_annotator_csv_schema(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            blind_rows = [
+                {"pilot_id": "R1_001", "record_id": "m1", "text": "Đường Mã Lò ngập sâu ."},
+                {"pilot_id": "R1_002", "record_id": "m2", "text": "Quảng cáo bán máy bơm ."},
+            ]
+            ann_path = os.path.join(tmp, "r1_thuan.txt")
+            with open(ann_path, "w", encoding="utf-8") as f:
+                f.write("Đường Mã Lò ngập sâu .####[([1, 2], [3, 4], 'NEG')]\n")
+                f.write("Quảng cáo bán máy bơm .####[]\n")
+            ann = load_and_validate_annotations(ann_path, "thuan")
+            csv_path = os.path.join(tmp, "r1_thuan.csv")
+            write_annotator_csv(csv_path, ann, blind_rows, "thuan", "2026-12-25", "v2.1")
+
+            with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
+                reader = csv.DictReader(f)
+                expected_cols = [
+                    "ma_mau",
+                    "record_id",
+                    "nguoi_gan",
+                    "text",
+                    "nhan_doc_duoc",
+                    "nhan_semeval_v2",
+                    "ngay_gan",
+                    "phien_ban_guideline",
+                ]
+                self.assertEqual(reader.fieldnames, expected_cols)
+                rows = list(reader)
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(rows[0]["ma_mau"], "R1_001")
+            self.assertEqual(rows[0]["nguoi_gan"], "thuan")
+            self.assertEqual(rows[0]["ngay_gan"], "2026-12-25")
+            self.assertEqual(rows[0]["phien_ban_guideline"], "v2.1")
+            self.assertIn("Mã Lò", rows[0]["nhan_doc_duoc"])
+            self.assertEqual(rows[1]["nhan_doc_duoc"], "[]")
 
 
 if __name__ == "__main__":

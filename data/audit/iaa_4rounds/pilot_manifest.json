@@ -6,1087 +6,29 @@
   "excluded_stage0_audit_200": 200,
   "split_hygiene_policy": {
     "rounds_1_to_3": "train + dev ONLY (zero test-set exposure during guideline calibration)",
-    "round_4_certification": "frozen guideline certification including held-out test (~24%), dev (~16%), train (~60%)"
+    "round_4_certification": "frozen guideline certification including held-out test (25%), dev (15%), train (60%)"
   },
-  "total_pilot_sentences": 350,
+  "total_pilot_sentences": 400,
   "rounds": {
     "round_1": {
-      "n_sentences": 50,
-      "blind_input_path": "data/audit/iaa_4rounds/round_1/r1_blind_input.jsonl",
-      "blind_input_sha256": "79d696a4b56f1e570327c0158f402b6fd91e598ab64011a04f36de4f90e57d3b",
-      "unique_parent_ids": 50,
-      "split_breakdown": {
-        "train": 46,
-        "dev": 4
-      },
-      "source_group_breakdown": {
-        "news": 19,
-        "social": 31
-      },
-      "stratum_breakdown": {
-        "HARD_NEWS": 8,
-        "NORMAL_NEG_NEWS": 7,
-        "HARD_SOCIAL": 12,
-        "NORMAL_POS": 4,
-        "NORMAL_NEU": 6,
-        "NORMAL_NEG_SOCIAL": 8,
-        "EMPTY": 5
-      },
-      "anti_greedy_hard_count": 20,
-      "anti_greedy_hard_pct": 40.0,
-      "empty_v1_count": 5,
-      "empty_v1_pct": 10.0,
-      "records": [
-        {
-          "pilot_id": "R1_001",
-          "record_id": "master_00401",
-          "master_line_idx": 401,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_98183ae24b"
-        },
-        {
-          "pilot_id": "R1_002",
-          "record_id": "master_01086",
-          "master_line_idx": 1086,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_242c31c365"
-        },
-        {
-          "pilot_id": "R1_003",
-          "record_id": "master_03380",
-          "master_line_idx": 3380,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "29390959443823254"
-        },
-        {
-          "pilot_id": "R1_004",
-          "record_id": "master_07250",
-          "master_line_idx": 7250,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7691737597491645703"
-        },
-        {
-          "pilot_id": "R1_005",
-          "record_id": "master_02225",
-          "master_line_idx": 2225,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_722b20a779"
-        },
-        {
-          "pilot_id": "R1_006",
-          "record_id": "master_05500",
-          "master_line_idx": 5500,
-          "split": "dev",
-          "source_group": "social",
-          "parent_id": "-%C4%91%C6%B0%E1%BB%9Dng-tr%E1%BA%A7n-xu%C3%A2n-so%E1%BA%A1n-s%E1%BA%BD-%C4%91%C6%B0%E1%BB%A3c-chi-245-t%E1%BB%B7-%C4%91%E1%BB%83-ch%E1%BB%91ng-ng%E1%BA%ADpd%E1%BB%B1-%C3%A1n-n%C3%A2ng-c%E1%BA%A5p-c%E1%BA%A3i-t%E1%BA%A1o-ch%E1%BB%91"
-        },
-        {
-          "pilot_id": "R1_007",
-          "record_id": "master_03458",
-          "master_line_idx": 3458,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "ed3eefe312ab"
-        },
-        {
-          "pilot_id": "R1_008",
-          "record_id": "master_03629",
-          "master_line_idx": 3629,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_122150768300665857"
-        },
-        {
-          "pilot_id": "R1_009",
-          "record_id": "master_01905",
-          "master_line_idx": 1905,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_e142e7e300"
-        },
-        {
-          "pilot_id": "R1_010",
-          "record_id": "master_00912",
-          "master_line_idx": 912,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_ce11884681"
-        },
-        {
-          "pilot_id": "R1_011",
-          "record_id": "master_04747",
-          "master_line_idx": 4747,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "kho%E1%BA%A3ng-16h-m%C6%B0a-l%E1%BB%9Bn-tr%C3%BAt-xu%E1%BB%91ng-khu-v%E1%BB%B1c-th%E1%BB%A7-%C4%91%E1%BB%A9c-tp-hcm-khi%E1%BA%BFn-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-ng%E1%BA%AD"
-        },
-        {
-          "pilot_id": "R1_012",
-          "record_id": "master_04536",
-          "master_line_idx": 4536,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "c_s00"
-        },
-        {
-          "pilot_id": "R1_013",
-          "record_id": "master_02193",
-          "master_line_idx": 2193,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_794767fac8"
-        },
-        {
-          "pilot_id": "R1_014",
-          "record_id": "master_02752",
-          "master_line_idx": 2752,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_t"
-        },
-        {
-          "pilot_id": "R1_015",
-          "record_id": "master_04720",
-          "master_line_idx": 4720,
-          "split": "dev",
-          "source_group": "social",
-          "parent_id": "788a0423c8c8"
-        },
-        {
-          "pilot_id": "R1_016",
-          "record_id": "master_00469",
-          "master_line_idx": 469,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7690941570664729857"
-        },
-        {
-          "pilot_id": "R1_017",
-          "record_id": "master_00342",
-          "master_line_idx": 342,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_249c7aaed4"
-        },
-        {
-          "pilot_id": "R1_018",
-          "record_id": "master_00055",
-          "master_line_idx": 55,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7683894897174121748"
-        },
-        {
-          "pilot_id": "R1_019",
-          "record_id": "master_02887",
-          "master_line_idx": 2887,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_1630263735170699"
-        },
-        {
-          "pilot_id": "R1_020",
-          "record_id": "master_02727",
-          "master_line_idx": 2727,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_th"
-        },
-        {
-          "pilot_id": "R1_021",
-          "record_id": "master_01836",
-          "master_line_idx": 1836,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_1205f41980"
-        },
-        {
-          "pilot_id": "R1_022",
-          "record_id": "master_02819",
-          "master_line_idx": 2819,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_tphcm-m%C6%B0a-l%E1%BB%9Bn-nhi%E1%BB%81u-n%C6%A1i-v%E1%BA%ABn-ng%E1%BA%ADp-n%E1%BA%B7ng-sau-m%E1%BB%99t-ng%C3%A0ymualon-ngapsau-trieucuong"
-        },
-        {
-          "pilot_id": "R1_023",
-          "record_id": "master_03576",
-          "master_line_idx": 3576,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "gnews_0095"
-        },
-        {
-          "pilot_id": "R1_024",
-          "record_id": "master_05258",
-          "master_line_idx": 5258,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "589e42b0be993325"
-        },
-        {
-          "pilot_id": "R1_025",
-          "record_id": "master_00229",
-          "master_line_idx": 229,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_a8e1bfb5da"
-        },
-        {
-          "pilot_id": "R1_026",
-          "record_id": "master_05502",
-          "master_line_idx": 5502,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "chi%E1%BB%81u-ng%C3%A0y-511-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-t%E1%BA%A1i-tphcm-b%E1%BA%AFt-%C4%91%E1%BA%A7u-d%C3%A2ng-cao-m%E1%BA%A1nh-khi%E1%BA%BFn-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9D"
-        },
-        {
-          "pilot_id": "R1_027",
-          "record_id": "master_02505",
-          "master_line_idx": 2505,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_m%C6%B0a-l%E1%BB%9Bn-b%E1%BA%A5t-ng%E1%BB%9D-tr%C3%BAt-xu%E1%BB%91ng-tphcm-v%C3%A0o-chi%E1%BB%81u-t%E1%BB%91i-30-9-%C4%91%C3%BAng-gi%E1%BB%9D-tan-t%E1%BA%A7m-khi%E1%BA%BFn-nhi%E1%BB%81u"
-        },
-        {
-          "pilot_id": "R1_028",
-          "record_id": "master_07134",
-          "master_line_idx": 7134,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "4aeacd04a266"
-        },
-        {
-          "pilot_id": "R1_029",
-          "record_id": "master_02425",
-          "master_line_idx": 2425,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_tphcm-%C4%91%C6%B0%E1%BB%9Dng-ng%E1%BA%ADp-nh%C6%B0-s%C3%B4ng-%C3%B4-t%C3%B4-b%E1%BA%A5t-%C4%91%E1%BB%99ng-xe-m%C3%A1y-b%E1%BB%8B-n%C6%B0%E1%BB%9Bc-x%C3%B4-ng%C3%A3t%E1%BB%91i-189-m%C6%B0a-gi%C3%B4ng-x"
-        },
-        {
-          "pilot_id": "R1_030",
-          "record_id": "master_01052",
-          "master_line_idx": 1052,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_e41145c295"
-        },
-        {
-          "pilot_id": "R1_031",
-          "record_id": "master_10158",
-          "master_line_idx": 10158,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "h"
-        },
-        {
-          "pilot_id": "R1_032",
-          "record_id": "master_09956",
-          "master_line_idx": 9956,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "ab8f0ea7e8b9"
-        },
-        {
-          "pilot_id": "R1_033",
-          "record_id": "master_04646",
-          "master_line_idx": 4646,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "chi"
-        },
-        {
-          "pilot_id": "R1_034",
-          "record_id": "master_00631",
-          "master_line_idx": 631,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7694207675504135445"
-        },
-        {
-          "pilot_id": "R1_035",
-          "record_id": "master_05222",
-          "master_line_idx": 5222,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "khi-n"
-        },
-        {
-          "pilot_id": "R1_036",
-          "record_id": "master_01284",
-          "master_line_idx": 1284,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_1024f7e09e"
-        },
-        {
-          "pilot_id": "R1_037",
-          "record_id": "master_06303",
-          "master_line_idx": 6303,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7576570993553067282"
-        },
-        {
-          "pilot_id": "R1_038",
-          "record_id": "master_06201",
-          "master_line_idx": 6201,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "26d50f559d40"
-        },
-        {
-          "pilot_id": "R1_039",
-          "record_id": "master_02115",
-          "master_line_idx": 2115,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7579556114782539016"
-        },
-        {
-          "pilot_id": "R1_040",
-          "record_id": "master_02252",
-          "master_line_idx": 2252,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_9c5aa33b41"
-        },
-        {
-          "pilot_id": "R1_041",
-          "record_id": "master_01526",
-          "master_line_idx": 1526,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_312160bd33"
-        },
-        {
-          "pilot_id": "R1_042",
-          "record_id": "master_02523",
-          "master_line_idx": 2523,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_tp-h"
-        },
-        {
-          "pilot_id": "R1_043",
-          "record_id": "master_03132",
-          "master_line_idx": 3132,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_b"
-        },
-        {
-          "pilot_id": "R1_044",
-          "record_id": "master_06825",
-          "master_line_idx": 6825,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "b87d191874b3"
-        },
-        {
-          "pilot_id": "R1_045",
-          "record_id": "master_09881",
-          "master_line_idx": 9881,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "xe-ng"
-        },
-        {
-          "pilot_id": "R1_046",
-          "record_id": "master_03030",
-          "master_line_idx": 3030,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_th%C3%A0nh-ph%E1%BB%91-h%E1%BB%93-ch%C3%AD-minh-%C4%91%C3%A3-quy%E1%BA%BFt-%C4%91%E1%BB%8Bnh-chi-245-t%E1%BB%B7-%C4%91%E1%BB%93ng-%C4%91%E1%BB%83-n%C3%A2ng-c%E1%BA%A5p-c%E1%BA%A3i-t%E1%BA%A1o-%C4%91%C6%B0%E1%BB%9Dng-tr"
-        },
-        {
-          "pilot_id": "R1_047",
-          "record_id": "master_02714",
-          "master_line_idx": 2714,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_tphcm-"
-        },
-        {
-          "pilot_id": "R1_048",
-          "record_id": "master_06147",
-          "master_line_idx": 6147,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "d06c564355d9"
-        },
-        {
-          "pilot_id": "R1_049",
-          "record_id": "master_01768",
-          "master_line_idx": 1768,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_7e5b8e0024"
-        },
-        {
-          "pilot_id": "R1_050",
-          "record_id": "master_05264",
-          "master_line_idx": 5264,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tri"
-        }
-      ]
-    },
-    "round_2": {
-      "n_sentences": 75,
-      "blind_input_path": "data/audit/iaa_4rounds/round_2/r2_blind_input.jsonl",
-      "blind_input_sha256": "153d98b8883a1fbe19d9f36e39dfff51c0c5c28adeee69e6bb3be499748797b0",
-      "unique_parent_ids": 75,
-      "split_breakdown": {
-        "train": 66,
-        "dev": 9
-      },
-      "source_group_breakdown": {
-        "social": 44,
-        "news": 31
-      },
-      "stratum_breakdown": {
-        "NORMAL_NEG_SOCIAL": 12,
-        "HARD_SOCIAL": 18,
-        "HARD_NEWS": 12,
-        "NORMAL_NEG_NEWS": 10,
-        "NORMAL_NEU": 9,
-        "EMPTY": 8,
-        "NORMAL_POS": 6
-      },
-      "anti_greedy_hard_count": 30,
-      "anti_greedy_hard_pct": 40.0,
-      "empty_v1_count": 8,
-      "empty_v1_pct": 10.67,
-      "records": [
-        {
-          "pilot_id": "R2_001",
-          "record_id": "master_04530",
-          "master_line_idx": 4530,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "c"
-        },
-        {
-          "pilot_id": "R2_002",
-          "record_id": "master_02649",
-          "master_line_idx": 2649,
-          "split": "dev",
-          "source_group": "social",
-          "parent_id": "fb_trong-3-ng%C3%A0y-qua-tp-h%E1%BB%93-ch%C3%AD-minh-li%C3%AAn-t%E1%BB%A5c-c%C3%B3-m%C6%B0a-l%E1%BB%9Bn-khi%E1%BA%BFn-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-ng%E1%BA%ADp"
-        },
-        {
-          "pilot_id": "R2_003",
-          "record_id": "master_06247",
-          "master_line_idx": 6247,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "499295f6306cd330"
-        },
-        {
-          "pilot_id": "R2_004",
-          "record_id": "master_05015",
-          "master_line_idx": 5015,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tp-hcm-ng"
-        },
-        {
-          "pilot_id": "R2_005",
-          "record_id": "master_00286",
-          "master_line_idx": 286,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_45e27a73d7"
-        },
-        {
-          "pilot_id": "R2_006",
-          "record_id": "master_06191",
-          "master_line_idx": 6191,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "1205f41980ca"
-        },
-        {
-          "pilot_id": "R2_007",
-          "record_id": "master_00656",
-          "master_line_idx": 656,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7693867798753201429"
-        },
-        {
-          "pilot_id": "R2_008",
-          "record_id": "master_01915",
-          "master_line_idx": 1915,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_7302ce0d37"
-        },
-        {
-          "pilot_id": "R2_009",
-          "record_id": "master_00616",
-          "master_line_idx": 616,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7691712772391865607"
-        },
-        {
-          "pilot_id": "R2_010",
-          "record_id": "master_00263",
-          "master_line_idx": 263,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_84bc285858"
-        },
-        {
-          "pilot_id": "R2_011",
-          "record_id": "master_00141",
-          "master_line_idx": 141,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_ce8a3f7cb0"
-        },
-        {
-          "pilot_id": "R2_012",
-          "record_id": "master_02027",
-          "master_line_idx": 2027,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7564437494830353672"
-        },
-        {
-          "pilot_id": "R2_013",
-          "record_id": "master_06965",
-          "master_line_idx": 6965,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "e4f709b7d84a"
-        },
-        {
-          "pilot_id": "R2_014",
-          "record_id": "master_00248",
-          "master_line_idx": 248,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_e20110e6bb"
-        },
-        {
-          "pilot_id": "R2_015",
-          "record_id": "master_02325",
-          "master_line_idx": 2325,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7689840277506379016"
-        },
-        {
-          "pilot_id": "R2_016",
-          "record_id": "master_02968",
-          "master_line_idx": 2968,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_tphcm-s"
-        },
-        {
-          "pilot_id": "R2_017",
-          "record_id": "master_00729",
-          "master_line_idx": 729,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "news_7b932e483d"
-        },
-        {
-          "pilot_id": "R2_018",
-          "record_id": "master_07276",
-          "master_line_idx": 7276,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_29ac9487a4_s01"
-        },
-        {
-          "pilot_id": "R2_019",
-          "record_id": "master_03495",
-          "master_line_idx": 3495,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "bc94e6cc1422"
-        },
-        {
-          "pilot_id": "R2_020",
-          "record_id": "master_03435",
-          "master_line_idx": 3435,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "-tri"
-        },
-        {
-          "pilot_id": "R2_021",
-          "record_id": "master_02562",
-          "master_line_idx": 2562,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7691708830295592199"
-        },
-        {
-          "pilot_id": "R2_022",
-          "record_id": "master_06026",
-          "master_line_idx": 6026,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "096adef37ece"
-        },
-        {
-          "pilot_id": "R2_023",
-          "record_id": "master_07182",
-          "master_line_idx": 7182,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7685594653848276232"
-        },
-        {
-          "pilot_id": "R2_024",
-          "record_id": "master_06134",
-          "master_line_idx": 6134,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "9e9bec8d33f3"
-        },
-        {
-          "pilot_id": "R2_025",
-          "record_id": "master_00416",
-          "master_line_idx": 416,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_fc2169e3a0"
-        },
-        {
-          "pilot_id": "R2_026",
-          "record_id": "master_07213",
-          "master_line_idx": 7213,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "343846128026554"
-        },
-        {
-          "pilot_id": "R2_027",
-          "record_id": "master_00084",
-          "master_line_idx": 84,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_4424223424390853"
-        },
-        {
-          "pilot_id": "R2_028",
-          "record_id": "master_06322",
-          "master_line_idx": 6322,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7415165092448259344"
-        },
-        {
-          "pilot_id": "R2_029",
-          "record_id": "master_04874",
-          "master_line_idx": 4874,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7690083737463213333"
-        },
-        {
-          "pilot_id": "R2_030",
-          "record_id": "master_06402",
-          "master_line_idx": 6402,
-          "split": "dev",
-          "source_group": "social",
-          "parent_id": "f560bf3a431cb044"
-        },
-        {
-          "pilot_id": "R2_031",
-          "record_id": "master_04559",
-          "master_line_idx": 4559,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7683933746046766357"
-        },
-        {
-          "pilot_id": "R2_032",
-          "record_id": "master_01326",
-          "master_line_idx": 1326,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_7b9c5ef558"
-        },
-        {
-          "pilot_id": "R2_033",
-          "record_id": "master_04971",
-          "master_line_idx": 4971,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "chi%E1%BB%81u-110-m%C6%B0a-l%E1%BB%9Bn-t%E1%BA%A1i-tp-h%E1%BB%93-ch%C3%AD-minh-khi%E1%BA%BFn-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-k%E1%BA%B9t-xe-v%C3%A0-ng%E1%BA%ADp-s%C3%A2u-"
-        },
-        {
-          "pilot_id": "R2_034",
-          "record_id": "master_05542",
-          "master_line_idx": 5542,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "74ad0c48f747"
-        },
-        {
-          "pilot_id": "R2_035",
-          "record_id": "master_03566",
-          "master_line_idx": 3566,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "gnews_0081"
-        },
-        {
-          "pilot_id": "R2_036",
-          "record_id": "master_09842",
-          "master_line_idx": 9842,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "d339d5a47ea9"
-        },
-        {
-          "pilot_id": "R2_037",
-          "record_id": "master_05918",
-          "master_line_idx": 5918,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "sau-c"
-        },
-        {
-          "pilot_id": "R2_038",
-          "record_id": "master_05619",
-          "master_line_idx": 5619,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "dc07e14730765319"
-        },
-        {
-          "pilot_id": "R2_039",
-          "record_id": "master_02975",
-          "master_line_idx": 2975,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7559070854689164560"
-        },
-        {
-          "pilot_id": "R2_040",
-          "record_id": "master_03583",
-          "master_line_idx": 3583,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "gnews_0111"
-        },
-        {
-          "pilot_id": "R2_041",
-          "record_id": "master_00881",
-          "master_line_idx": 881,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "news_b335943d34"
-        },
-        {
-          "pilot_id": "R2_042",
-          "record_id": "master_02262",
-          "master_line_idx": 2262,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_5d835e4f11"
-        },
-        {
-          "pilot_id": "R2_043",
-          "record_id": "master_06254",
-          "master_line_idx": 6254,
-          "split": "dev",
-          "source_group": "social",
-          "parent_id": "7423351811408530696"
-        },
-        {
-          "pilot_id": "R2_044",
-          "record_id": "master_06205",
-          "master_line_idx": 6205,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "8802f0759cba"
-        },
-        {
-          "pilot_id": "R2_045",
-          "record_id": "master_02330",
-          "master_line_idx": 2330,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7685176727789686024"
-        },
-        {
-          "pilot_id": "R2_046",
-          "record_id": "master_04844",
-          "master_line_idx": 4844,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7691288470924299572"
-        },
-        {
-          "pilot_id": "R2_047",
-          "record_id": "master_05558",
-          "master_line_idx": 5558,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "n"
-        },
-        {
-          "pilot_id": "R2_048",
-          "record_id": "master_06148",
-          "master_line_idx": 6148,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "a39345fc3ce9"
-        },
-        {
-          "pilot_id": "R2_049",
-          "record_id": "master_00567",
-          "master_line_idx": 567,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7692079843504065813"
-        },
-        {
-          "pilot_id": "R2_050",
-          "record_id": "master_02793",
-          "master_line_idx": 2793,
-          "split": "dev",
-          "source_group": "social",
-          "parent_id": "tiktok_7695012827802668308"
-        },
-        {
-          "pilot_id": "R2_051",
-          "record_id": "master_02629",
-          "master_line_idx": 2629,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_qu%E1%BB%91c-h%C6%B0%C6%A1ngth%E1%BA%A3o-%C4%91i%E1%BB%81n-khu-nh%C3%A0-gi%C3%A0u-to%C3%A0n-%C4%91%E1%BA%A1i-gia-c%E1%BB%A1-b%E1%BB%B1-m%C3%A0-m%C6%B0a-l%C3%A0-hay-ng%E1%BA%ADp-khu-nh%C3%A0-n"
-        },
-        {
-          "pilot_id": "R2_052",
-          "record_id": "master_03322",
-          "master_line_idx": 3322,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "b"
-        },
-        {
-          "pilot_id": "R2_053",
-          "record_id": "master_06320",
-          "master_line_idx": 6320,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7576243549587442961"
-        },
-        {
-          "pilot_id": "R2_054",
-          "record_id": "master_00137",
-          "master_line_idx": 137,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_e2e0c11477"
-        },
-        {
-          "pilot_id": "R2_055",
-          "record_id": "master_06262",
-          "master_line_idx": 6262,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7535099033346395410"
-        },
-        {
-          "pilot_id": "R2_056",
-          "record_id": "master_10085",
-          "master_line_idx": 10085,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tphcm-quy"
-        },
-        {
-          "pilot_id": "R2_057",
-          "record_id": "master_05449",
-          "master_line_idx": 5449,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "3db3ade2d459"
-        },
-        {
-          "pilot_id": "R2_058",
-          "record_id": "master_05134",
-          "master_line_idx": 5134,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7692806162282007815"
-        },
-        {
-          "pilot_id": "R2_059",
-          "record_id": "master_02512",
-          "master_line_idx": 2512,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_n%C6%B0%E1%BB%9Bc-tri%E1%BB%81u-d%C3%A2ng-g%C3%A2y-ng%E1%BA%ADp-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-tphcm-xe-m%C3%A1y-quay-%C4%91%E1%BA%A7u-leo-l%E1%BB%81-tr%C3%A1nh-n%C6%B0"
-        },
-        {
-          "pilot_id": "R2_060",
-          "record_id": "master_06326",
-          "master_line_idx": 6326,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7569406154636266773"
-        },
-        {
-          "pilot_id": "R2_061",
-          "record_id": "master_02914",
-          "master_line_idx": 2914,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_-c"
-        },
-        {
-          "pilot_id": "R2_062",
-          "record_id": "master_05247",
-          "master_line_idx": 5247,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "nh"
-        },
-        {
-          "pilot_id": "R2_063",
-          "record_id": "master_07211",
-          "master_line_idx": 7211,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "122186189438051920"
-        },
-        {
-          "pilot_id": "R2_064",
-          "record_id": "master_02507",
-          "master_line_idx": 2507,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_tp-hcm-c%E1%BB%A9-chi%E1%BB%81u-l%E1%BA%A1i-m%C6%B0a-c%E1%BB%A9-m%C6%B0a-l%E1%BA%A1i-ng%E1%BA%ADp-c%E1%BB%A9-ng%E1%BA%ADp-l%E1%BA%A1i-t%E1%BA%AFc-m%C6%B0a-l%E1%BB%9Bn-chi%E1%BB%81u-309-khi%E1%BA%BFn-"
-        },
-        {
-          "pilot_id": "R2_065",
-          "record_id": "master_03492",
-          "master_line_idx": 3492,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "20eb1ce591ab"
-        },
-        {
-          "pilot_id": "R2_066",
-          "record_id": "master_00678",
-          "master_line_idx": 678,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_f84e7895bf"
-        },
-        {
-          "pilot_id": "R2_067",
-          "record_id": "master_06117",
-          "master_line_idx": 6117,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "2f692f5cda36"
-        },
-        {
-          "pilot_id": "R2_068",
-          "record_id": "master_01516",
-          "master_line_idx": 1516,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_0b5e2f490b"
-        },
-        {
-          "pilot_id": "R2_069",
-          "record_id": "master_04888",
-          "master_line_idx": 4888,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7690840726304787719"
-        },
-        {
-          "pilot_id": "R2_070",
-          "record_id": "master_00088",
-          "master_line_idx": 88,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_30593c4193"
-        },
-        {
-          "pilot_id": "R2_071",
-          "record_id": "master_06137",
-          "master_line_idx": 6137,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "cf6d47a0fc4d"
-        },
-        {
-          "pilot_id": "R2_072",
-          "record_id": "master_01035",
-          "master_line_idx": 1035,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_bd531e6cb6"
-        },
-        {
-          "pilot_id": "R2_073",
-          "record_id": "master_07047",
-          "master_line_idx": 7047,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "0ada33a9b117"
-        },
-        {
-          "pilot_id": "R2_074",
-          "record_id": "master_02310",
-          "master_line_idx": 2310,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_969e4553aa"
-        },
-        {
-          "pilot_id": "R2_075",
-          "record_id": "master_02962",
-          "master_line_idx": 2962,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_tri"
-        }
-      ]
-    },
-    "round_3": {
       "n_sentences": 100,
-      "blind_input_path": "data/audit/iaa_4rounds/round_3/r3_blind_input.jsonl",
-      "blind_input_sha256": "caa87e0670b5e7e0d3f65f3b63989a940354f24f14a46c6b764c0e4af86f1025",
+      "blind_input_path": "data/audit/iaa_4rounds/round_1/r1_blind_input.jsonl",
+      "blind_input_sha256": "3ff88bae8f451424d0cb422d42c0485d2241d46bc84720cc8ac38030973269f3",
       "unique_parent_ids": 100,
       "split_breakdown": {
-        "train": 90,
-        "dev": 10
+        "train": 84,
+        "dev": 16
       },
       "source_group_breakdown": {
         "social": 59,
         "news": 41
       },
       "stratum_breakdown": {
-        "NORMAL_NEG_SOCIAL": 16,
         "HARD_SOCIAL": 24,
-        "HARD_NEWS": 16,
         "NORMAL_NEU": 12,
+        "NORMAL_NEG_SOCIAL": 16,
         "NORMAL_NEG_NEWS": 14,
+        "HARD_NEWS": 16,
         "NORMAL_POS": 8,
         "EMPTY": 10
       },
@@ -1096,535 +38,7 @@
       "empty_v1_pct": 10.0,
       "records": [
         {
-          "pilot_id": "R3_001",
-          "record_id": "master_06334",
-          "master_line_idx": 6334,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7570373724273167634"
-        },
-        {
-          "pilot_id": "R3_002",
-          "record_id": "master_03617",
-          "master_line_idx": 3617,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7575094696188448020"
-        },
-        {
-          "pilot_id": "R3_003",
-          "record_id": "master_06112",
-          "master_line_idx": 6112,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "0b213b6e7bb1"
-        },
-        {
-          "pilot_id": "R3_004",
-          "record_id": "master_01117",
-          "master_line_idx": 1117,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_5a1eb20905"
-        },
-        {
-          "pilot_id": "R3_005",
-          "record_id": "master_02826",
-          "master_line_idx": 2826,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-nh%E1%BA%A5n-ch%C3%ACm-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-%E1%BB%9F-tphcm-%EF%B8%8Ftri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-d%C3%A2ng-cao-chi%E1%BB%81u-1010"
-        },
-        {
-          "pilot_id": "R3_006",
-          "record_id": "master_03554",
-          "master_line_idx": 3554,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "gnews_0040"
-        },
-        {
-          "pilot_id": "R3_007",
-          "record_id": "master_05725",
-          "master_line_idx": 5725,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "khu-d"
-        },
-        {
-          "pilot_id": "R3_008",
-          "record_id": "master_00155",
-          "master_line_idx": 155,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7686745280594676999"
-        },
-        {
-          "pilot_id": "R3_009",
-          "record_id": "master_01350",
-          "master_line_idx": 1350,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_cd23c92ef6"
-        },
-        {
-          "pilot_id": "R3_010",
-          "record_id": "master_05630",
-          "master_line_idx": 5630,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tphcm-s"
-        },
-        {
-          "pilot_id": "R3_011",
-          "record_id": "master_04655",
-          "master_line_idx": 4655,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "s"
-        },
-        {
-          "pilot_id": "R3_012",
-          "record_id": "master_01806",
-          "master_line_idx": 1806,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_274ef9a8f2"
-        },
-        {
-          "pilot_id": "R3_013",
-          "record_id": "master_03352",
-          "master_line_idx": 3352,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7690027538080435474"
-        },
-        {
-          "pilot_id": "R3_014",
-          "record_id": "master_00321",
-          "master_line_idx": 321,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_587c131bfd"
-        },
-        {
-          "pilot_id": "R3_015",
-          "record_id": "master_06017",
-          "master_line_idx": 6017,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "018e31715c61"
-        },
-        {
-          "pilot_id": "R3_016",
-          "record_id": "master_04807",
-          "master_line_idx": 4807,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "a8e1bfb5da6d"
-        },
-        {
-          "pilot_id": "R3_017",
-          "record_id": "master_05677",
-          "master_line_idx": 5677,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "m"
-        },
-        {
-          "pilot_id": "R3_018",
-          "record_id": "master_05525",
-          "master_line_idx": 5525,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "do-%E1%BA%A3nh-h%C6%B0%E1%BB%9Fng-c%E1%BB%A7a-m%C6%B0a-l%E1%BB%9Bn-s%C3%A1ng-nay-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-t%E1%BA%A1i-tphcm-ng%E1%BA%ADp-n%E1%BA%B7ng-d%E1%BB%B1-b%C3%A1o-c"
-        },
-        {
-          "pilot_id": "R3_019",
-          "record_id": "master_04711",
-          "master_line_idx": 4711,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "UzpfSTEwMDA5NTI5MDYyMjEzNDpWSzoyNzkwMTk5ODc2MjgxMTg3Mg=="
-        },
-        {
-          "pilot_id": "R3_020",
-          "record_id": "master_06372",
-          "master_line_idx": 6372,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7427098281798405384"
-        },
-        {
-          "pilot_id": "R3_021",
-          "record_id": "master_02828",
-          "master_line_idx": 2828,
-          "split": "dev",
-          "source_group": "social",
-          "parent_id": "fb_-tin-c%E1%BA%A3nh-b%C3%A1o-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-m%C6%B0a-l%E1%BB%9Bn-tr%C3%AAn-s%C3%B4ng-s%C3%A0i-g%C3%B2n-t%E1%BB%AB-ng%C3%A0y-09-%C4%91%E1%BA%BFn-12102026"
-        },
-        {
-          "pilot_id": "R3_022",
-          "record_id": "master_05425",
-          "master_line_idx": 5425,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "59081d54fcb7"
-        },
-        {
-          "pilot_id": "R3_023",
-          "record_id": "master_01842",
-          "master_line_idx": 1842,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_92d167423c"
-        },
-        {
-          "pilot_id": "R3_024",
-          "record_id": "master_07166",
-          "master_line_idx": 7166,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7684216659304893703"
-        },
-        {
-          "pilot_id": "R3_025",
-          "record_id": "master_01746",
-          "master_line_idx": 1746,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "news_4e4fa18cfb"
-        },
-        {
-          "pilot_id": "R3_026",
-          "record_id": "master_06639",
-          "master_line_idx": 6639,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7627095856855977223"
-        },
-        {
-          "pilot_id": "R3_027",
-          "record_id": "master_04588",
-          "master_line_idx": 4588,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "64ed39a7f1b1"
-        },
-        {
-          "pilot_id": "R3_028",
-          "record_id": "master_04638",
-          "master_line_idx": 4638,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "bb99d7a2d5642c79"
-        },
-        {
-          "pilot_id": "R3_029",
-          "record_id": "master_01911",
-          "master_line_idx": 1911,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_61a78509a1"
-        },
-        {
-          "pilot_id": "R3_030",
-          "record_id": "master_05080",
-          "master_line_idx": 5080,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "9f73d91c307d9246"
-        },
-        {
-          "pilot_id": "R3_031",
-          "record_id": "master_03232",
-          "master_line_idx": 3232,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_931885b5f2393247"
-        },
-        {
-          "pilot_id": "R3_032",
-          "record_id": "master_00236",
-          "master_line_idx": 236,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_1612be8bd6"
-        },
-        {
-          "pilot_id": "R3_033",
-          "record_id": "master_05234",
-          "master_line_idx": 5234,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "v"
-        },
-        {
-          "pilot_id": "R3_034",
-          "record_id": "master_02033",
-          "master_line_idx": 2033,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7543060299373399303"
-        },
-        {
-          "pilot_id": "R3_035",
-          "record_id": "master_00380",
-          "master_line_idx": 380,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "news_b4949625b3"
-        },
-        {
-          "pilot_id": "R3_036",
-          "record_id": "master_04701",
-          "master_line_idx": 4701,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7688669663030447378"
-        },
-        {
-          "pilot_id": "R3_037",
-          "record_id": "master_02615",
-          "master_line_idx": 2615,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_hai-ng%C3%A0y-li%C3%AAn-ti%E1%BA%BFp-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-c%E1%BB%A7a-tp-h%E1%BB%93-ch%C3%AD-minh-bi%E1%BA%BFn-th%C3%A0nh-s%C3%B4ng-n%C6%B0%E1%BB%9Bc-ng%E1%BA%AD"
-        },
-        {
-          "pilot_id": "R3_038",
-          "record_id": "master_02038",
-          "master_line_idx": 2038,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7573996156292746516"
-        },
-        {
-          "pilot_id": "R3_039",
-          "record_id": "master_00946",
-          "master_line_idx": 946,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_7cf0f43d3e"
-        },
-        {
-          "pilot_id": "R3_040",
-          "record_id": "master_02856",
-          "master_line_idx": 2856,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_-c%E1%BA%A3nh-b%C3%A1o-122-%C4%91i%E1%BB%83m-c%C3%B3-nguy-c%C6%A1-ng%E1%BA%ADp-do-m%C6%B0a-l%E1%BB%9Bn-v%C3%A0-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-t%E1%BA%A1i-tp-h%E1%BB%93-ch%C3%AD-minhl"
-        },
-        {
-          "pilot_id": "R3_041",
-          "record_id": "master_02998",
-          "master_line_idx": 2998,
-          "split": "dev",
-          "source_group": "social",
-          "parent_id": "fb_-d%E1%BB%B1-b%C3%A1o-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-khu-v%E1%BB%B1c-s%C3%B4ng-s%C3%A0i-g%C3%B2n-trong-2-ng%C3%A0y-t%E1%BB%9Bi-m%E1%BA%A5y-ng%C3%A0y-nay-b%C3%A0-con-kh"
-        },
-        {
-          "pilot_id": "R3_042",
-          "record_id": "master_00184",
-          "master_line_idx": 184,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7689027576794451207"
-        },
-        {
-          "pilot_id": "R3_043",
-          "record_id": "master_01708",
-          "master_line_idx": 1708,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_9afc4d4a8d"
-        },
-        {
-          "pilot_id": "R3_044",
-          "record_id": "master_01026",
-          "master_line_idx": 1026,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_a539283611"
-        },
-        {
-          "pilot_id": "R3_045",
-          "record_id": "master_03464",
-          "master_line_idx": 3464,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "b335943d34c0"
-        },
-        {
-          "pilot_id": "R3_046",
-          "record_id": "master_06075",
-          "master_line_idx": 6075,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "e8fee8b00cc8"
-        },
-        {
-          "pilot_id": "R3_047",
-          "record_id": "master_01150",
-          "master_line_idx": 1150,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_dc37513b34"
-        },
-        {
-          "pilot_id": "R3_048",
-          "record_id": "master_02338",
-          "master_line_idx": 2338,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7685571882032221448"
-        },
-        {
-          "pilot_id": "R3_049",
-          "record_id": "master_00637",
-          "master_line_idx": 637,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7694151641380998421"
-        },
-        {
-          "pilot_id": "R3_050",
-          "record_id": "master_00604",
-          "master_line_idx": 604,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7691741170048765197"
-        },
-        {
-          "pilot_id": "R3_051",
-          "record_id": "master_06631",
-          "master_line_idx": 6631,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7689839138761329940"
-        },
-        {
-          "pilot_id": "R3_052",
-          "record_id": "master_07143",
-          "master_line_idx": 7143,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7689459237373693185"
-        },
-        {
-          "pilot_id": "R3_053",
-          "record_id": "master_02601",
-          "master_line_idx": 2601,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_m%E1%BA%A5y-h%C3%B4m-nay-tr%E1%BB%9Di-m%C6%B0a-ng%E1%BA%ADp-l%E1%BB%A5t-s%C3%A0i-g%C3%B2n-%E1%BB%9F-%C4%91%E1%BB%89nh-%C4%91i%E1%BB%83m-ch%C6%B0a-d%E1%BB%ABng-l%E1%BA%A1i-th%C3%AC-s%E1%BA%AFp-t%E1%BB%9Bi-%C4%91%C3%B3n-"
-        },
-        {
-          "pilot_id": "R3_054",
-          "record_id": "master_01867",
-          "master_line_idx": 1867,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "news_424444fd26"
-        },
-        {
-          "pilot_id": "R3_055",
-          "record_id": "master_03383",
-          "master_line_idx": 3383,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "-c"
-        },
-        {
-          "pilot_id": "R3_056",
-          "record_id": "master_02239",
-          "master_line_idx": 2239,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_599778b991"
-        },
-        {
-          "pilot_id": "R3_057",
-          "record_id": "master_03248",
-          "master_line_idx": 3248,
-          "split": "dev",
-          "source_group": "social",
-          "parent_id": "fb_m%C6%B0a-l%E1%BB%9Bn-ng%E1%BA%ADp-ch%C3%A2n-c%E1%BA%A7u-ba-son-nhi%E1%BB%81u-xe-ch%E1%BA%BFt-m%C3%A1ychi%E1%BB%81u-166-c%C6%A1n-m%C6%B0a-l%E1%BB%9Bn-k%C3%A8m-d%C3%B4ng-gi%C3%B3"
-        },
-        {
-          "pilot_id": "R3_058",
-          "record_id": "master_03177",
-          "master_line_idx": 3177,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_e5e8275697dbafde"
-        },
-        {
-          "pilot_id": "R3_059",
-          "record_id": "master_06685",
-          "master_line_idx": 6685,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7667955058486594823"
-        },
-        {
-          "pilot_id": "R3_060",
-          "record_id": "master_02025",
-          "master_line_idx": 2025,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7575467475567971605"
-        },
-        {
-          "pilot_id": "R3_061",
-          "record_id": "master_07036",
-          "master_line_idx": 7036,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "380cca7ab3c4"
-        },
-        {
-          "pilot_id": "R3_062",
-          "record_id": "master_00789",
-          "master_line_idx": 789,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_e28b0625f8"
-        },
-        {
-          "pilot_id": "R3_063",
-          "record_id": "master_02904",
-          "master_line_idx": 2904,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_c"
-        },
-        {
-          "pilot_id": "R3_064",
-          "record_id": "master_09973",
-          "master_line_idx": 9973,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "nguy"
-        },
-        {
-          "pilot_id": "R3_065",
-          "record_id": "master_02208",
-          "master_line_idx": 2208,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_6f94378f45"
-        },
-        {
-          "pilot_id": "R3_066",
-          "record_id": "master_01240",
-          "master_line_idx": 1240,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_03b2304293"
-        },
-        {
-          "pilot_id": "R3_067",
+          "pilot_id": "R1_001",
           "record_id": "master_04729",
           "master_line_idx": 4729,
           "split": "train",
@@ -1632,557 +46,191 @@
           "parent_id": "chi%E1%BB%81u-nay-s%C3%A0i-g%C3%B2n-m%C6%B0a-l%E1%BB%9Bn-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-ng%E1%BA%ADp-s%C3%A2u-ng%C6%B0%E1%BB%9Di-d%C3%A2n-ch%E1%BA%ADt-v%E1%BA%ADt-di-chuy%E1%BB%83"
         },
         {
-          "pilot_id": "R3_068",
-          "record_id": "master_05498",
-          "master_line_idx": 5498,
+          "pilot_id": "R1_002",
+          "record_id": "master_02115",
+          "master_line_idx": 2115,
           "split": "train",
           "source_group": "social",
-          "parent_id": "tphcm-k%E1%BA%B9t-c%E1%BB%A9ng-gi%E1%BB%AFa-m%C6%B0a-ng%E1%BA%ADp-t%E1%BB%91i-810-%C4%91i-2km-m%E1%BA%A5t-g%E1%BA%A7n-2-ti%E1%BA%BFngt%E1%BB%91i-810-s%C3%A0i-g%C3%B2n-nh%C6%B0-v"
+          "parent_id": "tiktok_7579556114782539016"
         },
         {
-          "pilot_id": "R3_069",
-          "record_id": "master_00039",
-          "master_line_idx": 39,
+          "pilot_id": "R1_003",
+          "record_id": "master_04848",
+          "master_line_idx": 4848,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7691335763056659719"
+        },
+        {
+          "pilot_id": "R1_004",
+          "record_id": "master_06861",
+          "master_line_idx": 6861,
           "split": "train",
           "source_group": "news",
-          "parent_id": "news_e61d23b74a"
+          "parent_id": "88ff499ec23a"
         },
         {
-          "pilot_id": "R3_070",
-          "record_id": "master_05105",
-          "master_line_idx": 5105,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7691655607912271125"
-        },
-        {
-          "pilot_id": "R3_071",
-          "record_id": "master_02392",
-          "master_line_idx": 2392,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_7682eaf3c54438d4"
-        },
-        {
-          "pilot_id": "R3_072",
-          "record_id": "master_01964",
-          "master_line_idx": 1964,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "news_fb9d2c36d1"
-        },
-        {
-          "pilot_id": "R3_073",
-          "record_id": "master_05382",
-          "master_line_idx": 5382,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "feff1e96af82"
-        },
-        {
-          "pilot_id": "R3_074",
-          "record_id": "master_02944",
-          "master_line_idx": 2944,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_122-"
-        },
-        {
-          "pilot_id": "R3_075",
-          "record_id": "master_04594",
-          "master_line_idx": 4594,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "6fb47f73e90e"
-        },
-        {
-          "pilot_id": "R3_076",
-          "record_id": "master_03373",
-          "master_line_idx": 3373,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-%C4%91%E1%BA%A1t-%C4%91%E1%BB%89nh-tp-h%E1%BB%93-ch%C3%AD-minh-c%C3%B3-th%E1%BB%83-ng%E1%BA%ADp-s%C3%A2u-h%C6%A1n-n%E1%BB%ADa-m%C3%A9t-t%E1%BA%A1i-tp-h%E1%BB%93-ch%C3%AD-mi"
-        },
-        {
-          "pilot_id": "R3_077",
-          "record_id": "master_04986",
-          "master_line_idx": 4986,
+          "pilot_id": "R1_005",
+          "record_id": "master_00618",
+          "master_line_idx": 618,
           "split": "dev",
           "source_group": "social",
-          "parent_id": "trong-3-ng%C3%A0y-qua-tp-h%E1%BB%93-ch%C3%AD-minh-li%C3%AAn-t%E1%BB%A5c-c%C3%B3-m%C6%B0a-l%E1%BB%9Bn-khi%E1%BA%BFn-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-ng%E1%BA%ADp"
+          "parent_id": "tiktok_7691484838511054088"
         },
         {
-          "pilot_id": "R3_078",
-          "record_id": "master_04789",
-          "master_line_idx": 4789,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tp-hcm-"
-        },
-        {
-          "pilot_id": "R3_079",
-          "record_id": "master_06242",
-          "master_line_idx": 6242,
+          "pilot_id": "R1_006",
+          "record_id": "master_01059",
+          "master_line_idx": 1059,
           "split": "train",
           "source_group": "news",
-          "parent_id": "840fdff084eb11d7"
+          "parent_id": "news_cec8fbe93f"
         },
         {
-          "pilot_id": "R3_080",
-          "record_id": "master_06934",
-          "master_line_idx": 6934,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "582b09344002"
-        },
-        {
-          "pilot_id": "R3_081",
-          "record_id": "master_00602",
-          "master_line_idx": 602,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7691706509478120710"
-        },
-        {
-          "pilot_id": "R3_082",
-          "record_id": "master_10200",
-          "master_line_idx": 10200,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7582608195898608916"
-        },
-        {
-          "pilot_id": "R3_083",
-          "record_id": "master_00610",
-          "master_line_idx": 610,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7691704854527364360"
-        },
-        {
-          "pilot_id": "R3_084",
-          "record_id": "master_06011",
-          "master_line_idx": 6011,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "b9d6525b66b7"
-        },
-        {
-          "pilot_id": "R3_085",
-          "record_id": "master_00733",
-          "master_line_idx": 733,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_8b91b351e3"
-        },
-        {
-          "pilot_id": "R3_086",
-          "record_id": "master_09960",
-          "master_line_idx": 9960,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "-h_s00"
-        },
-        {
-          "pilot_id": "R3_087",
-          "record_id": "master_00558",
-          "master_line_idx": 558,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7692012399825587464"
-        },
-        {
-          "pilot_id": "R3_088",
-          "record_id": "master_05243",
-          "master_line_idx": 5243,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "1059553203753735"
-        },
-        {
-          "pilot_id": "R3_089",
-          "record_id": "master_04810",
-          "master_line_idx": 4810,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "1612be8bd69e"
-        },
-        {
-          "pilot_id": "R3_090",
-          "record_id": "master_00023",
-          "master_line_idx": 23,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_549672657a"
-        },
-        {
-          "pilot_id": "R3_091",
-          "record_id": "master_00869",
-          "master_line_idx": 869,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_57979f8fc4"
-        },
-        {
-          "pilot_id": "R3_092",
-          "record_id": "master_01755",
-          "master_line_idx": 1755,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_20eb1ce591"
-        },
-        {
-          "pilot_id": "R3_093",
-          "record_id": "master_02837",
-          "master_line_idx": 2837,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_s%C3%A0i-g%C3%B2n-m%C3%B9a-n%C3%A0y-kh%C3%B4ng-c%E1%BA%A7n-%C4%91i-bi%E1%BB%83nm%C6%B0a-xu%E1%BB%91ng-m%E1%BB%99t-tr%E1%BA%ADn-%C4%91%C6%B0%E1%BB%9Dng-ph%E1%BB%91-tphcm-l%E1%BA%ADp-t%E1%BB%A9c-bi%E1%BA%BFn"
-        },
-        {
-          "pilot_id": "R3_094",
-          "record_id": "master_02683",
-          "master_line_idx": 2683,
+          "pilot_id": "R1_007",
+          "record_id": "master_10019",
+          "master_line_idx": 10019,
           "split": "dev",
           "source_group": "social",
-          "parent_id": "fb_2657030861425072"
+          "parent_id": "393c68d94a439d92"
         },
         {
-          "pilot_id": "R3_095",
-          "record_id": "master_00369",
-          "master_line_idx": 369,
+          "pilot_id": "R1_008",
+          "record_id": "master_00401",
+          "master_line_idx": 401,
           "split": "train",
           "source_group": "news",
-          "parent_id": "news_4d494551cc"
+          "parent_id": "news_98183ae24b"
         },
         {
-          "pilot_id": "R3_096",
-          "record_id": "master_06909",
-          "master_line_idx": 6909,
+          "pilot_id": "R1_009",
+          "record_id": "master_00008",
+          "master_line_idx": 8,
           "split": "train",
           "source_group": "news",
-          "parent_id": "9052cc14e6e3"
+          "parent_id": "news_9c14af9d80"
         },
         {
-          "pilot_id": "R3_097",
-          "record_id": "master_05998",
-          "master_line_idx": 5998,
+          "pilot_id": "R1_010",
+          "record_id": "master_01818",
+          "master_line_idx": 1818,
           "split": "train",
           "source_group": "news",
-          "parent_id": "f321e47d2357"
+          "parent_id": "news_c706219b26"
         },
         {
-          "pilot_id": "R3_098",
-          "record_id": "master_04860",
-          "master_line_idx": 4860,
+          "pilot_id": "R1_011",
+          "record_id": "master_02354",
+          "master_line_idx": 2354,
           "split": "train",
           "source_group": "social",
-          "parent_id": "7691290959925071112"
+          "parent_id": "tiktok_7602091479145794836"
         },
         {
-          "pilot_id": "R3_099",
-          "record_id": "master_06742",
-          "master_line_idx": 6742,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "2fefe9f4ae18"
+          "pilot_id": "R1_012",
+          "record_id": "master_05500",
+          "master_line_idx": 5500,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "-%C4%91%C6%B0%E1%BB%9Dng-tr%E1%BA%A7n-xu%C3%A2n-so%E1%BA%A1n-s%E1%BA%BD-%C4%91%C6%B0%E1%BB%A3c-chi-245-t%E1%BB%B7-%C4%91%E1%BB%83-ch%E1%BB%91ng-ng%E1%BA%ADpd%E1%BB%B1-%C3%A1n-n%C3%A2ng-c%E1%BA%A5p-c%E1%BA%A3i-t%E1%BA%A1o-ch%E1%BB%91"
         },
         {
-          "pilot_id": "R3_100",
-          "record_id": "master_01068",
-          "master_line_idx": 1068,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_ee362a6231"
-        }
-      ]
-    },
-    "round_4": {
-      "n_sentences": 125,
-      "blind_input_path": "data/audit/iaa_4rounds/round_4/r4_blind_input.jsonl",
-      "blind_input_sha256": "dd93e46e1026a9a4a9a17273fb14bbff942701d0773faa05c5007575f6d2fcff",
-      "unique_parent_ids": 125,
-      "split_breakdown": {
-        "train": 75,
-        "test": 30,
-        "dev": 20
-      },
-      "source_group_breakdown": {
-        "social": 76,
-        "news": 49
-      },
-      "stratum_breakdown": {
-        "HARD_SOCIAL": 30,
-        "EMPTY": 13,
-        "NORMAL_NEU": 15,
-        "NORMAL_NEG_NEWS": 17,
-        "HARD_NEWS": 20,
-        "NORMAL_NEG_SOCIAL": 20,
-        "NORMAL_POS": 10
-      },
-      "anti_greedy_hard_count": 50,
-      "anti_greedy_hard_pct": 40.0,
-      "empty_v1_count": 13,
-      "empty_v1_pct": 10.4,
-      "records": [
-        {
-          "pilot_id": "R4_001",
-          "record_id": "master_03020",
-          "master_line_idx": 3020,
+          "pilot_id": "R1_013",
+          "record_id": "master_06475",
+          "master_line_idx": 6475,
           "split": "train",
           "source_group": "social",
-          "parent_id": "fb_tphcm-k%E1%BA%B9t-c%E1%BB%A9ng-gi%E1%BB%AFa-m%C6%B0a-ng%E1%BA%ADp-t%E1%BB%91i-810-%C4%91i-2km-m%E1%BA%A5t-g%E1%BA%A7n-2-ti%E1%BA%BFngt%E1%BB%91i-810-s%C3%A0i-g%C3%B2n-nh%C6%B0-v"
+          "parent_id": "an-th"
         },
         {
-          "pilot_id": "R4_002",
-          "record_id": "master_03182",
-          "master_line_idx": 3182,
+          "pilot_id": "R1_014",
+          "record_id": "master_09881",
+          "master_line_idx": 9881,
           "split": "train",
           "source_group": "social",
-          "parent_id": "fb_nh"
+          "parent_id": "xe-ng"
         },
         {
-          "pilot_id": "R4_003",
-          "record_id": "master_06351",
-          "master_line_idx": 6351,
-          "split": "test",
+          "pilot_id": "R1_015",
+          "record_id": "master_06577",
+          "master_line_idx": 6577,
+          "split": "train",
           "source_group": "social",
-          "parent_id": "7573492262739528981"
+          "parent_id": "anh-ngh"
         },
         {
-          "pilot_id": "R4_004",
-          "record_id": "master_09949",
-          "master_line_idx": 9949,
+          "pilot_id": "R1_016",
+          "record_id": "master_02752",
+          "master_line_idx": 2752,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_t"
+        },
+        {
+          "pilot_id": "R1_017",
+          "record_id": "master_03430",
+          "master_line_idx": 3430,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "1321677656320984"
+        },
+        {
+          "pilot_id": "R1_018",
+          "record_id": "master_04608",
+          "master_line_idx": 4608,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "5c9f471ab317"
+        },
+        {
+          "pilot_id": "R1_019",
+          "record_id": "master_03380",
+          "master_line_idx": 3380,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "29390959443823254"
+        },
+        {
+          "pilot_id": "R1_020",
+          "record_id": "master_07134",
+          "master_line_idx": 7134,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "4aeacd04a266"
+        },
+        {
+          "pilot_id": "R1_021",
+          "record_id": "master_05260",
+          "master_line_idx": 5260,
           "split": "train",
           "source_group": "social",
           "parent_id": "tphcm-l"
         },
         {
-          "pilot_id": "R4_005",
-          "record_id": "master_06953",
-          "master_line_idx": 6953,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "912926bc78da"
-        },
-        {
-          "pilot_id": "R4_006",
-          "record_id": "master_07240",
-          "master_line_idx": 7240,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_4d494551cc_s10"
-        },
-        {
-          "pilot_id": "R4_007",
-          "record_id": "master_03326",
-          "master_line_idx": 3326,
-          "split": "test",
-          "source_group": "news",
-          "parent_id": "060cea360cb7"
-        },
-        {
-          "pilot_id": "R4_008",
-          "record_id": "master_02460",
-          "master_line_idx": 2460,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "tiktok_d0d837ff41e1"
-        },
-        {
-          "pilot_id": "R4_009",
-          "record_id": "master_01728",
-          "master_line_idx": 1728,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_3d6252d9bd"
-        },
-        {
-          "pilot_id": "R4_010",
-          "record_id": "master_05153",
-          "master_line_idx": 5153,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7691675853909986578"
-        },
-        {
-          "pilot_id": "R4_011",
-          "record_id": "master_06194",
-          "master_line_idx": 6194,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "92d167423c4a"
-        },
-        {
-          "pilot_id": "R4_012",
-          "record_id": "master_10163",
-          "master_line_idx": 10163,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "t"
-        },
-        {
-          "pilot_id": "R4_013",
-          "record_id": "master_01949",
-          "master_line_idx": 1949,
-          "split": "test",
-          "source_group": "news",
-          "parent_id": "news_bc1aa6151e"
-        },
-        {
-          "pilot_id": "R4_014",
-          "record_id": "master_01372",
-          "master_line_idx": 1372,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_0b213b6e7b"
-        },
-        {
-          "pilot_id": "R4_015",
-          "record_id": "master_03078",
-          "master_line_idx": 3078,
+          "pilot_id": "R1_022",
+          "record_id": "master_05209",
+          "master_line_idx": 5209,
           "split": "dev",
           "source_group": "social",
-          "parent_id": "fb_t%E1%BA%A1i-khu-v%E1%BB%B1c-ch%E1%BB%A3-th%E1%BB%A7-%C4%91%E1%BB%A9c-tpth%E1%BB%A7-%C4%91%E1%BB%A9c-tphcm-ng%C6%B0%E1%BB%9Di-d%C3%A2n-s%E1%BB%91ng-quanh-khu-v%E1%BB%B1c-%C4%91ang-g%E1%BA%B7p-ph"
+          "parent_id": "s%C3%A0i-g%C3%B2n-th%E1%BA%A5t-th%E1%BB%A7-sau-c%C6%A1n-m%C6%B0a-l%E1%BB%9Bn-ph%C6%B0%C6%A1ng-ti%E1%BB%87n-tr%E1%BB%A5c-tr%E1%BA%B7c-n%C6%B0%E1%BB%9Bc-tr%C3%A0n-v%C3%A0o-nh%C3%A0-d%C3%A2n-pop"
         },
         {
-          "pilot_id": "R4_016",
-          "record_id": "master_01420",
-          "master_line_idx": 1420,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "news_c751ce1536"
-        },
-        {
-          "pilot_id": "R4_017",
-          "record_id": "master_02139",
-          "master_line_idx": 2139,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7564426381807865095"
-        },
-        {
-          "pilot_id": "R4_018",
-          "record_id": "master_05796",
-          "master_line_idx": 5796,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "th"
-        },
-        {
-          "pilot_id": "R4_019",
-          "record_id": "master_03113",
-          "master_line_idx": 3113,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_tphcm-tri"
-        },
-        {
-          "pilot_id": "R4_020",
-          "record_id": "master_06458",
-          "master_line_idx": 6458,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "nhi"
-        },
-        {
-          "pilot_id": "R4_021",
-          "record_id": "master_06466",
-          "master_line_idx": 6466,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "em-v"
-        },
-        {
-          "pilot_id": "R4_022",
-          "record_id": "master_06454",
-          "master_line_idx": 6454,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "ph"
-        },
-        {
-          "pilot_id": "R4_023",
-          "record_id": "master_05641",
-          "master_line_idx": 5641,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "-b"
-        },
-        {
-          "pilot_id": "R4_024",
-          "record_id": "master_05756",
-          "master_line_idx": 5756,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "qu"
-        },
-        {
-          "pilot_id": "R4_025",
-          "record_id": "master_05249",
-          "master_line_idx": 5249,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "-"
-        },
-        {
-          "pilot_id": "R4_026",
-          "record_id": "master_01790",
-          "master_line_idx": 1790,
+          "pilot_id": "R1_023",
+          "record_id": "master_01025",
+          "master_line_idx": 1025,
           "split": "train",
           "source_group": "news",
-          "parent_id": "news_7cb5838bfa"
+          "parent_id": "news_a539283611"
         },
         {
-          "pilot_id": "R4_027",
-          "record_id": "master_03497",
-          "master_line_idx": 3497,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "ece7783fd3cb"
-        },
-        {
-          "pilot_id": "R4_028",
-          "record_id": "master_02366",
-          "master_line_idx": 2366,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7635273211231407380"
-        },
-        {
-          "pilot_id": "R4_029",
-          "record_id": "master_00063",
-          "master_line_idx": 63,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7684887194212830472"
-        },
-        {
-          "pilot_id": "R4_030",
-          "record_id": "master_02131",
-          "master_line_idx": 2131,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "tiktok_7573581558154530064"
-        },
-        {
-          "pilot_id": "R4_031",
-          "record_id": "master_06455",
-          "master_line_idx": 6455,
+          "pilot_id": "R1_024",
+          "record_id": "master_06408",
+          "master_line_idx": 6408,
           "split": "dev",
           "source_group": "social",
-          "parent_id": "f0f97740706e0b6c"
+          "parent_id": "7564391653553835285"
         },
         {
-          "pilot_id": "R4_032",
-          "record_id": "master_01181",
-          "master_line_idx": 1181,
-          "split": "dev",
-          "source_group": "news",
-          "parent_id": "news_e54052ea23"
-        },
-        {
-          "pilot_id": "R4_033",
+          "pilot_id": "R1_025",
           "record_id": "master_07082",
           "master_line_idx": 7082,
           "split": "train",
@@ -2190,279 +238,527 @@
           "parent_id": "57c51d0bc813"
         },
         {
-          "pilot_id": "R4_034",
-          "record_id": "master_03001",
-          "master_line_idx": 3001,
+          "pilot_id": "R1_026",
+          "record_id": "master_02838",
+          "master_line_idx": 2838,
           "split": "train",
           "source_group": "social",
-          "parent_id": "fb_-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-d%C3%A2ng-cao-khi%E1%BA%BFn-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-nh%C3%A0-d%C3%A2n-%E1%BB%9F-tp-hcm-ng%E1%BA%ADp-s%C3%A2ut%E1%BB%91i-2310-"
+          "parent_id": "fb_s%C3%B3ng-%C4%91%C3%A1nh-ng%C3%A3-ng%C6%B0%E1%BB%9Di-%C4%91i-xe-m%C3%A1y-tr%C3%AAn-%C4%91%C6%B0%E1%BB%9Dng-ng%E1%BA%ADp-tp-hcmngu%E1%BB%93n-vnexpress"
         },
         {
-          "pilot_id": "R4_035",
-          "record_id": "master_04572",
-          "master_line_idx": 4572,
+          "pilot_id": "R1_027",
+          "record_id": "master_03207",
+          "master_line_idx": 3207,
           "split": "train",
           "source_group": "social",
-          "parent_id": "7683907815139855624"
+          "parent_id": "fb_d"
         },
         {
-          "pilot_id": "R4_036",
-          "record_id": "master_03252",
-          "master_line_idx": 3252,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "fb_m%C6%B0a-l%E1%BB%9Bn-g%C3%A2y-ng%E1%BA%ADp-s%C3%A2u-%E1%BB%9F-tphcm-113-ng%C6%B0%E1%BB%9Di-d%C3%A2n-%C4%91%C6%B0%E1%BB%A3c-%C4%91%C6%B0a-%C4%91%E1%BA%BFn-n%C6%A1i-an-to%C3%A0ngi%E1%BB%AFa-%C4%91%C3%AAm-m%C6%B0a-"
-        },
-        {
-          "pilot_id": "R4_037",
-          "record_id": "master_01199",
-          "master_line_idx": 1199,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_842f75847c"
-        },
-        {
-          "pilot_id": "R4_038",
-          "record_id": "master_02254",
-          "master_line_idx": 2254,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_c647234b75"
-        },
-        {
-          "pilot_id": "R4_039",
-          "record_id": "master_04550",
-          "master_line_idx": 4550,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "447fd59a8be7"
-        },
-        {
-          "pilot_id": "R4_040",
-          "record_id": "master_09890",
-          "master_line_idx": 9890,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "trong-nh"
-        },
-        {
-          "pilot_id": "R4_041",
-          "record_id": "master_00408",
-          "master_line_idx": 408,
-          "split": "test",
-          "source_group": "news",
-          "parent_id": "news_4fb956bdb0"
-        },
-        {
-          "pilot_id": "R4_042",
-          "record_id": "master_04771",
-          "master_line_idx": 4771,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "66ba41fae300ba2a"
-        },
-        {
-          "pilot_id": "R4_043",
-          "record_id": "master_03498",
-          "master_line_idx": 3498,
+          "pilot_id": "R1_028",
+          "record_id": "master_00383",
+          "master_line_idx": 383,
           "split": "dev",
           "source_group": "news",
-          "parent_id": "424444fd26cf"
+          "parent_id": "news_7dc64ca9c6"
         },
         {
-          "pilot_id": "R4_044",
-          "record_id": "master_05392",
-          "master_line_idx": 5392,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "103a169433f9"
-        },
-        {
-          "pilot_id": "R4_045",
-          "record_id": "master_04555",
-          "master_line_idx": 4555,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "e61d23b74a67"
-        },
-        {
-          "pilot_id": "R4_046",
-          "record_id": "master_01681",
-          "master_line_idx": 1681,
-          "split": "test",
-          "source_group": "news",
-          "parent_id": "news_d97af33639"
-        },
-        {
-          "pilot_id": "R4_047",
-          "record_id": "master_01604",
-          "master_line_idx": 1604,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_94da6d5c4d"
-        },
-        {
-          "pilot_id": "R4_048",
-          "record_id": "master_00221",
-          "master_line_idx": 221,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_17005d2bd1"
-        },
-        {
-          "pilot_id": "R4_049",
-          "record_id": "master_02854",
-          "master_line_idx": 2854,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "fb_tr%C6%B0%E1%BB%9Bc-t%C3%ACnh-h%C3%ACnh-m%C6%B0a-l%E1%BB%9Bn-v%C3%A0-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-li%C3%AAn-ti%E1%BA%BFp-c%C3%B4ng-an-tp-h%E1%BB%93-ch%C3%AD-minh-v%E1%BB%ABa-c%E1%BA%A3nh"
-        },
-        {
-          "pilot_id": "R4_050",
-          "record_id": "master_01427",
-          "master_line_idx": 1427,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_54b3b4304b"
-        },
-        {
-          "pilot_id": "R4_051",
-          "record_id": "master_06660",
-          "master_line_idx": 6660,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7602091479145794836"
-        },
-        {
-          "pilot_id": "R4_052",
-          "record_id": "master_04609",
-          "master_line_idx": 4609,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "chi%E1%BB%81u-22-9-tphcm-m%C6%B0a-l%E1%BB%9Bn-n%E1%BA%B7ng-h%E1%BA%A1t-nhi%E1%BB%81u-gi%E1%BB%9D-li%E1%BB%81n-ghi-nh%E1%BA%ADn-%C4%91%E1%BA%BFn-20-gi%E1%BB%9D-t%E1%BA%A1i-%C4%91%C6%B0%E1%BB%9Dng-h"
-        },
-        {
-          "pilot_id": "R4_053",
-          "record_id": "master_06089",
-          "master_line_idx": 6089,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "2b78eb869331"
-        },
-        {
-          "pilot_id": "R4_054",
-          "record_id": "master_06606",
-          "master_line_idx": 6606,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "969e4553aaa2"
-        },
-        {
-          "pilot_id": "R4_055",
-          "record_id": "master_06810",
-          "master_line_idx": 6810,
-          "split": "test",
-          "source_group": "news",
-          "parent_id": "42a217cfd105"
-        },
-        {
-          "pilot_id": "R4_056",
-          "record_id": "master_05315",
-          "master_line_idx": 5315,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "387dd89580f2ccfe"
-        },
-        {
-          "pilot_id": "R4_057",
-          "record_id": "master_03622",
-          "master_line_idx": 3622,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_122117699960689619"
-        },
-        {
-          "pilot_id": "R4_058",
-          "record_id": "master_01308",
-          "master_line_idx": 1308,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "news_7dd5b5832f"
-        },
-        {
-          "pilot_id": "R4_059",
-          "record_id": "master_03444",
-          "master_line_idx": 3444,
-          "split": "dev",
-          "source_group": "social",
-          "parent_id": "d4d2708654cfffb0"
-        },
-        {
-          "pilot_id": "R4_060",
-          "record_id": "master_05897",
-          "master_line_idx": 5897,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "9544a068732c2ff6"
-        },
-        {
-          "pilot_id": "R4_061",
-          "record_id": "master_00488",
-          "master_line_idx": 488,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "tiktok_7690402348191010049"
-        },
-        {
-          "pilot_id": "R4_062",
-          "record_id": "master_06135",
-          "master_line_idx": 6135,
-          "split": "train",
-          "source_group": "news",
-          "parent_id": "b3b6c4e387a6"
-        },
-        {
-          "pilot_id": "R4_063",
-          "record_id": "master_05557",
-          "master_line_idx": 5557,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tphcm-m%C6%B0a-nh%C6%B0-tr%C3%BAt-g%C3%A2y-ng%E1%BA%ADp-n%E1%BA%B7ng-xe-ch%E1%BA%BFt-m%C3%A1y-h%C3%A0ng-lo%E1%BA%A1t-%C4%91%E1%BA%A7u-gi%E1%BB%9D-chi%E1%BB%81u-206-m%C6%B0a-l%E1%BB%9Bn"
-        },
-        {
-          "pilot_id": "R4_064",
-          "record_id": "master_01564",
-          "master_line_idx": 1564,
+          "pilot_id": "R1_029",
+          "record_id": "master_06201",
+          "master_line_idx": 6201,
           "split": "dev",
           "source_group": "news",
-          "parent_id": "news_a39345fc3c"
+          "parent_id": "26d50f559d40"
         },
         {
-          "pilot_id": "R4_065",
-          "record_id": "master_05690",
-          "master_line_idx": 5690,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "15b5f2db96a36747"
-        },
-        {
-          "pilot_id": "R4_066",
-          "record_id": "master_04759",
-          "master_line_idx": 4759,
+          "pilot_id": "R1_030",
+          "record_id": "master_02425",
+          "master_line_idx": 2425,
           "split": "train",
           "source_group": "social",
-          "parent_id": "%EF%B8%8F-m%C6%B0a-%C4%91%C3%A3-t%E1%BA%A1nh-nh%C6%B0ng-n%C6%B0%E1%BB%9Bc-v%E1%BA%ABn-ch%C6%B0a-r%C3%BAt-ng%C6%B0%E1%BB%9Di-d%C3%A2n-tphcm-t%E1%BA%A5t-b%E1%BA%ADt-ch%E1%BB%91ng-ng%E1%BA%ADp-b%E1%BA%A3o-v%E1%BB%87-"
+          "parent_id": "fb_tphcm-%C4%91%C6%B0%E1%BB%9Dng-ng%E1%BA%ADp-nh%C6%B0-s%C3%B4ng-%C3%B4-t%C3%B4-b%E1%BA%A5t-%C4%91%E1%BB%99ng-xe-m%C3%A1y-b%E1%BB%8B-n%C6%B0%E1%BB%9Bc-x%C3%B4-ng%C3%A3t%E1%BB%91i-189-m%C6%B0a-gi%C3%B4ng-x"
         },
         {
-          "pilot_id": "R4_067",
-          "record_id": "master_03161",
-          "master_line_idx": 3161,
+          "pilot_id": "R1_031",
+          "record_id": "master_03458",
+          "master_line_idx": 3458,
+          "split": "dev",
+          "source_group": "news",
+          "parent_id": "ed3eefe312ab"
+        },
+        {
+          "pilot_id": "R1_032",
+          "record_id": "master_04785",
+          "master_line_idx": 4785,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "-d"
+        },
+        {
+          "pilot_id": "R1_033",
+          "record_id": "master_05652",
+          "master_line_idx": 5652,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "b"
+        },
+        {
+          "pilot_id": "R1_034",
+          "record_id": "master_06446",
+          "master_line_idx": 6446,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "m%C6%B0a-l%E1%BB%9Bn-khi%E1%BA%BFn-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-%E1%BB%9F-tp-hcm-ng%E1%BA%ADp-s%C3%A2u-kho%E1%BA%A3ng-16h-ng%C3%A0y-259-m%C6%B0a-l%E1%BB%9Bn-tr"
+        },
+        {
+          "pilot_id": "R1_035",
+          "record_id": "master_02846",
+          "master_line_idx": 2846,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_n%E1%BB%AF-b%C3%AD-th%C6%B0-ph%C6%B0%E1%BB%9Dng-%E1%BB%9F-tphcm-v%C3%A0o-v%C3%B9ng-ng%E1%BA%ADp-s%C3%A2u-ch%E1%BB%89-%C4%91%E1%BA%A1o-s%C6%A1-t%C3%A1n-113-ng%C6%B0%E1%BB%9Di"
+        },
+        {
+          "pilot_id": "R1_036",
+          "record_id": "master_03495",
+          "master_line_idx": 3495,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "bc94e6cc1422"
+        },
+        {
+          "pilot_id": "R1_037",
+          "record_id": "master_01849",
+          "master_line_idx": 1849,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_92d167423c"
+        },
+        {
+          "pilot_id": "R1_038",
+          "record_id": "master_05619",
+          "master_line_idx": 5619,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "dc07e14730765319"
+        },
+        {
+          "pilot_id": "R1_039",
+          "record_id": "master_01838",
+          "master_line_idx": 1838,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_62c299d854"
+        },
+        {
+          "pilot_id": "R1_040",
+          "record_id": "master_06825",
+          "master_line_idx": 6825,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "b87d191874b3"
+        },
+        {
+          "pilot_id": "R1_041",
+          "record_id": "master_01052",
+          "master_line_idx": 1052,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_e41145c295"
+        },
+        {
+          "pilot_id": "R1_042",
+          "record_id": "master_01694",
+          "master_line_idx": 1694,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_d70ce58865"
+        },
+        {
+          "pilot_id": "R1_043",
+          "record_id": "master_03300",
+          "master_line_idx": 3300,
           "split": "dev",
           "source_group": "social",
-          "parent_id": "fb_6808fa04bd46e4bd"
+          "parent_id": "fb_806ad628dacaecd8"
         },
         {
-          "pilot_id": "R4_068",
+          "pilot_id": "R1_044",
+          "record_id": "master_06942",
+          "master_line_idx": 6942,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "18ed396708f7"
+        },
+        {
+          "pilot_id": "R1_045",
+          "record_id": "master_06171",
+          "master_line_idx": 6171,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "3d6252d9bd55"
+        },
+        {
+          "pilot_id": "R1_046",
+          "record_id": "master_06147",
+          "master_line_idx": 6147,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "d06c564355d9"
+        },
+        {
+          "pilot_id": "R1_047",
+          "record_id": "master_03030",
+          "master_line_idx": 3030,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_th%C3%A0nh-ph%E1%BB%91-h%E1%BB%93-ch%C3%AD-minh-%C4%91%C3%A3-quy%E1%BA%BFt-%C4%91%E1%BB%8Bnh-chi-245-t%E1%BB%B7-%C4%91%E1%BB%93ng-%C4%91%E1%BB%83-n%C3%A2ng-c%E1%BA%A5p-c%E1%BA%A3i-t%E1%BA%A1o-%C4%91%C6%B0%E1%BB%9Dng-tr"
+        },
+        {
+          "pilot_id": "R1_048",
+          "record_id": "master_03618",
+          "master_line_idx": 3618,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "7684262344569982229"
+        },
+        {
+          "pilot_id": "R1_049",
+          "record_id": "master_02876",
+          "master_line_idx": 2876,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_n%C3%A2ng-%C4%91%C6%B0%E1%BB%9Dng-g%E1%BA%A7n-2-m%C3%A9t-ch%E1%BB%91ng-ng%E1%BA%ADp-hay-%C4%91u%E1%BB%95i-ng%E1%BA%ADp%C4%91%C6%B0%E1%BB%9Dng-%C4%91%E1%BA%B7ng-th%C3%B9y-tr%C3%A2m-tphcm-%C4%91ang-%C4%91%C6%B0%E1%BB%A3"
+        },
+        {
+          "pilot_id": "R1_050",
+          "record_id": "master_00940",
+          "master_line_idx": 940,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_7cf0f43d3e"
+        },
+        {
+          "pilot_id": "R1_051",
+          "record_id": "master_00086",
+          "master_line_idx": 86,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_30593c4193"
+        },
+        {
+          "pilot_id": "R1_052",
+          "record_id": "master_06762",
+          "master_line_idx": 6762,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "97f030bea044"
+        },
+        {
+          "pilot_id": "R1_053",
+          "record_id": "master_05456",
+          "master_line_idx": 5456,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "c3a1af00800c"
+        },
+        {
+          "pilot_id": "R1_054",
+          "record_id": "master_00229",
+          "master_line_idx": 229,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_a8e1bfb5da"
+        },
+        {
+          "pilot_id": "R1_055",
+          "record_id": "master_02929",
+          "master_line_idx": 2929,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_2757777501300860"
+        },
+        {
+          "pilot_id": "R1_056",
+          "record_id": "master_02949",
+          "master_line_idx": 2949,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_m"
+        },
+        {
+          "pilot_id": "R1_057",
+          "record_id": "master_01804",
+          "master_line_idx": 1804,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_ae145691fa"
+        },
+        {
+          "pilot_id": "R1_058",
+          "record_id": "master_04646",
+          "master_line_idx": 4646,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "chi"
+        },
+        {
+          "pilot_id": "R1_059",
+          "record_id": "master_03083",
+          "master_line_idx": 3083,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "fb_d%E1%BB%B1-%C3%A1n-ch%E1%BB%91ng-ng%E1%BA%ADp-248-t%E1%BB%B7-%C4%91%E1%BB%93ng-%E1%BB%9F-%C4%91%C6%B0%E1%BB%9Dng-v%C3%B5-v%C4%83n-ng%C3%A2n-th%E1%BB%A7-%C4%91%E1%BB%A9c-ch%E1%BB%89-gi%E1%BA%A3i-quy%E1%BA%BFt-50-60-kh"
+        },
+        {
+          "pilot_id": "R1_060",
+          "record_id": "master_06337",
+          "master_line_idx": 6337,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7558360520311508231"
+        },
+        {
+          "pilot_id": "R1_061",
+          "record_id": "master_06953",
+          "master_line_idx": 6953,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "912926bc78da"
+        },
+        {
+          "pilot_id": "R1_062",
+          "record_id": "master_01533",
+          "master_line_idx": 1533,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_d06c564355"
+        },
+        {
+          "pilot_id": "R1_063",
+          "record_id": "master_09956",
+          "master_line_idx": 9956,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "ab8f0ea7e8b9"
+        },
+        {
+          "pilot_id": "R1_064",
+          "record_id": "master_04628",
+          "master_line_idx": 4628,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "4382479772063484"
+        },
+        {
+          "pilot_id": "R1_065",
+          "record_id": "master_03180",
+          "master_line_idx": 3180,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_1c74ea93997ea705"
+        },
+        {
+          "pilot_id": "R1_066",
+          "record_id": "master_06579",
+          "master_line_idx": 6579,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "t"
+        },
+        {
+          "pilot_id": "R1_067",
+          "record_id": "master_05152",
+          "master_line_idx": 5152,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7693109880198106389"
+        },
+        {
+          "pilot_id": "R1_068",
+          "record_id": "master_00246",
+          "master_line_idx": 246,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_e20110e6bb"
+        },
+        {
+          "pilot_id": "R1_069",
+          "record_id": "master_00789",
+          "master_line_idx": 789,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_e28b0625f8"
+        },
+        {
+          "pilot_id": "R1_070",
+          "record_id": "master_00342",
+          "master_line_idx": 342,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_249c7aaed4"
+        },
+        {
+          "pilot_id": "R1_071",
+          "record_id": "master_05018",
+          "master_line_idx": 5018,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "c"
+        },
+        {
+          "pilot_id": "R1_072",
+          "record_id": "master_06127",
+          "master_line_idx": 6127,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "29ac9487a46d"
+        },
+        {
+          "pilot_id": "R1_073",
+          "record_id": "master_07218",
+          "master_line_idx": 7218,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "122111729703448496"
+        },
+        {
+          "pilot_id": "R1_074",
+          "record_id": "master_06797",
+          "master_line_idx": 6797,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "f25506cced4f"
+        },
+        {
+          "pilot_id": "R1_075",
+          "record_id": "master_05607",
+          "master_line_idx": 5607,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "m"
+        },
+        {
+          "pilot_id": "R1_076",
+          "record_id": "master_04720",
+          "master_line_idx": 4720,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "788a0423c8c8"
+        },
+        {
+          "pilot_id": "R1_077",
+          "record_id": "master_02222",
+          "master_line_idx": 2222,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_722b20a779"
+        },
+        {
+          "pilot_id": "R1_078",
+          "record_id": "master_02849",
+          "master_line_idx": 2849,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-d%C3%A2ng-cao-l%C3%A0m-ng%E1%BA%ADp-%C4%91%C6%B0%E1%BB%9Dng-tr%E1%BA%A7n-xu%C3%A2n-so%E1%BA%A1n-qu%E1%BA%ADn-7-c%C5%A9"
+        },
+        {
+          "pilot_id": "R1_079",
+          "record_id": "master_06250",
+          "master_line_idx": 6250,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "8a7231f43fbc1bff"
+        },
+        {
+          "pilot_id": "R1_080",
+          "record_id": "master_02505",
+          "master_line_idx": 2505,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_m%C6%B0a-l%E1%BB%9Bn-b%E1%BA%A5t-ng%E1%BB%9D-tr%C3%BAt-xu%E1%BB%91ng-tphcm-v%C3%A0o-chi%E1%BB%81u-t%E1%BB%91i-30-9-%C4%91%C3%BAng-gi%E1%BB%9D-tan-t%E1%BA%A7m-khi%E1%BA%BFn-nhi%E1%BB%81u"
+        },
+        {
+          "pilot_id": "R1_081",
+          "record_id": "master_04837",
+          "master_line_idx": 4837,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "62f20f93bbcb"
+        },
+        {
+          "pilot_id": "R1_082",
+          "record_id": "master_10158",
+          "master_line_idx": 10158,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "h"
+        },
+        {
+          "pilot_id": "R1_083",
+          "record_id": "master_02850",
+          "master_line_idx": 2850,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-%E1%BB%9F-tphcm-l%C3%AAn-cao-186-m-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-ng%E1%BA%ADp-n%E1%BA%B7ngtheo-ghi-nh%E1%BA%ADn-c%E1%BB%A7a-t"
+        },
+        {
+          "pilot_id": "R1_084",
+          "record_id": "master_01385",
+          "master_line_idx": 1385,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_0b213b6e7b"
+        },
+        {
+          "pilot_id": "R1_085",
+          "record_id": "master_05467",
+          "master_line_idx": 5467,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "ee3fa7f597a6"
+        },
+        {
+          "pilot_id": "R1_086",
+          "record_id": "master_05264",
+          "master_line_idx": 5264,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tri"
+        },
+        {
+          "pilot_id": "R1_087",
+          "record_id": "master_02252",
+          "master_line_idx": 2252,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_9c5aa33b41"
+        },
+        {
+          "pilot_id": "R1_088",
+          "record_id": "master_00055",
+          "master_line_idx": 55,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7683894897174121748"
+        },
+        {
+          "pilot_id": "R1_089",
+          "record_id": "master_06481",
+          "master_line_idx": 6481,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "cmt8-th"
+        },
+        {
+          "pilot_id": "R1_090",
+          "record_id": "master_07187",
+          "master_line_idx": 7187,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7689798375134235925"
+        },
+        {
+          "pilot_id": "R1_091",
           "record_id": "master_02755",
           "master_line_idx": 2755,
           "split": "train",
@@ -2470,95 +766,540 @@
           "parent_id": "fb_38501615716148604"
         },
         {
-          "pilot_id": "R4_069",
-          "record_id": "master_06761",
-          "master_line_idx": 6761,
+          "pilot_id": "R1_092",
+          "record_id": "master_03345",
+          "master_line_idx": 3345,
           "split": "train",
           "source_group": "news",
-          "parent_id": "97f030bea044"
+          "parent_id": "249c7aaed42b"
         },
         {
-          "pilot_id": "R4_070",
-          "record_id": "master_00075",
-          "master_line_idx": 75,
+          "pilot_id": "R1_093",
+          "record_id": "master_05331",
+          "master_line_idx": 5331,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7693934998117780757"
+        },
+        {
+          "pilot_id": "R1_094",
+          "record_id": "master_01891",
+          "master_line_idx": 1891,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_1f2c456226"
+        },
+        {
+          "pilot_id": "R1_095",
+          "record_id": "master_00929",
+          "master_line_idx": 929,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_ce1f380b86"
+        },
+        {
+          "pilot_id": "R1_096",
+          "record_id": "master_04536",
+          "master_line_idx": 4536,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "c_s00"
+        },
+        {
+          "pilot_id": "R1_097",
+          "record_id": "master_01284",
+          "master_line_idx": 1284,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_1024f7e09e"
+        },
+        {
+          "pilot_id": "R1_098",
+          "record_id": "master_02547",
+          "master_line_idx": 2547,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7691887324224949505"
+        },
+        {
+          "pilot_id": "R1_099",
+          "record_id": "master_01666",
+          "master_line_idx": 1666,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_fe5a8a6dd8"
+        },
+        {
+          "pilot_id": "R1_100",
+          "record_id": "master_02779",
+          "master_line_idx": 2779,
           "split": "dev",
           "source_group": "social",
-          "parent_id": "tiktok_7684219488723537160"
+          "parent_id": "tiktok_7693935180762991924"
+        }
+      ]
+    },
+    "round_2": {
+      "n_sentences": 100,
+      "blind_input_path": "data/audit/iaa_4rounds/round_2/r2_blind_input.jsonl",
+      "blind_input_sha256": "a9b2c93707e284331d0d6e6079ef9eb7f0edc9c02d3fd660c5be1e9d7677ab26",
+      "unique_parent_ids": 100,
+      "split_breakdown": {
+        "train": 89,
+        "dev": 11
+      },
+      "source_group_breakdown": {
+        "social": 62,
+        "news": 38
+      },
+      "stratum_breakdown": {
+        "EMPTY": 10,
+        "NORMAL_NEU": 12,
+        "NORMAL_NEG_SOCIAL": 16,
+        "HARD_SOCIAL": 24,
+        "HARD_NEWS": 16,
+        "NORMAL_POS": 8,
+        "NORMAL_NEG_NEWS": 14
+      },
+      "anti_greedy_hard_count": 40,
+      "anti_greedy_hard_pct": 40.0,
+      "empty_v1_count": 10,
+      "empty_v1_pct": 10.0,
+      "records": [
+        {
+          "pilot_id": "R2_001",
+          "record_id": "master_05020",
+          "master_line_idx": 5020,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "ng"
         },
         {
-          "pilot_id": "R4_071",
-          "record_id": "master_00812",
-          "master_line_idx": 812,
-          "split": "test",
+          "pilot_id": "R2_002",
+          "record_id": "master_00219",
+          "master_line_idx": 219,
+          "split": "train",
           "source_group": "news",
-          "parent_id": "news_f4064db1ed"
+          "parent_id": "news_17005d2bd1"
         },
         {
-          "pilot_id": "R4_072",
-          "record_id": "master_02604",
-          "master_line_idx": 2604,
+          "pilot_id": "R2_003",
+          "record_id": "master_05388",
+          "master_line_idx": 5388,
           "split": "train",
           "source_group": "social",
-          "parent_id": "fb_chi%E1%BB%81u-t%E1%BB%91i-30-9-m%C6%B0a-l%E1%BB%9Bn-k%E1%BA%BFt-h%E1%BB%A3p-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-khi%E1%BA%BFn-nh%E1%BB%AFng-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-tr%C5%A9ng-th%E1%BA%A5p-tr"
+          "parent_id": "75bcc39ec1fd"
         },
         {
-          "pilot_id": "R4_073",
-          "record_id": "master_05414",
-          "master_line_idx": 5414,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "40824a38a2e2"
-        },
-        {
-          "pilot_id": "R4_074",
-          "record_id": "master_03369",
-          "master_line_idx": 3369,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7691992352830934292"
-        },
-        {
-          "pilot_id": "R4_075",
-          "record_id": "master_07160",
-          "master_line_idx": 7160,
+          "pilot_id": "R2_004",
+          "record_id": "master_02430",
+          "master_line_idx": 2430,
           "split": "dev",
           "source_group": "social",
-          "parent_id": "7690488502059814151"
+          "parent_id": "fb_d8a6319c14f68ba8"
         },
         {
-          "pilot_id": "R4_076",
-          "record_id": "master_07170",
-          "master_line_idx": 7170,
+          "pilot_id": "R2_005",
+          "record_id": "master_02840",
+          "master_line_idx": 2840,
           "split": "train",
           "source_group": "social",
-          "parent_id": "7685992129981648136"
+          "parent_id": "fb_tphcm-ng%E1%BA%ADp-s%C3%A2u-shipper-ch%E1%BA%ADt-v%E1%BA%ADt-%C4%91%E1%BA%A1p-s%C3%B3ng-giao-c%C6%A1m-cho-kh%C3%A1ch"
         },
         {
-          "pilot_id": "R4_077",
-          "record_id": "master_02888",
-          "master_line_idx": 2888,
+          "pilot_id": "R2_006",
+          "record_id": "master_06545",
+          "master_line_idx": 6545,
           "split": "train",
           "source_group": "social",
-          "parent_id": "fb_f51b8a61f61e5b84"
+          "parent_id": "29585649184353253"
         },
         {
-          "pilot_id": "R4_078",
-          "record_id": "master_00978",
-          "master_line_idx": 978,
+          "pilot_id": "R2_007",
+          "record_id": "master_04616",
+          "master_line_idx": 4616,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "%EF%B8%8F-m%C6%B0a-l%E1%BB%9Bn-k%C3%A9o-d%C3%A0i-%E1%BB%9F-tphcm-t%E1%BB%91i-189-nhi%E1%BB%81u-%C4%91%C6%B0%E1%BB%9Dng-ng%E1%BA%ADp-s%C3%A2u-n%C6%B0%E1%BB%9Bc-tr%C3%A0n-v%C3%A0o-nh%C3%A0-d%C3%A2nghi-"
+        },
+        {
+          "pilot_id": "R2_008",
+          "record_id": "master_06108",
+          "master_line_idx": 6108,
           "split": "train",
           "source_group": "news",
-          "parent_id": "news_591d16a924"
+          "parent_id": "0b213b6e7bb1"
         },
         {
-          "pilot_id": "R4_079",
-          "record_id": "master_03561",
-          "master_line_idx": 3561,
+          "pilot_id": "R2_009",
+          "record_id": "master_03133",
+          "master_line_idx": 3133,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_c9d6f009bfff0078"
+        },
+        {
+          "pilot_id": "R2_010",
+          "record_id": "master_03502",
+          "master_line_idx": 3502,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "b7f31b5620f6"
+        },
+        {
+          "pilot_id": "R2_011",
+          "record_id": "master_00637",
+          "master_line_idx": 637,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7694151641380998421"
+        },
+        {
+          "pilot_id": "R2_012",
+          "record_id": "master_06088",
+          "master_line_idx": 6088,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "a450bcd3e4ff"
+        },
+        {
+          "pilot_id": "R2_013",
+          "record_id": "master_05715",
+          "master_line_idx": 5715,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "-tri"
+        },
+        {
+          "pilot_id": "R2_014",
+          "record_id": "master_02201",
+          "master_line_idx": 2201,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_794767fac8"
+        },
+        {
+          "pilot_id": "R2_015",
+          "record_id": "master_03505",
+          "master_line_idx": 3505,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7427019019389095186"
+        },
+        {
+          "pilot_id": "R2_016",
+          "record_id": "master_01627",
+          "master_line_idx": 1627,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_c508f8b2b4"
+        },
+        {
+          "pilot_id": "R2_017",
+          "record_id": "master_00300",
+          "master_line_idx": 300,
           "split": "dev",
           "source_group": "news",
-          "parent_id": "gnews_0073"
+          "parent_id": "news_71f21b6b8f"
         },
         {
-          "pilot_id": "R4_080",
+          "pilot_id": "R2_018",
+          "record_id": "master_02928",
+          "master_line_idx": 2928,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_3767377076749684"
+        },
+        {
+          "pilot_id": "R2_019",
+          "record_id": "master_07109",
+          "master_line_idx": 7109,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "795487f4cfc3"
+        },
+        {
+          "pilot_id": "R2_020",
+          "record_id": "master_06293",
+          "master_line_idx": 6293,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7576570993553067282"
+        },
+        {
+          "pilot_id": "R2_021",
+          "record_id": "master_05210",
+          "master_line_idx": 5210,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "s%C3%A0i-g%C3%B2n-ng%E1%BA%ADp-trong-n%C6%B0%E1%BB%9Bc"
+        },
+        {
+          "pilot_id": "R2_022",
+          "record_id": "master_01446",
+          "master_line_idx": 1446,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_49b7c77602"
+        },
+        {
+          "pilot_id": "R2_023",
+          "record_id": "master_10011",
+          "master_line_idx": 10011,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "d"
+        },
+        {
+          "pilot_id": "R2_024",
+          "record_id": "master_03284",
+          "master_line_idx": 3284,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_tphcm-"
+        },
+        {
+          "pilot_id": "R2_025",
+          "record_id": "master_06981",
+          "master_line_idx": 6981,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "e4f709b7d84a"
+        },
+        {
+          "pilot_id": "R2_026",
+          "record_id": "master_05508",
+          "master_line_idx": 5508,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "575885ab53bd"
+        },
+        {
+          "pilot_id": "R2_027",
+          "record_id": "master_06139",
+          "master_line_idx": 6139,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "daa1d4ac6853"
+        },
+        {
+          "pilot_id": "R2_028",
+          "record_id": "master_06722",
+          "master_line_idx": 6722,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "_-ZEZY3QbUQ"
+        },
+        {
+          "pilot_id": "R2_029",
+          "record_id": "master_02690",
+          "master_line_idx": 2690,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_khi-s"
+        },
+        {
+          "pilot_id": "R2_030",
+          "record_id": "master_00804",
+          "master_line_idx": 804,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_b1c840b6f0"
+        },
+        {
+          "pilot_id": "R2_031",
+          "record_id": "master_05137",
+          "master_line_idx": 5137,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7691824024208346375"
+        },
+        {
+          "pilot_id": "R2_032",
+          "record_id": "master_05577",
+          "master_line_idx": 5577,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "4000-t"
+        },
+        {
+          "pilot_id": "R2_033",
+          "record_id": "master_04954",
+          "master_line_idx": 4954,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "chi%E1%BB%81u-t%E1%BB%91i-30-9-m%C6%B0a-l%E1%BB%9Bn-k%E1%BA%BFt-h%E1%BB%A3p-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-khi%E1%BA%BFn-nh%E1%BB%AFng-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-tr%C5%A9ng-th%E1%BA%A5p-tr"
+        },
+        {
+          "pilot_id": "R2_034",
+          "record_id": "master_03540",
+          "master_line_idx": 3540,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "bao-gi_s00"
+        },
+        {
+          "pilot_id": "R2_035",
+          "record_id": "master_03307",
+          "master_line_idx": 3307,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_-"
+        },
+        {
+          "pilot_id": "R2_036",
+          "record_id": "master_06641",
+          "master_line_idx": 6641,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7666367645054242069"
+        },
+        {
+          "pilot_id": "R2_037",
+          "record_id": "master_05159",
+          "master_line_idx": 5159,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7693078892612947218"
+        },
+        {
+          "pilot_id": "R2_038",
+          "record_id": "master_03519",
+          "master_line_idx": 3519,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7564562832444951828"
+        },
+        {
+          "pilot_id": "R2_039",
+          "record_id": "master_05432",
+          "master_line_idx": 5432,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "59081d54fcb7"
+        },
+        {
+          "pilot_id": "R2_040",
+          "record_id": "master_02292",
+          "master_line_idx": 2292,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_fcc4a2978a"
+        },
+        {
+          "pilot_id": "R2_041",
+          "record_id": "master_05186",
+          "master_line_idx": 5186,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tphcm-m%C6%B0a-l%E1%BB%9Bn-nhi%E1%BB%81u-n%C6%A1i-v%E1%BA%ABn-ng%E1%BA%ADp-n%E1%BA%B7ng-sau-m%E1%BB%99t-ng%C3%A0ymualon-ngapsau-trieucuong"
+        },
+        {
+          "pilot_id": "R2_042",
+          "record_id": "master_03541",
+          "master_line_idx": 3541,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "th_s00"
+        },
+        {
+          "pilot_id": "R2_043",
+          "record_id": "master_00698",
+          "master_line_idx": 698,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_14edd9fd43"
+        },
+        {
+          "pilot_id": "R2_044",
+          "record_id": "master_02523",
+          "master_line_idx": 2523,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_tp-h"
+        },
+        {
+          "pilot_id": "R2_045",
+          "record_id": "master_00710",
+          "master_line_idx": 710,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_8d703bc35a"
+        },
+        {
+          "pilot_id": "R2_046",
+          "record_id": "master_04888",
+          "master_line_idx": 4888,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7690840726304787719"
+        },
+        {
+          "pilot_id": "R2_047",
+          "record_id": "master_02004",
+          "master_line_idx": 2004,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_15b05c0c99"
+        },
+        {
+          "pilot_id": "R2_048",
+          "record_id": "master_02830",
+          "master_line_idx": 2830,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-%E1%BB%9F-tphcm-l%C3%AAn-cao-186-m-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-ng%E1%BA%ADp-n%E1%BA%B7ngtheo-%C4%91%C3%A0i-kh%C3%AD-t%C6%B0%E1%BB%A3ng-"
+        },
+        {
+          "pilot_id": "R2_049",
+          "record_id": "master_05540",
+          "master_line_idx": 5540,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "6fb9825b3ee4"
+        },
+        {
+          "pilot_id": "R2_050",
+          "record_id": "master_02795",
+          "master_line_idx": 2795,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7695397301115702546"
+        },
+        {
+          "pilot_id": "R2_051",
+          "record_id": "master_02565",
+          "master_line_idx": 2565,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7693078892612947218"
+        },
+        {
+          "pilot_id": "R2_052",
+          "record_id": "master_05722",
+          "master_line_idx": 5722,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "5eda2dc63e4c92a8"
+        },
+        {
+          "pilot_id": "R2_053",
+          "record_id": "master_00866",
+          "master_line_idx": 866,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_57979f8fc4"
+        },
+        {
+          "pilot_id": "R2_054",
+          "record_id": "master_02401",
+          "master_line_idx": 2401,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "tiktok_7688700284511505716"
+        },
+        {
+          "pilot_id": "R2_055",
           "record_id": "master_00682",
           "master_line_idx": 682,
           "split": "dev",
@@ -2566,167 +1307,1874 @@
           "parent_id": "news_57324cb672"
         },
         {
-          "pilot_id": "R4_081",
-          "record_id": "master_07271",
-          "master_line_idx": 7271,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_2169486853157400"
-        },
-        {
-          "pilot_id": "R4_082",
-          "record_id": "master_00601",
-          "master_line_idx": 601,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7692806162282007815"
-        },
-        {
-          "pilot_id": "R4_083",
-          "record_id": "master_02915",
-          "master_line_idx": 2915,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_ph"
-        },
-        {
-          "pilot_id": "R4_084",
-          "record_id": "master_05394",
-          "master_line_idx": 5394,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "92cf8a5855fb"
-        },
-        {
-          "pilot_id": "R4_085",
-          "record_id": "master_05632",
-          "master_line_idx": 5632,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "d"
-        },
-        {
-          "pilot_id": "R4_086",
-          "record_id": "master_02895",
-          "master_line_idx": 2895,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "fb_29390959443823254"
-        },
-        {
-          "pilot_id": "R4_087",
-          "record_id": "master_02286",
-          "master_line_idx": 2286,
+          "pilot_id": "R2_056",
+          "record_id": "master_07273",
+          "master_line_idx": 7273,
           "split": "train",
           "source_group": "news",
-          "parent_id": "news_fcc4a2978a"
+          "parent_id": "news_dfeae3c51c_s06"
         },
         {
-          "pilot_id": "R4_088",
-          "record_id": "master_00455",
-          "master_line_idx": 455,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "tiktok_7691299612971273479"
+          "pilot_id": "R2_057",
+          "record_id": "master_06008",
+          "master_line_idx": 6008,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "f4064db1ed5b"
         },
         {
-          "pilot_id": "R4_089",
-          "record_id": "master_02782",
-          "master_line_idx": 2782,
+          "pilot_id": "R2_058",
+          "record_id": "master_06476",
+          "master_line_idx": 6476,
           "split": "train",
           "source_group": "social",
-          "parent_id": "tiktok_7694242095996898578"
+          "parent_id": "thu"
         },
         {
-          "pilot_id": "R4_090",
-          "record_id": "master_02772",
-          "master_line_idx": 2772,
+          "pilot_id": "R2_059",
+          "record_id": "master_00722",
+          "master_line_idx": 722,
+          "split": "dev",
+          "source_group": "news",
+          "parent_id": "news_7b932e483d"
+        },
+        {
+          "pilot_id": "R2_060",
+          "record_id": "master_00263",
+          "master_line_idx": 263,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_84bc285858"
+        },
+        {
+          "pilot_id": "R2_061",
+          "record_id": "master_02654",
+          "master_line_idx": 2654,
           "split": "train",
           "source_group": "social",
-          "parent_id": "tiktok_7694952769186221333"
+          "parent_id": "fb_nh%E1%BB%AFng-h%C3%ACnh-%E1%BA%A3nh-v%E1%BB%91n-ch%E1%BB%89-th%E1%BA%A5y-%E1%BB%9F-v%C3%B9ng-s%C3%B4ng-n%C6%B0%E1%BB%9Bc-nay-xu%E1%BA%A5t-hi%E1%BB%87n-gi%E1%BB%AFa-khu-d%C3%A2n-c%C6%B0-%E1%BB%9F-tp-"
         },
         {
-          "pilot_id": "R4_091",
-          "record_id": "master_02935",
-          "master_line_idx": 2935,
+          "pilot_id": "R2_062",
+          "record_id": "master_02658",
+          "master_line_idx": 2658,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_sau-tr%E1%BA%ADn-m%C6%B0a-l%E1%BB%9Bn-k%E1%BA%BFt-h%E1%BB%A3p-v%E1%BB%9Bi-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-t%E1%BB%AB-t%E1%BB%91i-qua-%C4%91%E1%BA%BFn-h%C3%B4m-nay-110-h%C3%A0ng-tr%C4%83m-h%E1%BB%99"
+        },
+        {
+          "pilot_id": "R2_063",
+          "record_id": "master_01982",
+          "master_line_idx": 1982,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_b7f31b5620"
+        },
+        {
+          "pilot_id": "R2_064",
+          "record_id": "master_03456",
+          "master_line_idx": 3456,
+          "split": "dev",
+          "source_group": "news",
+          "parent_id": "8ad46592061c"
+        },
+        {
+          "pilot_id": "R2_065",
+          "record_id": "master_07238",
+          "master_line_idx": 7238,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7688570790991662353"
+        },
+        {
+          "pilot_id": "R2_066",
+          "record_id": "master_03338",
+          "master_line_idx": 3338,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tphcm-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-v%C6%B0%E1%BB%A3t-b%C3%A1o-%C4%91%E1%BB%99ng-3-c%E1%BA%A3nh-b%C3%A1o-ng%E1%BA%ADp-t%E1%BB%AB-28-309t%E1%BB%AB-ng%C3%A0y-28-309-tphcm-b%C6%B0"
+        },
+        {
+          "pilot_id": "R2_067",
+          "record_id": "master_01655",
+          "master_line_idx": 1655,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_399d0ea743"
+        },
+        {
+          "pilot_id": "R2_068",
+          "record_id": "master_04932",
+          "master_line_idx": 4932,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "UzpfSTYxNTkwMzMxOTU5NTA1OlZLOjE2NjE5MjIzNTU2NjAyNjA="
+        },
+        {
+          "pilot_id": "R2_069",
+          "record_id": "master_01348",
+          "master_line_idx": 1348,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_cd23c92ef6"
+        },
+        {
+          "pilot_id": "R2_070",
+          "record_id": "master_02801",
+          "master_line_idx": 2801,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_s%E1%BB%9F-x%C3%A2y-d%E1%BB%B1ng-tphcm-n%C3%B3i-g%C3%AC-v%E1%BB%81-h%C3%A0ng-lo%E1%BA%A1t-%C4%91i%E1%BB%83m-ng%E1%BA%ADp-sau-m%C6%B0a-l%E1%BB%9Bn-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng"
+        },
+        {
+          "pilot_id": "R2_071",
+          "record_id": "master_00394",
+          "master_line_idx": 394,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_62f20f93bb"
+        },
+        {
+          "pilot_id": "R2_072",
+          "record_id": "master_01250",
+          "master_line_idx": 1250,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_aab9b3133f"
+        },
+        {
+          "pilot_id": "R2_073",
+          "record_id": "master_04566",
+          "master_line_idx": 4566,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7683885688407723271"
+        },
+        {
+          "pilot_id": "R2_074",
+          "record_id": "master_05095",
+          "master_line_idx": 5095,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7692326030035389717"
+        },
+        {
+          "pilot_id": "R2_075",
+          "record_id": "master_05134",
+          "master_line_idx": 5134,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7692806162282007815"
+        },
+        {
+          "pilot_id": "R2_076",
+          "record_id": "master_05211",
+          "master_line_idx": 5211,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "ng_s00"
+        },
+        {
+          "pilot_id": "R2_077",
+          "record_id": "master_02680",
+          "master_line_idx": 2680,
           "split": "dev",
           "source_group": "social",
-          "parent_id": "fb_check-in-th"
+          "parent_id": "fb_tphcm-chi"
         },
         {
-          "pilot_id": "R4_092",
-          "record_id": "master_06920",
-          "master_line_idx": 6920,
+          "pilot_id": "R2_078",
+          "record_id": "master_03314",
+          "master_line_idx": 3314,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_ng"
+        },
+        {
+          "pilot_id": "R2_079",
+          "record_id": "master_01337",
+          "master_line_idx": 1337,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_0cd126d423"
+        },
+        {
+          "pilot_id": "R2_080",
+          "record_id": "master_03154",
+          "master_line_idx": 3154,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_tr"
+        },
+        {
+          "pilot_id": "R2_081",
+          "record_id": "master_05061",
+          "master_line_idx": 5061,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tphcm-_s00"
+        },
+        {
+          "pilot_id": "R2_082",
+          "record_id": "master_01098",
+          "master_line_idx": 1098,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_242c31c365"
+        },
+        {
+          "pilot_id": "R2_083",
+          "record_id": "master_05194",
+          "master_line_idx": 5194,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "nhi%E1%BB%81u-%C4%91%C6%B0%E1%BB%9Dng-tp-hcm-ng%E1%BA%ADp-s%C3%A2u-do-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-cao-nh%E1%BA%A5t-t%E1%BB%AB-%C4%91%E1%BA%A7u-n%C4%83mtri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-h%C6%A1n-17"
+        },
+        {
+          "pilot_id": "R2_084",
+          "record_id": "master_04856",
+          "master_line_idx": 4856,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7691289866046360839"
+        },
+        {
+          "pilot_id": "R2_085",
+          "record_id": "master_03281",
+          "master_line_idx": 3281,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_-l"
+        },
+        {
+          "pilot_id": "R2_086",
+          "record_id": "master_01959",
+          "master_line_idx": 1959,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_6631f94c5a"
+        },
+        {
+          "pilot_id": "R2_087",
+          "record_id": "master_02008",
+          "master_line_idx": 2008,
+          "split": "dev",
+          "source_group": "news",
+          "parent_id": "news_741684532b"
+        },
+        {
+          "pilot_id": "R2_088",
+          "record_id": "master_00609",
+          "master_line_idx": 609,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7691870730299968776"
+        },
+        {
+          "pilot_id": "R2_089",
+          "record_id": "master_06586",
+          "master_line_idx": 6586,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "bao-gi"
+        },
+        {
+          "pilot_id": "R2_090",
+          "record_id": "master_02152",
+          "master_line_idx": 2152,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "fb_762681743225749"
+        },
+        {
+          "pilot_id": "R2_091",
+          "record_id": "master_00285",
+          "master_line_idx": 285,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_45e27a73d7"
+        },
+        {
+          "pilot_id": "R2_092",
+          "record_id": "master_03488",
+          "master_line_idx": 3488,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "3566d9d89052"
+        },
+        {
+          "pilot_id": "R2_093",
+          "record_id": "master_01879",
+          "master_line_idx": 1879,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_58d3daa1dc"
+        },
+        {
+          "pilot_id": "R2_094",
+          "record_id": "master_02057",
+          "master_line_idx": 2057,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7415165092448259344"
+        },
+        {
+          "pilot_id": "R2_095",
+          "record_id": "master_03463",
+          "master_line_idx": 3463,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "57979f8fc40a"
+        },
+        {
+          "pilot_id": "R2_096",
+          "record_id": "master_04654",
+          "master_line_idx": 4654,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tphcm-m"
+        },
+        {
+          "pilot_id": "R2_097",
+          "record_id": "master_01071",
+          "master_line_idx": 1071,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_85364409b8"
+        },
+        {
+          "pilot_id": "R2_098",
+          "record_id": "master_03125",
+          "master_line_idx": 3125,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "fb_4000-t"
+        },
+        {
+          "pilot_id": "R2_099",
+          "record_id": "master_01774",
+          "master_line_idx": 1774,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_5e3633a4aa"
+        },
+        {
+          "pilot_id": "R2_100",
+          "record_id": "master_07148",
+          "master_line_idx": 7148,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7688538460575190292"
+        }
+      ]
+    },
+    "round_3": {
+      "n_sentences": 100,
+      "blind_input_path": "data/audit/iaa_4rounds/round_3/r3_blind_input.jsonl",
+      "blind_input_sha256": "513aabb8192a01a33e08518c67ad2189c16628c964011dba5c36a0bd995cd5b6",
+      "unique_parent_ids": 100,
+      "split_breakdown": {
+        "train": 90,
+        "dev": 10
+      },
+      "source_group_breakdown": {
+        "news": 39,
+        "social": 61
+      },
+      "stratum_breakdown": {
+        "NORMAL_POS": 8,
+        "NORMAL_NEG_NEWS": 14,
+        "EMPTY": 10,
+        "HARD_SOCIAL": 24,
+        "NORMAL_NEG_SOCIAL": 16,
+        "HARD_NEWS": 16,
+        "NORMAL_NEU": 12
+      },
+      "anti_greedy_hard_count": 40,
+      "anti_greedy_hard_pct": 40.0,
+      "empty_v1_count": 10,
+      "empty_v1_pct": 10.0,
+      "records": [
+        {
+          "pilot_id": "R3_001",
+          "record_id": "master_00136",
+          "master_line_idx": 136,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_e2e0c11477"
+        },
+        {
+          "pilot_id": "R3_002",
+          "record_id": "master_01321",
+          "master_line_idx": 1321,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_2d00d7dd75"
+        },
+        {
+          "pilot_id": "R3_003",
+          "record_id": "master_01754",
+          "master_line_idx": 1754,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_20eb1ce591"
+        },
+        {
+          "pilot_id": "R3_004",
+          "record_id": "master_02490",
+          "master_line_idx": 2490,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_v%E1%BB%81-phan-thi%E1%BA%BFt-m%C6%B0a-ng%E1%BA%ADp-l%E1%BB%91i-%C4%91iv%C3%B4-s%C3%A0i-g%C3%B2n-m%C6%B0a-t%E1%BA%A7m-t%E1%BA%A3-l%C3%A0-sao%EF%B8%8F"
+        },
+        {
+          "pilot_id": "R3_005",
+          "record_id": "master_04649",
+          "master_line_idx": 4649,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "ba-th"
+        },
+        {
+          "pilot_id": "R3_006",
+          "record_id": "master_05119",
+          "master_line_idx": 5119,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "7691600129169558802"
+        },
+        {
+          "pilot_id": "R3_007",
+          "record_id": "master_05799",
+          "master_line_idx": 5799,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "n"
+        },
+        {
+          "pilot_id": "R3_008",
+          "record_id": "master_07290",
+          "master_line_idx": 7290,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_1293490216154316"
+        },
+        {
+          "pilot_id": "R3_009",
+          "record_id": "master_02356",
+          "master_line_idx": 2356,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7651629854772727060"
+        },
+        {
+          "pilot_id": "R3_010",
+          "record_id": "master_03348",
+          "master_line_idx": 3348,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "fc2169e3a03e"
+        },
+        {
+          "pilot_id": "R3_011",
+          "record_id": "master_05953",
+          "master_line_idx": 5953,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "gi"
+        },
+        {
+          "pilot_id": "R3_012",
+          "record_id": "master_05162",
+          "master_line_idx": 5162,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "7691699824416017685"
+        },
+        {
+          "pilot_id": "R3_013",
+          "record_id": "master_01751",
+          "master_line_idx": 1751,
+          "split": "dev",
+          "source_group": "news",
+          "parent_id": "news_4e4fa18cfb"
+        },
+        {
+          "pilot_id": "R3_014",
+          "record_id": "master_06010",
+          "master_line_idx": 6010,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "4cb6aec8e1b6"
+        },
+        {
+          "pilot_id": "R3_015",
+          "record_id": "master_03313",
+          "master_line_idx": 3313,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_danh-s"
+        },
+        {
+          "pilot_id": "R3_016",
+          "record_id": "master_09877",
+          "master_line_idx": 9877,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "video-hai-tr%E1%BA%ADn-m%C6%B0a-l%E1%BB%9Bn-%E1%BB%9F-khu-v%E1%BB%B1c-tp-th%E1%BB%A7-%C4%91%E1%BB%A9c-khi%E1%BA%BFn-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-xung-quanh-c"
+        },
+        {
+          "pilot_id": "R3_017",
+          "record_id": "master_05729",
+          "master_line_idx": 5729,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "d168c694d1ad9d7e"
+        },
+        {
+          "pilot_id": "R3_018",
+          "record_id": "master_04978",
+          "master_line_idx": 4978,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "83c0ceb115ed"
+        },
+        {
+          "pilot_id": "R3_019",
+          "record_id": "master_06248",
+          "master_line_idx": 6248,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "5c5fec2fe518c8ed"
+        },
+        {
+          "pilot_id": "R3_020",
+          "record_id": "master_01395",
+          "master_line_idx": 1395,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_2f692f5cda"
+        },
+        {
+          "pilot_id": "R3_021",
+          "record_id": "master_06090",
+          "master_line_idx": 6090,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "2b78eb869331"
+        },
+        {
+          "pilot_id": "R3_022",
+          "record_id": "master_02016",
+          "master_line_idx": 2016,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_81919ea8f1"
+        },
+        {
+          "pilot_id": "R3_023",
+          "record_id": "master_03238",
+          "master_line_idx": 3238,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7693515799742450962"
+        },
+        {
+          "pilot_id": "R3_024",
+          "record_id": "master_05081",
+          "master_line_idx": 5081,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "bfb851ed26f8c134"
+        },
+        {
+          "pilot_id": "R3_025",
+          "record_id": "master_02881",
+          "master_line_idx": 2881,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_kh"
+        },
+        {
+          "pilot_id": "R3_026",
+          "record_id": "master_01010",
+          "master_line_idx": 1010,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_7543e21e10"
+        },
+        {
+          "pilot_id": "R3_027",
+          "record_id": "master_05749",
+          "master_line_idx": 5749,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "f4276bc1b5e5f526"
+        },
+        {
+          "pilot_id": "R3_028",
+          "record_id": "master_00970",
+          "master_line_idx": 970,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_bad5c7de75"
+        },
+        {
+          "pilot_id": "R3_029",
+          "record_id": "master_06086",
+          "master_line_idx": 6086,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "03b2304293bc"
+        },
+        {
+          "pilot_id": "R3_030",
+          "record_id": "master_02741",
+          "master_line_idx": 2741,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_8225e6a85604d129"
+        },
+        {
+          "pilot_id": "R3_031",
+          "record_id": "master_00313",
+          "master_line_idx": 313,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_6b92ebd178"
+        },
+        {
+          "pilot_id": "R3_032",
+          "record_id": "master_01425",
+          "master_line_idx": 1425,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_54b3b4304b"
+        },
+        {
+          "pilot_id": "R3_033",
+          "record_id": "master_02563",
+          "master_line_idx": 2563,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7691649181760441607"
+        },
+        {
+          "pilot_id": "R3_034",
+          "record_id": "master_05445",
+          "master_line_idx": 5445,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "3db3ade2d459"
+        },
+        {
+          "pilot_id": "R3_035",
+          "record_id": "master_07169",
+          "master_line_idx": 7169,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7685992129981648136"
+        },
+        {
+          "pilot_id": "R3_036",
+          "record_id": "master_00416",
+          "master_line_idx": 416,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_fc2169e3a0"
+        },
+        {
+          "pilot_id": "R3_037",
+          "record_id": "master_02144",
+          "master_line_idx": 2144,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_412600595818179"
+        },
+        {
+          "pilot_id": "R3_038",
+          "record_id": "master_05599",
+          "master_line_idx": 5599,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "nhi"
+        },
+        {
+          "pilot_id": "R3_039",
+          "record_id": "master_00912",
+          "master_line_idx": 912,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_ce11884681"
+        },
+        {
+          "pilot_id": "R3_040",
+          "record_id": "master_02635",
+          "master_line_idx": 2635,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_c%E1%BA%A3nh-ng%C6%B0%E1%BB%9Di-d%C3%A2n-xuy%C3%AAn-%C4%91%C3%AAm-canh-n%C6%B0%E1%BB%9Bc-ng%E1%BA%ADp-tr%C4%83m-xe-m%C3%A1y-x%E1%BA%BFp-h%C3%A0ng-ch%E1%BB%9D-s%E1%BB%ADa-%E1%BB%9F-tphcm-sau"
+        },
+        {
+          "pilot_id": "R3_041",
+          "record_id": "master_03496",
+          "master_line_idx": 3496,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "92d167423c4a"
+        },
+        {
+          "pilot_id": "R3_042",
+          "record_id": "master_00152",
+          "master_line_idx": 152,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7688190193462938901"
+        },
+        {
+          "pilot_id": "R3_043",
+          "record_id": "master_06156",
+          "master_line_idx": 6156,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "a48fd1369ceb"
+        },
+        {
+          "pilot_id": "R3_044",
+          "record_id": "master_05405",
+          "master_line_idx": 5405,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "cf713bae059c"
+        },
+        {
+          "pilot_id": "R3_045",
+          "record_id": "master_00576",
+          "master_line_idx": 576,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7691864053307690247"
+        },
+        {
+          "pilot_id": "R3_046",
+          "record_id": "master_05066",
+          "master_line_idx": 5066,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tphcm-s"
+        },
+        {
+          "pilot_id": "R3_047",
+          "record_id": "master_06462",
+          "master_line_idx": 6462,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "1951478235513369"
+        },
+        {
+          "pilot_id": "R3_048",
+          "record_id": "master_04784",
+          "master_line_idx": 4784,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "d8c3e673fc05a656"
+        },
+        {
+          "pilot_id": "R3_049",
+          "record_id": "master_03134",
+          "master_line_idx": 3134,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_nhi"
+        },
+        {
+          "pilot_id": "R3_050",
+          "record_id": "master_06915",
+          "master_line_idx": 6915,
           "split": "dev",
           "source_group": "news",
           "parent_id": "fa635c5d8455"
         },
         {
-          "pilot_id": "R4_093",
-          "record_id": "master_05229",
-          "master_line_idx": 5229,
+          "pilot_id": "R3_051",
+          "record_id": "master_02539",
+          "master_line_idx": 2539,
           "split": "train",
           "source_group": "social",
-          "parent_id": "-s"
+          "parent_id": "fb_d3a1fb9c2af4168f"
         },
         {
-          "pilot_id": "R4_094",
-          "record_id": "master_03581",
-          "master_line_idx": 3581,
-          "split": "test",
+          "pilot_id": "R3_052",
+          "record_id": "master_05421",
+          "master_line_idx": 5421,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "a4cba1b16242"
+        },
+        {
+          "pilot_id": "R3_053",
+          "record_id": "master_06347",
+          "master_line_idx": 6347,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7564803824318467346"
+        },
+        {
+          "pilot_id": "R3_054",
+          "record_id": "master_02447",
+          "master_line_idx": 2447,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_tphcm-kh"
+        },
+        {
+          "pilot_id": "R3_055",
+          "record_id": "master_06768",
+          "master_line_idx": 6768,
+          "split": "train",
           "source_group": "news",
-          "parent_id": "gnews_0103"
+          "parent_id": "6124c7fdd0be"
         },
         {
-          "pilot_id": "R4_095",
-          "record_id": "master_03220",
-          "master_line_idx": 3220,
+          "pilot_id": "R3_056",
+          "record_id": "master_09866",
+          "master_line_idx": 9866,
           "split": "train",
           "source_group": "social",
-          "parent_id": "tiktok_7693455371821681938"
+          "parent_id": "1800709054589723"
         },
         {
-          "pilot_id": "R4_096",
-          "record_id": "master_02832",
-          "master_line_idx": 2832,
+          "pilot_id": "R3_057",
+          "record_id": "master_02611",
+          "master_line_idx": 2611,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_m%C6%B0a-tr%E1%BA%AFng-tr%E1%BB%9Di-ng%C6%B0%E1%BB%9Di-d%C3%A2n-tphcm-m%E1%BA%AFc-k%E1%BA%B9t-h%C3%A0ng-gi%E1%BB%9D-tr%C3%AAn-%C4%91%C6%B0%E1%BB%9Dng-v%E1%BB%81-nh%C3%A0chi%E1%BB%81u-t%E1%BB%91i-110-m"
+        },
+        {
+          "pilot_id": "R3_058",
+          "record_id": "master_00135",
+          "master_line_idx": 135,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_88efce9432"
+        },
+        {
+          "pilot_id": "R3_059",
+          "record_id": "master_04828",
+          "master_line_idx": 4828,
+          "split": "dev",
+          "source_group": "news",
+          "parent_id": "8a956f1dbb42"
+        },
+        {
+          "pilot_id": "R3_060",
+          "record_id": "master_01282",
+          "master_line_idx": 1282,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_49c8324995"
+        },
+        {
+          "pilot_id": "R3_061",
+          "record_id": "master_00564",
+          "master_line_idx": 564,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7691603299715255583"
+        },
+        {
+          "pilot_id": "R3_062",
+          "record_id": "master_05850",
+          "master_line_idx": 5850,
           "split": "dev",
           "source_group": "social",
-          "parent_id": "fb_s%C3%A1ng-s%E1%BB%9Bm-11-10-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-d%C3%A2ng-cao-g%C3%A2y-ng%E1%BA%ADp-%E1%BB%9F-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-t%E1%BA%A1i-tphcm-%E1%BA%A3nh-h"
+          "parent_id": "45274b642d9d9edc"
         },
         {
-          "pilot_id": "R4_097",
-          "record_id": "master_02918",
-          "master_line_idx": 2918,
+          "pilot_id": "R3_063",
+          "record_id": "master_01737",
+          "master_line_idx": 1737,
+          "split": "dev",
+          "source_group": "news",
+          "parent_id": "news_47c06afeb8"
+        },
+        {
+          "pilot_id": "R3_064",
+          "record_id": "master_02693",
+          "master_line_idx": 2693,
           "split": "train",
           "source_group": "social",
-          "parent_id": "fb_gi"
+          "parent_id": "fb_l"
         },
         {
-          "pilot_id": "R4_098",
-          "record_id": "master_04574",
-          "master_line_idx": 4574,
+          "pilot_id": "R3_065",
+          "record_id": "master_02688",
+          "master_line_idx": 2688,
           "split": "train",
           "source_group": "social",
-          "parent_id": "7684223984908487943"
+          "parent_id": "fb_csgt-tp-h"
         },
         {
-          "pilot_id": "R4_099",
-          "record_id": "master_00252",
-          "master_line_idx": 252,
+          "pilot_id": "R3_066",
+          "record_id": "master_00503",
+          "master_line_idx": 503,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7690507690207989012"
+        },
+        {
+          "pilot_id": "R3_067",
+          "record_id": "master_06070",
+          "master_line_idx": 6070,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "dfeae3c51c66"
+        },
+        {
+          "pilot_id": "R3_068",
+          "record_id": "master_02962",
+          "master_line_idx": 2962,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_tri"
+        },
+        {
+          "pilot_id": "R3_069",
+          "record_id": "master_06898",
+          "master_line_idx": 6898,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "9052cc14e6e3"
+        },
+        {
+          "pilot_id": "R3_070",
+          "record_id": "master_03455",
+          "master_line_idx": 3455,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "14edd9fd437a"
+        },
+        {
+          "pilot_id": "R3_071",
+          "record_id": "master_04882",
+          "master_line_idx": 4882,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7690048926141238536"
+        },
+        {
+          "pilot_id": "R3_072",
+          "record_id": "master_00284",
+          "master_line_idx": 284,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_460f60933e"
+        },
+        {
+          "pilot_id": "R3_073",
+          "record_id": "master_06866",
+          "master_line_idx": 6866,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "9cb6e2fadbe7"
+        },
+        {
+          "pilot_id": "R3_074",
+          "record_id": "master_02616",
+          "master_line_idx": 2616,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_m%C6%B0a-l%E1%BB%9Bn-chi%E1%BB%81u-nay-%C4%91%C6%B0%E1%BB%9Dng-tphcm-ng%E1%BA%ADp-s%C3%A2u-xe-ch%E1%BA%BFt-m%C3%A1y-shipper-ph%E1%BA%A3i-t%E1%BA%AFt-app"
+        },
+        {
+          "pilot_id": "R3_075",
+          "record_id": "master_05317",
+          "master_line_idx": 5317,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "78e62af44c5d9f85"
+        },
+        {
+          "pilot_id": "R3_076",
+          "record_id": "master_03515",
+          "master_line_idx": 3515,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7565177653012090130"
+        },
+        {
+          "pilot_id": "R3_077",
+          "record_id": "master_06421",
+          "master_line_idx": 6421,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "sao-m%C3%A0-ng%E1%BB%9D-%C4%91%C6%B0%E1%BB%A3c-n%C6%B0%E1%BB%9Bc-%C4%91i-n%C3%A0y-d%E1%BB%B1-b%C3%A1o-tphcm-m%C6%B0a-to-g%C3%A2y-ng%E1%BA%ADp-v%C3%A0o-chi%E1%BB%81u-t%E1%BB%91i-nay-v%E1%BA%ADy-m"
+        },
+        {
+          "pilot_id": "R3_078",
+          "record_id": "master_09842",
+          "master_line_idx": 9842,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "d339d5a47ea9"
+        },
+        {
+          "pilot_id": "R3_079",
+          "record_id": "master_05442",
+          "master_line_idx": 5442,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "9d4701496b9e"
+        },
+        {
+          "pilot_id": "R3_080",
+          "record_id": "master_06134",
+          "master_line_idx": 6134,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "9e9bec8d33f3"
+        },
+        {
+          "pilot_id": "R3_081",
+          "record_id": "master_00028",
+          "master_line_idx": 28,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_549672657a"
+        },
+        {
+          "pilot_id": "R3_082",
+          "record_id": "master_02305",
+          "master_line_idx": 2305,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_1c981a5f7d"
+        },
+        {
+          "pilot_id": "R3_083",
+          "record_id": "master_01904",
+          "master_line_idx": 1904,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_e142e7e300"
+        },
+        {
+          "pilot_id": "R3_084",
+          "record_id": "master_07144",
+          "master_line_idx": 7144,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7690734774717107476"
+        },
+        {
+          "pilot_id": "R3_085",
+          "record_id": "master_02240",
+          "master_line_idx": 2240,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_599778b991"
+        },
+        {
+          "pilot_id": "R3_086",
+          "record_id": "master_02562",
+          "master_line_idx": 2562,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7691708830295592199"
+        },
+        {
+          "pilot_id": "R3_087",
+          "record_id": "master_02735",
+          "master_line_idx": 2735,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_sau-tr"
+        },
+        {
+          "pilot_id": "R3_088",
+          "record_id": "master_04701",
+          "master_line_idx": 4701,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7688669663030447378"
+        },
+        {
+          "pilot_id": "R3_089",
+          "record_id": "master_00369",
+          "master_line_idx": 369,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_4d494551cc"
+        },
+        {
+          "pilot_id": "R3_090",
+          "record_id": "master_04675",
+          "master_line_idx": 4675,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7686745280594676999"
+        },
+        {
+          "pilot_id": "R3_091",
+          "record_id": "master_02870",
+          "master_line_idx": 2870,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_ng%C6%B0%E1%BB%9Di-th%C3%A2n-b%C3%A0ng-ho%C3%A0ng-khi-ng%C6%B0%E1%BB%9Di-%C4%91%C3%A0n-%C3%B4ng-b%E1%BB%8B-%C4%91%C9%AA%E1%BB%87%C9%B4-%C9%A2%C9%AA%E1%BA%AD%E1%B4%9B-%D1%82%E1%BB%AD-%E1%B4%A0%E1%B4%8F%C9%B4%C9%A2-%E1%BB%9F-tphcm-sau-nhi%E1%BB%81u-g"
+        },
+        {
+          "pilot_id": "R3_092",
+          "record_id": "master_03400",
+          "master_line_idx": 3400,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "d_s00"
+        },
+        {
+          "pilot_id": "R3_093",
+          "record_id": "master_02679",
+          "master_line_idx": 2679,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "fb_tphcm-ch"
+        },
+        {
+          "pilot_id": "R3_094",
+          "record_id": "master_01121",
+          "master_line_idx": 1121,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_5a1eb20905"
+        },
+        {
+          "pilot_id": "R3_095",
+          "record_id": "master_05227",
+          "master_line_idx": 5227,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "ngay-l"
+        },
+        {
+          "pilot_id": "R3_096",
+          "record_id": "master_10043",
+          "master_line_idx": 10043,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "r"
+        },
+        {
+          "pilot_id": "R3_097",
+          "record_id": "master_03166",
+          "master_line_idx": 3166,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_32a4adcb4c20ca24"
+        },
+        {
+          "pilot_id": "R3_098",
+          "record_id": "master_07230",
+          "master_line_idx": 7230,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "ff29c2deb07a300a"
+        },
+        {
+          "pilot_id": "R3_099",
+          "record_id": "master_05481",
+          "master_line_idx": 5481,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tr%C6%B0a-nay-38-m%C6%B0a-%C4%91%E1%BB%95-xu%E1%BB%91ng-nhi%E1%BB%81u-khu-v%E1%BB%B1c-%E1%BB%9F-tphcm-khi%E1%BA%BFn-m%E1%BB%99t-s%E1%BB%91-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-m%C3%AAnh-m%C3%B4n"
+        },
+        {
+          "pilot_id": "R3_100",
+          "record_id": "master_09825",
+          "master_line_idx": 9825,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "kh"
+        }
+      ]
+    },
+    "round_4": {
+      "n_sentences": 100,
+      "blind_input_path": "data/audit/iaa_4rounds/round_4/r4_blind_input.jsonl",
+      "blind_input_sha256": "e3fbc89b560c9183405c512dccff22f2eeb00a6a65fc366249453a9f1da9d701",
+      "unique_parent_ids": 100,
+      "split_breakdown": {
+        "train": 60,
+        "test": 25,
+        "dev": 15
+      },
+      "source_group_breakdown": {
+        "social": 61,
+        "news": 39
+      },
+      "stratum_breakdown": {
+        "NORMAL_NEG_SOCIAL": 16,
+        "HARD_SOCIAL": 24,
+        "EMPTY": 10,
+        "NORMAL_NEG_NEWS": 14,
+        "NORMAL_NEU": 12,
+        "HARD_NEWS": 16,
+        "NORMAL_POS": 8
+      },
+      "anti_greedy_hard_count": 40,
+      "anti_greedy_hard_pct": 40.0,
+      "empty_v1_count": 10,
+      "empty_v1_pct": 10.0,
+      "records": [
+        {
+          "pilot_id": "R4_001",
+          "record_id": "master_05882",
+          "master_line_idx": 5882,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tphcm-b"
+        },
+        {
+          "pilot_id": "R4_002",
+          "record_id": "master_05007",
+          "master_line_idx": 5007,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "trong-2-tu%E1%BA%A7n-qua-tp-h%E1%BB%93-ch%C3%AD-minh-g%E1%BA%A7n-nh%C6%B0-ng%C3%A0y-n%C3%A0o-c%C5%A9ng-ghi-nh%E1%BA%ADn-ng%E1%BA%ADp-%C3%BAng-do-m%C6%B0a-l"
+        },
+        {
+          "pilot_id": "R4_003",
+          "record_id": "master_07294",
+          "master_line_idx": 7294,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7573492262739528981"
+        },
+        {
+          "pilot_id": "R4_004",
+          "record_id": "master_04803",
+          "master_line_idx": 4803,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "0c6106f3b94e0d5e"
+        },
+        {
+          "pilot_id": "R4_005",
+          "record_id": "master_00351",
+          "master_line_idx": 351,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_d2b60be94d"
+        },
+        {
+          "pilot_id": "R4_006",
+          "record_id": "master_04781",
+          "master_line_idx": 4781,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "a67cde6c5b6de09e"
+        },
+        {
+          "pilot_id": "R4_007",
+          "record_id": "master_06750",
+          "master_line_idx": 6750,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "2fefe9f4ae18"
+        },
+        {
+          "pilot_id": "R4_008",
+          "record_id": "master_07045",
+          "master_line_idx": 7045,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "0ada33a9b117"
+        },
+        {
+          "pilot_id": "R4_009",
+          "record_id": "master_03381",
+          "master_line_idx": 3381,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tp-h"
+        },
+        {
+          "pilot_id": "R4_010",
+          "record_id": "master_00758",
+          "master_line_idx": 758,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_585993c6f0"
+        },
+        {
+          "pilot_id": "R4_011",
+          "record_id": "master_09886",
+          "master_line_idx": 9886,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tphcm-ng"
+        },
+        {
+          "pilot_id": "R4_012",
+          "record_id": "master_00672",
+          "master_line_idx": 672,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_f84e7895bf"
+        },
+        {
+          "pilot_id": "R4_013",
+          "record_id": "master_10193",
+          "master_line_idx": 10193,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "cd23c92ef632"
+        },
+        {
+          "pilot_id": "R4_014",
+          "record_id": "master_04977",
+          "master_line_idx": 4977,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "g%C3%B2-v%E1%BA%A5p-m%C6%B0a-l%E1%BB%9Bn-nh%E1%BB%AFng-con-%C4%91%C6%B0%E1%BB%9Dng-n%C3%A0y-r%E1%BA%A5t-d%E1%BB%85-ng%E1%BA%ADp-m%E1%BB%8Di-ng%C6%B0%E1%BB%9Di-l%C6%B0u-%C3%BD-nh%C3%A9"
+        },
+        {
+          "pilot_id": "R4_015",
+          "record_id": "master_02508",
+          "master_line_idx": 2508,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_tphcm-ng%E1%BA%ADp-gi%E1%BB%9D-tan-t%E1%BA%A7m-nh%E1%BB%AFng-%C4%91i%E1%BB%83m-n%C6%B0%E1%BB%9Bc-d%C3%A2ng-ng%C6%B0%E1%BB%9Di-d%C3%A2n-n%C3%AAn-tr%C3%A1nh-m%C6%B0a-l%E1%BB%9Bn-tri%E1%BB%81u-c%C6%B0"
+        },
+        {
+          "pilot_id": "R4_016",
+          "record_id": "master_04839",
+          "master_line_idx": 4839,
           "split": "test",
           "source_group": "news",
-          "parent_id": "news_87bc33ec0f"
+          "parent_id": "4fb956bdb059"
         },
         {
-          "pilot_id": "R4_100",
-          "record_id": "master_00181",
-          "master_line_idx": 181,
+          "pilot_id": "R4_017",
+          "record_id": "master_02575",
+          "master_line_idx": 2575,
           "split": "train",
           "source_group": "social",
-          "parent_id": "tiktok_7688335373121998101"
+          "parent_id": "tiktok_4bf273713ebced03"
         },
         {
-          "pilot_id": "R4_101",
+          "pilot_id": "R4_018",
+          "record_id": "master_03399",
+          "master_line_idx": 3399,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "khi-n_s00"
+        },
+        {
+          "pilot_id": "R4_019",
+          "record_id": "master_02205",
+          "master_line_idx": 2205,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_6f94378f45"
+        },
+        {
+          "pilot_id": "R4_020",
+          "record_id": "master_01929",
+          "master_line_idx": 1929,
+          "split": "test",
+          "source_group": "news",
+          "parent_id": "news_3a01837f28"
+        },
+        {
+          "pilot_id": "R4_021",
+          "record_id": "master_09897",
+          "master_line_idx": 9897,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "th"
+        },
+        {
+          "pilot_id": "R4_022",
+          "record_id": "master_02826",
+          "master_line_idx": 2826,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-nh%E1%BA%A5n-ch%C3%ACm-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-%E1%BB%9F-tphcm-%EF%B8%8Ftri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-d%C3%A2ng-cao-chi%E1%BB%81u-1010"
+        },
+        {
+          "pilot_id": "R4_023",
+          "record_id": "master_07126",
+          "master_line_idx": 7126,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "f0bba07d2373"
+        },
+        {
+          "pilot_id": "R4_024",
+          "record_id": "master_00717",
+          "master_line_idx": 717,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_8ad4659206"
+        },
+        {
+          "pilot_id": "R4_025",
+          "record_id": "master_01157",
+          "master_line_idx": 1157,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_ff57c5b874"
+        },
+        {
+          "pilot_id": "R4_026",
+          "record_id": "master_00268",
+          "master_line_idx": 268,
+          "split": "test",
+          "source_group": "news",
+          "parent_id": "news_6d13b17f01"
+        },
+        {
+          "pilot_id": "R4_027",
+          "record_id": "master_05415",
+          "master_line_idx": 5415,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "89f28e2eb10e"
+        },
+        {
+          "pilot_id": "R4_028",
+          "record_id": "master_01575",
+          "master_line_idx": 1575,
+          "split": "dev",
+          "source_group": "news",
+          "parent_id": "news_a45f68a355"
+        },
+        {
+          "pilot_id": "R4_029",
+          "record_id": "master_04598",
+          "master_line_idx": 4598,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "85e1299867d2"
+        },
+        {
+          "pilot_id": "R4_030",
+          "record_id": "master_02448",
+          "master_line_idx": 2448,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_th"
+        },
+        {
+          "pilot_id": "R4_031",
+          "record_id": "master_06419",
+          "master_line_idx": 6419,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "vov-tphcm-ngay-l%C3%BAc-n%C3%A0y-chi%E1%BB%81u-t%E1%BB%91i-259-khu-v%E1%BB%B1c-ph%C6%B0%E1%BB%9Dng-ph%C3%BA-l%E1%BB%A3i-ph%C6%B0%E1%BB%9Dng-v%C4%A9nh-t%C3%A2n-%E1%BB%9F-tp"
+        },
+        {
+          "pilot_id": "R4_032",
+          "record_id": "master_04996",
+          "master_line_idx": 4996,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "m%C6%B0a-l%E1%BB%9Bn-nh%E1%BB%AFng-ng%C3%A0y-qua-%C4%91%C3%A3-khi%E1%BA%BFn-m%E1%BB%99t-b%C3%A3i-xe-t%E1%BA%A1i-ph%C6%B0%E1%BB%9Dng-th%E1%BB%A7-%C4%91%E1%BB%A9c-tp-h%E1%BB%93-ch%C3%AD-minh-ng%E1%BA%AD"
+        },
+        {
+          "pilot_id": "R4_033",
+          "record_id": "master_02232",
+          "master_line_idx": 2232,
+          "split": "test",
+          "source_group": "news",
+          "parent_id": "news_5136ff9062"
+        },
+        {
+          "pilot_id": "R4_034",
+          "record_id": "master_01584",
+          "master_line_idx": 1584,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_ea5173eba5"
+        },
+        {
+          "pilot_id": "R4_035",
+          "record_id": "master_03469",
+          "master_line_idx": 3469,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "e41145c2959f"
+        },
+        {
+          "pilot_id": "R4_036",
+          "record_id": "master_03608",
+          "master_line_idx": 3608,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7685337523077385480"
+        },
+        {
+          "pilot_id": "R4_037",
+          "record_id": "master_06011",
+          "master_line_idx": 6011,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "b9d6525b66b7"
+        },
+        {
+          "pilot_id": "R4_038",
+          "record_id": "master_06625",
+          "master_line_idx": 6625,
+          "split": "dev",
+          "source_group": "news",
+          "parent_id": "d7170afda61cc807"
+        },
+        {
+          "pilot_id": "R4_039",
+          "record_id": "master_07166",
+          "master_line_idx": 7166,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7684216659304893703"
+        },
+        {
+          "pilot_id": "R4_040",
+          "record_id": "master_00876",
+          "master_line_idx": 876,
+          "split": "dev",
+          "source_group": "news",
+          "parent_id": "news_b335943d34"
+        },
+        {
+          "pilot_id": "R4_041",
+          "record_id": "master_06245",
+          "master_line_idx": 6245,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "e6dbaa1ab83cd187"
+        },
+        {
+          "pilot_id": "R4_042",
+          "record_id": "master_05039",
+          "master_line_idx": 5039,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "tin-t"
+        },
+        {
+          "pilot_id": "R4_043",
+          "record_id": "master_05316",
+          "master_line_idx": 5316,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "4f9d55fc7f4392e1"
+        },
+        {
+          "pilot_id": "R4_044",
+          "record_id": "master_02816",
+          "master_line_idx": 2816,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_%EF%B8%8F-m%C6%B0a-l%E1%BB%9Bn-ng%E1%BA%ADp-s%C3%A2u-ng%C6%B0%E1%BB%9Di-%C4%91i-xe-m%C3%A1y-c%E1%BA%A7n-l%C6%B0u-%C3%BD-g%C3%AC-d%E1%BA%A1o-n%C3%A0y-chi%E1%BB%81u-n%C3%A0o-s%C3%A0i-g%C3%B2n-c%C5%A9ng-%C4%91"
+        },
+        {
+          "pilot_id": "R4_045",
+          "record_id": "master_09865",
+          "master_line_idx": 9865,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "-"
+        },
+        {
+          "pilot_id": "R4_046",
+          "record_id": "master_02671",
+          "master_line_idx": 2671,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_99d05a1037f7"
+        },
+        {
+          "pilot_id": "R4_047",
+          "record_id": "master_03554",
+          "master_line_idx": 3554,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "gnews_0040"
+        },
+        {
+          "pilot_id": "R4_048",
+          "record_id": "master_05099",
+          "master_line_idx": 5099,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "7691825191172853010"
+        },
+        {
+          "pilot_id": "R4_049",
+          "record_id": "master_03594",
+          "master_line_idx": 3594,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "gnews_0134"
+        },
+        {
+          "pilot_id": "R4_050",
+          "record_id": "master_05842",
+          "master_line_idx": 5842,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "26189325057322065"
+        },
+        {
+          "pilot_id": "R4_051",
+          "record_id": "master_00235",
+          "master_line_idx": 235,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_1612be8bd6"
+        },
+        {
+          "pilot_id": "R4_052",
+          "record_id": "master_04579",
+          "master_line_idx": 4579,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7684071990746991888"
+        },
+        {
+          "pilot_id": "R4_053",
+          "record_id": "master_06334",
+          "master_line_idx": 6334,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7570373724273167634"
+        },
+        {
+          "pilot_id": "R4_054",
+          "record_id": "master_02612",
+          "master_line_idx": 2612,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "fb_ho%C3%A0ng-h%C3%B4n-s%C3%A0i-g%C3%B2n-sau-chu%E1%BB%97i-m%C6%B0a-ng%E1%BA%ADp-ho%C3%A0ng-ch%C3%A2u-st"
+        },
+        {
+          "pilot_id": "R4_055",
+          "record_id": "master_02976",
+          "master_line_idx": 2976,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7372049294116785415"
+        },
+        {
+          "pilot_id": "R4_056",
+          "record_id": "master_02994",
+          "master_line_idx": 2994,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "fb_tr%C6%B0a-nay-38-m%C6%B0a-%C4%91%E1%BB%95-xu%E1%BB%91ng-nhi%E1%BB%81u-khu-v%E1%BB%B1c-%E1%BB%9F-tphcm-khi%E1%BA%BFn-m%E1%BB%99t-s%E1%BB%91-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-m%C3%AAnh-m%C3%B4n"
+        },
+        {
+          "pilot_id": "R4_057",
+          "record_id": "master_04734",
+          "master_line_idx": 4734,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "m%C6%B0a-l%E1%BB%9Bn-k%E1%BA%BFt-h%E1%BB%A3p-tri%E1%BB%81u-c%C6%B0%E1%BB%9Dng-khi%E1%BA%BFn-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-%E1%BB%9F-tphcm-ng%E1%BA%ADp-s%C3%A2u-%C4%91%C3%BAng-gi%E1%BB%9D-ta"
+        },
+        {
+          "pilot_id": "R4_058",
+          "record_id": "master_01691",
+          "master_line_idx": 1691,
+          "split": "test",
+          "source_group": "news",
+          "parent_id": "news_d97af33639"
+        },
+        {
+          "pilot_id": "R4_059",
+          "record_id": "master_03131",
+          "master_line_idx": 3131,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_tphcm-tri"
+        },
+        {
+          "pilot_id": "R4_060",
+          "record_id": "master_02812",
+          "master_line_idx": 2812,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "fb_top-10-con-%C4%91%C6%B0%E1%BB%9Dng-ng%E1%BA%ADp-l%E1%BB%A5t-nh%E1%BA%A5t-s%C3%A0i-g%C3%B2ntop-1-"
+        },
+        {
+          "pilot_id": "R4_061",
+          "record_id": "master_01172",
+          "master_line_idx": 1172,
+          "split": "test",
+          "source_group": "news",
+          "parent_id": "news_c4091d1268"
+        },
+        {
+          "pilot_id": "R4_062",
+          "record_id": "master_04555",
+          "master_line_idx": 4555,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "e61d23b74a67"
+        },
+        {
+          "pilot_id": "R4_063",
+          "record_id": "master_00615",
+          "master_line_idx": 615,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7693215627179265287"
+        },
+        {
+          "pilot_id": "R4_064",
+          "record_id": "master_03017",
+          "master_line_idx": 3017,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_m%C6%B0a-ng%E1%BA%ADp-l%C3%BAt-b%C3%A1nh-xe-ng%C6%B0%E1%BB%9Di-d%C3%A2n-tphcm-v%E1%BA%ADt-l%E1%BB%99n-gi%E1%BB%AFa-d%C3%B2ng-n%C6%B0%E1%BB%9Bc-sau-chu%E1%BB%97i-ng%C3%A0y-n%E1%BA%AFng-"
+        },
+        {
+          "pilot_id": "R4_065",
+          "record_id": "master_04824",
+          "master_line_idx": 4824,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "460f60933e8f"
+        },
+        {
+          "pilot_id": "R4_066",
+          "record_id": "master_01063",
+          "master_line_idx": 1063,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "news_3817e3b83e"
+        },
+        {
+          "pilot_id": "R4_067",
+          "record_id": "master_06247",
+          "master_line_idx": 6247,
+          "split": "dev",
+          "source_group": "news",
+          "parent_id": "499295f6306cd330"
+        },
+        {
+          "pilot_id": "R4_068",
+          "record_id": "master_06249",
+          "master_line_idx": 6249,
+          "split": "test",
+          "source_group": "news",
+          "parent_id": "ac97374acb0075a7"
+        },
+        {
+          "pilot_id": "R4_069",
+          "record_id": "master_02341",
+          "master_line_idx": 2341,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tiktok_7636623588669312263"
+        },
+        {
+          "pilot_id": "R4_070",
+          "record_id": "master_06640",
+          "master_line_idx": 6640,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "7689743369375091986"
+        },
+        {
+          "pilot_id": "R4_071",
+          "record_id": "master_06130",
+          "master_line_idx": 6130,
+          "split": "train",
+          "source_group": "news",
+          "parent_id": "bd1c2eb4fde1"
+        },
+        {
+          "pilot_id": "R4_072",
+          "record_id": "master_02087",
+          "master_line_idx": 2087,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "tiktok_7369389416206372114"
+        },
+        {
+          "pilot_id": "R4_073",
+          "record_id": "master_02278",
+          "master_line_idx": 2278,
+          "split": "test",
+          "source_group": "news",
+          "parent_id": "news_bb26b7724b"
+        },
+        {
+          "pilot_id": "R4_074",
+          "record_id": "master_02892",
+          "master_line_idx": 2892,
+          "split": "dev",
+          "source_group": "social",
+          "parent_id": "fb_nguy"
+        },
+        {
+          "pilot_id": "R4_075",
+          "record_id": "master_02162",
+          "master_line_idx": 2162,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_5749239258437525"
+        },
+        {
+          "pilot_id": "R4_076",
+          "record_id": "master_05170",
+          "master_line_idx": 5170,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "am7M9hILBwU"
+        },
+        {
+          "pilot_id": "R4_077",
+          "record_id": "master_04919",
+          "master_line_idx": 4919,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7690432463373356309_s00"
+        },
+        {
+          "pilot_id": "R4_078",
+          "record_id": "master_04864",
+          "master_line_idx": 4864,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "7691310077856337159"
+        },
+        {
+          "pilot_id": "R4_079",
+          "record_id": "master_02419",
+          "master_line_idx": 2419,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "fb_c%C6%A1n-m%C6%B0a-l%E1%BB%9Bn-v%C3%A0o-%C4%91%E1%BA%A7u-gi%E1%BB%9D-chi%E1%BB%81u-nay-khi%E1%BA%BFn-nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-%E1%BB%9F-tphcm-b%E1%BB%8B-ng%E1%BA%ADp-g%C3%A2y-kh"
+        },
+        {
+          "pilot_id": "R4_080",
+          "record_id": "master_05348",
+          "master_line_idx": 5348,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "7695223979002580244"
+        },
+        {
+          "pilot_id": "R4_081",
+          "record_id": "master_05533",
+          "master_line_idx": 5533,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tphcm-t%E1%BB%91i-nay-%C3%B9n-t%E1%BA%AFc-giao-th%C3%B4ng-do-m%C6%B0a-ng%E1%BA%ADp-%E1%BB%9F-tp-hcm-c%C6%A1n-m%C6%B0a-l%E1%BB%9Bn-k%C3%A9o-d%C3%A0i-h%C6%A1n-hai"
+        },
+        {
+          "pilot_id": "R4_082",
           "record_id": "master_04966",
           "master_line_idx": 4966,
           "split": "test",
@@ -2734,196 +3182,148 @@
           "parent_id": "kinh-ho%C3%A0ng-c%C3%B3-l%E1%BA%BD-l%C3%A0-c%E1%BA%A3m-gi%C3%A1c-chung-c%E1%BB%A7a-nhi%E1%BB%81u-ng%C6%B0%E1%BB%9Di-trong-h%C3%A0nh-tr%C3%ACnh-v%C6%B0%E1%BB%A3t-ng%E1%BA%ADp-v%C6%B0"
         },
         {
-          "pilot_id": "R4_102",
-          "record_id": "master_01220",
-          "master_line_idx": 1220,
-          "split": "train",
+          "pilot_id": "R4_083",
+          "record_id": "master_01562",
+          "master_line_idx": 1562,
+          "split": "dev",
           "source_group": "news",
-          "parent_id": "news_e8fee8b00c"
+          "parent_id": "news_a39345fc3c"
         },
         {
-          "pilot_id": "R4_103",
-          "record_id": "master_05115",
-          "master_line_idx": 5115,
+          "pilot_id": "R4_084",
+          "record_id": "master_05698",
+          "master_line_idx": 5698,
           "split": "dev",
           "source_group": "social",
-          "parent_id": "7691600129169558802"
+          "parent_id": "ff81364c92ed3e3e"
         },
         {
-          "pilot_id": "R4_104",
-          "record_id": "master_05785",
-          "master_line_idx": 5785,
+          "pilot_id": "R4_085",
+          "record_id": "master_02844",
+          "master_line_idx": 2844,
+          "split": "test",
+          "source_group": "social",
+          "parent_id": "fb_h%C3%A0ng-qu%C3%A1n-tphcm-%C4%91%C3%B3ng-c%E1%BB%ADa-v%C3%AC-m%C6%B0a-l%E1%BB%9Bn-%C4%91%C6%B0%E1%BB%9Dng-ng%E1%BA%ADp-s%C3%A2u"
+        },
+        {
+          "pilot_id": "R4_086",
+          "record_id": "master_05574",
+          "master_line_idx": 5574,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "xe-ch"
+        },
+        {
+          "pilot_id": "R4_087",
+          "record_id": "master_05649",
+          "master_line_idx": 5649,
           "split": "dev",
           "source_group": "social",
-          "parent_id": "ch"
+          "parent_id": "485bb26c2b20bae7"
         },
         {
-          "pilot_id": "R4_105",
-          "record_id": "master_02789",
-          "master_line_idx": 2789,
-          "split": "test",
+          "pilot_id": "R4_088",
+          "record_id": "master_04881",
+          "master_line_idx": 4881,
+          "split": "train",
           "source_group": "social",
-          "parent_id": "tiktok_7694140746366045460"
+          "parent_id": "7690523895941696788"
         },
         {
-          "pilot_id": "R4_106",
-          "record_id": "master_02569",
-          "master_line_idx": 2569,
+          "pilot_id": "R4_089",
+          "record_id": "master_09911",
+          "master_line_idx": 9911,
           "split": "dev",
           "source_group": "social",
-          "parent_id": "tiktok_7691699824416017685"
+          "parent_id": "1454995432919343"
         },
         {
-          "pilot_id": "R4_107",
-          "record_id": "master_05006",
-          "master_line_idx": 5006,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "ch%E1%BB%91ng-ng%E1%BA%ADp-cho-d%C3%A2n-m%C3%A0-d%C3%A2n-ng%E1%BA%ADp-tr%C6%B0%E1%BB%9Bc%C4%91%C6%B0%E1%BB%9Dng-phan-huy-%C3%ADch-ng%E1%BA%ADp-h%C6%A1n-1-m%C3%A9t-t%E1%BB%91i-309-xe"
-        },
-        {
-          "pilot_id": "R4_108",
-          "record_id": "master_05346",
-          "master_line_idx": 5346,
+          "pilot_id": "R4_090",
+          "record_id": "master_03438",
+          "master_line_idx": 3438,
           "split": "train",
           "source_group": "social",
-          "parent_id": "7695223979002580244"
+          "parent_id": "tphcm-kh"
         },
         {
-          "pilot_id": "R4_109",
-          "record_id": "master_05499",
-          "master_line_idx": 5499,
+          "pilot_id": "R4_091",
+          "record_id": "master_02377",
+          "master_line_idx": 2377,
           "split": "train",
           "source_group": "social",
-          "parent_id": "%EF%B8%8Ftphcm-m%C6%B0a-nh%C6%B0-tr%C3%BAt-g%C3%A2y-ng%E1%BA%ADp-n%E1%BA%B7ng-xe-ch%E1%BA%BFt-m%C3%A1y-h%C3%A0ng-lo%E1%BA%A1t-%C4%91%E1%BA%A7u-gi%E1%BB%9D-chi%E1%BB%81u-206-m%C6%B0a-l%E1%BB%9B"
+          "parent_id": "fb_nhi%E1%BB%81u-tuy%E1%BA%BFn-%C4%91%C6%B0%E1%BB%9Dng-%E1%BB%9F-tphcm-ng%E1%BA%ADp-s%C3%A2u-%C3%B9n-t%E1%BA%AFc-xe-m%C3%A1y-ch%E1%BA%BFt-m%C3%A1y-h%C3%A0ng-lo%E1%BA%A1t-ng%C6%B0%E1%BB%9Di-d%C3%A2n-d%E1%BA%AF"
         },
         {
-          "pilot_id": "R4_110",
-          "record_id": "master_03296",
-          "master_line_idx": 3296,
+          "pilot_id": "R4_092",
+          "record_id": "master_05153",
+          "master_line_idx": 5153,
           "split": "train",
           "source_group": "social",
-          "parent_id": "fb_-m"
+          "parent_id": "7691675853909986578"
         },
         {
-          "pilot_id": "R4_111",
-          "record_id": "master_02598",
-          "master_line_idx": 2598,
-          "split": "dev",
-          "source_group": "social",
-          "parent_id": "fb_lo%E1%BA%A1t-h%C3%ACnh-do-c%C3%A1c-b%C3%A1o-vi%E1%BB%87t-nam-%C4%91%C4%83ng-t%E1%BA%A3i-h%C3%B4m-1-th%C3%A1ng-m%C6%B0%E1%BB%9Di-cho-th%E1%BA%A5y-m%E1%BB%99t-s%E1%BB%91-con-%C4%91%C6%B0%E1%BB%9Dn"
-        },
-        {
-          "pilot_id": "R4_112",
-          "record_id": "master_01610",
-          "master_line_idx": 1610,
-          "split": "test",
-          "source_group": "news",
-          "parent_id": "news_48bdb485c8"
-        },
-        {
-          "pilot_id": "R4_113",
-          "record_id": "master_06069",
-          "master_line_idx": 6069,
+          "pilot_id": "R4_093",
+          "record_id": "master_06197",
+          "master_line_idx": 6197,
           "split": "train",
           "source_group": "news",
-          "parent_id": "842f75847c2d"
+          "parent_id": "5a08f95177fb"
         },
         {
-          "pilot_id": "R4_114",
-          "record_id": "master_01591",
-          "master_line_idx": 1591,
-          "split": "test",
-          "source_group": "news",
-          "parent_id": "news_a48fd1369c"
-        },
-        {
-          "pilot_id": "R4_115",
-          "record_id": "master_07285",
-          "master_line_idx": 7285,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "tiktok_7558407998197140744"
-        },
-        {
-          "pilot_id": "R4_116",
-          "record_id": "master_06162",
-          "master_line_idx": 6162,
-          "split": "test",
-          "source_group": "news",
-          "parent_id": "236d7c157575"
-        },
-        {
-          "pilot_id": "R4_117",
-          "record_id": "master_06276",
-          "master_line_idx": 6276,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "7557259634168417543"
-        },
-        {
-          "pilot_id": "R4_118",
-          "record_id": "master_00732",
-          "master_line_idx": 732,
-          "split": "test",
-          "source_group": "news",
-          "parent_id": "news_00d48b2582"
-        },
-        {
-          "pilot_id": "R4_119",
-          "record_id": "master_01320",
-          "master_line_idx": 1320,
+          "pilot_id": "R4_094",
+          "record_id": "master_01490",
+          "master_line_idx": 1490,
           "split": "train",
           "source_group": "news",
-          "parent_id": "news_2d00d7dd75"
+          "parent_id": "news_cf6d47a0fc"
         },
         {
-          "pilot_id": "R4_120",
-          "record_id": "master_02418",
-          "master_line_idx": 2418,
-          "split": "train",
-          "source_group": "social",
-          "parent_id": "fb_bao-gi%E1%BB%9D-th%C3%A0nh-ph%E1%BB%91-m%E1%BB%9Bi-h%E1%BA%BFt-ng%E1%BA%ADpng%E1%BA%ADp-l%E1%BB%A5t-%E1%BB%9F-s%C3%A0i-g%C3%B2n-nh%E1%BB%AFng-ng%C3%A0y-n%C3%A0y-c%C3%B3-l%E1%BA%BD-l%C3%A0-%C4%91i%E1%BB%81u-ch"
-        },
-        {
-          "pilot_id": "R4_121",
-          "record_id": "master_03409",
-          "master_line_idx": 3409,
-          "split": "test",
-          "source_group": "social",
-          "parent_id": "29842fcd1c52"
-        },
-        {
-          "pilot_id": "R4_122",
-          "record_id": "master_01162",
-          "master_line_idx": 1162,
+          "pilot_id": "R4_095",
+          "record_id": "master_03326",
+          "master_line_idx": 3326,
           "split": "test",
           "source_group": "news",
-          "parent_id": "news_c4091d1268"
+          "parent_id": "060cea360cb7"
         },
         {
-          "pilot_id": "R4_123",
-          "record_id": "master_01511",
-          "master_line_idx": 1511,
+          "pilot_id": "R4_096",
+          "record_id": "master_00208",
+          "master_line_idx": 208,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "fb_122114415705418195"
+        },
+        {
+          "pilot_id": "R4_097",
+          "record_id": "master_05049",
+          "master_line_idx": 5049,
+          "split": "train",
+          "source_group": "social",
+          "parent_id": "tphcm-v"
+        },
+        {
+          "pilot_id": "R4_098",
+          "record_id": "master_01515",
+          "master_line_idx": 1515,
           "split": "dev",
           "source_group": "news",
           "parent_id": "news_6759549027"
         },
         {
-          "pilot_id": "R4_124",
-          "record_id": "master_06057",
-          "master_line_idx": 6057,
+          "pilot_id": "R4_099",
+          "record_id": "master_05576",
+          "master_line_idx": 5576,
           "split": "train",
-          "source_group": "news",
-          "parent_id": "242c31c3654a"
+          "source_group": "social",
+          "parent_id": "-l"
         },
         {
-          "pilot_id": "R4_125",
-          "record_id": "master_07051",
-          "master_line_idx": 7051,
-          "split": "train",
+          "pilot_id": "R4_100",
+          "record_id": "master_06024",
+          "master_line_idx": 6024,
+          "split": "test",
           "source_group": "news",
-          "parent_id": "94da6d5c4de9"
+          "parent_id": "d41d33cb6d8c"
         }
       ]
     }
