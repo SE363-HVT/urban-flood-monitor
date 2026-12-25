@@ -123,16 +123,16 @@ data/audit/iaa_4rounds/round_{k}/           # k = 1, 2, 3, 4 (MỖI VÒNG ĐÚNG
 
 *(Bản đầy đủ có case studies tại [`CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md`](CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md); Prompt chuẩn cho Agent nằm trong [`AGENT_RUNBOOK`](AGENT_RUNBOOK_CHAM_IAA_VA_PHAN_XU_MOI_VONG.md).)*
 
-- **Câu rỗng `[]`:** Quảng cáo, spam, meme không nói ngập/thoát nước, hoặc ngập ở tỉnh ngoài TP.HCM.
-- **Aspect (`Location-Anchored`):** Tên đường, cầu, chợ, hầm chui, phường/xã, sông/rạch, hệ thống thoát nước, cống, dự án chống ngập, `TPHCM`/`TP. Hồ Chí Minh`/`Sài Gòn`. Bảo toàn tiền tố hạ tầng (`cầu Bình Triệu`, `chợ Thủ Đức`); tách từng đường khi liệt kê; cắt giới từ & từ thừa; **cấm** gán `ùn tắc`, `trời mưa`, `nước dâng`, `tình trạng`. Tiền tố `Tại TP. Hồ Chí Minh , ...` không có địa danh con → `[1, 2, 3, 4]`.
-- **Opinion (`Anti-Greedy v2.1`):**
+- **Câu rỗng `[]` (`v2.2` — Context-First, CẤM lọc cứng bằng từ khóa):** Phải đọc trọn ngữ cảnh câu; chỉ gán `[]` khi cả nghĩa đen lẫn ngữ cảnh đều không có tín hiệu úng ngập/thoát nước/chống ngập/triều cường (vd: quảng cáo, thời tiết/kẹt xe chung chung `R1_040`, hoặc ngoài TP.HCM mới). **Không lọc oan** câu dùng mô tả trực quan/phục hồi (`biến thành sông`, `khô ráo trở lại`, `khai thông hố ga`).
+- **Aspect (`Location-Anchored v2.2`):** Tên đường, cầu, chợ, hầm chui, phường/xã, sông/rạch, hệ thống thoát nước, cống, nắp cống, dự án chống ngập, `TPHCM`/`TP. Hồ Chí Minh`/`Sài Gòn`. Bảo toàn tiền tố hạ tầng thực (`cầu Bình Triệu`, `chợ Thủ Đức`); **cắt** tiền tố hành chính (`phường/xã/quận/TP/thành phố`) & định ngữ hướng dòng (`hạ lưu/thượng lưu`); tách từng đường & giao lộ (`Giao lộ A - B`); ưu tiên địa bàn cụ thể NQ 1685 thay fallback; phường trong ngoặc `( phường X )` chỉ nhận trục ngập/rút vật lý chính (Mẫu 4); **cấm** gán `ùn tắc`, `trời mưa`, `nước dâng`, `tình trạng` hoặc quận cũ đã giải thể.
+- **Opinion (`Anti-Greedy v2.2`):**
   - Lấy trọn 1 ý chính liền mạch bảo toàn chiều sâu/cường độ (không cắt cụt mỗi chữ `ngập`, **không ép trần cứng `≤ 7` token** nếu liền mạch tự nhiên như `chưa đáp ứng khả năng tiêu thoát nước`).
   - **Cấm kéo lấn qua dấu `,`/`;`** để ôm vế phụ/cảm thán.
-  - **Rìa trái cắt:** mốc thời gian (`sáng nay`), chủ ngữ lặp (`người dân`, `các phương tiện`), liên từ (`khiến`, `làm`, `do`, `nên`, `nhưng`), cụm vỏ rỗng (`xảy ra tình trạng`), trợ từ thừa (`phải`, `bị`, `được` khi sau đã trọn nghĩa).
+  - **Rìa trái cắt:** mốc thời gian (`sáng nay`), chủ ngữ lặp (`người dân`, `các phương tiện`), liên từ (`khiến`, `làm`, `do`, `nên`, `nhưng`), cụm vỏ rỗng (`xảy ra tình trạng`), trợ từ/động từ đệm (`phải`, `bị`, `được`, `có` trước `nguy cơ`, `giúp` trước `giảm thiểu`), tác nhân thời tiết rìa trái (`MƯA LỚN`).
   - **Quy ước chữ `nước` rìa trái:** **CẮT** trước `ngập` (`nước ngập sâu` → `ngập sâu`); **GIỮ** khi thiếu sẽ tối nghĩa (`nước rút nhanh`, `nước tràn vào nhà`, `nước lênh láng`, `nước vẫn chưa rút`).
-  - **Rìa phải cắt:** dấu câu, tiểu từ khẩu ngữ (`nha`, `nhé`, `luôn á`, `mọi người ơi`).
-- **Câu dài đa vế:** Lặp nghĩa/cảm thán → chọn **1 ý chính mạnh nhất** (`Định lượng ngập` > `Trạng thái` > `Hậu quả giao thông` > `Cảm xúc`). Khác trục thông tin (*Mức độ ngập* / *Hậu quả giao thông* / *Phục hồi* / *Cảnh báo kỹ thuật*) **hoặc đối lập cực tính (`NEG` + `POS`)** → tách `2–3` triplet (không chồng lấn, không dấu phẩy, `≤ 3` Opinion/Aspect).
-- **Polarity:** `NEG` (ngập thực tế, chết máy, tràn nhà, cống quá tải) | `NEU` (dự báo, cảnh báo nguy cơ, báo động, câu hỏi thăm) | `POS` (rút nước, hết ngập, khô ráo, giảm ngập, dự án hiệu quả).
+  - **Rìa phải cắt:** dấu câu, tiểu từ khẩu ngữ (`nha`, `nhé`, `luôn á`, `mọi người ơi`), mốc thời gian cuối cụm (`giờ tan làm`), hình ảnh ví von dài ở đuôi (`vượt qua biển nước`).
+- **Câu dài đa vế:** Lặp nghĩa/cảm thán/bổ ngữ thời lượng mơ hồ (`kéo dài nhiều ngày`, `nặng hơn nhiều`, `thất thủ`, `hơi đông xe`) → chọn **1 ý chính mạnh nhất** (`Định lượng ngập` > `Trạng thái` > `Hậu quả giao thông` > `Cảm xúc`). Khác trục thông tin (*Mức độ ngập* / *Hậu quả giao thông–sinh hoạt lớn* / *Phục hồi* / *Cảnh báo kỹ thuật* / *Thực thể hạ tầng riêng*) **hoặc đối lập cực tính (`NEG` + `POS`)** → tách `2–3` triplet (không chồng lấn, không dấu phẩy, `≤ 3` Opinion/Aspect).
+- **Polarity:** `NEG` (ngập thực tế, chết máy, tràn nhà, sơ tán, cống quá tải, hạ tầng dưới chuẩn tối thiểu) | `NEU` (dự báo, cảnh báo nguy cơ, báo động, câu hỏi thăm, bài phản biện hiệu quả công trình) | `POS` (rút nước, hết ngập, khô ráo, giảm ngập, dự án hiệu quả).
 
 ---
 
@@ -159,7 +159,7 @@ data/audit/iaa_4rounds/round_{k}/           # k = 1, 2, 3, 4 (MỖI VÒNG ĐÚNG
 | Vòng | Guideline | `N` | **`Triplet Strict F1`** | **`Triplet IoU≥0.5 F1`** | `Opinion Strict F1` | `Opinion IoU≥0.5 F1` | `Aspect Strict F1` | `Empty κ` | `Polarity κ` *(IoU≥0.5)* | Ghi chú |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Stage-0 (Cũ)** | `v1.0` | `200` | **`31.16%`** | `49.32%` | `39.91%` | *(chưa tách)* | `70.52%` | `0.7436` | `0.9048` *(relaxed)* / `1.00` *(strict)* | Chẩn đoán nền (`audit_200`, Thuận tái kiểm mù) |
-| **`R1`** | `v2.1` | `100` | `___%` | `___%` | `___%` | `___%` | `___%` | `___` | `___` | Chẩn đoán lệch biên → `v2.2` |
+| **`R1`** | `v2.1` | `100` | **`84.29%`** | `90.58%` | `89.36%` | `92.91%` | `93.10%` | `0.9357` | `0.9668` *(Strict `0.9596`)* | ✅ **Hoàn tất R1** (`67/100` khớp, `33/33` đã phân xử `21` Thuận / `12` Hưng → `r1_gold.txt` `ERROR=0` & chốt **`v2.2`**) |
 | **`R2`** | `v2.2` | `100` | `___%` | `___%` | `___%` | `___%` | `___%` | `___` | `___` | Siết cắt rìa & 4-Check → `v2.3` |
 | **`R3`** | `v2.3` | `100` | `___%` | `___%` | `___%` | `___%` | `___%` | `___` | `___` | Ngoại lệ cuối → **Khóa `v2.3-final`** |
 | **`R4` (Chốt)** | `v2.3-final` | `100` | `≥ 65%` | `≥ 75%` | `≥ 70%` | `≥ 80%` | `≥ 85%` | `≥ 0.80` | `≥ 0.85` | **`60 train / 15 dev / 25 test`** |

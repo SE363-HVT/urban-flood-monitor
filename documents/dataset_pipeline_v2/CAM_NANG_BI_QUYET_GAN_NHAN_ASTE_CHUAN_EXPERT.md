@@ -1,7 +1,7 @@
-# CẨM NANG BÍ QUYẾT GÁN NHÃN ASTE CHUYÊN SÂU (EXPERT ANNOTATION MANUAL — v2.1)
+# CẨM NANG BÍ QUYẾT GÁN NHÃN ASTE CHUYÊN SÂU (EXPERT ANNOTATION MANUAL — v2.2)
 > **Dự án:** Nghiên cứu Khoa học — Giám sát Ngập lụt Đô thị TP.HCM bằng Khai phá Tri thức Đa phương thức (`RadiNet` / Multimodal ASTE)  
-> **Phiên bản:** **v2.1 (Chuẩn Quốc tế — Anti-Greedy Core Opinion & Controlled Multi-Triplet Splitting)**  
-> **Cơ sở nâng cấp:** Kế thừa 110 mẫu vàng chuyên gia (`v1.0`) và chuẩn hóa theo chuẩn học thuật (*Polish-ASTE* LREC-COLING 2024; *UIT-ViSD4SA* PACLIC 2021) nhằm trị dứt điểm lỗi **gán Opinion quá tham lam** (kéo lấn qua dấu phẩy `,`/`;` sang mệnh đề bổ nghĩa phụ hoặc lời bình luận thứ cấp — nguyên nhân làm Strict Triplet F1 tụt sâu từ `50.07%` xuống `32.15%`), đồng thời **KHÔNG ép cắt ngắn cơ học** các cụm Opinion dài tự nhiên, trọn nghĩa của tiếng Việt.  
+> **Phiên bản:** **v2.2 (Cập nhật sau phân xử Round 1 — 25/12/2026 | Anti-Greedy Core Opinion, Chuẩn hóa Biên Aspect & Context-First Empty Gate)**  
+> **Cơ sở nâng cấp:** Kế thừa 110 mẫu vàng chuyên gia (`v1.0`), chuẩn hóa Anti-Greedy (`v2.1`, *Polish-ASTE* LREC-COLING 2024; *UIT-ViSD4SA* PACLIC 2021) và chuẩn hóa tiếp **`v2.2`** từ biên bản phân xử `33` câu lệch của Pilot Round 1 (`Triplet Strict F1 = 84.29%`, `Empty κ = 0.9357`, `Polarity κ = 0.9668`) nhằm bịt dứt điểm các điểm lệch biên còn lại giữa 2 annotator & AI Agent mà **KHÔNG ép cắt cơ học** hay **lọc oan câu theo từ khóa**.  
 >
 > 🔥 **TÔN CHỈ TỐI THƯỢNG (DÀNH CHO CHUYÊN GIA & AI AGENT):**  
 > *"ĐỌC HẾT CÂU + HIỂU TRỌN VẸN NGỮ CẢNH + LẤY TRỌN Ý CHÍNH MỘT MỆNH ĐỀ (DÀI HỢP LÝ VẪN GIỮ NGUYÊN, TUYỆT ĐỐI KHÔNG THAM LAM KÉO DÍNH MỆNH ĐỀ BỔ NGHĨA SAU DẤU PHẨY VÀ TỪ RÌA THỪA)!"*
@@ -20,33 +20,50 @@ Aspect là **Thực thể mục tiêu** (địa điểm, tuyến đường, côn
   - ❌ `D5 thường xuyên diễn ra tình trạng` → **`đường D5`**
   - ❌ `Thị Nghè 2 nha` → **`Thị Nghè 2`**
 
-### 2. Tách riêng các tuyến đường bị ghép (Compound Aspects)
-* Khi tác giả liệt kê nhiều con đường trong một cụm câu, **phải tách thành các bộ triplet độc lập**:
-  - ❌ Gộp chung: `Lã Xuân Oai và Nguyễn Duy Trinh`
+### 2. Tách riêng các tuyến đường bị ghép & Cụm giao lộ (Compound Aspects — `v2.2`)
+* Khi tác giả liệt kê nhiều con đường trong một cụm câu hoặc viết dạng giao lộ `Giao lộ A - B`, **phải tách thành các bộ triplet độc lập** để phục vụ định vị GIS:
+  - ❌ Gộp chung: `Lã Xuân Oai và Nguyễn Duy Trinh` hoặc `Giao lộ Tô Ngọc Vân - Linh Đông`
   - ✅ Tách riêng:
-    - Triplet 1: Aspect = **`Lã Xuân Oai`**
-    - Triplet 2: Aspect = **`Nguyễn Duy Trinh`**
+    - `Lã Xuân Oai` & `Nguyễn Duy Trinh`
+    - `Tô Ngọc Vân` & `Linh Đông` *(chốt từ `R1_043`)*
 
-### 3. Bảo toàn tiền tố nhận diện hạ tầng và địa vật trọng điểm
-* Khi câu văn nhấn mạnh công trình, chợ, cầu, ngã tư hoặc dự án, phải lấy đủ tiền tố định danh để mô hình học đúng kiểu thực thể:
+### 3. Bảo toàn tiền tố hạ tầng thực — CẮT tiền tố hành chính & định ngữ hướng dòng (`v2.2`)
+* **GIỮ LẠI tiền tố hạ tầng / địa vật trọng điểm** để mô hình phân biệt đúng kiểu thực thể:
   - ✅ **`cầu Bình Triệu`** (không cắt trơ trọi `Bình Triệu`)
   - ✅ **`cầu Ba Son`** (không cắt cụt `Ba Son`)
   - ✅ **`chợ Thủ Đức`** (không nhầm với địa danh phường)
+  - ✅ **`nắp cống`**, **`hệ thống cống thoát nước`**, **`hầm chui HC1 - 02`**, **`quốc lộ 1K`**, **`Tỉnh lộ 43`**
   - ✅ **`dự án nạo vét các tuyến rạch thoát nước`**
   - ✅ **`Dự án Giải quyết ngập do triều giai đoạn 1`** (không cắt cụt `Dự án Giải quyết`)
+* **CẮT BỎ tiền tố hành chính & định ngữ hướng dòng** trước tên địa danh / sông (`v2.2`, chốt từ `R1_045, 075, 085, 095`):
+  - ❌ `thành phố Thủ Đức` / `TP Thủ Đức` / `Thành phố Thủ Đức` → ✅ **`Thủ Đức`**
+  - ❌ `phường Phú Thuận` / `xã Nhà Bè` → ✅ **`Phú Thuận`** / **`Nhà Bè`**
+  - ❌ `hạ lưu sông Sài Gòn` / `thượng lưu sông Sài Gòn` → ✅ **`sông Sài Gòn`**
 
-### 4. Bóc tách không gian đa cấp độ (Multi-Level Spatial Grounding)
-* Nếu câu có cả tên đường và tên phường/xã, phải tạo các triplet tương ứng để phục vụ bản đồ GIS:
-  - Ví dụ: *"Tại đường Hồ Học Lãm (phường An Lạc)... ngập sâu"*
-    - Triplet 1: Aspect = **`Hồ Học Lãm`** (`LOCATION_STREET`)
-    - Triplet 2: Aspect = **`An Lạc`** (`LOCATION_ADMIN`)
+### 4. Bóc tách không gian đa cấp độ & Quy tắc Địa danh trong ngoặc `( phường X )` (`v2.2`)
+* Nếu câu có cả tên đường và tên phường/xã/khu vực (theo Nghị quyết 1685), tạo triplet cho cả 2 cấp độ nhưng **áp dụng chặt quy tắc phân tầng (khớp Mẫu 4, chốt từ `R1_041, 065, 083, 099`)**:
+  - **Tuyến đường cụ thể (`LOCATION_STREET`):** Nhận **đủ các trục thông tin** xảy ra trực tiếp trên tuyến đường (mức ngập + hậu quả giao thông + phục hồi).
+  - **Phường / Xã / TP nằm trong ngoặc đơn `( phường Phú Thuận )`, `( phường An Hội Đông )`, `( TP Thủ Đức )` (`LOCATION_ADMIN`):** **CHỈ nhận trục ngập / rút nước vật lý chính** (ví dụ: `ngập lênh láng`, `bắt đầu rút dần`, `ngập sâu gần nửa mét`) — **KHÔNG nhân bản thêm trục giao thông phụ** (`di chuyển khó khăn`, `xe chết máy`, `giao thông bị chia cắt`) đã gán cho tuyến đường.
+  - **Không gán đơn vị quận cũ đã giải thể** (`quận 7`, `Q. Gò Vấp cũ`) khi câu đã có tên đường hoặc phường mới cụ thể (chốt từ `R1_047, 065`).
+  - **Ưu tiên địa bàn cụ thể thay vì fallback `TP. Hồ Chí Minh`:** Theo NQ 1685, `Bình Dương` (Dĩ An, Thuận An...) và `Bà Rịa - Vũng Tàu` cũ là địa bàn hợp lệ của TP.HCM mới; nếu câu có tiền tố fallback `Tại TP. Hồ Chí Minh , ( Bình Dương cũ ) ...` → chọn **`Bình Dương`** thay vì `TP. Hồ Chí Minh` (chốt từ `R1_034`).
 
-### 5. Tuyệt đối không gán Aspect rác / Phi thực thể & Xử lý câu rỗng `[]`
+### 5. Tuyệt đối không gán Aspect rác & Cổng lọc câu rỗng `[]` theo Ngữ nghĩa – Ngữ cảnh (`v2.2` — Context-First Empty Gate)
 * ❌ CẤM gán các từ như: `ùn tắc`, `nước dâng`, `trời mưa`, `tình trạng` làm Aspect.
-* Nếu câu **không liên quan ngập lụt tại TP.HCM** (quảng cáo, ngập ở tỉnh khác như Hà Nội/Đà Nẵng, spam/meme không có trạng thái ngập) → bắt buộc gán rỗng **`[]`**.
-* Nếu câu mô tả hiện tượng ngập chung toàn TP.HCM mà không nhắc tên đường cụ thể:
-  - Nếu trong câu có chữ `TPHCM` / `TP HCM` / `Sài Gòn` → Aspect là **`TPHCM`** / **`TP HCM`** / **`Sài Gòn`** (`grounding_provenance: "SPAN_MATCHED"`).
-  - Nếu câu trích ra từ bài báo nói về TP.HCM nhưng câu đó không có tên địa danh → Kích hoạt kế thừa toàn bài: Aspect là **`TP. Hồ Chí Minh`** (`grounding_provenance: "DOC_FALLBACK"`).
+* ⚠️ **NGUYÊN TẮC BẮT BUỘC KHI QUYẾT ĐỊNH CÂU RỖNG `[]` (DÀNH CHO CHUYÊN GIA & AI AGENT):**
+  - **TUYỆT ĐỐI CẤM lọc cứng / quét máy móc bằng danh sách từ khóa cố định** (như chỉ tìm đúng 4 từ `ngập / nước / triều / cống` rồi vội gán `[]` khi không thấy!). Agent **BẮT BUỘC phải đọc trọn vẹn cả câu và hiểu đúng ngữ cảnh thực tế** trước khi kết luận `[]` để tránh lọc oan những câu mang thông tin ngập/thoát nước giá trị.
+  - **CHỈ gán `[]`** khi sau khi đọc hết câu, **cả nghĩa đen lẫn ngữ cảnh** hoàn toàn thuộc 1 trong 3 nhóm sau:
+    1. **Thời tiết / giao thông chung chung KHÔNG hề có tín hiệu úng ngập, thoát nước hay hệ quả của nước ngập:**  
+       - Ví dụ chuẩn `R1_040`: *"Tại TP. Hồ Chí Minh , Lượng phương tiện đông vào giờ tan tầm , cộng với thời tiết bất lợi khiến việc di chuyển của người dân hết sức vất vả ."* → **`[]`** *(chỉ nói kẹt xe giờ tan tầm + thời tiết bất lợi chung chung, có thể là mưa gió/lạnh bình thường, không có tín hiệu úng ngập hay thoát nước)*.
+    2. **Quảng cáo, mua bán, bảo hành dịch vụ, spam / meme không mô tả hiện trạng ngập/thoát nước:**  
+       - Ví dụ: *"bảo hành công trình thi công cầu cống , lắp đặt ống nước từ 4 - 6 năm"*, *"Có Nên Mua Xe Ngập Dù Giá RẺ ... Hotline..."* → **`[]`**.
+    3. **Sự việc diễn ra hoàn toàn ngoài địa bàn TP.HCM mới** (vd: ngập ở Hà Nội, Hà Đông, Đà Nẵng, Vĩnh Long... không liên quan TP.HCM) → **`[]`**.
+  - ✅ **CÁC TRƯỜNG HỢP GIÁ TRỊ — KHÔNG ĐƯỢC LỌC OAN SANG `[]` (dù câu KHÔNG xuất hiện đúng chữ `ngập / nước / triều / cống`):**
+    1. **Mô tả trực quan / ẩn dụ úng ngập rõ ngữ cảnh:** *"Đường Huỳnh Tấn Phát **biến thành sông**"*, *"hẻm **lênh láng**, bà con **lội bì bõm** dắt bộ"*, *"khu dân cư **chìm nghỉm** sau cơn mưa lớn"* → **VẪN GÁN NHÃN (`NEG`)**.
+    2. **Trạng thái phục hồi / thoát úng sau mưa ngập:** *"Đường Trần Xuân Soạn đã **rút sạch**, **khô ráo trở lại**"*, *"hầm chui đã **thông thoáng trở lại** sau trận mưa chiều qua"* → **VẪN GÁN NHÃN (`POS`)**.
+    3. **Hành động & hạ tầng tiêu thoát / phòng chống úng ngập:** *"**khai thông các hố ga** đường Bình Chiểu"*, *"**vận hành máy bơm công suất lớn** cứu khu Thảo Điền"*, *"**nạo vét kênh rạch** giúp giảm úng"* → **VẪN GÁN NHÃN (`POS` / `NEU` / `NEG` tùy ngữ cảnh)**.
+* **Quy tắc lấy địa danh toàn thành phố:**
+  - Nếu câu mô tả hiện tượng ngập chung toàn TP.HCM mà không nhắc tên đường/địa bàn con cụ thể và trong câu có chữ `TPHCM` / `TP HCM` / `Sài Gòn` → Aspect là **`TPHCM`** / **`TP HCM`** / **`Sài Gòn`** (`grounding_provenance: "SPAN_MATCHED"`).
+  - Nếu câu có tiền tố kế thừa toàn bài `Tại TP. Hồ Chí Minh , ...` và không có địa bàn con hợp lệ nào khác → Aspect là **`TP. Hồ Chí Minh`** (`[1, 2, 3, 4]`, `grounding_provenance: "DOC_FALLBACK"`).
 
 ---
 
@@ -74,12 +91,13 @@ Opinion là **cụm vị từ / tính từ / mệnh đề lõi trọn vẹn mộ
 
 | Vị trí rìa | Thành phần BẮT BUỘC CẮT BỎ (Từ rìa thừa) | Thành phần BẮT BUỘC GIỮ LẠI (Lõi ngữ nghĩa) | Ví dụ chuẩn hóa (❌ Tham lam → ✅ Chuẩn v2.1) |
 | :--- | :--- | :--- | :--- |
-| **Rìa trái (Start)** | • Mốc thời gian (`sáng nay`, `chiều 28/9`, `hiện tại`, `mới đây`)<br>• Chủ ngữ lặp / đại từ (`người dân`, `các phương tiện`, `nhiều người`, `khu vực này`)<br>• Liên từ nguyên nhân–kết quả (`khiến`, `làm`, `do`, `nên`, `nhưng`, `tuy nhiên`)<br>• Cụm vỏ rỗng (`xảy ra tình trạng`, `tình trạng`, `ghi nhận cảnh`, `rơi vào cảnh`)<br>• Trợ từ tình thái rìa trái không mang cường độ (`phải`, `bị`, `được`) khi vị từ phía sau đã trọn nghĩa | • Động từ / tính từ / danh-vị từ lõi (`ngập`, `rút`, `chết máy`, `quá tải`, `cảnh báo`, `khô ráo`)<br>• Phó từ phủ định / mức độ đứng sát trước lõi (`không còn`, `ít`, `chưa`, `vẫn còn`, `rất`, `nguy cơ`)<br>• Danh từ chủ thể gắn chết với trạng thái khi thiếu nó sẽ tối nghĩa (`nước rút nhanh`, `nước tràn vào nhà`, `hàng loạt xe chết máy`) | ❌ `chiều nay khiến xảy ra tình trạng ngập sâu nửa bánh xe` → ✅ **`ngập sâu nửa bánh xe`**<br>❌ `nhiều người dân phải dắt bộ xe chết máy` → ✅ **`dắt bộ xe chết máy`** *(cắt `phải`)*<br>❌ `hiện tại nước vẫn chưa rút` → ✅ **`nước vẫn chưa rút`** |
-| **Rìa phải (End)** | • Dấu câu cuối (`,`, `.`, `!`, `?`, `;`, `:`)<br>• Tiểu từ cảm thán/khẩu ngữ dư thừa (`ghê`, `nha`, `nhé`, `luôn á`, `quá trời luôn nè`, `mọi người ơi`)<br>• Vế bổ nghĩa/giải thích/bình luận phía sau dấu phẩy<br>• Hashtag & tên báo (`#vnexpress`, `#tphcm`) | • Định lượng chiều sâu / phạm vi gắn trực tiếp (`0,5m`, `gần cả mét`, `hơn nửa bánh xe máy`, `hàng loạt`, `triệt để`, `nhanh`)<br>• Bổ ngữ đích bắt buộc của hành động (`tràn vào nhà`, `bì bõm lội nước`) | ❌ `ngập sâu 0,5m , nhìn mà thấy ngán ngẩm luôn á !` → ✅ **`ngập sâu 0,5m`**<br>❌ `nước rút nhanh ghê luôn á mọi người ơi` → ✅ **`nước rút nhanh`** *(cắt `ghê luôn á...`)* |
+| **Rìa trái (Start)** | • Mốc thời gian (`sáng nay`, `chiều 28/9`, `hiện tại`, `mới đây`)<br>• Chủ ngữ lặp / đại từ (`người dân`, `các phương tiện`, `nhiều người`, `khu vực này`)<br>• Liên từ nguyên nhân–kết quả (`khiến`, `làm`, `do`, `nên`, `nhưng`, `tuy nhiên`)<br>• Cụm vỏ rỗng (`xảy ra tình trạng`, `tình trạng`, `ghi nhận cảnh`, `rơi vào cảnh`)<br>• Trợ từ / động từ đệm rìa trái không mang cường độ (`phải`, `bị`, `được`, **`có`** trước `nguy cơ`, **`giúp`** trước `giảm thiểu` — `v2.2`)<br>• Tác nhân thời tiết đứng đầu cụm cảnh báo (`MƯA LỚN` trước `CÓ THỂ KẾT HỢP TRIỀU CƯỜNG GÂY NGẬP` — `v2.2`) | • Động từ / tính từ / danh-vị từ lõi (`ngập`, `rút`, `chết máy`, `quá tải`, `cảnh báo`, `khô ráo`)<br>• Phó từ phủ định / mức độ đứng sát trước lõi (`không còn`, `ít`, `chưa`, `vẫn còn`, `rất`, `nguy cơ`)<br>• Danh từ chủ thể gắn chết với trạng thái khi thiếu nó sẽ tối nghĩa (`nước rút nhanh`, `nước tràn vào nhà`, `hàng loạt xe chết máy`) | ❌ `chiều nay khiến xảy ra tình trạng ngập sâu nửa bánh xe` → ✅ **`ngập sâu nửa bánh xe`**<br>❌ `có nguy cơ ngập` / `giúp giảm thiểu ngập` → ✅ **`nguy cơ ngập`** / **`giảm thiểu ngập`** (`R1_019, 059, 070`)<br>❌ `MƯA LỚN CÓ THỂ KẾT HỢP TRIỀU CƯỜNG GÂY NGẬP` → ✅ **`CÓ THỂ KẾT HỢP TRIỀU CƯỜNG GÂY NGẬP`** (`R1_073`) |
+| **Rìa phải (End)** | • Dấu câu cuối (`,`, `.`, `!`, `?`, `;`, `:`)<br>• Tiểu từ cảm thán/khẩu ngữ dư thừa (`ghê`, `nha`, `nhé`, `luôn á`, `quá trời luôn nè`, `mọi người ơi`)<br>• **Mốc thời gian ở cuối cụm** (`giờ tan làm`, `sau giờ làm` — `v2.2`)<br>• **Hình ảnh ví von kéo dài ở đuôi** sau lõi hành động đã trọn nghĩa (`vượt qua biển nước` sau `hì hục đẩy xe chết máy` — `v2.2`)<br>• Vế bổ nghĩa/giải thích/bình luận phía sau dấu phẩy<br>• Hashtag & tên báo (`#vnexpress`, `#tphcm`) | • Định lượng chiều sâu / phạm vi gắn trực tiếp (`0,5m`, `gần cả mét`, `hơn nửa bánh xe máy`, `hàng loạt`, `triệt để`, `nhanh`)<br>• Bổ ngữ đích bắt buộc của hành động (`tràn vào nhà`, `bì bõm lội nước`) | ❌ `lội nước giờ tan làm` → ✅ **`lội nước`** (`R1_100`)<br>❌ `hì hục đẩy xe chết máy vượt qua biển nước` → ✅ **`hì hục đẩy xe chết máy`** (`R1_097`)<br>❌ `nước rút nhanh ghê luôn á mọi người ơi` → ✅ **`nước rút nhanh`** |
 
-> **Quy ước chốt cứng từ `nước` ở rìa trái Opinion (chống lệch biên 2 annotator):**
-> - **CẮT BỎ `nước`** khi đứng ngay trước động từ `ngập` (vì `ngập` đã hàm nghĩa nước): `nước ngập sâu nửa mét` → ✅ **`ngập sâu nửa mét`**.
-> - **GIỮ LẠI `nước`** khi thiếu nó vị từ phía sau sẽ tối nghĩa/mất chủ thể thủy văn: ✅ **`nước rút nhanh`**, **`nước tràn vào nhà`**, **`nước vẫn chưa rút`**, **`nước lênh láng`**.
+> **Quy ước chốt cứng bổ sung từ `v2.2` (chống lệch biên 2 annotator):**
+> - **Chữ `nước` ở rìa trái:** **CẮT BỎ `nước`** trước động từ `ngập` (`nước ngập sâu nửa mét` → ✅ **`ngập sâu nửa mét`**); **GIỮ LẠI `nước`** khi thiếu sẽ tối nghĩa (✅ **`nước rút nhanh`**, **`nước tràn vào nhà`**, **`nước vẫn chưa rút`**, **`nước lênh láng`**).
+> - **Liệt kê nhiều chủ thể bị ngắt bởi dấu phẩy trước vị từ** (vd: `"có ít nhất 2 xe buýt , 2 ô tô con chết máy"` — `R1_068`): **KHÔNG** cắt lệch lấy nửa sau (`2 ô tô con chết máy`, vì bỏ sót `2 xe buýt`), mà lấy gọn vị từ lõi bao quát (**`chết máy`**).
+> - **Câu khuyến cáo 2 vế cùng trục `NEU` ngăn cách bởi `;`** (vd: `"chủ động theo dõi thông tin dự báo ... ; đồng thời chủ động các biện pháp phòng ngừa ..."` — `R1_081`): ưu tiên chọn **mệnh đề khuyến cáo chính đầu tiên trước dấu `;`** (`chủ động theo dõi thông tin dự báo`).
 
 ### 3. Quy tắc Xử lý Câu Dài Đa Vế: Chọn Ý Chính vs. Tách Đa Bộ ba Có Kiểm Soát (*Controlled Multi-Triplet Splitting*)
 
@@ -108,6 +126,20 @@ Chỉ được sinh thêm triplet chia sẻ cùng một Aspect khi thỏa mãn *
 
 > **Trường hợp BẮT BUỘC TÁCH — Đối lập cực tính trong cùng câu (`NEG` + `POS` hoặc `NEU` + `POS`):**  
 > Nếu cùng một tuyến đường có 2 trạng thái trái ngược (ví dụ: *"Đường Huỳnh Tấn Phát chiều qua **ngập hơn nửa bánh xe** (`NEG`) nhưng sáng nay **nước đã rút sạch** (`POS`)"*), **BẮT BUỘC tách thành 2 triplet độc lập** để không làm mất nhãn `POS` hiếm.
+>
+> **Danh mục Tiết chế Tách Triplet Phụ (chốt cứng ở `v2.2` từ `13` ca lệch Round 1):**
+> - ❌ **KHÔNG tách lẻ làm triplet phụ:**
+>   1. *Bổ ngữ thời lượng / so sánh đứng riêng bị mơ hồ:* `kéo dài nhiều ngày`, `kéo dài hơn`, `nặng hơn nhiều` (`R1_006, 033, 046`).
+>   2. *Thông số đỉnh triều dính dấu phẩy thập phân* (`đạt đỉnh xấp xỉ 1 , 8m`) khi câu đã có lõi cảnh báo ngập (`Nguy cơ ngập úng đô thị diện rộng`, `R1_002`).
+>   3. *Nguyên nhân khí tượng thuần túy* (`triều cường dâng cao`) gắn làm Opinion của địa bàn khi đã có `nguy cơ ngập` (`R1_019`).
+>   4. *Ẩn dụ báo chí chung chung trong ngoặc kép* (`" thất thủ "`) khi câu đã có hậu quả thực tế (`R1_022`).
+>   5. *Chi tiết sinh hoạt / giao thông nhẹ rời ngữ cảnh* (`ngủ trên võng`, `hơi đông xe` — `R1_009, 024`).
+>   6. *Cụm cuối câu bị cắt cụt do lỗi dữ liệu crawl* (`khó khăn h` — `R1_043`).
+> - ✅ **ĐƯỢC TÁCH hợp lệ:**
+>   1. *Thực thể hạ tầng riêng bị sự cố* (`nắp cống | bung | NEG` bên cạnh `chợ Thủ Đức` — `R1_062`).
+>   2. *Hậu quả sinh hoạt nghiêm trọng tự đứng vững thuộc Trục 2* (`sơ tán 113 người` — `R1_035`).
+>   3. *Các mục tiêu chống ngập định lượng độc lập đều mang cực tính `POS`* (`giải quyết triệt để các điểm ngập đô thị` + `giảm 50 % thiệt hại do ngập lụt` — `R1_052`).
+>   4. *Câu hỏi thăm tình hình `NEU` độc lập ở đầu bài* (`Tphcm | khu vực nào ko ngập | NEU` — `R1_091`).
 
 ### 4. Bảng Đối Chiếu Trực Quan Cho Chuyên Gia & AI Agent (Tham lam v1.0 vs. Chuẩn v2.1)
 
@@ -140,8 +172,8 @@ Không được thấy chữ `"ngập"` là vội vàng đánh nhãn `NEG`! Ph�
 | Nhãn Polarity | Ngữ cảnh ứng dụng | Ví dụ thực tế chuẩn v2.1 (trọn ý chính, không tham lam) |
 | :---: | :--- | :--- |
 | **`POS`**<br>*(Tích cực)* | 1. **Dự án, giải pháp chống ngập**: Dự án, công trình đầu tư, khơi thông kênh rạch, giải quyết dứt điểm ngập.<br>2. **Ý khen ngợi & Đánh giá tích cực**: Nước rút nhanh, thoát nước tốt, không còn ngập như trước.<br>3. **Trạng thái phục hồi**: Nước bắt đầu rút, hết ngập, đường xá khô ráo trở lại. | • `nước rút nhanh` / `nước rút lẹ`<br>• `thoát nước tốt` / `không còn ngập như trước`<br>• `giảm ngập rõ rệt` / `hạn chế ngập lụt`<br>• `chống ngập triệt để`<br>• `giải quyết căn cơ tình trạng ngập`<br>• `nước bắt đầu rút` / `đã khô ráo trở lại` |
-| **`NEU`**<br>*(Trung tính)* | 1. **Dự báo khí tượng & Khuyến cáo**: Tin thời tiết cảnh báo đề phòng ngập, đỉnh triều mức cao.<br>2. **Đánh giá quy chuẩn**: Nguy cơ ngập mức độ vừa/nhẹ theo kỹ thuật.<br>3. **Hoạt động theo dõi / Kế hoạch**: Quan trắc điểm ngập, đề xuất phương án xử lý.<br>4. **Câu hỏi thắc mắc / Hỏi đường**: Người dân hỏi đường có ngập không. | • `đề phòng ngập úng`<br>• `cảnh báo nguy cơ ngập lụt`<br>• `có thể vượt mức báo động 3`<br>• `nguy cơ ngập ở mức vừa`<br>• `tiếp tục theo dõi điểm ngập`<br>• `có ngập không` |
-| **`NEG`**<br>*(Tiêu cực)* | 1. **Hiện trường ngập úng thực tế**: Gây ngập đường, ngập nhà cửa, đồ đạc hư hỏng.<br>2. **Hậu quả giao thông**: Xe chết máy, người dân phải dắt bộ, bì bõm lội nước.<br>3. **Ách tắc & Quá tải**: Ùn tắc, hỗn loạn, hệ thống cống quá tải. | • `ngập sâu hơn nửa bánh xe máy`<br>• `nước tràn vào nhà`<br>• `hàng loạt xe chết máy`<br>• `bì bõm lội nước dắt xe`<br>• `giao thông ùn tắc nghiêm trọng`<br>• `chưa đáp ứng khả năng tiêu thoát nước` |
+| **`NEU`**<br>*(Trung tính)* | 1. **Dự báo khí tượng & Khuyến cáo**: Tin thời tiết cảnh báo đề phòng ngập, đỉnh triều mức cao.<br>2. **Đánh giá quy chuẩn**: Nguy cơ ngập mức độ vừa/nhẹ theo kỹ thuật.<br>3. **Hoạt động theo dõi / Kế hoạch**: Quan trắc điểm ngập, đề xuất phương án xử lý.<br>4. **Câu hỏi thắc mắc / Hỏi đường**: Người dân hỏi đường có ngập không.<br>5. **Bài báo đặt câu hỏi nghi vấn / phản biện hiệu quả công trình** (`v2.2`, chốt từ `R1_049`): Nêu giải pháp nhưng tiêu đề nghi vấn và kèm bất cập thực tế (*"CHỐNG NGẬP HAY 'ĐUỔI' NGẬP ?"*, dân phải dựng bao cát/cầu thang → không gán `POS`). | • `đề phòng ngập úng`<br>• `cảnh báo nguy cơ ngập lụt`<br>• `có thể vượt mức báo động 3`<br>• `nguy cơ ngập ở mức vừa`<br>• `tiếp tục theo dõi điểm ngập`<br>• `có ngập không` / `khu vực nào ko ngập`<br>• `nâng nền gần 2 mét để chống ngập` *(trong bài phản biện)* |
+| **`NEG`**<br>*(Tiêu cực)* | 1. **Hiện trường ngập úng thực tế**: Gây ngập đường, ngập nhà cửa, đồ đạc hư hỏng.<br>2. **Hậu quả giao thông / sinh hoạt nghiêm trọng**: Xe chết máy, người dân phải dắt bộ, bì bõm lội nước, sơ tán dân.<br>3. **Ách tắc, quá tải & Bất cập kỹ thuật dưới chuẩn** (`v2.2`, chốt từ `R1_039`): Ùn tắc, cống quá tải/bung nắp, cao độ hạ tầng **thấp hơn mức tối thiểu** quy định. | • `ngập sâu hơn nửa bánh xe máy`<br>• `nước tràn vào nhà`<br>• `hàng loạt xe chết máy`<br>• `sơ tán 113 người`<br>• `giao thông ùn tắc nghiêm trọng`<br>• `chưa đáp ứng khả năng tiêu thoát nước`<br>• `thấp hơn mức tối thiểu 2m` |
 
 ---
 
@@ -273,7 +305,7 @@ Tại TP. Hồ Chí Minh , Sáng 11/9 , khi nước bắt đầu rút , chị tr
 
 | Phiên bản | Thời điểm áp dụng | Nguồn phân xử | Các quy ước / FAQ bổ sung & Ví dụ chốt cứng | Trạng thái |
 | :---: | :--- | :--- | :--- | :---: |
-| **`v2.1`** | Trước **`R1`** (`100` câu) | Thiết kế nền sau Stage-0 | Ban hành Anti-Greedy Core Opinion (không ép trần cứng `≤ 7` token, cấm kéo qua dấu `,`/`;`), Bảng cắt tỉa rìa, quy ước chữ `nước` ở rìa trái, và Cổng 4-Check tách đa triplet. | ✅ Đang dùng |
-| **`v2.2`** | Sau phân xử **`R1`** → áp dụng cho **`R2`** (`100` câu) | `data/audit/iaa_4rounds/round_1/r1_adjudication_notes.md` | *(Chờ điền sau khi họp phân xử `R1` — ghi rõ Top 3 lỗi lệch biên & cách xử lý thống nhất)* | ⏳ Chờ `R1` |
+| **`v2.1`** | Trước **`R1`** (`100` câu) | Thiết kế nền sau Stage-0 | Ban hành Anti-Greedy Core Opinion (không ép trần cứng `≤ 7` token, cấm kéo qua dấu `,`/`;`), Bảng cắt tỉa rìa, quy ước chữ `nước` ở rìa trái, và Cổng 4-Check tách đa triplet. | ✅ Đã xong (`R1`: `84.29%`) |
+| **`v2.2`** | Sau phân xử **`R1`** (`25/12/2026`) → áp dụng cho **`R2`** (`100` câu) | `data/audit/iaa_4rounds/round_1/r1_adjudication_notes.md` | Chốt 5 nhóm quy ước từ `33` ca lệch R1 (`21` Thuận / `12` Hưng): **(1) Biên Aspect:** cắt `phường/xã/quận/TP/thành phố` & `hạ lưu/thượng lưu`, ưu tiên địa bàn cụ thể NQ 1685 thay fallback, bỏ quận cũ đã giải thể, tách `Giao lộ A - B`; **(2) Địa danh trong ngoặc `( phường X )`:** theo Mẫu 4, chỉ nhận trục ngập/rút vật lý chính, không nhân bản trục giao thông phụ; **(3) Tiết chế tách Triplet phụ:** bỏ bổ ngữ thời lượng/so sánh mờ hồ (`kéo dài hơn`, `nặng hơn nhiều`), ẩn dụ `"thất thủ"`, chi tiết nhẹ (`hơi đông xe`, `ngủ trên võng`), giữ thực thể hạ tầng riêng (`nắp cống`) & hậu quả lớn (`sơ tán 113 người`); **(4) Rìa Opinion:** cắt thêm `có`, `giúp`, `MƯA LỚN`, `giờ tan làm`, `vượt qua biển nước`, xử lý liệt kê `,` (`chết máy`) & khuyến cáo `;`; **(5) Empty Gate Context-First & Polarity biên:** CẤM lọc cứng bằng từ khóa (phải đọc trọn ngữ cảnh, không lọc oan `biến thành sông`, `khô ráo trở lại`, `khai thông hố ga`); hạ tầng dưới chuẩn tối thiểu → `NEG`, bài phản biện hiệu quả → `NEU`. | ✅ Đang dùng (`R2`) |
 | **`v2.3`** | Sau phân xử **`R2`** → áp dụng cho **`R3`** (`100` câu) | `data/audit/iaa_4rounds/round_2/r2_adjudication_notes.md` | *(Chờ điền sau khi họp phân xử `R2` — bổ sung các ngoại lệ biên còn lệch)* | ⏳ Chờ `R2` |
 | **`v2.3-final`** | Sau phân xử **`R3`** → **ĐÓNG BĂNG** cho **`R4`** (`100` câu) & GĐ **`[6]`** (`1,432` câu) | `data/audit/iaa_4rounds/round_3/r3_adjudication_notes.md` | *(Chờ điền sau khi họp phân xử `R3` — chốt toàn bộ ngoại lệ cuối và khóa cứng luật!)* | ⏳ Chờ `R3` |
