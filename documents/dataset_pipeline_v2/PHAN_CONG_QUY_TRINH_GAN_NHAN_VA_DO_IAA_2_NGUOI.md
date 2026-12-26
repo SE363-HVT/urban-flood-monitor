@@ -110,7 +110,7 @@ Thay vì gán 1 cục `2,000` mẫu như `phase2.txt` trước đây, nhóm th�
 | Vòng | $N$ | `Empty κ` *(Câu rỗng vs Có nhãn)* | `Polarity κ` *(Trên cặp khớp)* | `Aspect Pairwise F1` | `Opinion Strict F1` | `Opinion IoU≥0.50 F1` | `Triplet Strict F1` | `Triplet IoU≥0.50 F1` | Ghi chú cập nhật Guideline |
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :--- |
 | **`R1`** | `100` | `0.9357` | `0.9668` | `93.10%` | `89.36%` | `92.91%` | **`84.29%`** | `90.58%` | ✅ **Hoàn tất R1** (`33/33` đã phân xử → `r1_gold.txt` `ERROR=0` & chốt **`v2.2`**) |
-| **`R2`** | `100` | `___` | `___` | `___%` | `___%` | `___%` | `___%` | `___%` | Siết từ rìa & Cổng 4-Check → chốt `v2.3` |
+| **`R2`** | `100` | `0.9572` | `1.0000` | `99.12%` | `86.19%` | `93.72%` | **`85.71%`** | `91.69%` | ✅ **Hoàn tất R2** (`21/21` đã phân xử → `r2_gold.txt` `ERROR=0` & chốt **`v2.3`**) |
 | **`R3`** | `100` | `___` | `___` | `___%` | `___%` | `___%` | `___%` | `___%` | Xử lý ngoại lệ cuối → **Khóa cứng `v2.3-final`** |
 | **`R4`** | `100` | **`≥ 0.80`** | **`≥ 0.85`** | **`≥ 85%`** | **`≥ 70%`** | **`≥ 80%`** | **`≥ 65%`** | **`≥ 75%`** | **CỔNG DỪNG MỤC TIÊU** *(tham chiếu chuẩn quốc tế: Artstein & Poesio 2008, Landis & Koch 1977, UIT-ViSD4SA > 80%, Vi-AbSQA κ = 0.81, Polish-ASTE QC < 5%)* |
 
