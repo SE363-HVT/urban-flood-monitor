@@ -107,7 +107,10 @@ data/processed/aste_frozen_v2_*/                  # ★ THÀNH PHẨM ĐÓNG BĂ
 
 - **Đã chốt Bước 1 (`test_118_gold.jsonl` + `dev_146_gold.jsonl`):** 100% tập đánh giá (`264` câu khó) đã khóa vàng (`ERROR = 0`), đủ biên bản `test_118_adjudication.csv` & `dev_146_adjudication.csv`, khớp 100% (`16/16`) câu trùng với `r4_gold.txt`.
 - **Đã chốt Bước 2 — Đợt 2A (`train_part1_thuan_done.jsonl`):** `584/584` câu (`281 SPLIT / 264 TRIM / 31 KEEP / 8 REJECT`, `1,209` triplets, Mean Op Len `4.49`, khớp `10/10` câu trùng R4, **`ERROR = 0`**, SHA-256 `2de618ab2fd743a6598d33c9817d175bf2c17fbf3b91f4a4a7f7beb6764f25dd`).
-- **Việc kế tiếp ngay:** (1) Thuận làm tiếp **Đợt 2B (`train_part2_hung_584.jsonl`) + Đợt 2C (`stage0_drift_5_patches.jsonl`)**; (2) Chuyển **Bước 3 (GĐ `[7]`)** rút `200` câu `train` cho Hưng Expert QC (`< 5.0%`) → xuất `master_v2_clean_12k7.jsonl`!
+- **Đã chốt Bước 2 — Đợt 2B (`train_part2_thuan_done.jsonl`):** `584/584` câu (`330 SPLIT / 218 TRIM / 31 KEEP / 5 REJECT`, `1,237` triplets, Mean Op Len `4.57`, khớp `15/15` câu trùng R4, **`ERROR = 0`**, SHA-256 `c891bce19a76add5a5e6db3cb0fb5df2a595b99c694fd051d563647b952aaf50`).
+- **Đã chốt Bước 2 — Đợt 2C (`stage0_drift_5_patches.jsonl`):** Vá đủ **`5/5`** ca `3_true_annotation_drift` từ Stage-0 (`3` bản vá mới ngoài hàng đợi anti-greedy `1,432`: `A009 [dev]`, `A086 [test]`, `A100 [test]` + `2` bản đồng bộ khớp 100% với hàng đợi: `A066 == Q_TR2_0106`, `A197 == Q_TR1_0548`; `6` triplets, **`ERROR = 0`**, SHA-256 `697a019432ebd919eabab161010fd94d617d3a19f9fe664b1b5a4f2540c04cc6`).
+- **✅ HOÀN TẤT 100% GIAI ĐOẠN `[6]`:** Tổng cộng **`1,432`** câu hàng đợi (`2,980` triplets: `2,409 NEG / 377 NEU / 194 POS`, `14 []`, Mean Op Len **`4.50` tok**, khớp **`41/41`** dòng trùng `r4_gold.txt`, **`31/31`** nhóm trùng văn bản xuyên tập đạt **`0` mâu thuẫn**, `4/4` queue gốc SHA-256 bất biến) + **`3`** bản vá mới Đợt 2C = **`1,435`** bản ghi sạch sẵn sàng cho GĐ `[7]`!
+- **Việc kế tiếp ngay (Bước 3 — GĐ `[7]`):** Bốc mẫu ngẫu nhiên phân tầng **`200` câu `train`** (`seed=42`) vào `queues/qc_200_from_train.jsonl` để **Hưng + Agent B** hậu kiểm độc lập Expert QC (`< 5.0%`) → hợp nhất đóng băng **`master_v2_clean_12k7.jsonl`**!
 
 ---
 

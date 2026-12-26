@@ -171,12 +171,12 @@ data/audit/iaa_4rounds/round_{k}/           # k = 1, 2, 3, 4 (MỖI VÒNG ĐÚNG
 
 ### Giai đoạn `[6]` & `[7]` — Chuẩn hóa `1,432` câu Anti-Greedy + Vá 5 ca drift + Expert QC `< 5%` *(Ngày 6–10)*
 
-- [ ] Dùng Guideline Final (`v2.3-final 🔒`) rà đúng **`1,432 / 6,880` câu thật** trong `data/audit/v2_reannotation/queues/` (giữ nguyên `5,448` câu đã sạch; mỗi bản ghi gắn nhãn hành động `KEEP` / `TRIM` / `SPLIT` + lý do ≤ 20 từ — dùng Prompt #2 tại [`PHAN_CONG_QUY_TRINH_GAN_NHAN_VA_DO_IAA_2_NGUOI.md`](PHAN_CONG_QUY_TRINH_GAN_NHAN_VA_DO_IAA_2_NGUOI.md)).
+- [x] Dùng Guideline Final (`v2.3-final 🔒`) rà đúng **`1,432 / 6,880` câu thật** trong `data/audit/v2_reannotation/queues/` (giữ nguyên `5,448` câu đã sạch; mỗi bản ghi gắn nhãn hành động `KEEP` / `TRIM` / `SPLIT` / `REJECT` + lý do ngắn — **✅ HOÀN TẤT 100% GĐ `[6]`**, tổng `2,980` triplets, Mean Op Len `4.50` tok, khớp `41/41` dòng trùng `r4_gold.txt`, `0` mâu thuẫn xuyên tập, `ERROR = 0`).
   - **`test_118.jsonl` (`118` câu) & `dev_146.jsonl` (`146` câu):** ✅ **HOÀN TẤT 100% BƯỚC 1** — Đã đo IAA **PASS `7/7` cổng** (`test Strict 87.03%`, `dev Strict 85.28%`), phân xử `32/32` (`test`) + `46/46` (`dev`) & khóa vàng **`test_118_gold.jsonl`** (`238` triplets, `ERROR=0`) + **`dev_146_gold.jsonl`** (`296` triplets, `ERROR=0`, khớp 100% `16/16` câu trùng R4)!
-  - **`train` (`1,168` câu):** ✅ Đã chốt Đợt 2A `train_part1_thuan_done.jsonl` (`584` câu, `1,209` triplets, `ERROR=0`, khớp `10/10` R4, SHA-256 `2de618ab...`); còn Đợt 2B `train_part2_hung_584.jsonl` (`584` câu).
-- [ ] **Vá dứt điểm 5 ca drift Stage-0:** `A009` (`dev` → `hệ thống thoát nước`), `A066` (`test` → `Dự án chống ngập quy mô lớn nhất TP. HCM`), `A086` (`test` → `hệ thống cống ngăn triều`), `A100` (`test` → `dự án chống ngập 10 . 000 tỷ đồng`), `A197` (`train` → `công trình chống ngập`).
-- [ ] **Expert QC độc lập `200` câu cuối:** **Hưng** hậu kiểm độc lập **`200` câu ngẫu nhiên** rút từ phần `train` do Thuận chuẩn hóa → lưu `data/audit/v2_reannotation/adjudicated/qc_200_metrics.json` (**Gate: `< 5.0%`** sửa).
-- [ ] **Khóa `master_v2_clean_12k7.jsonl`** & đồng bộ bộ split `aste_frozen_v2_*` (**giữ nguyên `split_ids.json` bất biến** để so trực tiếp `v1-frozen` vs `v2-clean`).
+  - **`train` (`1,168` câu):** ✅ **HOÀN TẤT 100% BƯỚC 2 (2A + 2B)** — Đợt 2A `train_part1_thuan_done.jsonl` (`584` câu, `1,209` triplets, `ERROR=0`, khớp `10/10` R4, SHA-256 `2de618ab...`) + Đợt 2B `train_part2_thuan_done.jsonl` (`584` câu, `1,237` triplets, `ERROR=0`, khớp `15/15` R4, SHA-256 `c891bce1...`).
+- [x] **Vá dứt điểm 5 ca drift Stage-0 (Đợt 2C — `adjudicated/stage0_drift_5_patches.jsonl`, `ERROR = 0`, SHA-256 `697a0194...`):** `A009` (`dev` → `hệ thống thoát nước`, bản vá mới ngoài `1,432`), `A066` (`train` → `Dự án chống ngập quy mô lớn nhất TP. HCM`, khớp `Q_TR2_0106`/`R4_092`), `A086` (`test` → `hệ thống cống ngăn triều`, bản vá mới ngoài `1,432`), `A100` (`test` → `dự án chống ngập 10 . 000 tỷ đồng`, bản vá mới ngoài `1,432`), `A197` (`train` → `công trình chống ngập`, khớp `Q_TR1_0548`).
+- [ ] **Expert QC độc lập `200` câu cuối (GĐ `[7]`):** **Hưng** hậu kiểm độc lập **`200` câu ngẫu nhiên phân tầng** rút từ phần `train` do Thuận chuẩn hóa (`queues/qc_200_from_train.jsonl`) → lưu `data/audit/v2_reannotation/adjudicated/qc_200_metrics.json` (**Gate: `< 5.0%`** sửa).
+- [ ] **Khóa `master_v2_clean_12k7.jsonl` (GĐ `[7]`):** Hợp nhất `1,432` bản ghi GĐ `[6]` + `3` bản vá mới Stage-0 (`1,435` bản ghi cập nhật) & đồng bộ bộ split `aste_frozen_v2_*` (**giữ nguyên `split_ids.json` bất biến** để so trực tiếp `v1-frozen` vs `v2-clean`).
 
 > **Ghi nhớ Mục 3.2 của Thầy:** Trước khi khóa xong `[5]–[7]`, ưu tiên báo cáo F1 theo **`IoU ≥ 0.5`**; sau khi nhãn ổn định & đo lại IAA xong mới xếp hạng mô hình chính thức theo **`Triplet Strict F1`**.
 
@@ -218,6 +218,7 @@ Xem chi tiết tại [`KE_HOACH_CHUAN_HOA_DATASET_VA_THUC_NGHIEM_THEO_GOP_Y_THAY
 
 - [x] GĐ `[0]–[4], [9]` hoàn tất + đồng bộ **`4 × 100 = 400`** câu mù (`6/6` unittest PASS).
 - [x] GĐ `[5]`: Hoàn tất `R1 → R2 → R3 → khóa cứng v2.3-final 🔒 → R4` (`R4` PASS `7/7` cổng, `Triplet Strict = 85.80%`, `r1..r4_gold.txt ERROR=0`, đã xuất `iaa_4rounds_summary.json` & Hình 1 `iaa_4rounds_learning_curve.png`, giữ đủ mọi vòng cũ).
-- [ ] GĐ `[6]–[7]`: Hoàn tất `1,432` câu Anti-Greedy + vá 5 ca drift + `QC < 5%` + đóng băng `master_v2_clean_12k7.jsonl`.
+- [x] GĐ `[6]`: Hoàn tất chuẩn hóa `1,432` câu Anti-Greedy (`test_118_gold`, `dev_146_gold`, `train_part1` + `train_part2`, `ERROR = 0`, khớp `41/41` dòng trùng `R4`, `0` mâu thuẫn xuyên tập) + vá đủ `5/5` ca drift Stage-0 (`stage0_drift_5_patches.jsonl`).
+- [ ] GĐ `[7]`: Hưng hậu kiểm Expert QC độc lập `200` câu `train` (`< 5.0%`) + hợp nhất đóng băng `master_v2_clean_12k7.jsonl` & `aste_frozen_v2_*`.
 - [ ] GĐ `[8], [10]`: Hoàn tất bảng chính Frozen Clean + CRF/BiLSTM-CRF + Ensemble `PhoBERT+BARTpho` + Ablation `POS/NEU/NEG` + Định vị `150–200` mẫu `95% CI` + Veracity LogReg `200` tin.
 - [ ] GĐ `[11]–[12]`: Cập nhật Báo cáo/Slide SE363 + nộp đủ minh chứng cho Thầy → nối tiếp thí nghiệm Paper `2.1 → 2.4`.
