@@ -80,14 +80,14 @@
       "synthetic_records": 5869,
       "real_stats": {
         "total_records": 5504,
-        "labeled_records": 4974,
-        "rejected_records": 530,
-        "rejected_pct": 9.63,
-        "total_triplets": 6767,
+        "labeled_records": 4960,
+        "rejected_records": 544,
+        "rejected_pct": 9.88,
+        "total_triplets": 7596,
         "polarity": {
-          "NEG": 5054,
-          "NEU": 1182,
-          "POS": 531
+          "NEG": 5928,
+          "NEU": 1141,
+          "POS": 527
         },
         "source_group_breakdown": {
           "social": 3363,
@@ -131,14 +131,14 @@
         "artificial_prefix_pct": 7.39
       },
       "total_records": 11373,
-      "labeled_records": 10651,
-      "rejected_records": 722,
-      "rejected_pct": 6.35,
-      "total_triplets": 13885,
+      "labeled_records": 10637,
+      "rejected_records": 736,
+      "rejected_pct": 6.47,
+      "total_triplets": 14714,
       "polarity": {
-        "NEG": 7357,
-        "NEU": 2557,
-        "POS": 3971
+        "NEG": 8231,
+        "NEU": 2516,
+        "POS": 3967
       },
       "source_group_breakdown": {
         "social": 3363,
@@ -167,14 +167,14 @@
       "real_records": 688,
       "synthetic_records": 0,
       "total_records": 688,
-      "labeled_records": 619,
-      "rejected_records": 69,
-      "rejected_pct": 10.03,
-      "total_triplets": 853,
+      "labeled_records": 618,
+      "rejected_records": 70,
+      "rejected_pct": 10.17,
+      "total_triplets": 954,
       "polarity": {
-        "NEG": 660,
+        "NEG": 760,
         "NEU": 124,
-        "POS": 69
+        "POS": 70
       },
       "source_group_breakdown": {
         "social": 432,
@@ -200,11 +200,11 @@
       "labeled_records": 627,
       "rejected_records": 61,
       "rejected_pct": 8.87,
-      "total_triplets": 880,
+      "total_triplets": 959,
       "polarity": {
-        "NEG": 678,
-        "NEU": 134,
-        "POS": 68
+        "NEG": 761,
+        "NEU": 132,
+        "POS": 66
       },
       "source_group_breakdown": {
         "news": 316,
@@ -223,7 +223,7 @@
     }
   },
   "v2_release_info": {
-    "released_at": "2026-12-26T23:27:53",
+    "released_at": "2026-12-26T23:47:06",
     "guideline_version": "v2.3-final (frozen)",
     "v1_split_ids_preserved_exact": true,
     "v1_split_ids_lists_sha256": "df1e77b92081dcd6110c9b6e4b596f1f8f19fdb41de101a51c1a7a51d9205e88",

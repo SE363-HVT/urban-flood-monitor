@@ -493,7 +493,7 @@ def freeze_v2_family(confirmed_qc_patches: List[Dict[str, Any]]) -> Dict[str, An
             json.dump(v2_sids, f, ensure_ascii=False, indent=2)
             f.write("\n")
 
-        # Update split_metadata.json preserving v1 near-duplicate audit & adding v2 stats
+        # Update split_metadata.json preserving v1 near-duplicate audit & syncing ALL splits.* counts to v2!
         with open(os.path.join(v1_dir, "split_metadata.json"), "r", encoding="utf-8") as f:
             v1_smeta = json.load(f)
         v2_smeta = dict(v1_smeta)
@@ -512,10 +512,41 @@ def freeze_v2_family(confirmed_qc_patches: List[Dict[str, Any]]) -> Dict[str, An
         v2_smeta["v2_split_stats"] = split_v2_stats
         v2_smeta["provenance_cleanup"] = dict(v1_smeta["provenance_cleanup"])
         v2_smeta["provenance_cleanup"]["split_ids_sha256"] = sha256_file(v2_sids_path)
+        v2_smeta["splits"] = {}
         for sp in ("train", "dev", "test"):
-            if sp in v2_smeta.get("splits", {}):
-                v2_smeta["splits"][sp] = dict(v2_smeta["splits"][sp])
-                v2_smeta["splits"][sp]["sha256"] = new_file_shas[f"{sp}_triplets.txt"]
+            sp_old = dict(v1_smeta["splits"][sp])
+            sp_recs = [v2_by_rid[rid] for rid in v1_sids["splits"][sp]]
+            sp_all = split_v2_stats[sp]
+            sp_old["sha256"] = new_file_shas[f"{sp}_triplets.txt"]
+            sp_old["total_records"] = sp_all["total_sentences"]
+            sp_old["labeled_records"] = sp_all["labeled_sentences"]
+            sp_old["rejected_records"] = sp_all["empty_sentences"]
+            sp_old["rejected_pct"] = sp_all["empty_pct"]
+            sp_old["total_triplets"] = sp_all["total_triplets"]
+            sp_old["polarity"] = sp_all["polarity"]
+            if "real_stats" in sp_old and isinstance(sp_old["real_stats"], dict):
+                rs = dict(sp_old["real_stats"])
+                real_recs = [r for r in sp_recs if r["is_real"]]
+                rs_v2 = compute_opinion_stats(real_recs)
+                rs["total_records"] = rs_v2["total_sentences"]
+                rs["labeled_records"] = rs_v2["labeled_sentences"]
+                rs["rejected_records"] = rs_v2["empty_sentences"]
+                rs["rejected_pct"] = rs_v2["empty_pct"]
+                rs["total_triplets"] = rs_v2["total_triplets"]
+                rs["polarity"] = rs_v2["polarity"]
+                sp_old["real_stats"] = rs
+            if "synthetic_stats" in sp_old and isinstance(sp_old["synthetic_stats"], dict):
+                ss = dict(sp_old["synthetic_stats"])
+                syn_recs = [r for r in sp_recs if not r["is_real"]]
+                ss_v2 = compute_opinion_stats(syn_recs)
+                ss["total_records"] = ss_v2["total_sentences"]
+                ss["labeled_records"] = ss_v2["labeled_sentences"]
+                ss["rejected_records"] = ss_v2["empty_sentences"]
+                ss["rejected_pct"] = ss_v2["empty_pct"]
+                ss["total_triplets"] = ss_v2["total_triplets"]
+                ss["polarity"] = ss_v2["polarity"]
+                sp_old["synthetic_stats"] = ss
+            v2_smeta["splits"][sp] = sp_old
         with open(os.path.join(v2_dir, "split_metadata.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(v2_smeta, f, ensure_ascii=False, indent=2)
             f.write("\n")
