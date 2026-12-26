@@ -100,13 +100,14 @@ data/processed/aste_frozen_v2_*/                  # ★ THÀNH PHẨM ĐÓNG BĂ
 
 ### KẾT QUẢ ĐO IAA BƯỚC 1 (`test_118` & `dev_146`) & TIẾN ĐỘ BƯỚC 2 *(Cập nhật 26/12/2026)*
 
-| Tập Eval (`v2.3-final 🔒`) | `N` | **`Triplet Strict F1`** | **`Triplet IoU≥0.5 F1`** | `Op Strict / IoU-50` | `Aspect Strict` | `Empty κ` | `Polarity κ (IoU-50)` | `Exact Sent / Action Agree` | Ca lệch cần phân xử | Trạng thái |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`test_118`** | `118` | **`87.03%`** | **`92.47%`** | `89.62%` / `94.81%` | `97.01%` | `1.0000` | `0.9714` | `86/118 (72.9%)` / `89.0%` | **`32`** (`test_118_disagreements.csv`) | ✅ **PASS `7/7` cổng** (`ERROR=0` cả 2 file) |
-| **`dev_146`** | `146` | **`85.28%`** | **`88.96%`** | `86.59%` / `90.80%` | `97.31%` | `1.0000` | `0.9579` | `100/146 (68.5%)` / `91.1%` | **`46`** (`dev_146_disagreements.csv`) | ✅ **PASS `7/7` cổng** (`ERROR=0` cả 2 file) |
+| Tập Eval (`v2.3-final 🔒`) | `N` | **`Triplet Strict F1`** | **`Triplet IoU≥0.5 F1`** | `Op Strict / IoU-50` | `Aspect Strict` | `Empty κ` | `Polarity κ (IoU-50)` | `Exact Sent / Action Agree` | Phân xử & Đáp án vàng | Trạng thái |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
+| **`test_118`** | `118` | **`87.03%`** | **`92.47%`** | `89.62%` / `94.81%` | `97.01%` | `1.0000` | `0.9714` | `86/118 (72.9%)` / `89.0%` | `32/32` (`20` Thuận / `12` Hưng) → **`test_118_gold.jsonl`** (`238` triplets, TB Op `4.32`, khớp `10/10` R4) | ✅ **HOÀN TẤT (`ERROR=0`)** |
+| **`dev_146`** | `146` | **`85.28%`** | **`88.96%`** | `86.59%` / `90.80%` | `97.31%` | `1.0000` | `0.9579` | `100/146 (68.5%)` / `91.1%` | `46/46` (`38` Thuận / `8` Hưng) → **`dev_146_gold.jsonl`** (`296` triplets, `1 []`, TB Op `4.34`, khớp `6/6` R4) | ✅ **HOÀN TẤT (`ERROR=0`)** |
 
+- **Đã chốt Bước 1 (`test_118_gold.jsonl` + `dev_146_gold.jsonl`):** 100% tập đánh giá (`264` câu khó) đã khóa vàng (`ERROR = 0`), đủ biên bản `test_118_adjudication.csv` & `dev_146_adjudication.csv`, khớp 100% (`16/16`) câu trùng với `r4_gold.txt`.
 - **Đã chốt Bước 2 — Đợt 2A (`train_part1_thuan_done.jsonl`):** `584/584` câu (`281 SPLIT / 264 TRIM / 31 KEEP / 8 REJECT`, `1,207` triplets, Mean Op Len `4.49`, **`ERROR = 0`**, SHA-256 `73ca298f68764715b5f85ef6233c3a2240150597a1391cad42456593beefcd6a`).
-- **Việc kế tiếp ngay:** (1) Phân xử `32` câu `test` + `46` câu `dev` → chốt `test_118_gold.jsonl` & `dev_146_gold.jsonl`; (2) Thuận làm tiếp Đợt 2B (`train_part2_hung_584.jsonl`) + Đợt 2C (`stage0_drift_5_patches.jsonl`); (3) Chuyển Bước 3 (GĐ `[7]`) rút `200` câu `train` cho Hưng Expert QC (`< 5.0%`).
+- **Việc kế tiếp ngay:** (1) Thuận làm tiếp **Đợt 2B (`train_part2_hung_584.jsonl`) + Đợt 2C (`stage0_drift_5_patches.jsonl`)**; (2) Chuyển **Bước 3 (GĐ `[7]`)** rút `200` câu `train` cho Hưng Expert QC (`< 5.0%`) → xuất `master_v2_clean_12k7.jsonl`!
 
 ---
 
