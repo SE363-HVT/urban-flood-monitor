@@ -163,15 +163,17 @@ data/audit/iaa_4rounds/round_{k}/           # k = 1, 2, 3, 4 (MỖI VÒNG ĐÚNG
 | **`R3`** | `v2.3` | `100` | **`83.04%`** | `91.81%` | `87.59%` | `92.70%` | `95.02%` | `1.0000` | `0.9851` *(Strict `0.9812`)* | ✅ **Hoàn tất R3** (`77/100` khớp, `23/23` đã phân xử `17` Thuận / `6` Hưng → `r3_gold.txt` `ERROR=0` & 🔒 **ĐÓNG BĂNG `v2.3-final`**) |
 | **`R4` (Chốt)** | `v2.3-final 🔒` | `100` | **`85.80%`** | `92.61%` | `88.11%` | `94.41%` | `96.27%` | `0.9280` | `0.9578` *(Strict `0.9528`)* | ✅ **Hoàn tất R4 & ĐÓNG GĐ `[5]`** (**`60 train / 15 dev / 25 test`**, `test Strict = 85.39%`, `74/100` khớp, `26/26` đã phân xử `21` Thuận / `5` Hưng → `r4_gold.txt` `ERROR=0`, `0.00%` dấu phẩy; **KHÔNG sửa `v2.3-final 🔒`**) |
 | **TB 4 vòng (`R1–R4`)** | `v2.1 → v2.3-final` | `400` | **`84.71%`** | `91.67%` | `87.81%` | `93.44%` | `95.88%` | `0.9552` | `0.9774` | Tổng kho vàng `400` câu (`r1..r4_gold.txt`): `673` triplets, `40 []`, TB Op `3.97` tok, `ERROR=0` • Hình 1 [`iaa_4rounds_learning_curve.png`](../../data/audit/iaa_4rounds/iaa_4rounds_learning_curve.png) |
-| **Cổng dừng mục tiêu** | — | — | `≥ 65%` | `≥ 75%` | `≥ 70%` | `≥ 80%` | `≥ 85%` | `≥ 0.80` | `≥ 0.85` | **PASS `7/7` tuyệt đối trên `R4` & cả 4 vòng!** |
+| **`GĐ [6] test_118`** | `v2.3-final 🔒` | `118` | **`87.03%`** | `92.47%` | `89.62%` | `94.81%` | `97.01%` | `1.0000` | `0.9714` *(Strict `0.9699`)* | ✅ **Đo IAA xong (26/12/2026) — PASS `7/7`** (`86/118 = 72.9%` khớp tuyệt đối, Action Agree `89.0%`, `32` ca lệch trong `test_118_disagreements.csv` chờ phân xử → `test_118_gold.jsonl`) |
+| **`GĐ [6] dev_146`** | `v2.3-final 🔒` | `146` | **`85.28%`** | `88.96%` | `86.59%` | `90.80%` | `97.31%` | `1.0000` | `0.9579` *(Strict `0.9557`)* | ✅ **Đo IAA xong (26/12/2026) — PASS `7/7`** (`100/146 = 68.5%` khớp tuyệt đối, Action Agree `91.1%`, đồng thuận 100% ca `REJECT Q_DEV_0069`, `46` ca lệch trong `dev_146_disagreements.csv` chờ phân xử → `dev_146_gold.jsonl`) |
+| **Cổng dừng mục tiêu** | — | — | `≥ 65%` | `≥ 75%` | `≥ 70%` | `≥ 80%` | `≥ 85%` | `≥ 0.80` | `≥ 0.85` | **PASS `7/7` tuyệt đối trên `R4`, `GĐ [6] test_118` & `GĐ [6] dev_146`!** |
 
 ---
 
 ### Giai đoạn `[6]` & `[7]` — Chuẩn hóa `1,432` câu Anti-Greedy + Vá 5 ca drift + Expert QC `< 5%` *(Ngày 6–10)*
 
 - [ ] Dùng Guideline Final (`v2.3-final 🔒`) rà đúng **`1,432 / 6,880` câu thật** trong `data/audit/v2_reannotation/queues/` (giữ nguyên `5,448` câu đã sạch; mỗi bản ghi gắn nhãn hành động `KEEP` / `TRIM` / `SPLIT` + lý do ≤ 20 từ — dùng Prompt #2 tại [`PHAN_CONG_QUY_TRINH_GAN_NHAN_VA_DO_IAA_2_NGUOI.md`](PHAN_CONG_QUY_TRINH_GAN_NHAN_VA_DO_IAA_2_NGUOI.md)).
-  - **`test_118.jsonl` (`118` câu) & `dev_146.jsonl` (`146` câu):** **Gán/rà độc lập 100%** bởi cả Thuận & Hưng → tính IAA đối chứng trên `dev/test` & phân xử vào `adjudicated/`.
-  - **`train` (`1,168` câu — `train_part1_thuan_584.jsonl` + `train_part2_hung_584.jsonl`):** **Thuận** phụ trách 1 lượt chuẩn hóa thống nhất theo `v2.3-final 🔒`.
+  - **`test_118.jsonl` (`118` câu) & `dev_146.jsonl` (`146` câu):** ✅ Đã gán mù độc lập 100% (`ERROR=0` cả 4 file Thuận/Hưng) & đo IAA **PASS `7/7` cổng** (`test Strict 87.03%`, `dev Strict 85.28%`); còn phân xử `32` câu `test` + `46` câu `dev` → chốt `test_118_gold.jsonl` & `dev_146_gold.jsonl`.
+  - **`train` (`1,168` câu):** ✅ Đã chốt Đợt 2A `train_part1_thuan_done.jsonl` (`584` câu, `1,207` triplets, `ERROR=0`, SHA-256 `73ca298f...`); còn Đợt 2B `train_part2_hung_584.jsonl` (`584` câu).
 - [ ] **Vá dứt điểm 5 ca drift Stage-0:** `A009` (`dev` → `hệ thống thoát nước`), `A066` (`test` → `Dự án chống ngập quy mô lớn nhất TP. HCM`), `A086` (`test` → `hệ thống cống ngăn triều`), `A100` (`test` → `dự án chống ngập 10 . 000 tỷ đồng`), `A197` (`train` → `công trình chống ngập`).
 - [ ] **Expert QC độc lập `200` câu cuối:** **Hưng** hậu kiểm độc lập **`200` câu ngẫu nhiên** rút từ phần `train` do Thuận chuẩn hóa → lưu `data/audit/v2_reannotation/adjudicated/qc_200_metrics.json` (**Gate: `< 5.0%`** sửa).
 - [ ] **Khóa `master_v2_clean_12k7.jsonl`** & đồng bộ bộ split `aste_frozen_v2_*` (**giữ nguyên `split_ids.json` bất biến** để so trực tiếp `v1-frozen` vs `v2-clean`).

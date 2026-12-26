@@ -1,0 +1,252 @@
+{
+  "stage": "Stage [6] Double-Checked Eval Standardization",
+  "split": "dev",
+  "n_sentences": 146,
+  "guideline_version": "v2.3-final",
+  "computed_at_utc": "2026-12-26T10:32:12.504929+00:00",
+  "queue_file": "data/audit/v2_reannotation/queues/dev_146.jsonl",
+  "queue_sha256": "6af645a15220d347a11a6688a878e1dcc0369619b1022d6db85c0047ba151569",
+  "annotator_a": {
+    "name": "thuan",
+    "file": "data/audit/v2_reannotation/thuan/dev_146_thuan.jsonl",
+    "sha256": "06e371c840d42bfbe83b130b6b535e4f213b42cec86ba7db4c0a9d33bf3dee14",
+    "queue": "dev",
+    "n_sentences": 146,
+    "action_counts": {
+      "SPLIT": 71,
+      "TRIM": 66,
+      "KEEP": 8,
+      "REJECT": 1
+    },
+    "total_triplets": 293,
+    "empty_sentences": 1,
+    "polarity_counts": {
+      "NEG": 232,
+      "NEU": 38,
+      "POS": 23
+    },
+    "mean_opinion_len": 4.42,
+    "median_opinion_len": 4,
+    "max_opinion_len": 13,
+    "comma_opinion_count": 4,
+    "comma_opinion_pct": 1.37,
+    "ge10_opinion_count": 15,
+    "ge10_opinion_pct": 5.12,
+    "audit_index_integrity": "ERROR=0"
+  },
+  "annotator_b": {
+    "name": "hung",
+    "file": "data/audit/v2_reannotation/hung/dev_146_hung.jsonl",
+    "sha256": "b59552010cd29d33f94cef5490654c2fc949910b86134c623dcf8c971577db56",
+    "queue": "dev",
+    "n_sentences": 146,
+    "action_counts": {
+      "SPLIT": 80,
+      "TRIM": 59,
+      "KEEP": 6,
+      "REJECT": 1
+    },
+    "total_triplets": 305,
+    "empty_sentences": 1,
+    "polarity_counts": {
+      "NEG": 241,
+      "NEU": 37,
+      "POS": 27
+    },
+    "mean_opinion_len": 4.36,
+    "median_opinion_len": 4,
+    "max_opinion_len": 13,
+    "comma_opinion_count": 2,
+    "comma_opinion_pct": 0.66,
+    "ge10_opinion_count": 12,
+    "ge10_opinion_pct": 3.93,
+    "audit_index_integrity": "ERROR=0"
+  },
+  "action_agreement": {
+    "exact": 133,
+    "total": 146,
+    "pct": 91.1
+  },
+  "iaa_metrics": {
+    "n_sentences": 146,
+    "sentence_exact_agreement": {
+      "exact_matches": 100,
+      "disagreements": 46,
+      "pct": 68.49,
+      "disagreement_breakdown": {
+        "OPINION_DIFF": 12,
+        "OPINION_BOUNDARY_NEAR_MISS": 10,
+        "TRIPLET_COUNT_DIFF": 19,
+        "MIXED_DIFF": 1,
+        "POLARITY_DIFF": 4
+      }
+    },
+    "empty_rejection_kappa": {
+      "n": 146,
+      "observed_agreement": 100.0,
+      "expected_agreement": 98.64,
+      "kappa": 1.0
+    },
+    "empty_rejection_f1": {
+      "tp": 1,
+      "count_a": 1,
+      "count_b": 1,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0
+    },
+    "polarity_kappa_strict_matched": {
+      "n": 259,
+      "observed_agreement": 98.46,
+      "expected_agreement": 65.14,
+      "kappa": 0.9557
+    },
+    "polarity_kappa_iou50_matched": {
+      "n": 270,
+      "observed_agreement": 98.52,
+      "expected_agreement": 64.8,
+      "kappa": 0.9579
+    },
+    "polarity_kappa_relaxed_matched": {
+      "n": 278,
+      "observed_agreement": 98.2,
+      "expected_agreement": 64.91,
+      "kappa": 0.9488
+    },
+    "aspect_span_strict": {
+      "tp": 181,
+      "count_a": 186,
+      "count_b": 186,
+      "precision": 97.31,
+      "recall": 97.31,
+      "f1": 97.31
+    },
+    "aspect_span_iou_50": {
+      "tp": 181,
+      "count_a": 186,
+      "count_b": 186,
+      "precision": 97.31,
+      "recall": 97.31,
+      "f1": 97.31
+    },
+    "aspect_span_relaxed": {
+      "tp": 181,
+      "count_a": 186,
+      "count_b": 186,
+      "precision": 97.31,
+      "recall": 97.31,
+      "f1": 97.31
+    },
+    "opinion_span_strict": {
+      "tp": 226,
+      "count_a": 256,
+      "count_b": 266,
+      "precision": 84.96,
+      "recall": 88.28,
+      "f1": 86.59
+    },
+    "opinion_span_iou_50": {
+      "tp": 237,
+      "count_a": 256,
+      "count_b": 266,
+      "precision": 89.1,
+      "recall": 92.58,
+      "f1": 90.8
+    },
+    "opinion_span_relaxed": {
+      "tp": 244,
+      "count_a": 256,
+      "count_b": 266,
+      "precision": 91.73,
+      "recall": 95.31,
+      "f1": 93.49
+    },
+    "triplet_strict": {
+      "tp": 255,
+      "count_a": 293,
+      "count_b": 305,
+      "precision": 83.61,
+      "recall": 87.03,
+      "f1": 85.28
+    },
+    "triplet_iou_50": {
+      "tp": 266,
+      "count_a": 293,
+      "count_b": 305,
+      "precision": 87.21,
+      "recall": 90.78,
+      "f1": 88.96
+    },
+    "triplet_relaxed_overlap": {
+      "tp": 273,
+      "count_a": 293,
+      "count_b": 305,
+      "precision": 89.51,
+      "recall": 93.17,
+      "f1": 91.3
+    },
+    "token_kappa_aspect": {
+      "n": 5747,
+      "observed_agreement": 99.65,
+      "expected_agreement": 84.89,
+      "kappa": 0.977
+    },
+    "token_kappa_opinion": {
+      "n": 5747,
+      "observed_agreement": 96.15,
+      "expected_agreement": 67.89,
+      "kappa": 0.8802
+    },
+    "diagnostics_annotator_a": {
+      "total_triplets": 293,
+      "empty_sentences": 1,
+      "polarity_counts": {
+        "NEG": 232,
+        "NEU": 38,
+        "POS": 23
+      },
+      "mean_opinion_len": 4.42,
+      "median_opinion_len": 4,
+      "opinion_with_comma_count": 4,
+      "opinion_with_comma_pct": 1.37,
+      "opinion_ge_10_count": 15,
+      "opinion_ge_10_pct": 5.12
+    },
+    "diagnostics_annotator_b": {
+      "total_triplets": 305,
+      "empty_sentences": 1,
+      "polarity_counts": {
+        "NEG": 241,
+        "NEU": 37,
+        "POS": 27
+      },
+      "mean_opinion_len": 4.36,
+      "median_opinion_len": 4,
+      "opinion_with_comma_count": 2,
+      "opinion_with_comma_pct": 0.66,
+      "opinion_ge_10_count": 12,
+      "opinion_ge_10_pct": 3.93
+    },
+    "certification_gate": {
+      "thresholds": {
+        "empty_kappa": 0.8,
+        "polarity_kappa": 0.85,
+        "aspect_strict_f1": 85.0,
+        "opinion_strict_f1": 70.0,
+        "opinion_iou50_f1": 80.0,
+        "triplet_strict_f1": 65.0,
+        "triplet_iou50_f1": 75.0
+      },
+      "checks": {
+        "empty_kappa": true,
+        "polarity_kappa": true,
+        "aspect_strict_f1": true,
+        "opinion_strict_f1": true,
+        "opinion_iou50_f1": true,
+        "triplet_strict_f1": true,
+        "triplet_iou50_f1": true
+      },
+      "all_passed": true
+    }
+  }
+}
