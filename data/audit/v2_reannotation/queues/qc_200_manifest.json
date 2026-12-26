@@ -1,0 +1,71 @@
+{
+  "created_at": "2026-12-26T21:14:38",
+  "stage": "Stage [7] Independent Expert QC (Polish-ASTE < 5.0% Revision Rate Gate)",
+  "guideline_version": "v2.3-final (frozen)",
+  "seed": 42,
+  "n_total": 200,
+  "verdict_convention": {
+    "ACCEPT": "Accepted as-is (conforms to frozen Guideline v2.3-final)",
+    "REVISE": "Substantive guideline violation detected; reviewer proposes revised triplets"
+  },
+  "inputs": {
+    "train_part1_thuan_done": {
+      "path": "data/audit/v2_reannotation/thuan/train_part1_thuan_done.jsonl",
+      "sha256": "2de618ab2fd743a6598d33c9817d175bf2c17fbf3b91f4a4a7f7beb6764f25dd"
+    },
+    "train_part2_thuan_done": {
+      "path": "data/audit/v2_reannotation/thuan/train_part2_thuan_done.jsonl",
+      "sha256": "c891bce19a76add5a5e6db3cb0fb5df2a595b99c694fd051d563647b952aaf50"
+    }
+  },
+  "output": {
+    "path": "data/audit/v2_reannotation/queues/qc_200_from_train.jsonl",
+    "sha256": "3bb790e983086a1da339a2fb4cd18136aebd07815cdc6cc4d278a5b0c06d997c",
+    "n_records": 200,
+    "audit_index_integrity": "ERROR=0"
+  },
+  "distribution": {
+    "by_train_batch": {
+      "train_part1": 100,
+      "train_part2": 100
+    },
+    "by_source_group": {
+      "news": 49,
+      "social": 151
+    },
+    "by_thuan_action": {
+      "SPLIT": 104,
+      "TRIM": 83,
+      "KEEP": 10,
+      "REJECT": 3
+    },
+    "by_polarity": {
+      "NEG": 357,
+      "NEU": 47,
+      "POS": 23
+    },
+    "total_triplets": 427,
+    "empty_sentences": 3,
+    "strata": {
+      "train_part1": {
+        "news|KEEP": 2,
+        "news|REJECT": 1,
+        "news|SPLIT": 12,
+        "news|TRIM": 9,
+        "social|KEEP": 3,
+        "social|REJECT": 1,
+        "social|SPLIT": 36,
+        "social|TRIM": 36
+      },
+      "train_part2": {
+        "news|KEEP": 2,
+        "news|REJECT": 1,
+        "news|SPLIT": 14,
+        "news|TRIM": 8,
+        "social|KEEP": 3,
+        "social|SPLIT": 42,
+        "social|TRIM": 30
+      }
+    }
+  }
+}

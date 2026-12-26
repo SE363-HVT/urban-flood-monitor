@@ -20,7 +20,8 @@ data/audit/v2_reannotation/                       # ★ THƯ MỤC LÀM VIỆC C
 │   ├── train_part1_thuan_584.jsonl               # (Bước 2) 584 câu train lô 1 — Thuận làm
 │   ├── train_part2_hung_584.jsonl                # (Bước 2) 584 câu train lô 2 — Thuận làm (giữ nguyên tên file đầu vào!)
 │   ├── queue_manifest.json                       # Thông tin khóa SHA-256 của 4 file trên
-│   └── qc_200_from_train.jsonl                   # (Bước 3 - GĐ [7]) Tự sinh sau Bước 2: rút 200 câu train cho Hưng QC
+│   ├── qc_200_from_train.jsonl                   # (Bước 3 - GĐ [7]) Đã rút 200 câu train phân tầng (seed=42) cho Hưng QC
+│   └── qc_200_manifest.json                      # Thông tin khóa SHA-256 & phân bố tầng của qc_200_from_train.jsonl
 │
 ├── thuan/                                        # ★ THUẬN CHỈ LƯU & PUSH VÀO THƯ MỤC NÀY (0 conflict Git!)
 │   ├── test_118_thuan.jsonl                      # (Bước 1) Đầu ra 118 câu test của Thuận
@@ -43,7 +44,8 @@ data/audit/v2_reannotation/                       # ★ THƯ MỤC LÀM VIỆC C
     ├── dev_146_adjudication.csv                  # Biên bản phân xử dev_146 (ghi đủ nhãn cuối & lý do)
     ├── dev_146_gold.jsonl                        # ★ ĐÁP ÁN VÀNG 146 câu dev
     ├── stage0_drift_5_patches.jsonl              # ★ Bản vá 5 ca drift Stage-0 (A009, A066, A086, A100, A197)
-    └── qc_200_metrics.json                       # ★ Kết quả GĐ [7]: Expert QC Correction Rate (< 5.0% PASS!)
+    ├── qc_200_revisions.csv                      # [TỰ SINH] Danh sách các câu Hưng gắn REVISE để Thuận duyệt chốt
+    └── qc_200_metrics.json                       # ★ Kết quả GĐ [7]: Expert QC Correction/Revision Rate (< 5.0% PASS!)
 
 data/processed/aste_frozen_v2_*/                  # ★ THÀNH PHẨM ĐÓNG BĂNG CUỐI CÙNG SAU GĐ [7]
 ├── aste_frozen_v2_real_plus_allsyn/
@@ -89,14 +91,20 @@ data/processed/aste_frozen_v2_*/                  # ★ THÀNH PHẨM ĐÓNG BĂ
 
 ### BƯỚC 3 (GĐ `[7]` — CHỐT NGHIỆM THU & KHÓA DATASET `v2.0 CLEAN`): Hưng Expert QC `200` câu (`< 5.0%`)
 
-1. **Rút mẫu QC ngẫu nhiên phân tầng (`seed=42`):** Rút **`200` câu** từ `1,168` câu `train` Thuận đã chốt (cân bằng tỷ lệ `Social/News` & `KEEP/TRIM/SPLIT/REJECT`) → lưu vào **`queues/qc_200_from_train.jsonl`**.
-2. **Hưng + Agent B hậu kiểm độc lập `200` câu:**
-   - Đọc kỹ từng câu + nhãn Thuận đề xuất theo đúng **`v2.3-final 🔒`** → quyết định `ACCEPT` (giữ nguyên) hay `CORRECT` (cần sửa + ghi nhãn sửa & lý do) → lưu **`hung/qc_200_hung_review.jsonl`**.
-3. **Tính cổng nghiệm thu quốc tế (chuẩn *Polish-ASTE, LREC-COLING 2024*):**
-   - `Expert QC Correction Rate = số câu CORRECT / 200 × 100%` → lưu **`adjudicated/qc_200_metrics.json`**.
-   - **Cổng ĐẠT:** **`< 5.0%`** (tối đa `≤ 9/200` câu phải chỉnh). *(Nếu `≥ 5.0%`, soát lại đúng nhóm lỗi lặp lại rồi tái kiểm định.)*
-4. **Đóng băng Dataset `v2.0 Clean`:**
-   - Script tự động hợp nhất `5,448` câu thật sạch sẵn + `test_118_gold.jsonl` + `dev_146_gold.jsonl` + `train_part1_thuan_done.jsonl` + `train_part2_thuan_done.jsonl` + `stage0_drift_5_patches.jsonl` + `5,869` synthetic cũ (train-only) → xuất **`data/processed/aste_frozen_v2_real_plus_allsyn/master_v2_clean_12k7.jsonl`** & đồng bộ bộ split **`aste_frozen_v2_*`** (**giữ nguyên 100% `split_ids.json` SHA-256** để so công bằng `v1-frozen` vs `v2-clean`), kiểm toán `audit_index_integrity.py` **`ERROR = 0`**!
+1. **Rút mẫu QC ngẫu nhiên phân tầng (`seed=42`) — ✅ ĐÃ TẠO & KHÓA SHA-256:** Đã rút **`200` câu** từ `1,168` câu `train` Thuận đã chốt (`100` từ 2A + `100` từ 2B; `49 news / 151 social`; `104 SPLIT / 83 TRIM / 10 KEEP / 3 REJECT`; `427` triplets; `ERROR = 0`) → lưu tại **`queues/qc_200_from_train.jsonl`** & **`queues/qc_200_manifest.json`** (SHA-256 `3bb790e983086a1d...`).
+2. **Hưng + Agent B hậu kiểm độc lập `200` câu (chuẩn nhãn khoa học `ACCEPT` / `REVISE`):**
+   - Đọc kỹ từng câu + nhãn Thuận đề xuất theo đúng **`v2.3-final 🔒`** → xuất 1 dòng JSONL/câu vào **`hung/qc_200_hung_review.jsonl`** theo đúng 2 nhãn không gây nhầm lẫn:
+     - **`"qc_verdict": "ACCEPT"`** *(Accepted as-is)*: Nhãn của Thuận đã đạt chuẩn `v2.3-final 🔒`, giữ nguyên bộ triplets (`error_type: null`).
+     - **`"qc_verdict": "REVISE"`** *(Revised — cần hiệu chỉnh)*: Chỉ gắn khi phát hiện **lỗi sai luật thật sự** theo `v2.3-final 🔒` (không bắt bẻ cảm tính khi cả 2 cách đều hợp lệ), ghi rõ `error_type` (`ASPECT` | `OPINION_BOUNDARY` | `SPLIT` | `POLARITY` | `EMPTY_GATE` | `INDEX` | `MULTIPLE`), `qc_comment` (≤ 25 từ), `revised_triplets_semeval_v2` & `revised_triplets_readable`.
+   - Chạy lệnh kiểm lỗi tự động đạt **`ERROR = 0`** rồi push 1 file duy nhất **`hung/qc_200_hung_review.jsonl`**:
+     ```powershell
+     D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage7_qc.py --validate data/audit/v2_reannotation/hung/qc_200_hung_review.jsonl
+     ```
+3. **Thuận kéo về, tính cổng nghiệm thu quốc tế (chuẩn *Polish-ASTE, LREC-COLING 2024*):**
+   - Chạy `scripts/dataset/validate_and_score_stage7_qc.py --score` → xuất **`adjudicated/qc_200_metrics.json`** & **`adjudicated/qc_200_revisions.csv`**.
+   - **Cổng ĐẠT:** **`Expert QC Correction/Revision Rate = số câu REVISE / 200 × 100% < 5.0%`** (tối đa `≤ 9/200` câu lỗi thật). Thuận rà lại từng ca `REVISE` trong `qc_200_revisions.csv` để xác nhận vá vào `train` trước khi đóng băng.
+4. **Chính Thuận bấm nút đóng băng Dataset `v2.0 Clean`:**
+   - Script tự động hợp nhất `5,448` câu thật sạch sẵn + `test_118_gold.jsonl` + `dev_146_gold.jsonl` + `train_part1_thuan_done.jsonl` + `train_part2_thuan_done.jsonl` + `stage0_drift_5_patches.jsonl` (+ bản vá xác nhận sau QC 200 nếu có) + `5,869` synthetic cũ (train-only) → xuất **`data/processed/aste_frozen_v2_real_plus_allsyn/master_v2_clean_12k7.jsonl`** & đồng bộ bộ split **`aste_frozen_v2_*`** (**giữ nguyên 100% `split_ids.json` SHA-256** để so công bằng `v1-frozen` vs `v2-clean`), kiểm toán `audit_index_integrity.py` **`ERROR = 0`**!
 
 ### KẾT QUẢ ĐO IAA BƯỚC 1 (`test_118` & `dev_146`) & TIẾN ĐỘ BƯỚC 2 *(Cập nhật 26/12/2026)*
 
@@ -180,12 +188,39 @@ D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_sta
 D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage6.py --score-iaa --split dev
 ```
 
+### 4.3. Prompt chuẩn Bước 3 (GĐ `[7]`) — Dành cho Hưng + Agent B (Expert QC `200` câu `train`, chuẩn `ACCEPT` / `REVISE`)
+
+```text
+VAI TRÒ: Bạn là Chuyên gia Hậu kiểm Chất lượng Độc lập (Independent Expert QC Auditor — RadiNet GĐ [7]).
+NGƯỜI HẬU KIỂM: hung (độc lập, khách quan, đối chiếu nghiêm ngặt theo đúng Guideline v2.3-final ĐÃ ĐÓNG BĂNG).
+
+TỆP ĐƯỢC PHÉP ĐỌC:
+1) Guideline ĐÓNG BĂNG DUY NHẤT: documents/dataset_pipeline_v2/CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md (v2.3-final)
+2) Lô mẫu QC 200 câu đầu vào: data/audit/v2_reannotation/queues/qc_200_from_train.jsonl (QC_001..QC_200)
+
+NHIỆM VỤ:
+- Đọc kỹ TỪNG CÂU (200 câu, KHÔNG rút gọn) cùng bộ nhãn đề xuất của Thuận (`thuan_triplets_readable`, `thuan_triplets_semeval_v2`) và đối chiếu với `v2.3-final`.
+- Gắn ĐÚNG 1 trong 2 nhãn quyết định (`qc_verdict`) — TUYỆT ĐỐI KHÔNG dùng chữ "CORRECT":
+  1) "ACCEPT" : Nhãn của Thuận đã đạt chuẩn `v2.3-final` → giữ nguyên `revised_triplets_semeval_v2 = thuan_triplets_semeval_v2`, `revised_triplets_readable = thuan_triplets_readable`, `error_type = null`, `qc_comment = "Đạt chuẩn v2.3-final"`.
+  2) "REVISE" : CHỈ gắn khi phát hiện LỖI SAI LUẬT THẬT SỰ theo `v2.3-final` (sai cực tính NEG/NEU/POS, sót địa danh/Mẫu 4, kéo dính dấu phẩy sai luật, sai Empty Gate `[]`, sai chỉ số 0-based — KHÔNG bắt bẻ cảm tính khi cả hai cách diễn đạt đều hợp lệ). Khi gắn "REVISE", bắt buộc điền:
+     - `error_type`: 1 giá trị trong {"ASPECT", "OPINION_BOUNDARY", "SPLIT", "POLARITY", "EMPTY_GATE", "INDEX", "MULTIPLE"}
+     - `qc_comment`: lý do cụ thể căn cứ điều khoản nào trong `v2.3-final` (<= 25 từ)
+     - `revised_triplets_semeval_v2` & `revised_triplets_readable`: bộ nhãn đã hiệu chỉnh, tính chỉ số 0-based bằng Python (`tokens = text.split()`) và kiểm tra Reverse Assertion 100%.
+- TUYỆT ĐỐI KHÔNG sửa ký tự nào của `text`, `qc_id`, `queue_id`, `record_id`.
+- Lưu đủ 200 dòng JSONL vào: data/audit/v2_reannotation/hung/qc_200_hung_review.jsonl
+  (mỗi dòng gồm đủ các trường: qc_id, queue_id, record_id, text, qc_verdict, error_type, qc_comment, revised_triplets_semeval_v2, revised_triplets_readable).
+- BẮT BUỘC chạy lệnh kiểm lỗi tự động đạt ERROR = 0 trước khi báo cáo:
+  D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage7_qc.py --validate data/audit/v2_reannotation/hung/qc_200_hung_review.jsonl
+- Tóm tắt số lượng ACCEPT vs REVISE, tỷ lệ Revision Rate (%), và liệt kê chi tiết TẤT CẢ các câu gắn REVISE để Hưng tự rà lại lần cuối trước khi push lên GitHub!
+```
+
 ---
 
-## 5. MẪU TIN NHẮN COPY-PASTE GỬI NGAY CHO HƯNG
+## 5. MẪU TIN NHẮN COPY-PASTE GỬI HƯNG — BƯỚC 3 (GĐ `[7]` EXPERT QC `200` CÂU)
 
-> *"Hưng ơi, Round 4 và cả GĐ `[5]` (400 câu IAA + Hình 1 đường cong học) đã chốt xong 100% và push lên GitHub rồi nha (`Triplet Strict R4 = 85.80%`, `test = 85.39%`, PASS `7/7` cổng)!*  
-> *Hôm nay tụi mình tập trung dứt điểm **Chặng 1 — GĐ `[6]` & `[7]`** để khóa sạch Dataset v2 nhé! Hưng `git pull origin main` về và mở đúng 2 file:*  
-> *1. `documents/dataset_pipeline_v2/HUONG_DAN_THUC_HIEN_GIAI_DOAN_6_CHUAN_HOA_1432_CAU.md` (có sẵn sơ đồ thư mục, Prompt copy-paste cho Agent và lệnh kiểm lỗi tự động)*  
-> *2. `documents/dataset_pipeline_v2/CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md` (`v2.3-final 🔒`, giữ nguyên không sửa luật!)*  
-> *Phần việc Bước 1 của Hưng cực gọn: làm **độc lập liền cả 2 file** `data/audit/v2_reannotation/queues/test_118.jsonl` (118 câu) + `dev_146.jsonl` (146 câu) → lưu vào `data/audit/v2_reannotation/hung/test_118_hung.jsonl` và `data/audit/v2_reannotation/hung/dev_146_hung.jsonl` (tuyệt đối không mở thư mục `thuan/` nhé!). Làm xong chạy 2 lệnh `validate_and_score_stage6.py --validate` báo `ERROR = 0` rồi **push 1 lần cả 2 file lên luôn** để tụi mình chấm IAA 1 lần và họp phân xử chốt vàng `test` + `dev` luôn một thể! Xong Bước 1 mình sẽ lo toàn bộ `train` 1,168 câu, rồi Hưng làm bước chốt cuối GĐ `[7]` hậu kiểm Expert QC 200 câu (< 5%) là khóa cứng Dataset v2 xong xuôi!"*
+> *"Hưng ơi, mình đã chốt xong 100% GĐ `[6]` (toàn bộ `1,168` câu `train` + `5` ca drift Stage-0, `ERROR = 0`) và đã rút sẵn lô mẫu phân tầng **GĐ `[7]` — Expert QC `200` câu** push lên GitHub rồi nha!*  
+> *Đây là bước hậu kiểm cuối cùng để khóa Dataset `RadiNet v2.0 Clean`. Hưng `git pull origin main` về và làm theo đúng hướng dẫn Bước 3 trong `documents/dataset_pipeline_v2/HUONG_DAN_THUC_HIEN_GIAI_DOAN_6_CHUAN_HOA_1432_CAU.md` (có sẵn Prompt copy-paste Mục 4.3 cho Agent B):*  
+> *- **Đọc đầu vào:** `data/audit/v2_reannotation/queues/qc_200_from_train.jsonl` (`200` câu `QC_001..QC_200`) + đối chiếu `CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md` (`v2.3-final 🔒`, không sửa guideline).*  
+> *- **Lưu đầu ra (1 file duy nhất):** `data/audit/v2_reannotation/hung/qc_200_hung_review.jsonl` dùng chuẩn 2 nhãn **`ACCEPT`** (đạt chuẩn, giữ nguyên) và **`REVISE`** (chỉ gắn khi có lỗi sai luật thật sự theo `v2.3-final`, ghi rõ `error_type`, `qc_comment` và `revised_triplets_*`).*  
+> *- **Kiểm lỗi đạt `ERROR = 0` trước khi push:** `D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage7_qc.py --validate data/audit/v2_reannotation/hung/qc_200_hung_review.jsonl`*  
+> *Hưng push xong báo mình để mình chấm chỉ số Expert QC Correction/Revision Rate (`< 5.0%` PASS) rồi hợp nhất đóng băng `master_v2_clean_12k7.jsonl` luôn nha!"*
