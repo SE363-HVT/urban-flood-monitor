@@ -1,109 +1,177 @@
-# HƯỚNG DẪN THỰC HIỆN GIAI ĐOẠN `[6]` — CHUẨN HÓA ANTI-GREEDY `1,432` CÂU THẬT (`v2.3-final 🔒`)
+# HƯỚNG DẪN CHI TIẾT GIAI ĐOẠN `[6]` & `[7]` — CHUẨN HÓA `1,432` CÂU THẬT, EXPERT QC `< 5%` & KHÓA DATASET `v2.0 CLEAN`
 
-> **Dành cho:** **Thuận (`thuan` + Agent A)** và **Hưng (`hung` + Agent B)** — Nhóm 09 RadiNet (SE363).  
-> **Tiền đề đã khóa xong:** Giai đoạn `[5]` Pilot IAA 4 vòng (`4 × 100 = 400` câu thật) đã hoàn tất 100% (`R4` PASS `7/7` cổng, **`Triplet Strict F1 = 85.80%`**, `IoU≥0.5 = 92.61%`, `test Strict = 85.39%`, `ERROR = 0`).  
-> **Luật duy nhất áp dụng (ĐÓNG BĂNG CỨNG — CẤM SỬA):** [`CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md`](CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md) (**`v2.3-final 🔒`**).  
-> **Công cụ kiểm lỗi & tính IAA tự động:** [`scripts/dataset/validate_and_score_stage6.py`](../../scripts/dataset/validate_and_score_stage6.py).
-
----
-
-## 1. TỔNG QUAN PHÂN VIỆC 3 ĐỢT (NHANH, CHUẨN KHOA HỌC, 0 XUNG ĐỘT GIT)
-
-Mục tiêu GĐ `[6]` là chuẩn hóa đúng **`1,432 / 6,880` câu thật** bị gắn cờ `needs_anti_greedy_review` (có Opinion chứa dấu `,`/`;` hoặc dài `≥ 10` token) trong `data/audit/v2_reannotation/queues/` *(giữ nguyên `5,448` câu thật đã gọn sạch sẵn)*, sau đó **vá dứt điểm 5 ca drift Stage-0** và đo **Expert QC `< 5.0%`** ở GĐ `[7]` để đóng băng `master_v2_clean_12k7.jsonl`.
-
-| Đợt | Tập dữ liệu (Đầu vào `queues/`) | Số câu | Người thực hiện | Đường dẫn lưu đầu ra (TUYỆT ĐỐI đúng tên!) | Hình thức nghiệm thu |
-| :-: | :--- | :-: | :--- | :--- | :--- |
-| **ĐỢT 1A**<br>*(LÀM NGAY)* | `queues/test_118.jsonl` | **`118`** | **Thuận + Agent A** *(độc lập)*<br>**Hưng + Agent B** *(độc lập)* | • Thuận: `thuan/test_118_thuan.jsonl`<br>• Hưng: `hung/test_118_hung.jsonl` | `--validate` (`ERROR=0`) → `--score-iaa --split test` → phân xử chốt **`adjudicated/test_118_gold.jsonl`** |
-| **ĐỢT 1B**<br>*(LÀM NGAY)* | `queues/dev_146.jsonl` | **`146`** | **Thuận + Agent A** *(độc lập)*<br>**Hưng + Agent B** *(độc lập)* | • Thuận: `thuan/dev_146_thuan.jsonl`<br>• Hưng: `hung/dev_146_hung.jsonl` | `--validate` (`ERROR=0`) → `--score-iaa --split dev` → phân xử chốt **`adjudicated/dev_146_gold.jsonl`** |
-| **ĐỢT 2A** | `queues/train_part1_thuan_584.jsonl` | **`584`** | **Thuận + Agent A** *(1 lượt)* | • Thuận: `thuan/train_part1_thuan_done.jsonl` | Chia từng lô ~100 câu + recheck kỹ + `--validate` (`ERROR=0`) |
-| **ĐỢT 2B** | `queues/train_part2_hung_584.jsonl` | **`584`** | **Thuận + Agent A** *(1 lượt)* | • Thuận: `thuan/train_part2_thuan_done.jsonl` | Chia từng lô ~100 câu + recheck kỹ + `--validate` (`ERROR=0`) + **vá 5 ca drift Stage-0** |
-| **ĐỢT 3**<br>*(GĐ `[7]`)* | Rút ngẫu nhiên `200` câu từ `train` Thuận đã làm | **`200`** | **Hưng + Agent B** *(hậu kiểm độc lập)* | • Hưng: `hung/qc_200_hung_review.jsonl`<br>• Chốt: `adjudicated/qc_200_metrics.json` | **`Expert QC Correction Rate < 5.0%`** → khóa **`master_v2_clean_12k7.jsonl`** & `aste_frozen_v2_*` |
-
-> **Vì sao làm Đợt 1 (`test_118` → `dev_146`) trước?**
-> 1. Cả hai bạn làm **song song ngay lập tức** (`264` câu, rất gọn) để khóa sạch tuyệt đối tập đánh giá (`test` & `dev`) kèm chỉ số IAA đối chứng đưa vào Paper!
-> 2. Xong `test_118` & `dev_146`, **Hưng tạm rảnh tay** trong lúc Thuận chạy `train` (`1,168` câu), rồi Hưng nhảy vào làm **Expert QC độc lập `200` câu** ở Đợt 3 — cực kỳ khách quan (người QC khác hoàn toàn người gán `train`)!
-> 3. **Lưu ý về 160 câu trùng với `R1–R4`:** Giữ nguyên toàn bộ `118` dòng của `test_118` và `146` dòng của `dev_146` (không bỏ sót dòng nào để khớp 1-1 `queue_id`). Khi chạy `--score-iaa`, script sẽ tự gắn cột `r4_gold_ref` ở bước phân xử để bảo đảm `100%` nhất quán với đáp án vàng `R4` (`v2.3-final`).
+> **Phạm vi:** Tập trung **100% vào Chặng 1 — Giai đoạn `[6]` & `[7]`** để hoàn thiện và đóng băng trọn vẹn bộ dữ liệu **`RadiNet v2.0 Clean` (`master_v2_clean_12k7.jsonl`)** theo đúng chuẩn Paper. *(Các hạng mục Định vị, Veracity và huấn luyện mô hình sẽ làm sau khi khóa xong Dataset v2.)*  
+> **Người thực hiện:** **Thuận (`thuan` + Agent A)** và **Hưng (`hung` + Agent B)** — Nhóm 09 RadiNet (SE363).  
+> **Guideline ĐÓNG BĂNG DUY NHẤT (CẤM SỬA):** [`CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md`](CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md) (**`v2.3-final 🔒`**).  
+> **Script kiểm lỗi & chấm IAA tự động:** [`scripts/dataset/validate_and_score_stage6.py`](../../scripts/dataset/validate_and_score_stage6.py).
 
 ---
 
-## 2. ĐỊNH DẠNG JSONL ĐẦU RA BẮT BUỘC (CHUẨN HÓA 100% CHO CẢ 2 AGENT)
+## 1. BẢN ĐỒ THƯ MỤC ĐẦY ĐỦ — "GĐ `[6]` & `[7]` LÀM Ở ĐÂU, LƯU VÀO ĐÂU?" (CHỐNG NHẦM TUYỆT ĐỐI)
 
-Mỗi dòng trong file đầu ra (`*.jsonl`) là **1 JSON object trên 1 dòng duy nhất** (UTF-8, không thêm markdown/comment), theo **đúng thứ tự `1..N`** của file `queues/*.jsonl` tương ứng:
+Toàn bộ công việc gán nhãn, kiểm định, phân xử và Expert QC của **GĐ `[6]` & `[7]`** nằm gọn trong **1 thư mục làm việc duy nhất**: **`data/audit/v2_reannotation/`**, rồi xuất thành phẩm đóng băng sang **`data/processed/aste_frozen_v2_*/`**:
+
+```text
+data/audit/v2_reannotation/                       # ★ THƯ MỤC LÀM VIỆC CHÍNH CỦA GĐ [6] & [7]
+│
+├── queues/                                       # [CHỈ ĐỌC — ĐẦU VÀO ĐÃ KHÓA SHA-256]
+│   ├── test_118.jsonl                            # (Bước 1) 118 câu test — Thuận & Hưng cùng làm độc lập
+│   ├── dev_146.jsonl                             # (Bước 1) 146 câu dev  — Thuận & Hưng cùng làm độc lập
+│   ├── train_part1_thuan_584.jsonl               # (Bước 2) 584 câu train lô 1 — Thuận làm
+│   ├── train_part2_hung_584.jsonl                # (Bước 2) 584 câu train lô 2 — Thuận làm (giữ nguyên tên file đầu vào!)
+│   ├── queue_manifest.json                       # Thông tin khóa SHA-256 của 4 file trên
+│   └── qc_200_from_train.jsonl                   # (Bước 3 - GĐ [7]) Tự sinh sau Bước 2: rút 200 câu train cho Hưng QC
+│
+├── thuan/                                        # ★ THUẬN CHỈ LƯU & PUSH VÀO THƯ MỤC NÀY (0 conflict Git!)
+│   ├── test_118_thuan.jsonl                      # (Bước 1) Đầu ra 118 câu test của Thuận
+│   ├── dev_146_thuan.jsonl                       # (Bước 1) Đầu ra 146 câu dev  của Thuận
+│   ├── train_part1_thuan_done.jsonl              # (Bước 2) Đầu ra 584 câu train lô 1 của Thuận
+│   └── train_part2_thuan_done.jsonl              # (Bước 2) Đầu ra 584 câu train lô 2 của Thuận
+│
+├── hung/                                         # ★ HƯNG CHỈ LƯU & PUSH VÀO THƯ MỤC NÀY (0 conflict Git!)
+│   ├── test_118_hung.jsonl                       # (Bước 1) Đầu ra 118 câu test của Hưng
+│   ├── dev_146_hung.jsonl                        # (Bước 1) Đầu ra 146 câu dev  của Hưng
+│   └── qc_200_hung_review.jsonl                  # (Bước 3 - GĐ [7]) Kết quả Hưng hậu kiểm Expert QC 200 câu train
+│
+└── adjudicated/                                  # ★ KẾT QUẢ CHẤM IAA, PHÂN XỬ & CHỐT VÀNG GĐ [6]-[7]
+    ├── test_118_iaa_metrics.json                 # [TỰ SINH] Chỉ số IAA đối chứng trên test_118
+    ├── test_118_disagreements.csv                # [TỰ SINH] Các câu lệch trên test_118 (có cột r4_gold_ref)
+    ├── test_118_adjudication.csv                 # Biên bản phân xử test_118 (ghi đủ nhãn cuối & lý do)
+    ├── test_118_gold.jsonl                       # ★ ĐÁP ÁN VÀNG 118 câu test
+    ├── dev_146_iaa_metrics.json                  # [TỰ SINH] Chỉ số IAA đối chứng trên dev_146
+    ├── dev_146_disagreements.csv                 # [TỰ SINH] Các câu lệch trên dev_146 (có cột r4_gold_ref)
+    ├── dev_146_adjudication.csv                  # Biên bản phân xử dev_146 (ghi đủ nhãn cuối & lý do)
+    ├── dev_146_gold.jsonl                        # ★ ĐÁP ÁN VÀNG 146 câu dev
+    ├── stage0_drift_5_patches.jsonl              # ★ Bản vá 5 ca drift Stage-0 (A009, A066, A086, A100, A197)
+    └── qc_200_metrics.json                       # ★ Kết quả GĐ [7]: Expert QC Correction Rate (< 5.0% PASS!)
+
+data/processed/aste_frozen_v2_*/                  # ★ THÀNH PHẨM ĐÓNG BĂNG CUỐI CÙNG SAU GĐ [7]
+├── aste_frozen_v2_real_plus_allsyn/
+│   ├── master_v2_clean_12k7.jsonl                # Kho Master v2.0 Clean (6,880 thật sạch + 5,869 syn)
+│   ├── {train,dev,test}_triplets.txt             # Giữ NGUYÊN split_ids.json SHA-256 bất biến so với v1!
+│   └── master_v2_clean_12k7_summary.json         # Bảng đối chiếu v1-frozen vs v2-clean (Bảng 3 Paper)
+└── aste_frozen_v2_real_only/                     # Tập thật sạch v2 (5,504 train / 688 dev / 688 test)
+```
+
+---
+
+## 2. LỊCH TRÌNH 3 BƯỚC GỌN SẠCH — CHỐT XONG 100% DATASET `v2.0 CLEAN`
+
+### BƯỚC 1 (GĐ `[6]` — ĐỢT 1 • LÀM NGAY): Chuẩn hóa ĐỘC LẬP `test_118` + `dev_146` (`264` câu) — **NỘP 1 LẦN, CHẤM IAA 1 LẦN!**
+
+> **Vì sao làm liền cả `test_118` + `dev_146` rồi nộp & chấm IAA 1 lần luôn?**
+> - Guideline `v2.3-final 🔒` đã đóng băng cứng nên không sửa luật giữa chừng; làm liền cả 2 tập rồi mới mở bài nhau giúp **không rò rỉ tâm lý (*zero peer leakage*)** từ buổi phân xử `test` sang `dev`, lại **tiết kiệm 1 lượt push/pull & gộp gọn đúng 1 buổi phân xử**!
+
+| Ai làm? | Đọc đầu vào (`queues/`) | Lưu đầu ra (đúng tên!) | Kiểm lỗi trước khi push |
+| :--- | :--- | :--- | :--- |
+| **Thuận + Agent A** *(độc lập 100%)* | 1) `queues/test_118.jsonl` (`118` câu)<br>2) `queues/dev_146.jsonl` (`146` câu) | 1) `thuan/test_118_thuan.jsonl`<br>2) `thuan/dev_146_thuan.jsonl` | Chạy `--validate` cả 2 file đạt **`ERROR = 0`** → tự recheck câu khó → push 1 lần vào `thuan/`! |
+| **Hưng + Agent B** *(độc lập 100%, CẤM xem `thuan/`)* | 1) `queues/test_118.jsonl` (`118` câu)<br>2) `queues/dev_146.jsonl` (`146` câu) | 1) `hung/test_118_hung.jsonl`<br>2) `hung/dev_146_hung.jsonl` | Chạy `--validate` cả 2 file đạt **`ERROR = 0`** → tự recheck câu khó → push 1 lần vào `hung/`! |
+
+- **Khi cả 2 push xong cả 2 file (`test_118` + `dev_146`):**
+  1. Chạy 2 lệnh chấm IAA liền nhau:
+     ```powershell
+     D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage6.py --score-iaa --split test
+     D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage6.py --score-iaa --split dev
+     ```
+  2. Họp phân xử 1 lần duy nhất các câu lệch trong `adjudicated/test_118_disagreements.csv` và `adjudicated/dev_146_disagreements.csv` *(có sẵn cột `r4_gold_ref` để giữ nhất quán 100% với đáp án vàng `R4`)* → chốt vàng **`adjudicated/test_118_gold.jsonl`** & **`adjudicated/dev_146_gold.jsonl`**!
+
+---
+
+### BƯỚC 2 (GĐ `[6]` — ĐỢT 2): Thuận Chuẩn Hóa `train` (`1,168` câu = `584 + 584`) + Vá `5` ca drift Stage-0
+
+- **Thuận + Agent A** chạy lần lượt 2 file đầu vào có sẵn *(không cần gộp 2 file đầu vào để giữ nguyên `SHA-256` trong `queue_manifest.json`; bên trong mỗi file chia từng lô ~100 câu làm thật tỉ mỉ + recheck)*:
+  1. `queues/train_part1_thuan_584.jsonl` (`584` câu) → lưu **`thuan/train_part1_thuan_done.jsonl`** → chạy `--validate` đạt **`ERROR = 0`**.
+  2. `queues/train_part2_hung_584.jsonl` (`584` câu) → lưu **`thuan/train_part2_thuan_done.jsonl`** → chạy `--validate` đạt **`ERROR = 0`**.
+- **Vá dứt điểm 5 ca drift Stage-0** (`A009` `dev`, `A066` `test/train`, `A086` `test`, `A100` `test`, `A197` `train`) lưu tại **`adjudicated/stage0_drift_5_patches.jsonl`**.
+- Push lên `origin/main` để chuyển sang Bước 3 (GĐ `[7]`).
+
+---
+
+### BƯỚC 3 (GĐ `[7]` — CHỐT NGHIỆM THU & KHÓA DATASET `v2.0 CLEAN`): Hưng Expert QC `200` câu (`< 5.0%`)
+
+1. **Rút mẫu QC ngẫu nhiên phân tầng (`seed=42`):** Rút **`200` câu** từ `1,168` câu `train` Thuận đã chốt (cân bằng tỷ lệ `Social/News` & `KEEP/TRIM/SPLIT/REJECT`) → lưu vào **`queues/qc_200_from_train.jsonl`**.
+2. **Hưng + Agent B hậu kiểm độc lập `200` câu:**
+   - Đọc kỹ từng câu + nhãn Thuận đề xuất theo đúng **`v2.3-final 🔒`** → quyết định `ACCEPT` (giữ nguyên) hay `CORRECT` (cần sửa + ghi nhãn sửa & lý do) → lưu **`hung/qc_200_hung_review.jsonl`**.
+3. **Tính cổng nghiệm thu quốc tế (chuẩn *Polish-ASTE, LREC-COLING 2024*):**
+   - `Expert QC Correction Rate = số câu CORRECT / 200 × 100%` → lưu **`adjudicated/qc_200_metrics.json`**.
+   - **Cổng ĐẠT:** **`< 5.0%`** (tối đa `≤ 9/200` câu phải chỉnh). *(Nếu `≥ 5.0%`, soát lại đúng nhóm lỗi lặp lại rồi tái kiểm định.)*
+4. **Đóng băng Dataset `v2.0 Clean`:**
+   - Script tự động hợp nhất `5,448` câu thật sạch sẵn + `test_118_gold.jsonl` + `dev_146_gold.jsonl` + `train_part1_thuan_done.jsonl` + `train_part2_thuan_done.jsonl` + `stage0_drift_5_patches.jsonl` + `5,869` synthetic cũ (train-only) → xuất **`data/processed/aste_frozen_v2_real_plus_allsyn/master_v2_clean_12k7.jsonl`** & đồng bộ bộ split **`aste_frozen_v2_*`** (**giữ nguyên 100% `split_ids.json` SHA-256** để so công bằng `v1-frozen` vs `v2-clean`), kiểm toán `audit_index_integrity.py` **`ERROR = 0`**!
+
+---
+
+## 3. ĐỊNH DẠNG JSONL ĐẦU RA & 4 HÀNH ĐỘNG CHUẨN (BẮT BUỘC CHÍNH XÁC 100%)
+
+Mỗi dòng trong file `*.jsonl` đầu ra (`test_118_*.jsonl`, `dev_146_*.jsonl`, `train_part*_done.jsonl`) là **1 JSON object hợp lệ trên 1 dòng** (UTF-8), đúng thứ tự `1..N` của file `queues/*.jsonl`:
 
 ```json
 {"queue_id": "Q_TEST_0001", "record_id": "master_00176", "master_line_idx": 176, "split": "test", "action": "SPLIT", "reason": "Tách 2 trục độc lập (Trục 1 ngập sâu + Trục 2 chật vật di chuyển), cắt dấu phẩy và chủ ngữ lặp 'người dân'.", "text": "Mưa lớn kéo dài những ngày qua khiến nhiều tuyến đường TP. HCM ngập sâu , người dân chật vật di chuyển Theo Phụ nữ mới Ảnh & Clip : Di Anh", "new_triplets_semeval_v2": [[[11, 12], [13, 14], "NEG"], [[11, 12], [18, 19, 20, 21], "NEG"]], "new_triplets_readable": [{"aspect": "TP. HCM", "aspect_indices": [11, 12], "opinion": "ngập sâu", "opinion_indices": [13, 14], "polarity": "NEG"}, {"aspect": "TP. HCM", "aspect_indices": [11, 12], "opinion": "chật vật di chuyển", "opinion_indices": [18, 19, 20, 21], "polarity": "NEG"}]}
 ```
 
-### Quy ước 4 giá trị `action` (script sẽ tự kiểm tra tính nhất quán — sai sẽ báo lỗi ngay!):
-| `action` | Khi nào chọn? | Điều kiện kiểm tra tự động |
+| `action` | Khi nào chọn? | Quy tắc kiểm tra tự động của script |
 | :---: | :--- | :--- |
-| **`KEEP`** | Nhãn `v1` cũ **đã chuẩn 100% theo `v2.3-final 🔒`** (ví dụ Opinion dài `10` tok nhưng là 1 ý chính liền mạch tự nhiên, **không** chứa `,`/`;`, không thừa rìa, đúng Aspect & Polarity). | `new_triplets_semeval_v2` **phải giống hệt** `triplets_semeval_v2` cũ. |
-| **`TRIM`** | Giữ cấu trúc đơn/cũ nhưng **cắt tỉa rìa thừa**, cắt bỏ vế phụ lặp nghĩa/cảm thán sau dấu `,`/`;`, hoặc chỉnh lại biên Aspect / nhãn Polarity theo `v2.3-final 🔒`. | `new_triplets_semeval_v2` **phải khác** `v1` và **không rỗng `[]`**. |
-| **`SPLIT`** | Tách `1` Opinion `v1` tham lam gộp đa vế (ngăn cách bằng `,` / `;` / liên từ) thành **`2–3` triplet độc lập** đạt đủ **Cổng 4-Check `v2.3-final 🔒`** (khác trục thông tin hoặc đối lập cực tính). | `new_triplets_semeval_v2` **phải khác** `v1` và **không rỗng `[]`**. |
-| **`REJECT`** | Đọc trọn ngữ cảnh (*Empty Gate Context-First `v2.3-final`*) xác định câu ngoài TP.HCM, spam/quảng cáo, hoặc không chứa tình trạng ngập/thoát nước/triều cường. | `new_triplets_semeval_v2` **bắt buộc bằng `[]`** và `new_triplets_readable` bằng `[]`. |
+| **`KEEP`** | Nhãn `v1` cũ **đã chuẩn 100% theo `v2.3-final 🔒`** (dù dài `≥ 10` tok nhưng là 1 ý chính liền mạch tự nhiên, **không** chứa `,`/`;`, không thừa rìa, đúng Aspect & Polarity). | `new_triplets_semeval_v2` **bắt buộc giống hệt** `v1`. |
+| **`TRIM`** | Giữ cấu trúc đơn/cũ nhưng **cắt tỉa rìa thừa**, cắt vế phụ lặp nghĩa/cảm thán sau dấu `,`/`;`, hoặc chỉnh biên Aspect / nhãn Polarity theo `v2.3-final 🔒`. | `new_triplets_semeval_v2` **phải khác** `v1` và **khác `[]`**. |
+| **`SPLIT`** | Tách `1` Opinion `v1` tham lam gộp nhiều vế (qua `,`/`;`/liên từ) thành **`2–3` triplet độc lập** đạt đủ **Cổng 4-Check `v2.3-final 🔒`** (khác trục thông tin hoặc đối lập cực tính). | `new_triplets_semeval_v2` **phải khác** `v1` và **khác `[]`**. |
+| **`REJECT`** | Đọc trọn ngữ cảnh (*Empty Gate Context-First `v2.3-final`*) xác định câu ngoài TP.HCM, spam/quảng cáo hoặc không mô tả tình trạng ngập/thoát nước/triều cường. | `new_triplets_semeval_v2` **bắt buộc `[]`** & `new_triplets_readable` **`[]`**. |
+
+### 5 Kỷ Luật Sắt Chống Sai Sót Khi Chạy Agent
+1. **Cách ly tuyệt đối ở Bước 1 (`test_118` + `dev_146`):** CẤM đọc thư mục của người còn lại (`thuan/` vs `hung/`) và CẤM đọc `r1..r4_gold.txt`!
+2. **KHÔNG tin mù quáng nhãn `v1` cũ:** Đọc từng chữ của `text` từ đầu đến cuối theo `v2.3-final 🔒` (kiểm tra cả Aspect: tiền tố `cầu/chợ/hầm chui/dự án`, đường liệt kê, Mẫu 4 phường trong ngoặc; Opinion: không dấu `,`/`;`, cắt rìa trái `có` trước `nguy cơ/khả năng`, `việc`, `xuất hiện`, `vượt`, `hầu như`, cắt rìa phải `trong nước`, `hơn mọi năm`; Polarity: `NEU` dự báo/chỉ đạo/thông số kỹ thuật vs `NEG` ngập thật vs `POS` tiến độ/giải pháp hiệu quả).
+3. **KHÔNG cắt cụt máy móc hay bỏ câu chỉ vì `≥ 10/12` token** (đúng chốt `v2.3-final` #3).
+4. **TUYỆT ĐỐI KHÔNG sửa 1 ký tự nào của `text`** — tính chỉ số 0-based bằng Python (`tokens = text.split()`) + Reverse Assertion 100% khớp giữa `semeval_v2` và `readable`.
+5. **BẮT BUỘC chạy `--validate` đạt `ERROR = 0`** + Human Recheck kỹ 4 nhóm (`REJECT`, `KEEP ≥ 10 tok`, `POS/NEU`, `SPLIT ≥ 3` triplet) trước khi push!
 
 ---
 
-## 3. NGUYÊN TẮC KỶ LUẬT CHỐNG SAI SÓT (ĐỌC KỸ TRƯỚC KHI CHẠY AGENT!)
+## 4. PROMPT COPY-PASTE CHO AGENT & LỆNH KIỂM LỖI TỰ ĐỘNG
 
-1. **Cách ly tuyệt đối ở Đợt 1 (`test_118` & `dev_146`):**
-   - **CẤM** Agent của Hưng đọc thư mục `data/audit/v2_reannotation/thuan/` (và ngược lại!).
-   - **CẤM** đọc `data/audit/iaa_4rounds/round_*/r*_gold.txt` khi đang làm `test_118` hoặc `dev_146` để bảo toàn tính độc lập 100%!
-2. **KHÔNG mù quáng tin nhãn `v1` cũ:**
-   - File `queues/*.jsonl` có sẵn `triplets_readable` (nhãn `v1`) để đối chiếu `KEEP/TRIM/SPLIT`, nhưng Agent **BẮT BUỘC đọc từng chữ của `text` từ đầu đến cuối** theo đúng **`CAM_NANG v2.3-final 🔒`** (kiểm tra cả Aspect: thiếu tiền tố `cầu/chợ/hầm chui/dự án`, sót tuyến đường liệt kê, Mẫu 4 phường trong ngoặc; kiểm tra Opinion: không dấu `,`/`;`, cắt rìa trái `có` trước `nguy cơ/khả năng`, `việc`, `xuất hiện`, `vượt`, `hầu như`, cắt rìa phải `trong nước`, `hơn mọi năm`; kiểm tra Polarity: `NEU` dự báo/chỉ đạo/thông số kỹ thuật vs `NEG` ngập thật vs `POS` tiến độ/vận hành/giải pháp hiệu quả).
-3. **KHÔNG cắt cụt máy móc hay bỏ câu vì độ dài `≥ 10/12` token:**
-   - Tuân thủ tuyệt đối chốt `v2.3-final` #3: chỉ ưu tiên chọn vế mục tiêu gọn khi câu chỉ đạo có vỏ hành động chung mở đầu; nếu toàn bộ cụm dài là 1 ý chính liền mạch bất khả phân thì **GIỮ NGUYÊN (`KEEP` hoặc `TRIM` sạch rìa)**.
-4. **TUYỆT ĐỐI KHÔNG sửa ký tự nào của `text`** — mọi chỉ số phải tính bằng `tokens = text.split()` (`0`-based) và chạy Reverse Assertion bằng Python trước khi ghi file!
-5. **BẮT BUỘC chạy lệnh tự kiểm lỗi đạt `ERROR = 0` + Human Recheck trước khi push:**
-   - Recheck kỹ 4 nhóm: mọi câu `REJECT` (`[]`), mọi câu `KEEP` còn `≥ 10` token, mọi câu có nhãn `POS`/`NEU`, và mọi câu `SPLIT ≥ 3` triplet.
-   - Chỉ `git add` file nằm trong thư mục của mình (`thuan/` hoặc `hung/`), **0 xung đột Git**!
+### 4.1. Prompt chuẩn Bước 1 — Làm liền `test_118` + `dev_146` (`264` câu)
 
----
-
-## 4. LỆNH CHẠY CHUẨN CHO THUẬN, HƯNG & AGENT (COPY-PASTE CHẠY NGAY)
-
-### 4.1. Prompt chuẩn giao cho Agent (áp dụng cho cả Thuận & Hưng)
-
-> **Thay `<TÊN_BẠN>` = `thuan` hoặc `hung`; thay `<INPUT_QUEUE>` & `<OUTPUT_FILE>` theo bảng Mục 1**  
-> *(Ví dụ Hưng làm `test_118`: `<TÊN_BẠN> = hung`, `<INPUT_QUEUE> = data/audit/v2_reannotation/queues/test_118.jsonl`, `<OUTPUT_FILE> = data/audit/v2_reannotation/hung/test_118_hung.jsonl`.)*
+> **Thay `<WHO>` = `thuan` hoặc `hung`**
 
 ```text
-VAI TRÒ: Bạn là Chuyên gia Kiểm định & Chuẩn hóa ASTE Ngập lụt Đô thị TP.HCM (RadiNet — GĐ [6]).
-NGƯỜI GÁN: <TÊN_BẠN> (cách ly độc lập 100%, TUYỆT ĐỐI KHÔNG đọc thư mục của người còn lại và KHÔNG đọc r1..r4_gold.txt).
+VAI TRÒ: Bạn là Chuyên gia Kiểm định & Chuẩn hóa ASTE Ngập lụt Đô thị TP.HCM (RadiNet — GĐ [6] Bước 1).
+NGƯỜI GÁN: <WHO> (cách ly độc lập 100%, TUYỆT ĐỐI KHÔNG đọc thư mục của người còn lại và KHÔNG đọc r1..r4_gold.txt).
 
 TỆP ĐƯỢC PHÉP ĐỌC:
 1) Guideline ĐÓNG BĂNG DUY NHẤT: documents/dataset_pipeline_v2/CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md (v2.3-final)
-2) Hướng dẫn GĐ [6]: documents/dataset_pipeline_v2/HUONG_DAN_THUC_HIEN_GIAI_DOAN_6_CHUAN_HOA_1432_CAU.md
-3) Hàng đợi đầu vào: <INPUT_QUEUE>
+2) Hướng dẫn GĐ [6]-[7]: documents/dataset_pipeline_v2/HUONG_DAN_THUC_HIEN_GIAI_DOAN_6_CHUAN_HOA_1432_CAU.md
+3) Hai hàng đợi đầu vào:
+   - data/audit/v2_reannotation/queues/test_118.jsonl (118 câu)
+   - data/audit/v2_reannotation/queues/dev_146.jsonl  (146 câu)
 
 NHIỆM VỤ:
-- Đọc từng chữ và hiểu rõ ngữ cảnh của TỪNG CÂU trong <INPUT_QUEUE> (không tin mù quáng nhãn v1 cũ; kiểm tra đầy đủ Empty Gate Context-First, Aspect Location-Anchored & Mẫu 4, Opinion Anti-Greedy không dấu phẩy, Cổng 4-Check tách đa triplet, và Polarity NEG/NEU/POS theo đúng v2.3-final).
-- Gán đúng 1 trong 4 hành động: KEEP | TRIM | SPLIT | REJECT kèm lý do ngắn gọn (<= 25 từ).
-- TUYỆT ĐỐI KHÔNG sửa 1 ký tự nào của `text`. Tính chỉ số 0-based bằng Python (`tokens = text.split()`) và kiểm tra Reverse Assertion 100% khớp nguyên văn giữa `new_triplets_semeval_v2` và `new_triplets_readable`.
-- Xuất đúng định dạng JSONL (đủ 100% số dòng theo đúng thứ tự queue_id) vào: <OUTPUT_FILE>
-- Sau khi xuất, BẮT BUỘC chạy lệnh kiểm định tự động đạt ERROR = 0:
-  D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage6.py --validate <OUTPUT_FILE>
-- Cuối cùng, tóm tắt thống kê (KEEP/TRIM/SPLIT/REJECT, Mean Op Len, Comma %, NEG/NEU/POS) và liệt kê các nhóm câu khó (REJECT, KEEP >= 10 tok, POS/NEU, SPLIT phức tạp) để tôi tự recheck trước khi chốt và push lên GitHub!
+- Xử lý thật tỉ mỉ TỪNG FILE MỘT (xong test_118 rồi làm tiếp dev_146). Đọc từng chữ và hiểu rõ ngữ cảnh từng câu theo đúng v2.3-final (KHÔNG tin mù quáng nhãn v1 cũ; kiểm tra đủ Empty Gate Context-First, Aspect Location-Anchored & Mẫu 4, Opinion Anti-Greedy không dấu phẩy, Cổng 4-Check, và Polarity NEG/NEU/POS).
+- Gán đúng 1 hành động KEEP | TRIM | SPLIT | REJECT kèm lý do ngắn (<= 25 từ).
+- TUYỆT ĐỐI KHÔNG sửa ký tự nào của `text`. Tính chỉ số 0-based bằng Python (`tokens = text.split()`) và kiểm tra Reverse Assertion 100% khớp nguyên văn giữa `new_triplets_semeval_v2` và `new_triplets_readable`.
+- Xuất đúng định dạng JSONL vào 2 file:
+  1) data/audit/v2_reannotation/<WHO>/test_118_<WHO>.jsonl (đủ 118 dòng)
+  2) data/audit/v2_reannotation/<WHO>/dev_146_<WHO>.jsonl  (đủ 146 dòng)
+- BẮT BUỘC chạy lệnh tự kiểm lỗi đạt ERROR = 0 cho CẢ 2 FILE:
+  D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage6.py --validate data/audit/v2_reannotation/<WHO>/test_118_<WHO>.jsonl
+  D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage6.py --validate data/audit/v2_reannotation/<WHO>/dev_146_<WHO>.jsonl
+- Tóm tắt thống kê từng file (KEEP/TRIM/SPLIT/REJECT, Mean Op Len, Comma %, NEG/NEU/POS) và liệt kê các câu khó (REJECT, KEEP >= 10 tok, POS/NEU, SPLIT phức tạp) để tôi tự recheck trước khi push 1 lần lên GitHub!
 ```
 
-### 4.2. Lệnh PowerShell kiểm lỗi & chấm IAA tự động
+### 4.2. Lệnh PowerShell kiểm lỗi & chấm IAA 1 lần cho cả `test_118` + `dev_146`
 
 ```powershell
-# 1) Tự kiểm tra 0 lỗi cho file vừa làm (bắt buộc chạy trước khi push!):
-D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage6.py --validate data/audit/v2_reannotation/thuan/test_118_thuan.jsonl
+# 1) Tự kiểm lỗi trước khi push (thay thuan hoặc hung):
 D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage6.py --validate data/audit/v2_reannotation/hung/test_118_hung.jsonl
+D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage6.py --validate data/audit/v2_reannotation/hung/dev_146_hung.jsonl
 
-# 2) Khi CẢ 2 ĐÃ NỘP XONG test_118 (hoặc dev_146) -> Chạy 1 lệnh tính IAA & xuất bảng phân xử:
+# 2) Khi CẢ 2 ĐÃ PUSH XONG test_118 + dev_146 -> Chấm IAA 1 lần cho cả 2 tập:
 D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage6.py --score-iaa --split test
 D:\SE363_RAWDATA\.venv\Scripts\python.exe scripts/dataset/validate_and_score_stage6.py --score-iaa --split dev
 ```
 
 ---
 
-## 5. MẪU TIN NHẮN COPY-PASTE GỬI THẲNG CHO HƯNG (ĐỂ BẮT ĐẦU NGAY!)
+## 5. MẪU TIN NHẮN COPY-PASTE GỬI NGAY CHO HƯNG
 
 > *"Hưng ơi, Round 4 và cả GĐ `[5]` (400 câu IAA + Hình 1 đường cong học) đã chốt xong 100% và push lên GitHub rồi nha (`Triplet Strict R4 = 85.80%`, `test = 85.39%`, PASS `7/7` cổng)!*  
-> *Giờ tụi mình sang luôn **GĐ `[6]`** nhé — mình đã push hướng dẫn chi tiết + script kiểm lỗi tự động lên repo rồi. Hưng `git pull origin main` về và chỉ cần mở đúng 2 file:*  
-> *1. `documents/dataset_pipeline_v2/HUONG_DAN_THUC_HIEN_GIAI_DOAN_6_CHUAN_HOA_1432_CAU.md`*  
-> *2. `documents/dataset_pipeline_v2/CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md` (`v2.3-final 🔒`, không sửa gì nữa!)*  
-> *Phần việc của Hưng ở GĐ `[6]` cực gọn: làm **độc lập** 2 file đánh giá trước là **`test_118.jsonl` (118 câu)** → lưu `data/audit/v2_reannotation/hung/test_118_hung.jsonl` và **`dev_146.jsonl` (146 câu)** → lưu `data/audit/v2_reannotation/hung/dev_146_hung.jsonl` (mình cũng làm độc lập 2 file đó bên thư mục `thuan/`, tuyệt đối không nhìn bài nhau nhé!). Trong file hướng dẫn mục 4.1 có sẵn Prompt copy-paste cho Agent của Hưng + lệnh `validate_and_score_stage6.py --validate` tự bắt lỗi 0 sai sót. Hưng làm xong `test_118` thì push lên trước để tụi mình chấm IAA + chốt vàng `test` luôn, rồi nối tiếp `dev_146` nha! Toàn bộ `train` 1,168 câu mình sẽ lo, xong Hưng sẽ làm bước cuối là hậu kiểm Expert QC 200 câu để đóng băng Master v2!"*
+> *Hôm nay tụi mình tập trung dứt điểm **Chặng 1 — GĐ `[6]` & `[7]`** để khóa sạch Dataset v2 nhé! Hưng `git pull origin main` về và mở đúng 2 file:*  
+> *1. `documents/dataset_pipeline_v2/HUONG_DAN_THUC_HIEN_GIAI_DOAN_6_CHUAN_HOA_1432_CAU.md` (có sẵn sơ đồ thư mục, Prompt copy-paste cho Agent và lệnh kiểm lỗi tự động)*  
+> *2. `documents/dataset_pipeline_v2/CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md` (`v2.3-final 🔒`, giữ nguyên không sửa luật!)*  
+> *Phần việc Bước 1 của Hưng cực gọn: làm **độc lập liền cả 2 file** `data/audit/v2_reannotation/queues/test_118.jsonl` (118 câu) + `dev_146.jsonl` (146 câu) → lưu vào `data/audit/v2_reannotation/hung/test_118_hung.jsonl` và `data/audit/v2_reannotation/hung/dev_146_hung.jsonl` (tuyệt đối không mở thư mục `thuan/` nhé!). Làm xong chạy 2 lệnh `validate_and_score_stage6.py --validate` báo `ERROR = 0` rồi **push 1 lần cả 2 file lên luôn** để tụi mình chấm IAA 1 lần và họp phân xử chốt vàng `test` + `dev` luôn một thể! Xong Bước 1 mình sẽ lo toàn bộ `train` 1,168 câu, rồi Hưng làm bước chốt cuối GĐ `[7]` hậu kiểm Expert QC 200 câu (< 5%) là khóa cứng Dataset v2 xong xuôi!"*
