@@ -118,7 +118,29 @@ data/processed/aste_frozen_v2_*/                  # ★ THÀNH PHẨM ĐÓNG BĂ
 - **Đã chốt Bước 2 — Đợt 2B (`train_part2_thuan_done.jsonl`):** `584/584` câu (`330 SPLIT / 218 TRIM / 31 KEEP / 5 REJECT`, `1,237` triplets, Mean Op Len `4.57`, khớp `15/15` câu trùng R4, **`ERROR = 0`**, SHA-256 `c891bce19a76add5a5e6db3cb0fb5df2a595b99c694fd051d563647b952aaf50`).
 - **Đã chốt Bước 2 — Đợt 2C (`stage0_drift_5_patches.jsonl`):** Vá đủ **`5/5`** ca `3_true_annotation_drift` từ Stage-0 (`3` bản vá mới ngoài hàng đợi anti-greedy `1,432`: `A009 [dev]`, `A086 [test]`, `A100 [test]` + `2` bản đồng bộ khớp 100% với hàng đợi: `A066 == Q_TR2_0106`, `A197 == Q_TR1_0548`; `6` triplets, **`ERROR = 0`**, SHA-256 `697a019432ebd919eabab161010fd94d617d3a19f9fe664b1b5a4f2540c04cc6`).
 - **✅ HOÀN TẤT 100% GIAI ĐOẠN `[6]`:** Tổng cộng **`1,432`** câu hàng đợi (`2,980` triplets: `2,409 NEG / 377 NEU / 194 POS`, `14 []`, Mean Op Len **`4.50` tok**, khớp **`41/41`** dòng trùng `r4_gold.txt`, **`31/31`** nhóm trùng văn bản xuyên tập đạt **`0` mâu thuẫn**, `4/4` queue gốc SHA-256 bất biến) + **`3`** bản vá mới Đợt 2C = **`1,435`** bản ghi sạch sẵn sàng cho GĐ `[7]`!
-- **Việc kế tiếp ngay (Bước 3 — GĐ `[7]`):** Bốc mẫu ngẫu nhiên phân tầng **`200` câu `train`** (`seed=42`) vào `queues/qc_200_from_train.jsonl` để **Hưng + Agent B** hậu kiểm độc lập Expert QC (`< 5.0%`) → hợp nhất đóng băng **`master_v2_clean_12k7.jsonl`**!
+- **✅ HOÀN TẤT 100% GIAI ĐOẠN `[7]` — EXPERT QC (`< 5.0%` PASS) & KHÓA DATASET `RADINET v2.0 CLEAN` *(26/12/2026)*:**
+  - **Cổng chính Expert QC (*Polish-ASTE, LREC-COLING 2024*, `N = 200` mẫu phân tầng `train`, `seed=42`):** Hưng nộp `hung/qc_200_hung_review.jsonl` (`ERROR = 0`, SHA-256 `fbf136bf01890dfe...`).
+    - **Raw Expert QC Revision Rate (Hưng gắn cờ):** **`6 / 200 = 3.00%`** *(Wilson 95% CI `[1.38%, 6.39%]`)* → **PASS `< 5.0%`** (`194/200` `ACCEPT`).
+    - **Confirmed Expert QC Correction Rate (sau phân xử `5` theo Hưng + `1` giữ Thuận đồng bộ `R3_046`/`Q_TEST_0035`):** **`5 / 200 = 2.50%`** *(Wilson 95% CI `[1.07%, 5.72%]`)* → **PASS `< 5.0%`** (`2 SPLIT`, `1 ASPECT`, `1 OPINION_BOUNDARY`, `1 EMPTY_GATE`, `0 POLARITY`, `0 INDEX`). Biên bản khóa tại `adjudicated/qc_200_adjudication.csv` & `adjudicated/qc_200_confirmed_patches.jsonl`.
+  - **Chỉ số phụ hậu kiểm (*Unblinded Post-QC Triplet Retention* — ghi tách riêng, KHÔNG gộp vào bảng IAA mù độc lập):**
+    - Raw (Thuận vs. Hưng QC): `Triplet Strict F1 = 98.94%`, `Aspect = 99.01%`, `Opinion = 98.89%`, `Polarity κ = 1.0000`, `Empty κ = 0.8547`, `Token κ (Aspect/Opinion) = 0.9843 / 0.9899`.
+    - Confirmed (Thuận vs. Final Adjudicated): `Triplet Strict F1 = 99.06%`, `Aspect = 99.21%`, `Opinion = 98.89%`, `Polarity κ = 1.0000`, `Empty κ = 0.8547`.
+  - **Đóng băng kho Master & 6 bộ split đối xứng `data/processed/aste_frozen_v2_*` (`scripts/dataset/freeze_master_v2_clean.py`):**
+    - `master_v2_clean_12k7.jsonl` (`12,749` dòng = `6,880` thật sạch + `5,869` synthetic train-only nguyên bản; SHA-256 `17d1877e7cbadc20...`; kiểm toán **`ERROR = 0`** toàn kho & trên toàn bộ `6` thư mục đối xứng `aste_frozen_v2_{real_plus_allsyn, real_only, ablation_expert, ablation_phase4, ablation_cda, real_plus_v3syn}` bảo toàn **100% `split_ids` & `provenance_metadata.jsonl`**!).
+
+#### Bảng đối chiếu chuẩn Paper (Bảng 3): `RadiNet v1-frozen` vs. `RadiNet v2.0 Clean` (`6,880` câu thật)
+
+| Chỉ số trên `6,880` câu thật (`train 5,504 / dev 688 / test 688`) | **`v1-frozen`** | **`v2.0 Clean`** | Hiệu quả chuẩn hóa `v2.3-final` |
+| :--- | :---: | :---: | :--- |
+| **Tổng số câu thật (`split_ids` bất biến 100%)** | `6,880` | `6,880` | `1,364` câu cập nhật nhãn (`19.83%`); `0` thay đổi split |
+| **Tổng số Triplets (`NEG / NEU / POS`)** | `8,500` (`6,392 / 1,440 / 668`) | **`9,509`** (`7,449 / 1,397 / 663`) | **`+1,009` (`+11.87%`)** nhờ tách đa trục nguyên tử |
+| **Câu rỗng `[]` (Empty Gate)** | `660` (`9.59%`) | **`675` (`9.81%`)** | `+15` câu ngoài phạm vi / hashtag rác bị lọc chuẩn |
+| **Mean Opinion Length (tok) / Max** | `5.32` tok *(max `39`)* | **`3.79` tok** *(max **`17`**)* | **Giảm `-28.8%`** TB; cắt hẳn đuôi dài `39 → 17` tok |
+| **Opinion dài `≥ 10` token** | `1,298` (`15.27%`) | **`158` (`1.66%`)** | **Giảm `-87.8%`** (chỉ giữ ý chính liền mạch hợp nghĩa) |
+| **Opinion chứa dấu phẩy (tổng / phi thập phân)** | `1,224` (`14.40%`) / `1,113` (`13.09%`) | **`75` (`0.79%`) / `27` (`0.28%`)** | **Giảm `-93.9%` tổng / `-97.6%` dấu phẩy phi thập phân!** |
+| **Phân rã `v2` theo split (`Triplets` / `Mean Op` / `Non-dec Comma`)** | — | `train`: `7,596` / `3.82` / `0.30%`<br>`dev`: `954` / `3.71` / `0.21%`<br>`test`: `959` / `3.68` / `0.21%` | Tập `dev`/`test` cực gọn sạch (`0.21%` dấu phẩy phi thập phân, **`ERROR = 0`**) |
+
+- **🎉 CHẶNG 1 (DATASET `v2.0 CLEAN` — GĐ `[0]–[7], [9]`) ĐÃ HOÀN TẤT 100%!** Sẵn sàng bước sang **Giai đoạn `[8]` & `[10]`** (Huấn luyện bảng chính Frozen Clean v2, CRF/BiLSTM-CRF, Ensemble PhoBERT+BARTpho, Ablation `POS/NEU/NEG`, Định vị `150–200` mẫu 95% CI, Veracity LogReg).
 
 ---
 

@@ -1,0 +1,261 @@
+{
+  "scored_at": "2026-12-26T23:17:36",
+  "stage": "Stage [7] Independent Expert QC (N=200 from train_1168)",
+  "guideline_version": "v2.3-final (frozen)",
+  "queue_file": "data/audit/v2_reannotation/queues/qc_200_from_train.jsonl",
+  "queue_sha256": "3bb790e983086a1da339a2fb4cd18136aebd07815cdc6cc4d278a5b0c06d997c",
+  "review_diagnostics": {
+    "file": "data/audit/v2_reannotation/hung/qc_200_hung_review.jsonl",
+    "sha256": "fbf136bf01890dfe1460c00f398579c2f4590374c41db308fa055da4fabd9e99",
+    "n_sentences": 200,
+    "verdict_counts": {
+      "ACCEPT": 194,
+      "REVISE": 6
+    },
+    "raw_qc_revision_rate_pct": 3.0,
+    "raw_qc_revision_wilson_95_ci_pct": [
+      1.38,
+      6.39
+    ],
+    "gate_threshold_pct": 5.0,
+    "raw_gate_pass": true,
+    "error_type_counts": {
+      "SPLIT": 2,
+      "EMPTY_GATE": 1,
+      "ASPECT": 2,
+      "OPINION_BOUNDARY": 1
+    },
+    "total_triplets": 424,
+    "polarity_counts": {
+      "NEG": 356,
+      "NEU": 44,
+      "POS": 24
+    },
+    "audit_index_integrity": "ERROR=0"
+  },
+  "revisions_breakdown": {
+    "by_train_batch": {
+      "train_part1": 4,
+      "train_part2": 2
+    },
+    "by_source_group": {
+      "social": 4,
+      "news": 2
+    },
+    "by_thuan_action": {
+      "SPLIT": 2,
+      "TRIM": 4
+    }
+  },
+  "pairwise_agreement_thuan_vs_hung_qc": {
+    "n_sentences": 200,
+    "sentence_exact_agreement": {
+      "exact_matches": 194,
+      "disagreements": 6,
+      "pct": 97.0,
+      "disagreement_breakdown": {
+        "TRIPLET_COUNT_DIFF": 4,
+        "EMPTY_VS_NONEMPTY": 1,
+        "OPINION_DIFF": 1
+      }
+    },
+    "empty_rejection_kappa": {
+      "n": 200,
+      "observed_agreement": 99.5,
+      "expected_agreement": 96.56,
+      "kappa": 0.8547
+    },
+    "empty_rejection_f1": {
+      "tp": 3,
+      "count_a": 3,
+      "count_b": 4,
+      "precision": 75.0,
+      "recall": 100.0,
+      "f1": 85.71
+    },
+    "polarity_kappa_strict_matched": {
+      "n": 421,
+      "observed_agreement": 100.0,
+      "expected_agreement": 72.45,
+      "kappa": 1.0
+    },
+    "polarity_kappa_iou50_matched": {
+      "n": 421,
+      "observed_agreement": 100.0,
+      "expected_agreement": 72.45,
+      "kappa": 1.0
+    },
+    "polarity_kappa_relaxed_matched": {
+      "n": 421,
+      "observed_agreement": 100.0,
+      "expected_agreement": 72.45,
+      "kappa": 1.0
+    },
+    "aspect_span_strict": {
+      "tp": 251,
+      "count_a": 254,
+      "count_b": 253,
+      "precision": 99.21,
+      "recall": 98.82,
+      "f1": 99.01
+    },
+    "aspect_span_iou_50": {
+      "tp": 251,
+      "count_a": 254,
+      "count_b": 253,
+      "precision": 99.21,
+      "recall": 98.82,
+      "f1": 99.01
+    },
+    "aspect_span_relaxed": {
+      "tp": 251,
+      "count_a": 254,
+      "count_b": 253,
+      "precision": 99.21,
+      "recall": 98.82,
+      "f1": 99.01
+    },
+    "opinion_span_strict": {
+      "tp": 356,
+      "count_a": 362,
+      "count_b": 358,
+      "precision": 99.44,
+      "recall": 98.34,
+      "f1": 98.89
+    },
+    "opinion_span_iou_50": {
+      "tp": 356,
+      "count_a": 362,
+      "count_b": 358,
+      "precision": 99.44,
+      "recall": 98.34,
+      "f1": 98.89
+    },
+    "opinion_span_relaxed": {
+      "tp": 356,
+      "count_a": 362,
+      "count_b": 358,
+      "precision": 99.44,
+      "recall": 98.34,
+      "f1": 98.89
+    },
+    "triplet_strict": {
+      "tp": 421,
+      "count_a": 427,
+      "count_b": 424,
+      "precision": 99.29,
+      "recall": 98.59,
+      "f1": 98.94
+    },
+    "triplet_iou_50": {
+      "tp": 421,
+      "count_a": 427,
+      "count_b": 424,
+      "precision": 99.29,
+      "recall": 98.59,
+      "f1": 98.94
+    },
+    "triplet_relaxed_overlap": {
+      "tp": 421,
+      "count_a": 427,
+      "count_b": 424,
+      "precision": 99.29,
+      "recall": 98.59,
+      "f1": 98.94
+    },
+    "token_kappa_aspect": {
+      "n": 7364,
+      "observed_agreement": 99.77,
+      "expected_agreement": 85.29,
+      "kappa": 0.9843
+    },
+    "token_kappa_opinion": {
+      "n": 7364,
+      "observed_agreement": 99.66,
+      "expected_agreement": 66.49,
+      "kappa": 0.9899
+    },
+    "diagnostics_annotator_a": {
+      "total_triplets": 427,
+      "empty_sentences": 3,
+      "polarity_counts": {
+        "NEG": 357,
+        "NEU": 47,
+        "POS": 23
+      },
+      "mean_opinion_len": 4.31,
+      "median_opinion_len": 4,
+      "opinion_with_comma_count": 19,
+      "opinion_with_comma_pct": 4.45,
+      "opinion_ge_10_count": 27,
+      "opinion_ge_10_pct": 6.32
+    },
+    "diagnostics_annotator_b": {
+      "total_triplets": 424,
+      "empty_sentences": 4,
+      "polarity_counts": {
+        "NEG": 356,
+        "NEU": 44,
+        "POS": 24
+      },
+      "mean_opinion_len": 4.32,
+      "median_opinion_len": 4.0,
+      "opinion_with_comma_count": 18,
+      "opinion_with_comma_pct": 4.25,
+      "opinion_ge_10_count": 27,
+      "opinion_ge_10_pct": 6.37
+    },
+    "certification_gate": {
+      "thresholds": {
+        "empty_kappa": 0.8,
+        "polarity_kappa": 0.85,
+        "aspect_strict_f1": 85.0,
+        "opinion_strict_f1": 70.0,
+        "opinion_iou50_f1": 80.0,
+        "triplet_strict_f1": 65.0,
+        "triplet_iou50_f1": 75.0
+      },
+      "checks": {
+        "empty_kappa": true,
+        "polarity_kappa": true,
+        "aspect_strict_f1": true,
+        "opinion_strict_f1": true,
+        "opinion_iou50_f1": true,
+        "triplet_strict_f1": true,
+        "triplet_iou50_f1": true
+      },
+      "all_passed": true
+    }
+  },
+  "revisions_csv": "data/audit/v2_reannotation/adjudicated/qc_200_revisions.csv",
+  "adjudication_final": {
+    "adjudicated_at": "2026-12-26T23:27:51",
+    "adjudication_csv": "data/audit/v2_reannotation/adjudicated/qc_200_adjudication.csv",
+    "confirmed_patches_jsonl": "data/audit/v2_reannotation/adjudicated/qc_200_confirmed_patches.jsonl",
+    "confirmed_patches_sha256": "35ac6aac87efaffa1e678d94f8ee6f608debb598514d42d29801481117f0f791",
+    "raw_revisions_flagged_by_hung": 6,
+    "confirmed_revisions_applied": 5,
+    "kept_thuan_after_adjudication": 1,
+    "confirmed_qc_correction_rate_pct": 2.5,
+    "confirmed_qc_correction_wilson_95_ci_pct": [
+      1.07,
+      5.72
+    ],
+    "gate_threshold_pct": 5.0,
+    "confirmed_gate_pass": true,
+    "confirmed_error_type_counts": {
+      "SPLIT": 2,
+      "EMPTY_GATE": 1,
+      "OPINION_BOUNDARY": 1,
+      "ASPECT": 1
+    },
+    "methodological_note": "Unblinded Expert QC audit (Polish-ASTE, LREC-COLING 2024 protocol). Report Raw (3.00%, 6/200) & Confirmed (2.50%, 5/200) Correction/Revision Rates as primary Stage [7] QC gate metrics; report Triplet-level Retention F1 strictly as a secondary unblinded post-QC consistency diagnostic, separate from blind independent IAA (R1-R4, test_118, dev_146).",
+    "unblinded_triplet_retention_thuan_vs_final": {
+      "triplet_strict_f1": 99.06,
+      "aspect_strict_f1": 99.21,
+      "opinion_strict_f1": 98.89,
+      "polarity_kappa": 1.0,
+      "empty_kappa": 0.8547
+    }
+  }
+}

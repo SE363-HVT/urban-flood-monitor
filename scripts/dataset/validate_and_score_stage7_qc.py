@@ -460,7 +460,7 @@ def load_r4_gold_map() -> Dict[str, Tuple[str, str]]:
                 continue
             txt, rhs = line.rstrip("\n").split("####", 1)
             trips = [(tuple(a), tuple(o), p) for a, o, p in ast.literal_eval(rhs.strip())]
-            out[txt.strip()] = (f"R4_{idx:03d}", format_readable_triplets(txt, trips))
+            out[txt.strip()] = (f"R4_{idx:03d}", format_readable_triplets(txt.split(), trips))
     return out
 
 
@@ -472,7 +472,13 @@ def score_qc_review(review_path: str) -> Dict[str, Any]:
     thuan_sets = [normalize_triplets(q["thuan_triplets_semeval_v2"], "thuan_triplets_semeval_v2") for q in qrows]
     hung_sets = [normalize_triplets(r["revised_triplets_semeval_v2"], "revised_triplets_semeval_v2") for r in rrows]
 
-    iaa_metrics = compute_round_iaa(texts, thuan_sets, hung_sets)
+    ann_a = [(txt, txt.split(), tt) for txt, tt in zip(texts, thuan_sets)]
+    ann_b = [(txt, txt.split(), ht) for txt, ht in zip(texts, hung_sets)]
+    blind_proxy = [
+        {"pilot_id": q["qc_id"], "record_id": q["record_id"], "text": q["text"]}
+        for q in qrows
+    ]
+    iaa_metrics, _ = compute_round_iaa(ann_a, ann_b, blind_rows=blind_proxy)
 
     by_batch = Counter()
     by_sg = Counter()
@@ -497,10 +503,10 @@ def score_qc_review(review_path: str) -> Dict[str, Any]:
                     "thuan_action": q["thuan_action"],
                     "error_type": r.get("error_type", ""),
                     "text": q["text"],
-                    "thuan_readable": format_readable_triplets(q["text"], tt),
+                    "thuan_readable": format_readable_triplets(q["text"].split(), tt),
                     "thuan_semeval_v2": format_semeval_triplets(tt),
                     "thuan_reason": q["thuan_reason"],
-                    "hung_revised_readable": format_readable_triplets(q["text"], ht),
+                    "hung_revised_readable": format_readable_triplets(q["text"].split(), ht),
                     "hung_revised_semeval_v2": format_semeval_triplets(ht),
                     "hung_qc_comment": r.get("qc_comment", ""),
                     "r4_gold_ref": r4_ref,

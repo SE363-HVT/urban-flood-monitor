@@ -1,0 +1,319 @@
+{
+  "dataset_name": "HCMC Urban Flood ASTE — Frozen Clean v2.0 Split (aste_frozen_v2_real_plus_allsyn)",
+  "dataset_label": "aste_frozen_v2_real_plus_allsyn",
+  "random_seed": 42,
+  "index_convention": {
+    "unit": "whitespace/syllable-level",
+    "base": "0-based",
+    "endpoints": "inclusive_both_ends",
+    "punctuation": "isolated_as_independent_tokens",
+    "description_vi": "Chỉ số token tính ở mức âm tiết/khoảng trắng (whitespace/syllable-level), đánh số từ 0 (0-based), đóng ở cả hai đầu (inclusive endpoints), dấu câu được tách thành token độc lập — phân biệt rõ với Vi-AbSQA (tách từ ghép bằng _) và UIT-ViSD4SA (chỉ số ký tự character offsets).",
+    "description_en": "0-based whitespace/syllable-level token indices with inclusive start and end endpoints and punctuation isolated as standalone tokens (distinct from Vi-AbSQA word-segmented '_' tokens and UIT-ViSD4SA character offsets)."
+  },
+  "provenance_cleanup": {
+    "hashtags_remaining_in_text": 0,
+    "provenance_metadata_file": "provenance_metadata.jsonl",
+    "provenance_metadata_sha256": "4021706192943a612960ed12055a7882c54dfe93c4b02ee1edf7368152b5c59c",
+    "split_ids_file": "split_ids.json",
+    "split_ids_sha256": "2b1bb977d13ae5e4fed4f8155cdba0debf0a8dba1e1a4851ccaf0c224ea4f90c"
+  },
+  "near_duplicate_audit": {
+    "method": "TF-IDF (1-2 gram) cosine + word-bigram Jaccard",
+    "threshold": 0.9,
+    "within_real_near_dup_edges_merged": {
+      "tfidf_pairs": 628,
+      "jaccard_pairs": 479,
+      "unique_connected_components": 2607,
+      "locked_train_components_matching_syn": 0
+    },
+    "before_near_dup_grouping": {
+      "source_dir": "data/processed/aste_real_eval_syn_train",
+      "tfidf_ge_090_pairs": {
+        "train_dev": 63,
+        "train_test": 49,
+        "dev_test": 2
+      },
+      "jaccard_ge_090_pairs": {
+        "train_dev": 46,
+        "train_test": 31,
+        "dev_test": 2
+      }
+    },
+    "after_frozen_split": {
+      "preserved_from_source_eval": {
+        "dev_kept_records": 503,
+        "dev_kept_pct": 73.11,
+        "test_kept_records": 559,
+        "test_kept_pct": 81.25
+      },
+      "cross_split_exact_norm_overlap": {
+        "train_dev": 0,
+        "train_test": 0,
+        "dev_test": 0
+      },
+      "cross_split_parent_id_overlap": {
+        "train_dev": 0,
+        "train_test": 0,
+        "dev_test": 0
+      },
+      "cross_split_tfidf_ge_090_pairs": {
+        "train_dev": 0,
+        "train_test": 0,
+        "dev_test": 0,
+        "syn_dev": 0,
+        "syn_test": 0
+      },
+      "cross_split_jaccard_ge_090_pairs": {
+        "train_dev": 0,
+        "train_test": 0,
+        "dev_test": 0,
+        "syn_dev": 0,
+        "syn_test": 0
+      }
+    }
+  },
+  "splits": {
+    "train": {
+      "file": "train_triplets.txt",
+      "sha256": "a1a2c5c65f4384337264fabd08e53ebb1f2e1145fddf213e620d8d29e6542ae9",
+      "real_records": 5504,
+      "synthetic_records": 5869,
+      "real_stats": {
+        "total_records": 5504,
+        "labeled_records": 4974,
+        "rejected_records": 530,
+        "rejected_pct": 9.63,
+        "total_triplets": 6767,
+        "polarity": {
+          "NEG": 5054,
+          "NEU": 1182,
+          "POS": 531
+        },
+        "source_group_breakdown": {
+          "social": 3363,
+          "news": 2141
+        },
+        "platform_breakdown": {
+          "tiktok": 1031,
+          "facebook": 2304,
+          "news": 2141,
+          "youtube": 28
+        },
+        "hashtag_stripped_rows": 687,
+        "total_hashtags_stripped": 2538,
+        "artificial_prefix_rows": 1855,
+        "artificial_prefix_pct": 33.7
+      },
+      "synthetic_stats": {
+        "total_records": 5869,
+        "labeled_records": 5677,
+        "rejected_records": 192,
+        "rejected_pct": 3.27,
+        "total_triplets": 7118,
+        "polarity": {
+          "NEG": 2303,
+          "NEU": 1375,
+          "POS": 3440
+        },
+        "source_group_breakdown": {
+          "synthetic_expert": 2483,
+          "synthetic_phase4": 2500,
+          "synthetic_cda": 886
+        },
+        "platform_breakdown": {
+          "expert_curation": 2483,
+          "phase4_thuan": 2500,
+          "cda_synthetic_inversion": 886
+        },
+        "hashtag_stripped_rows": 1003,
+        "total_hashtags_stripped": 2125,
+        "artificial_prefix_rows": 434,
+        "artificial_prefix_pct": 7.39
+      },
+      "total_records": 11373,
+      "labeled_records": 10651,
+      "rejected_records": 722,
+      "rejected_pct": 6.35,
+      "total_triplets": 13885,
+      "polarity": {
+        "NEG": 7357,
+        "NEU": 2557,
+        "POS": 3971
+      },
+      "source_group_breakdown": {
+        "social": 3363,
+        "synthetic_expert": 2483,
+        "news": 2141,
+        "synthetic_phase4": 2500,
+        "synthetic_cda": 886
+      },
+      "platform_breakdown": {
+        "tiktok": 1031,
+        "facebook": 2304,
+        "expert_curation": 2483,
+        "news": 2141,
+        "phase4_thuan": 2500,
+        "cda_synthetic_inversion": 886,
+        "youtube": 28
+      },
+      "hashtag_stripped_rows": 1690,
+      "total_hashtags_stripped": 4663,
+      "artificial_prefix_rows": 2289,
+      "artificial_prefix_pct": 20.13
+    },
+    "dev": {
+      "file": "dev_triplets.txt",
+      "sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+      "real_records": 688,
+      "synthetic_records": 0,
+      "total_records": 688,
+      "labeled_records": 619,
+      "rejected_records": 69,
+      "rejected_pct": 10.03,
+      "total_triplets": 853,
+      "polarity": {
+        "NEG": 660,
+        "NEU": 124,
+        "POS": 69
+      },
+      "source_group_breakdown": {
+        "social": 432,
+        "news": 256
+      },
+      "platform_breakdown": {
+        "tiktok": 175,
+        "news": 256,
+        "facebook": 246,
+        "youtube": 11
+      },
+      "hashtag_stripped_rows": 126,
+      "total_hashtags_stripped": 477,
+      "artificial_prefix_rows": 206,
+      "artificial_prefix_pct": 29.94
+    },
+    "test": {
+      "file": "test_triplets.txt",
+      "sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+      "real_records": 688,
+      "synthetic_records": 0,
+      "total_records": 688,
+      "labeled_records": 627,
+      "rejected_records": 61,
+      "rejected_pct": 8.87,
+      "total_triplets": 880,
+      "polarity": {
+        "NEG": 678,
+        "NEU": 134,
+        "POS": 68
+      },
+      "source_group_breakdown": {
+        "news": 316,
+        "social": 372
+      },
+      "platform_breakdown": {
+        "news": 316,
+        "tiktok": 138,
+        "facebook": 227,
+        "youtube": 7
+      },
+      "hashtag_stripped_rows": 84,
+      "total_hashtags_stripped": 317,
+      "artificial_prefix_rows": 203,
+      "artificial_prefix_pct": 29.51
+    }
+  },
+  "v2_release_info": {
+    "released_at": "2026-12-26T23:27:53",
+    "guideline_version": "v2.3-final (frozen)",
+    "v1_split_ids_preserved_exact": true,
+    "v1_split_ids_lists_sha256": "df1e77b92081dcd6110c9b6e4b596f1f8f19fdb41de101a51c1a7a51d9205e88",
+    "stage6_records_reviewed": 1432,
+    "stage6_stage0_drift_net_new_patches": 3,
+    "stage7_qc_confirmed_patches": 5,
+    "audit_index_integrity": {
+      "train": "ERROR=0; REVIEW=2687; exit=0",
+      "dev": "ERROR=0; REVIEW=258; exit=0",
+      "test": "ERROR=0; REVIEW=253; exit=0"
+    }
+  },
+  "v2_split_stats": {
+    "train": {
+      "total_sentences": 11373,
+      "labeled_sentences": 10637,
+      "empty_sentences": 736,
+      "empty_pct": 6.47,
+      "total_triplets": 14714,
+      "polarity": {
+        "NEG": 8231,
+        "NEU": 2516,
+        "POS": 3967
+      },
+      "mean_opinion_len": 5.65,
+      "median_opinion_len": 4.0,
+      "max_opinion_len": 21,
+      "mean_aspect_len": 3.03,
+      "opinion_with_comma_count": 1344,
+      "opinion_with_comma_pct": 9.13,
+      "opinion_with_non_decimal_comma_count": 1240,
+      "opinion_with_non_decimal_comma_pct": 8.43,
+      "opinion_ge_10_count": 2540,
+      "opinion_ge_10_pct": 17.26,
+      "sentences_max_op_ge_10": 2399,
+      "sentences_max_op_ge_8": 3004,
+      "sentences_with_comma_in_opinion": 1325,
+      "sentences_needs_anti_greedy_review": 2455
+    },
+    "dev": {
+      "total_sentences": 688,
+      "labeled_sentences": 618,
+      "empty_sentences": 70,
+      "empty_pct": 10.17,
+      "total_triplets": 954,
+      "polarity": {
+        "NEG": 760,
+        "NEU": 124,
+        "POS": 70
+      },
+      "mean_opinion_len": 3.71,
+      "median_opinion_len": 3.0,
+      "max_opinion_len": 13,
+      "mean_aspect_len": 2.77,
+      "opinion_with_comma_count": 4,
+      "opinion_with_comma_pct": 0.42,
+      "opinion_with_non_decimal_comma_count": 2,
+      "opinion_with_non_decimal_comma_pct": 0.21,
+      "opinion_ge_10_count": 14,
+      "opinion_ge_10_pct": 1.47,
+      "sentences_max_op_ge_10": 13,
+      "sentences_max_op_ge_8": 61,
+      "sentences_with_comma_in_opinion": 4,
+      "sentences_needs_anti_greedy_review": 16
+    },
+    "test": {
+      "total_sentences": 688,
+      "labeled_sentences": 627,
+      "empty_sentences": 61,
+      "empty_pct": 8.87,
+      "total_triplets": 959,
+      "polarity": {
+        "NEG": 761,
+        "NEU": 132,
+        "POS": 66
+      },
+      "mean_opinion_len": 3.68,
+      "median_opinion_len": 3,
+      "max_opinion_len": 12,
+      "mean_aspect_len": 2.74,
+      "opinion_with_comma_count": 4,
+      "opinion_with_comma_pct": 0.42,
+      "opinion_with_non_decimal_comma_count": 2,
+      "opinion_with_non_decimal_comma_pct": 0.21,
+      "opinion_ge_10_count": 9,
+      "opinion_ge_10_pct": 0.94,
+      "sentences_max_op_ge_10": 8,
+      "sentences_max_op_ge_8": 48,
+      "sentences_with_comma_in_opinion": 3,
+      "sentences_needs_anti_greedy_review": 11
+    }
+  }
+}
