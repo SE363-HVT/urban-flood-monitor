@@ -1,8 +1,6 @@
 # RadiNet · Duyệt M1–M5 và bàn giao bằng GitHub
 
-## Thuận chấm phiếu
-
-Dùng đúng phiên bản cdf75a6de13a7f86. Hoàn thành đủ 100 câu mỗi bộ, không tự đổi những quyết định đã chấm sau khi thấy dự đoán mô hình. Nếu đồng ý với mô tả trên phiếu thì xác nhận phương án. Tải JSON, đặt bản cuối cùng vào thư mục thu_nhan_json cùng cấp với tệp này. Giữ các bản tải dở ở nơi khác. Không đẩy phiếu riêng và ghi chú lên GitHub.
+**Bản chính thức trên main · 29/12/2026.** Thuận đã chấm đủ 500 mẫu. Hưng và agent đọc [hướng dẫn Bước 2.2](BAN_GIAO_B1_B2.md#hung-b22) để dựng release_v1, huấn luyện và trả kết quả. Phần dưới mô tả cách tính và bước Thuận làm sau khi Hưng trả dữ liệu.
 
 ## Cách tính
 
@@ -16,24 +14,11 @@ Tên dùng cho bản hiện tại là “Sinh câu bằng mô hình ngôn ngữ 
 
 BARTpho đọc văn bản trần của 126 câu, không nhận nhãn hay quyết định của Thuận. So sánh tập bộ ba theo chuỗi, chuẩn hóa Unicode, khoảng trắng và hoa thường. Đây là phép đối chiếu riêng, không phải Strict F1 theo chỉ số từ. BARTpho là một kiến trúc cũng dùng trong thí nghiệm sau. Không dùng dự đoán của nó để xóa mẫu, sửa nhãn hoặc chọn tỷ lệ M6. Không dùng điểm khớp để suy ra độ chính xác nhãn. Xem m5_second_read.json và m5_disagreements.json. Không công bố trọng số mô hình. Tệp trọng số cục bộ không nằm trong Git, có mã băm để đối chiếu.
 
-## Quy trình kỹ thuật thay cho ZIP
+## Thuận chuẩn bị M6 sau khi Hưng trả đủ dự đoán
 
-Chạy từ gốc dự án trong .venv ở nhánh thuan/dot-b. Không chạy lại lệnh tạo phiếu khi đang chấm. Đọc điểm từ một tệp duy nhất trong thư mục nhận, sau đó tạo bản phát hành mới khi có xác nhận phương án.
+Lấy kết quả đã hợp nhất từ main. Đối chiếu mã commit và cấu hình huấn luyện với [bản dữ liệu đã duyệt](release_v1/manifest.json). Khôi phục 10 tệp dự đoán dev đúng tên và thứ tự trong `results/v2_experiments/phase_b/dev_from_hung/`. Giữ test riêng cho Bảng 6 và phân tích lỗi. Không chạy lại lệnh tạo phiếu hay phát hành M1–M5.
 
-```
-python -B -m scripts.dataset.phase_b_human
-python -B -m scripts.dataset.phase_b_human --release results/v2_experiments/phase_b/release_v1
-```
-
-Kiểm tra dữ liệu liên hệ và bí mật trước push. Dùng danh sách tệp tường minh, không git add toàn bộ. GitHub chỉ cần phần bổ sung đã kiểm tra, manifest, quy trình, mã nguồn liên quan và kết quả tổng hợp. Không push ZIP, bản chép train/dev/test, nội dung riêng tư hay ghi chú. Tránh dùng gói pilot và lệnh phase_b_pilot để chạy chính thức sau khi có phiếu. Hưng lấy đúng commit phát hành trên GitHub, tạo lại các tập từ M0 bằng lệnh sau.
-
-```
-python -B -m scripts.dataset.phase_b_human --restore results/v2_experiments/phase_b/release_v1 --output data/processed/thu_nhan_b_v1
-```
-
-Hưng chạy PhoBERT và BARTpho cho từng bộ, cùng seed, giao thức và M0. Lưu băm train và commit phát hành. M1 lọc là nhánh mới, không thay điểm Expert Đợt A. M2 ngắn là biến thể. Báo số lượng câu thêm do khác quy mô, không quy toàn bộ chênh lệch cho riêng phương pháp. Hưng đưa 10 tệp dev vào nhánh hung/dot-b, tên {phobert_base_v2|bartpho_syllable}_{m1|m2_short|m3|m4|m5}_dev_pred.txt. Không đẩy nguyên văn câu có thông tin liên hệ lên kho công khai. Có thể trao đổi dự đoán theo mã băm và khôi phục cục bộ từ dev như quy trình T-A3.
-
-Sau khi fetch, đối chiếu commit và khôi phục dev tại máy Thuận mới chạy bước M6. Không chạy trên dữ liệu pilot. Lệnh tạo thử nghiệm từ đúng bản đã duyệt.
+Dùng lệnh dưới đây để tạo các cấu hình thử M6 từ dữ liệu đã duyệt. Thư mục đầu ra phải chưa tồn tại.
 
 ```
 python -B -m scripts.dataset.phase_b_human --restore results/v2_experiments/phase_b/release_v1 --dev-dir results/v2_experiments/phase_b/dev_from_hung --output results/v2_experiments/phase_b/m6_reviewed

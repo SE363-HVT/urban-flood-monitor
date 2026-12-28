@@ -778,3 +778,14 @@ Cả hai chạy CPU trên cùng 688 câu dev với 954 bộ ba chuẩn. Một b�
 - [Kiểm tra hệ thống với HA1](../../results/v2_experiments/phase_b/ha1_e2e.json) trên Windows, CPU 4 luồng, Spark local[2], Kafka topic riêng, Redis tạm cổng 16405, API Dashboard cổng 8050, AI cổng 8001. Chạy lại core400/stream_ai.py với 400 bài mô phỏng Đợt A. 45 bài thiếu vị trí, 355 gọi AI thành công không dùng phương án dự phòng. Delta và thống kê giờ nhận đủ 355. API Redis khớp trạng thái lưu, 193 cụm cảnh báo, 9 cụm chờ. Định vị đúng cấp 194/200. Xác nhận ngập đúng 97, bỏ sót 3, không cảnh báo đúng 100, báo nhầm 0, F1 98,48%. Thời tiết khớp 353/355, 4 thay đổi trạng thái đều thuộc tập định vị. Giữ nguyên chỉ số cũ.
 - Thử direct7/media_probe.py lần đầu lỗi nhập do thiếu đường dẫn gốc, lần hai gọi nhánh chậm 8.584,30 ms rồi dừng do thiếu RN_WORK. Bổ sung biến môi trường, chạy lại đạt, API 6.236,98 ms, 250 ký tự lời thoại, 2 bộ ba. Ghi ban đầu sau 0,106 giây, bổ sung xong sau 4,949 giây. Chỉ kiểm tra kỹ thuật với ảnh và âm thanh có sẵn. Dữ liệu thô nằm tại D:/rnB_v6hxrq14, đã dừng dịch vụ kiểm thử và giữ ba container dự án.
 - Dựng từ Git bằng thư mục tạm, tests.test_phase_b_release_v1 đạt. Khôi phục 5 bộ bằng --restore, khớp 15/15 tệp. Chạy scripts.eval.phase_b_compare_ha tái lập đúng cả hai JSON về điểm và so sánh. Thuận duyệt hợp nhất vào main, giữ thuan/dot-b để truy vết. Hưng dùng [hướng dẫn dựng bộ train](../../results/v2_experiments/phase_b/BAN_GIAO_B1_B2.md) từ main.
+
+### 29/12/2026 · Bước 2.2 · Bản Hưng lấy từ main và hai điều chỉnh M2, M5
+
+**Dùng [hướng dẫn bàn giao trên main](../../results/v2_experiments/phase_b/BAN_GIAO_B1_B2.md) và [release_v1](../../results/v2_experiments/phase_b/release_v1/manifest.json).** Mốc hợp nhất dữ liệu là `489bc96`. Các mục cũ nhắc nhánh của Thuận hoặc bản chạy thử ghi lại lịch sử. Hưng lấy main mới nhất để chạy.
+
+| Bộ | Kế hoạch ban đầu | Bản đã duyệt để huấn luyện và viết bài |
+|:---|:---|:---|
+| M2 | Cụm mô tả dài 3–6 token | Dùng `m2_short` dài **2–6 token**. Có 29/93 câu dùng cụm 2 token. Phương án ban đầu có KS 0,3786, vượt ngưỡng 0,25. Bản cuối có KS 0,1959. |
+| M5 | Sinh câu và tự phản biện bằng mô hình ngôn ngữ | **Sinh câu bằng mô hình ngôn ngữ, lọc bằng quy tắc, đối chiếu riêng bằng BARTpho.** Quy tắc loại 2/126 câu trước khi lấy mẫu. Sau duyệt giữ 123 câu. BARTpho không quyết định loại câu hoặc thay nhãn. Không báo cáo đây là thí nghiệm tự phản biện bằng mô hình ngôn ngữ. |
+
+Bước 2.1 đã hoàn thành. Hiện Hưng chạy 2 mô hình × 5 bộ, trả 10 tệp dự đoán dev để Thuận làm M6, 10 tệp dự đoán test và 10 tệp chỉ số cho Bảng 6 và phân tích lỗi. Hưng chạy M6 sau khi Thuận bàn giao riêng. Các bước 2.3 và 2.4 giữ nguyên phân công.

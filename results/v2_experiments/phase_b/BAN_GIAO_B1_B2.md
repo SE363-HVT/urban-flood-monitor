@@ -1,4 +1,10 @@
-# RadiNet · Bàn giao Bước 2.1 và 2.2 · 28/12/2026
+# RadiNet · Bàn giao Bước 2.1 và 2.2 · 29/12/2026
+
+> **Cập nhật 29/12/2026 · Hưng và agent bắt đầu ở đây**
+>
+> Lấy bản mới nhất từ `origin/main`. Bước 2.1 đã xong. Việc cần làm ngay ở Bước 2.2 là huấn luyện **PhoBERT-base-v2 và BARTpho-syllable trên từng bộ M1–M5**. Tổng cộng 10 lượt theo cấu hình chuẩn. Thuận sẽ chuẩn bị M6 khi nhận đủ 10 dự đoán dev. Sau đó Hưng mới huấn luyện M6 để hoàn tất Bảng 6.
+>
+> [Đi thẳng đến lệnh dựng dữ liệu và danh sách tệp cần trả](#hung-b22) · [Kế hoạch Đợt B, mục 3](../../../documents/dataset_pipeline_v2/KE_HOACH_THUC_HIEN_GIAI_DOAN_8_10_THUC_NGHIEM_VA_CHAY_MODEL.md) · [Số liệu cho bài báo](SO_LIEU_PAPER_B1_B2.md)
 
 **Bước 2.1 đã chốt.** Đối chiếu 16 tệp dự đoán trên cùng 688 câu test thật của Hưng, gồm 959 bộ ba địa điểm, mô tả và sắc thái. Khi chỉ huấn luyện trên dữ liệu thật, cả 8 hệ thống đều gặp nhiều nhất lỗi xác định địa điểm (E1). Riêng PhoBERT có 389/767 lượt lỗi thuộc nhóm này. F1 khi yêu cầu khớp chính xác toàn bộ bộ ba là 45,87% với PhoBERT và 46,50% với XLM-R. [Đối chiếu nguồn](source_audit.json) · [Phân tích từng mô hình](step21).
 
@@ -17,17 +23,56 @@
 - **Trên toàn bộ 2.436 câu**, quy tắc loại 34 câu, Thuận loại 7 câu trong mẫu đã chấm. Có 1 câu trùng giữa hai danh sách nên loại 40 câu khác nhau. Còn 2.396 câu phân biệt, gồm 468 câu cùng đạt và 1.928 câu ngoài mẫu vượt kiểm tra tự động. Riêng M5 có 126 câu sinh ban đầu, 2 câu bị loại trước khi lấy mẫu, 123 câu cuối gồm 10 câu không có bộ ba.
 - **Mỗi lần huấn luyện** dùng 5.504 câu thật cộng đúng một dòng ở cột “Giữ để thêm”. Không cộng năm cột train với nhau. Dev và test giữ nguyên 688 câu mỗi tập. KS đo độ lệch lớn nhất giữa hai phân phối tích lũy về số từ trong cụm mô tả của câu thêm và câu train thật. Cả 5 bộ đều dưới ngưỡng 0,25 và không có lỗi chỉ số từ. Đây là kết quả kiểm tra dữ liệu đầu vào. Điểm mô hình sau huấn luyện được đo riêng.
 
-## Hưng chạy từ GitHub
+<a id="hung-b22"></a>
+## Hưng thực hiện Bước 2.2 từ main
 
-Dùng **release_v1** trên nhánh `thuan/dot-b`. Các tệp m1.json đến m5.json nằm ngoài release_v1 là dữ liệu trước khi duyệt. Không dùng bản pilot hoặc ZIP để huấn luyện. Từ thư mục gốc của bản mã có commit này, chạy trong môi trường Python của dự án với SciPy.
+### 1. Lấy đúng dữ liệu
+
+Trong bản làm việc sạch, từ thư mục gốc dự án, chạy các lệnh sau. Nếu đang có thay đổi chưa lưu, giữ chúng ở nhánh riêng trước khi chuyển nhánh. Nếu Git báo hai nhánh đã phân kỳ, dừng để đối chiếu lịch sử, không ép ghi đè.
+
+```bash
+git switch main
+git pull --ff-only origin main
+git rev-parse HEAD
+```
+
+Ghi lại mã commit vừa in để đối chiếu khi trả kết quả. Dữ liệu chính thức là [release_v1](release_v1/manifest.json), mã phiếu `cdf75a6de13a7f86`. Mốc `6405f78` ghi nhận dữ liệu ban đầu và `489bc96` ghi nhận lần đưa lên main. Luôn lấy **main mới nhất**. Không cần quay về hai commit cũ, dùng ZIP, chạy pilot, tạo phiếu, sinh lại dữ liệu hoặc thay đổi nhãn.
+
+### 2. Dựng và kiểm tra năm bộ train
+
+Dùng môi trường Python của dự án có SciPy. Hai lệnh dưới kiểm tra dữ liệu và dựng tập huấn luyện. Phần huấn luyện GPU thực hiện ở mục 3.
 
 ```bash
 python -B -m unittest tests.test_phase_b_release_v1
 python -B -m scripts.dataset.phase_b_human --restore results/v2_experiments/phase_b/release_v1 --output data/processed/thu_nhan_b_v1
 ```
 
-Lệnh thứ hai tạo 5 thư mục có tiền tố `aste_v2_aug_` và hậu tố `m1`, `m2_short`, `m3`, `m4`, `m5`. Lệnh từ chối ghi đè nếu thư mục đích đã tồn tại. [Bảng số liệu và mã băm](release_v1/manifest.json) dùng để kiểm tra phiên bản.
+Nếu thư mục đích đã tồn tại, lệnh sẽ từ chối ghi đè. Có thể chọn một thư mục đích mới và dùng đúng đường dẫn đó cho các lượt huấn luyện. Với đường dẫn mặc định, các thư mục sau đều nằm trong `data/processed/thu_nhan_b_v1/`.
 
-Huấn luyện riêng PhoBERT và BARTpho trên mỗi bộ theo cùng quy trình so sánh. Giữ kết quả Expert của Đợt A làm mốc lịch sử. Đưa 10 dự đoán **dev** về nhánh `hung/dot-b`, ghi rõ commit dữ liệu, seed và cấu hình. Đặt tên theo mẫu `{phobert_base_v2|bartpho_syllable}_{m1|m2_short|m3|m4|m5}_dev_pred.txt`. Ví dụ `phobert_base_v2_m2_short_dev_pred.txt`. Giữ thứ tự 688 câu. Khi chia sẻ công khai, dùng mã dòng thay cho văn bản có thông tin liên hệ và khôi phục trên máy trước khi tính điểm.
+| Thư mục | Số câu train | Điểm cần giữ nguyên |
+|:---|---:|:---|
+| `aste_v2_aug_m1` | 7.437 | Expert đã lọc, huấn luyện mới cho Đợt B |
+| `aste_v2_aug_m2_short` | 5.597 | Cụm mô tả dài 2–6 token, giữ tên `m2_short` |
+| `aste_v2_aug_m3` | 5.625 | Đổi địa danh và kiểm tra ngữ cảnh |
+| `aste_v2_aug_m4` | 5.630 | Sinh câu từ nhãn POS và NEU |
+| `aste_v2_aug_m5` | 5.627 | Sinh câu, lọc bằng quy tắc, đối chiếu riêng bằng BARTpho |
 
-Thuận dùng 10 kết quả dev để chọn thành phần M6 theo [quy trình GitHub](QUY_TRINH_GITHUB.md). Không dùng kết quả test để chọn. Ba bộ lớn nhất hiện chỉ có 2.182 câu khác nhau, thấp hơn mức 50% cần 2.752 câu. Giữ nguyên điều kiện số lượng và kiểm tra KS khi trộn.
+Mỗi bộ có 688 câu dev và 688 câu test theo đúng thứ tự M0. Nếu số câu khác bảng, kiểm tra lại nguồn trước khi train. Giữ nguyên thư mục Đợt A và dùng đường dẫn đầu ra riêng cho Đợt B.
+
+### 3. Huấn luyện và trả kết quả
+
+1. Chạy riêng hai mô hình trên năm thư mục. Dùng cùng giao thức, seed và cách chấm với mốc M0 của từng mô hình. Lưu commit dữ liệu, mã băm tập train, cấu hình, seed, epoch và tiêu chí chọn checkpoint. Chọn bằng dev. Không dùng test để chọn checkpoint hay thành phần M6.
+2. Mỗi cặp mô hình và phương pháp cần **ba tệp**. Dùng cùng tiền tố `{model}_{method}` với `model` là `phobert_base_v2` hoặc `bartpho_syllable`, `method` là `m1`, `m2_short`, `m3`, `m4` hoặc `m5`.
+
+| Ví dụ cho PhoBERT trên M2 | Mục đích |
+|:---|:---|
+| `phobert_base_v2_m2_short_dev_pred.txt` | Thuận xếp hạng M1–M5 để chọn M6 |
+| `phobert_base_v2_m2_short_test_pred.txt` | Thuận phân tích lỗi ở Bước 2.3 |
+| `phobert_base_v2_m2_short_metrics.json` | Tổng hợp Bảng 6 của bài báo |
+
+3. Trả đủ **10 dev, 10 test và 10 metrics**. Tệp dự đoán theo định dạng Đợt A, mỗi tệp 688 dòng khớp đúng câu và thứ tự của tập tương ứng. Đặt 10 tệp dev sau khi khôi phục trong `results/v2_experiments/phase_b/dev_from_hung/` để công cụ M6 đọc trực tiếp. Có thể lưu các tệp test và metrics trong `results/v2_experiments/phase_b/benchmark_m1_m5/`.
+4. Bàn giao qua GitHub. Nếu làm trên nhánh `hung/dot-b`, lấy mốc từ main mới nhất, kiểm tra rồi hợp nhất kết quả vào main và gửi Thuận mã commit cùng đường dẫn. Không đưa khóa truy cập, phiếu riêng, bản sao tập train hay trọng số lên GitHub. Nếu câu gốc có thông tin liên hệ, chia sẻ dự đoán theo mã dòng hoặc mã băm kèm cách khôi phục cục bộ theo quy trình T-A3.
+
+### 4. Khi nào chuyển bước?
+
+Thuận dùng [quy trình M6](QUY_TRINH_GITHUB.md) sau khi có đủ 10 tệp dev. Ba bộ lớn nhất hiện chỉ có 2.182 câu khác nhau, thấp hơn mức 50% cần 2.752 câu. Giữ nguyên điều kiện số lượng và kiểm tra KS khi trộn. Hưng đợi Thuận bàn giao M6 đã duyệt trước khi chạy phần còn lại của Bảng 6. Bước 2.3 và 2.4 giữ nguyên phân công trong mục 3 của kế hoạch, ngoài phạm vi lượt giao M1–M5 này.
