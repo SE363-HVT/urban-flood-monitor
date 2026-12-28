@@ -49,6 +49,10 @@ MODEL_REGISTRY: Dict[str, Dict[str, str]] = {
         "script": "AI/mt5/base/semeval_v2/finetune/tune_and_train_mt5_semeval_v2.py",
         "report": "AI/mt5/base/semeval_v2/test/benchmark_reports/mt5_base_semeval_v2_report.json",
     },
+    "vit5_base": {
+        "script": "AI/vit5/base/semeval_v2/finetune/tune_and_train_vit5_semeval_v2.py",
+        "report": "AI/vit5/base/semeval_v2/test/benchmark_reports/vit5_base_semeval_v2_report.json",
+    },
 }
 
 
@@ -96,7 +100,12 @@ def main() -> None:
     parser.add_argument("--trial_epochs", type=int, default=5)
     parser.add_argument("--final_epochs", type=int, default=25)
     parser.add_argument("--final_patience", type=int, default=5)
-    parser.add_argument("--gpu", type=str, default="0", help="CUDA_VISIBLE_DEVICES index or UUID")
+    parser.add_argument(
+        "--gpu",
+        type=str,
+        default="GPU-17220462-c4da-32ae-f317-0c0e97d6e63e",
+        help="CUDA_VISIBLE_DEVICES index or UUID (defaults to physical GPU 3 UUID to avoid busy GPU 0 / error GPU 1)",
+    )
     parser.add_argument(
         "--summary_out",
         type=str,

@@ -1,0 +1,91 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 46.02,
+    "Recall": 42.05,
+    "F1": 43.94,
+    "Gold": 880,
+    "Predicted": 804,
+    "Correct": 370
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 77.24,
+    "Recall": 70.57,
+    "F1": 73.75,
+    "Gold": 880,
+    "Predicted": 804,
+    "Correct": 621
+  },
+  "Triplet_IoU_50": {
+    "Precision": 60.07,
+    "Recall": 54.89,
+    "F1": 57.36,
+    "Gold": 880,
+    "Predicted": 804,
+    "Correct": 483
+  },
+  "Aspect_Span": {
+    "Precision": 86.48,
+    "Recall": 82.79,
+    "F1": 84.6,
+    "Gold": 796,
+    "Predicted": 762,
+    "Correct": 659
+  },
+  "Opinion_Span": {
+    "Precision": 50.94,
+    "Recall": 47.5,
+    "F1": 49.16,
+    "Gold": 741,
+    "Predicted": 691,
+    "Correct": 352
+  },
+  "Macro_Polarity_F1": 37.97,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 48.47,
+      "Recall": 44.25,
+      "F1": 46.26,
+      "Gold": 678,
+      "Predicted": 619,
+      "Correct": 300
+    },
+    "POS": {
+      "Precision": 29.82,
+      "Recall": 25.0,
+      "F1": 27.2,
+      "Gold": 68,
+      "Predicted": 57,
+      "Correct": 17
+    },
+    "NEU": {
+      "Precision": 41.41,
+      "Recall": 39.55,
+      "F1": 40.46,
+      "Gold": 134,
+      "Predicted": 128,
+      "Correct": 53
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 32,
+    "Empty_Hallucinated": 29,
+    "Empty_Rejection_Accuracy": 52.46,
+    "Empty_Rejection_Precision": 59.26,
+    "Empty_Rejection_F1": 55.65,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 22
+  },
+  "Unaligned_Predicted_Triplets": 18,
+  "model_name": "VietAI/vit5-base",
+  "format": "semeval_v2",
+  "target_mode": "surface",
+  "surface_delimiter": "::",
+  "num_beams": 4,
+  "random_seed": 42,
+  "test_file": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_real_only/test_triplets.txt",
+  "Test_Loss": 0.4081,
+  "Evaluation_Time_Seconds": 99.9,
+  "Samples_Per_Second": 6.89,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/AI/results/p1/p1_vit5_real_only_predictions.jsonl"
+}

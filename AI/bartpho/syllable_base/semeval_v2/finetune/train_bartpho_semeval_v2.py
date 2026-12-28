@@ -21,11 +21,14 @@ BARTPHO_SYLLABLE_CFG = Seq2SeqConfig(
     use_adafactor=False,
     use_fp16=True,
     default_lr=3.87e-5,
-    default_batch_size=16,
+    default_batch_size=8,
     default_weight_decay=0.0087,
+    default_accum_steps=2,
     optuna_lr_low=1.5e-5,
     optuna_lr_high=6.0e-5,
-    optuna_batch_choices=(16,),
+    optuna_batch_choices=(8,),
+    default_target_mode="surface",
+    default_num_beams=4,
 )
 
 

@@ -1,0 +1,113 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 14.71,
+    "Recall": 25.96,
+    "F1": 18.78,
+    "Gold": 959,
+    "Predicted": 1693,
+    "Correct": 249
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 32.72,
+    "Recall": 57.77,
+    "F1": 41.78,
+    "Gold": 959,
+    "Predicted": 1693,
+    "Correct": 554
+  },
+  "Triplet_IoU_50": {
+    "Precision": 23.98,
+    "Recall": 42.34,
+    "F1": 30.62,
+    "Gold": 959,
+    "Predicted": 1693,
+    "Correct": 406
+  },
+  "Aspect_Span": {
+    "Precision": 39.58,
+    "Recall": 82.36,
+    "F1": 53.47,
+    "Gold": 805,
+    "Predicted": 1675,
+    "Correct": 663
+  },
+  "Aspect_Span_IoU_50": {
+    "Precision": 43.1,
+    "Recall": 89.69,
+    "F1": 58.23,
+    "Gold": 805,
+    "Predicted": 1675,
+    "Correct": 722
+  },
+  "Opinion_Span": {
+    "Precision": 31.46,
+    "Recall": 36.1,
+    "F1": 33.62,
+    "Gold": 806,
+    "Predicted": 925,
+    "Correct": 291
+  },
+  "Opinion_Span_IoU_50": {
+    "Precision": 50.16,
+    "Recall": 57.57,
+    "F1": 53.61,
+    "Gold": 806,
+    "Predicted": 925,
+    "Correct": 464
+  },
+  "Macro_Polarity_F1": 18.49,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 14.58,
+      "Recall": 26.81,
+      "F1": 18.89,
+      "Gold": 761,
+      "Predicted": 1399,
+      "Correct": 204
+    },
+    "POS": {
+      "Precision": 13.74,
+      "Recall": 27.27,
+      "F1": 18.27,
+      "Gold": 66,
+      "Predicted": 131,
+      "Correct": 18
+    },
+    "NEU": {
+      "Precision": 16.56,
+      "Recall": 20.45,
+      "F1": 18.31,
+      "Gold": 132,
+      "Predicted": 163,
+      "Correct": 27
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 12,
+    "Empty_Hallucinated": 49,
+    "Empty_Rejection_Accuracy": 19.67,
+    "Empty_Rejection_Precision": 57.14,
+    "Empty_Rejection_F1": 29.27,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 9
+  },
+  "model_name": "Heuristic Word Matching (Lexicon + Distance Pairing)",
+  "pairing_policy": "Nearest-Neighbor Span Distance with Collision Guard",
+  "format": "semeval_v2",
+  "seed": 42,
+  "train_time": 164.82,
+  "train_time_sec": 164.82,
+  "data_dir": "data/processed/aste_frozen_v2_real_plus_allsyn",
+  "train_file": "data/processed/aste_frozen_v2_real_plus_allsyn/train_triplets.txt",
+  "test_file": "data/processed/aste_frozen_v2_real_plus_allsyn/test_triplets.txt",
+  "train_md5": "783c8077c9c317c872ce300f7b4a56b0",
+  "num_samples": 688,
+  "lexicon_stats": {
+    "unique_aspects_lexicon": 986,
+    "unique_opinions_lexicon": 2992
+  },
+  "unaligned_predicted_triplets": 0,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/heuristic_allsyn_predictions.jsonl",
+  "semeval_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/heuristic_allsyn_test_pred.txt"
+}

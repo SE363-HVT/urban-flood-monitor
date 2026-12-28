@@ -1,0 +1,19 @@
+{
+  "model_name": "vinai/phobert-base-v2",
+  "format": "semeval_v2",
+  "random_seed": 42,
+  "max_len": 256,
+  "selection_criterion": "validation_strict_semeval_triplet_f1",
+  "best_epoch": 17,
+  "best_val_triplet_f1": 51.22,
+  "best_val_loss": 1.3285,
+  "train_time_sec": 1118.72,
+  "total_tune_and_train_time_sec": 1874.77,
+  "best_params": {
+    "learning_rate": 2.895502512943994e-05,
+    "dropout": 0.1,
+    "weight_decay": 0.00020511104188433984,
+    "batch_size": 16
+  },
+  "data_dir": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_v2_real_plus_v3syn"
+}

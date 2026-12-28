@@ -24,3 +24,6 @@ pydantic>=2.5.0
 
 # ASTE analysis chart (T-A3)
 Pillow>=10.0
+
+# Hyperparameter search imported by the SemEval v2 adapter
+optuna>=4.0

@@ -20,18 +20,35 @@ Outputs to AI/results/:
   - BENCHMARK_TABLE.md
 """
 
+import argparse
 import os
 import sys
 import re
 import json
 import csv
 import hashlib
+import time
 import unicodedata
 from collections import Counter
-from typing import Dict, Any, Tuple, List
+from typing import Dict, Any, Optional, Tuple, List
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
+PROJECT_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from AI.adapters.semeval_v2_loader import (
+    align_text_triplets_to_indices,
+    compute_semeval_v2_metrics,
+    load_semeval_v2_items,
+    resolve_predictions_jsonl_path,
+    resolve_semeval_txt_path,
+    resolve_split_files,
+    resolve_test_file,
+    save_predictions_jsonl,
+    save_semeval_v2_predictions_txt,
+)
+
 RESULTS_DIR = os.path.join(PROJECT_ROOT, "AI", "results")
 SPLITS_DIR = os.path.join(PROJECT_ROOT, "data", "processed", "splits")
 
@@ -53,6 +70,158 @@ def prf(gold: int, pred: int, correct: int) -> Tuple[float, float, float]:
     r = (correct / gold * 100) if gold > 0 else 0.0
     f = (2 * p * r / (p + r)) if (p + r) > 0 else 0.0
     return round(p, 2), round(r, 2), round(f, 2)
+
+
+def _match_longest_non_overlapping(text: str, lexicon: List[str]) -> List[Tuple[str, int, int]]:
+    matched: List[Tuple[str, int, int]] = []
+    for term in lexicon:
+        pat = rf"(?<!\w){re.escape(term)}(?!\w)"
+        for m in re.finditer(pat, text):
+            matched.append((term, m.start(), m.end()))
+    matched.sort(key=lambda x: (x[1], -(x[2] - x[1])))
+    filtered: List[Tuple[str, int, int]] = []
+    last_end = -1
+    for term, s, e in matched:
+        if s >= last_end:
+            filtered.append((term, s, e))
+            last_end = e
+    return filtered
+
+
+def _pair_nearest_opinions(
+    filtered_aspects: List[Tuple[str, int, int]],
+    filtered_opinions: List[Tuple[str, int, int]],
+    opinion_default_pol: Dict[str, str],
+) -> List[Tuple[str, str, str]]:
+    pred_triplets: List[Tuple[str, str, str]] = []
+    seen = set()
+    for asp, as_s, as_e in filtered_aspects:
+        valid_opinions = [o for o in filtered_opinions if not (o[1] < as_e and as_s < o[2])]
+        if not valid_opinions:
+            continue
+        best_op = min(valid_opinions, key=lambda o: (min(abs(o[1] - as_e), abs(as_s - o[2])), o[1]))
+        pol = opinion_default_pol.get(best_op[0], "NEG")
+        key = (asp, best_op[0], pol)
+        if key not in seen:
+            seen.add(key)
+            pred_triplets.append(key)
+    return pred_triplets
+
+
+def run_semeval_v2_heuristic_evaluation(
+    data_dir: str,
+    output_report: Optional[str] = None,
+    save_predictions: Optional[str] = "AUTO",
+    save_semeval_txt: Optional[str] = None,
+    test_file_override: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Evaluate lexicon + nearest-distance heuristic on SemEval V2 / aste_frozen_* splits."""
+    t0 = time.time()
+    train_file, _, test_file = resolve_split_files(data_dir)
+    if test_file_override:
+        test_file = resolve_test_file(test_file_override)
+    train_items = load_semeval_v2_items(train_file)
+    test_items = load_semeval_v2_items(test_file)
+
+    with open(train_file, "rb") as f:
+        train_md5 = hashlib.md5(f.read()).hexdigest()
+
+    aspect_set = set()
+    opinion_set = set()
+    opinion_to_pol: Dict[str, Counter] = {}
+    for item in train_items:
+        toks = item["tokens"]
+        for a_idx, o_idx, pol in item["semeval_triplets"]:
+            asp = unicodedata.normalize("NFC", " ".join(toks[i] for i in a_idx).strip().lower())
+            opi = unicodedata.normalize("NFC", " ".join(toks[i] for i in o_idx).strip().lower())
+            if len(asp) > 1:
+                aspect_set.add(asp)
+            if len(opi) > 1:
+                opinion_set.add(opi)
+                opinion_to_pol.setdefault(opi, Counter())[pol.upper()] += 1
+
+    train_aspects = sorted(aspect_set, key=len, reverse=True)
+    train_opinions = sorted(opinion_set, key=len, reverse=True)
+    opinion_default_pol = {opi: cnt.most_common(1)[0][0] for opi, cnt in opinion_to_pol.items()}
+
+    all_gold_idx = []
+    all_pred_idx = []
+    extra_per_item = []
+    total_unaligned = 0
+
+    for item in test_items:
+        tokens = item["tokens"]
+        text_lower = unicodedata.normalize("NFC", item["sentence"].lower())
+        filtered_asps = _match_longest_non_overlapping(text_lower, train_aspects)
+        filtered_opns = _match_longest_non_overlapping(text_lower, train_opinions)
+        raw_text_triplets = _pair_nearest_opinions(filtered_asps, filtered_opns, opinion_default_pol)
+        pred_idx, unal = align_text_triplets_to_indices(tokens, raw_text_triplets)
+        total_unaligned += unal
+
+        all_gold_idx.append(item["semeval_triplets"])
+        all_pred_idx.append(pred_idx)
+        extra_per_item.append({
+            "model_name": "heuristic_lexicon_distance",
+            "unaligned_count": unal,
+        })
+
+    metrics = compute_semeval_v2_metrics(all_gold_idx, all_pred_idx)
+    elapsed_sec = round(time.time() - t0, 2)
+    metrics["model_name"] = "Heuristic Word Matching (Lexicon + Distance Pairing)"
+    metrics["pairing_policy"] = "Nearest-Neighbor Span Distance with Collision Guard"
+    metrics["format"] = "semeval_v2"
+    metrics["seed"] = 42
+    metrics["train_time"] = elapsed_sec
+    metrics["train_time_sec"] = elapsed_sec
+    metrics["data_dir"] = data_dir
+    metrics["train_file"] = train_file
+    metrics["test_file"] = test_file
+    metrics["train_md5"] = train_md5
+    metrics["num_samples"] = len(test_items)
+    metrics["lexicon_stats"] = {
+        "unique_aspects_lexicon": len(train_aspects),
+        "unique_opinions_lexicon": len(train_opinions),
+    }
+    metrics["unaligned_predicted_triplets"] = total_unaligned
+
+    report_path = output_report or os.path.join(
+        RESULTS_DIR, "p0", "heuristic_frozen_real_only_report.json"
+    )
+    pred_jsonl_path = resolve_predictions_jsonl_path(save_predictions, report_path)
+    if pred_jsonl_path:
+        save_predictions_jsonl(pred_jsonl_path, test_items, all_gold_idx, all_pred_idx, extra_per_item)
+        metrics["predictions_file"] = pred_jsonl_path
+
+    semeval_txt_path = resolve_semeval_txt_path(save_semeval_txt, report_path)
+    if semeval_txt_path:
+        save_semeval_v2_predictions_txt(semeval_txt_path, test_items, all_pred_idx)
+        metrics["semeval_predictions_file"] = semeval_txt_path
+
+    os.makedirs(os.path.dirname(os.path.abspath(report_path)), exist_ok=True)
+    with open(report_path, "w", encoding="utf-8") as f:
+        json.dump(metrics, f, indent=2, ensure_ascii=False)
+
+    tm = metrics["Triplet_Strict_Match"]
+    rel = metrics["Triplet_Relaxed_Overlap"]
+    iou = metrics["Triplet_IoU_50"]
+    om50 = metrics["Opinion_Span_IoU_50"]
+    em = metrics["Empty_Samples"]
+    print("=" * 72)
+    print(f"📊 HEURISTIC BASELINE REPORT ({os.path.basename(os.path.normpath(data_dir))}, N={len(test_items)})")
+    print("=" * 72)
+    print(f"  • Triplet Strict Match : F1={tm['F1']:.2f}% | P={tm['Precision']:.2f}% | R={tm['Recall']:.2f}% [{tm['Correct']}/{tm['Gold']}]")
+    print(f"  • Triplet Relaxed F1   : F1={rel['F1']:.2f}% | P={rel['Precision']:.2f}% | R={rel['Recall']:.2f}% [{rel['Correct']}/{rel['Gold']}]")
+    print(f"  • Triplet IoU >= 0.50  : F1={iou['F1']:.2f}% | P={iou['Precision']:.2f}% | R={iou['Recall']:.2f}% [{iou['Correct']}/{iou['Gold']}]")
+    print(f"  • Aspect / Opinion F1  : {metrics['Aspect_Span']['F1']:.2f}% / {metrics['Opinion_Span']['F1']:.2f}% (Op IoU-50: {om50['F1']:.2f}%)")
+    print(f"  • Macro Polarity F1    : {metrics['Macro_Polarity_F1']:.2f}%")
+    print(f"  • Empty [] Rejection   : {em['Empty_Rejection_Accuracy']:.2f}% (F1={em['Empty_Rejection_F1']:.2f}%)")
+    if pred_jsonl_path:
+        print(f"  ✓ Saved predictions -> {pred_jsonl_path}")
+    if semeval_txt_path:
+        print(f"  ✓ Saved SemEval txt -> {semeval_txt_path}")
+    print(f"  ✓ Saved report      -> {report_path}")
+    print("=" * 72)
+    return metrics
 
 
 def run_heuristic_evaluation(train_file: str, test_file: str) -> Dict[str, Any]:
@@ -362,4 +531,38 @@ def generate_benchmark_table():
 
 
 if __name__ == "__main__":
-    generate_benchmark_table()
+    parser = argparse.ArgumentParser(description="Heuristic Lexicon + Nearest-Distance ASTE Baseline")
+    parser.add_argument(
+        "--data_dir",
+        type=str,
+        default=None,
+        help="SemEval V2 / aste_frozen_* directory (runs frozen P0 heuristic benchmark + JSONL output).",
+    )
+    parser.add_argument("--test_file", type=str, default=None, help="Optional override test file when evaluating with lexicon from --data_dir.")
+    parser.add_argument("--output_report", type=str, default=None)
+    parser.add_argument(
+        "--save_predictions",
+        nargs="?",
+        const="AUTO",
+        default="AUTO",
+        help="Output path for standardized predictions JSONL when --data_dir is used.",
+    )
+    parser.add_argument(
+        "--save_semeval_txt",
+        nargs="?",
+        const="AUTO",
+        default=None,
+        help="Output path for SemEval-V2 predictions .txt when --data_dir is used.",
+    )
+    args = parser.parse_args()
+
+    if args.data_dir:
+        run_semeval_v2_heuristic_evaluation(
+            data_dir=args.data_dir,
+            output_report=args.output_report,
+            save_predictions=args.save_predictions,
+            save_semeval_txt=args.save_semeval_txt,
+            test_file_override=args.test_file,
+        )
+    else:
+        generate_benchmark_table()

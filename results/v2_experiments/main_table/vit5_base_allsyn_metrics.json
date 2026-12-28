@@ -1,0 +1,112 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 49.2,
+    "Recall": 48.38,
+    "F1": 48.79,
+    "Gold": 959,
+    "Predicted": 943,
+    "Correct": 464
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 73.06,
+    "Recall": 71.85,
+    "F1": 72.45,
+    "Gold": 959,
+    "Predicted": 943,
+    "Correct": 689
+  },
+  "Triplet_IoU_50": {
+    "Precision": 63.84,
+    "Recall": 62.77,
+    "F1": 63.3,
+    "Gold": 959,
+    "Predicted": 943,
+    "Correct": 602
+  },
+  "Aspect_Span": {
+    "Precision": 81.74,
+    "Recall": 79.5,
+    "F1": 80.6,
+    "Gold": 805,
+    "Predicted": 783,
+    "Correct": 640
+  },
+  "Aspect_Span_IoU_50": {
+    "Precision": 87.36,
+    "Recall": 84.97,
+    "F1": 86.15,
+    "Gold": 805,
+    "Predicted": 783,
+    "Correct": 684
+  },
+  "Opinion_Span": {
+    "Precision": 57.52,
+    "Recall": 57.44,
+    "F1": 57.48,
+    "Gold": 806,
+    "Predicted": 805,
+    "Correct": 463
+  },
+  "Opinion_Span_IoU_50": {
+    "Precision": 72.42,
+    "Recall": 72.33,
+    "F1": 72.38,
+    "Gold": 806,
+    "Predicted": 805,
+    "Correct": 583
+  },
+  "Macro_Polarity_F1": 40.26,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 51.83,
+      "Recall": 52.04,
+      "F1": 51.93,
+      "Gold": 761,
+      "Predicted": 764,
+      "Correct": 396
+    },
+    "POS": {
+      "Precision": 29.23,
+      "Recall": 28.79,
+      "F1": 29.01,
+      "Gold": 66,
+      "Predicted": 65,
+      "Correct": 19
+    },
+    "NEU": {
+      "Precision": 42.98,
+      "Recall": 37.12,
+      "F1": 39.84,
+      "Gold": 132,
+      "Predicted": 114,
+      "Correct": 49
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 37,
+    "Empty_Hallucinated": 24,
+    "Empty_Rejection_Accuracy": 60.66,
+    "Empty_Rejection_Precision": 59.68,
+    "Empty_Rejection_F1": 60.16,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 25
+  },
+  "Unaligned_Predicted_Triplets": 23,
+  "model_name": "VietAI/vit5-base",
+  "format": "semeval_v2",
+  "target_mode": "surface",
+  "surface_delimiter": "::",
+  "num_beams": 4,
+  "seed": 42,
+  "random_seed": 42,
+  "train_time": 15297.31,
+  "train_time_sec": 15297.31,
+  "total_tune_and_train_time_sec": 24224.44,
+  "test_file": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_v2_real_plus_allsyn/test_triplets.txt",
+  "Test_Loss": 0.4199,
+  "Evaluation_Time_Seconds": 116.55,
+  "Samples_Per_Second": 5.9,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/vit5_base_allsyn_predictions.jsonl",
+  "semeval_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/vit5_base_allsyn_test_pred.txt"
+}

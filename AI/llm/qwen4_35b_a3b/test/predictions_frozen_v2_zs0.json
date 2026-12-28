@@ -1,0 +1,207 @@
+[
+  {
+    "id": "sample_2",
+    "input_text": "Tại TP. Hồ Chí Minh , Một số người khi đến đoạn ngập sâu đã quay đầu , tìm lộ trình khác .",
+    "http_status": 200,
+    "raw_response": "[{\"aspect\": \"TP. Hồ Chí Minh\", \"opinion\": \"ngập sâu\", \"polarity\": \"NEG\"}]",
+    "reasoning": "The sentence: \"Tại TP. Hồ Chí Minh , Một số người khi đến đoạn ngập sâu đã quay đầu , tìm lộ trình khác .\" Aspect: \"TP. Hồ Chí Minh\" (fallback). Opinion: \"đoạn ngập sâu\" — must be verbatim substring. \"ngập sâu\" is verbatim. Polarity NEG.\n\nAspect should be \"TP. Hồ Chí Minh\" — verbatim substring from input. Yes.\n\nOpinion: \"ngập sâu\" NEG.",
+    "predicted_triplets": [
+      [
+        "TP. Hồ Chí Minh",
+        "ngập sâu",
+        "NEG"
+      ]
+    ],
+    "duration_sec": 1.795
+  },
+  {
+    "id": "sample_4",
+    "input_text": "Ông Trần Văn Hoàng ( ngụ phường Tân Thuận ) cho biết , đường Trần Xuân Soạn thường xuyên xảy ra tình trạng ngập khi triều cường dâng cao .",
+    "http_status": 200,
+    "raw_response": "[{\"aspect\": \"Trần Xuân Soạn\", \"opinion\": \"thường xuyên xảy ra tình trạng ngập khi triều cường dâng cao\", \"polarity\": \"NEG\"}]",
+    "reasoning": "Câu có aspect \"đường Trần Xuân Soạn\" — nhưng quy tắc nói không lấy giới từ thừa, \"đường\" là tiền tố chung trừ khi là tên riêng. Nên aspect = \"Trần Xuân Soạn\". Opinion = \"thường xuyên xảy ra tình trạng ngập khi triều cường dâng cao\" — NEG.\n\nCũng có \"phường Tân Thuận\" nhưng đó là nơi trú của nhân vật, không phải bị ảnh hưởng ngập. Bỏ qua.",
+    "predicted_triplets": [
+      [
+        "Trần Xuân Soạn",
+        "thường xuyên xảy ra tình trạng ngập khi triều cường dâng cao",
+        "NEG"
+      ]
+    ],
+    "duration_sec": 1.996
+  },
+  {
+    "id": "sample_3",
+    "input_text": "Tại TP. Hồ Chí Minh , Chiều cuối tuần , nhiều người đi chơi , mua sắm hoặc ghé các hàng quán ven đường cũng phải chật vật qua những đoạn ngập nước .",
+    "http_status": 200,
+    "raw_response": "[{\"aspect\": \"TP. Hồ Chí Minh\", \"opinion\": \"chật vật qua những đoạn ngập nước\", \"polarity\": \"NEG\"}]",
+    "reasoning": "The sentence: \"Tại TP. Hồ Chí Minh , Chiều cuối tuần , nhiều người đi chơi , mua sắm hoặc ghé các hàng quán ven đường cũng phải chật vật qua những đoạn ngập nước .\"\n\nAspect: \"TP. Hồ Chí Minh\" — opinion: \"phải chật vật qua những đoạn ngập nước\" — polarity NEG.\n\nAspect must be verbatim substring: \"TP. Hồ Chí Minh\" appears. Opinion verbatim: \"chật vật qua những đoạn ngập nước\".",
+    "predicted_triplets": [
+      [
+        "TP. Hồ Chí Minh",
+        "chật vật qua những đoạn ngập nước",
+        "NEG"
+      ]
+    ],
+    "duration_sec": 2.513
+  },
+  {
+    "id": "sample_5",
+    "input_text": "Cứ đến đợt triều cường ở TPHCM , nước lại dâng lên , nhất là vào lúc triều đạt đỉnh .",
+    "http_status": 200,
+    "raw_response": "[{\"aspect\": \"TPHCM\", \"opinion\": \"nước lại dâng lên\", \"polarity\": \"NEG\"}]",
+    "reasoning": "The sentence: \"Cứ đến đợt triều cường ở TPHCM, nước lại dâng lên, nhất là vào lúc triều đạt đỉnh.\" Aspect: \"TPHCM\", opinion: \"nước lại dâng lên\" — polarity? It's a general recurring description of tidal flooding. \"nước lại dâng lên\" is a negative state (flooding). Could be NEU as it's descriptive of tide. But \"nước lại dâng lên\" indicates water rising — negative impact. I'd say NEG. Hmm, \"triều cường đạt đỉnh\" would be NEU measurement. Here \"nước lại dâng lên\" is a complaint about water rising. I'll go NEG.\n\nAspect must be verbatim substring: \"TPHCM\" appears in \"ở TPHCM ,\". Yes \"TPHCM\" is substring.\n\nOpinion: \"nước lại dâng lên\" verbatim.",
+    "predicted_triplets": [
+      [
+        "TPHCM",
+        "nước lại dâng lên",
+        "NEG"
+      ]
+    ],
+    "duration_sec": 2.536
+  },
+  {
+    "id": "sample_6",
+    "input_text": "Tại TP. Hồ Chí Minh , Bà con đã quen cảnh ngập nhưng mỗi lần nước lên cao vẫn gặp nhiều bất tiện ” , ông Hoàng nói .",
+    "http_status": 200,
+    "raw_response": "[{\"aspect\": \"TP. Hồ Chí Minh\", \"opinion\": \"quen cảnh ngập nhưng mỗi lần nước lên cao vẫn gặp nhiều bất tiện\", \"polarity\": \"NEG\"}]",
+    "reasoning": "The sentence mentions TP. Hồ Chí Minh with \"Bà con đã quen cảnh ngập nhưng mỗi lần nước lên cao vẫn gặp nhiều bất tiện\" — NEG. Aspect: \"TP. Hồ Chí Minh\". Opinion: \"đã quen cảnh ngập nhưng mỗi lần nước lên cao vẫn gặp nhiều bất tiện\" — must be verbatim substring. Let's use \"quen cảnh ngập nhưng mỗi lần nước lên cao vẫn gặp nhiều bất tiện\".\n\nVerbatim: \"Bà con đã quen cảnh ngập nhưng mỗi lần nước lên cao vẫn gặp nhiều bất tiện\" — that's a substring. Good.",
+    "predicted_triplets": [
+      [
+        "TP. Hồ Chí Minh",
+        "quen cảnh ngập nhưng mỗi lần nước lên cao vẫn gặp nhiều bất tiện",
+        "NEG"
+      ]
+    ],
+    "duration_sec": 4.183
+  },
+  {
+    "id": "sample_9",
+    "input_text": "Công trình có tổng mức đầu tư gần 7_800 tỷ đồng từ nguồn vốn ngân sách thành phố , giúp giải quyết tình trạng ô nhiễm , sạt lở và chống ngập triệt để cho khu vực phía Nam .",
+    "http_status": 200,
+    "raw_response": "[{\"aspect\": \"khu vực phía Nam\", \"opinion\": \"giúp giải quyết tình trạng ô nhiễm , sạt lở và chống ngập triệt để\", \"polarity\": \"POS\"}]",
+    "reasoning": "The sentence mentions \"khu vực phía Nam\" — a region in HCMC. Is it about flooding? It mentions \"chống ngập triệt để cho khu vực phía Nam\". Aspect: \"khu vực phía Nam\". Opinion: \"giúp giải quyết tình trạng ô nhiễm , sạt lở và chống ngập triệt để cho khu vực phía Nam\" — hmm, must be substring verbatim. Let's pick opinion \"giúp giải quyết tình trạng ô nhiễm , sạt lở và chống ngập triệt để\" — polarity POS.\n\nAspect should be \"khu vực phía Nam\". Opinion substring: \"giúp giải quyết tình trạng ô nhiễm , sạt lở và chống ngập triệt để\". That's fine.\n\nPolarity POS.",
+    "predicted_triplets": [
+      [
+        "khu vực phía Nam",
+        "giúp giải quyết tình trạng ô nhiễm , sạt lở và chống ngập triệt để",
+        "POS"
+      ]
+    ],
+    "duration_sec": 2.465
+  },
+  {
+    "id": "sample_7",
+    "input_text": "Cơ quan khí tượng cảnh báo , người dân cần đề phòng mưa lớn kết hợp triều cường ở TPHCM dâng cao , có thể gây ngập úng tại các vùng trũng thấp , ven sông , ảnh hưởng đến giao thông và sinh hoạt .",
+    "http_status": 200,
+    "raw_response": "[{\"aspect\": \"TPHCM\", \"opinion\": \"dâng cao , có thể gây ngập úng tại các vùng trũng thấp , ven sông , ảnh hưởng đến giao thông và sinh hoạt\", \"polarity\": \"NEU\"}]",
+    "reasoning": "The sentence is a weather forecast/warning about TPHCM. Aspect: \"TPHCM\" — opinion: \"dâng cao\" / \"có thể gây ngập úng tại các vùng trũng thấp , ven sông , ảnh hưởng đến giao thông và sinh hoạt\". Polarity NEU (forecast).\n\nExtract aspect \"TPHCM\" with opinion \"cần đề phòng mưa lớn kết hợp triều cường ở TPHCM dâng cao , có thể gây ngập úng tại các vùng trũng thấp , ven sông , ảnh hưởng đến giao thông và sinh hoạt\" — but aspect must be substring. Let's use \"TPHCM\" and opinion \"dâng cao , có thể gây ngập úng tại các vùng trũng thấp , ven sông , ảnh hưởng đến giao thông và sinh hoạt\".\n\nMaybe also \"giao thông\" and \"sinh hoạt\" as aspects? They are generic, not geographic. Keep just TPHCM.",
+    "predicted_triplets": [
+      [
+        "TPHCM",
+        "dâng cao , có thể gây ngập úng tại các vùng trũng thấp , ven sông , ảnh hưởng đến giao thông và sinh hoạt",
+        "NEU"
+      ]
+    ],
+    "duration_sec": 4.923
+  },
+  {
+    "id": "sample_0",
+    "input_text": "Chiều 12 / 9 , ghi nhận của phóng viên Dân trí , nước từ kênh Tẻ dâng nhanh , tràn qua hệ thống cống , gây ngập nhiều đoạn trên đường Trần Xuân Soạn .",
+    "http_status": 200,
+    "raw_response": "[{\"aspect\": \"Trần Xuân Soạn\", \"opinion\": \"gây ngập nhiều đoạn\", \"polarity\": \"NEG\"}]",
+    "reasoning": "Extract aspect \"Trần Xuân Soạn\" with opinion \"gây ngập nhiều đoạn trên đường Trần Xuân Soạn\" — but opinion must be substring. Let's use \"gây ngập nhiều đoạn\" or \"ngập nhiều đoạn trên đường Trần Xuân Soạn\". Better: opinion \"gây ngập nhiều đoạn\".\n\nAlso \"kênh Tẻ\" — is it a geographic entity? It's a canal, could be aspect. \"nước từ kênh Tẻ dâng nhanh\" — opinion \"dâng nhanh\", polarity NEU? It's a measurement/observation... Actually it's causing flooding. Hmm. The canal Tẻ water rising fast — that's a cause. I'd include it as NEU maybe. But safer to include only the road. Let me include kênh Tẻ with \"dâng nhanh\" as NEU? The rising water is a natural phenomenon leading to flooding — arguably NEG. I'll keep it simple: just the road.\n\nActually including kênh Tẻ could be reasonable but risk. I'll output just Trần Xuân Soạn.",
+    "predicted_triplets": [
+      [
+        "Trần Xuân Soạn",
+        "gây ngập nhiều đoạn",
+        "NEG"
+      ]
+    ],
+    "duration_sec": 5.34
+  },
+  {
+    "id": "sample_8",
+    "input_text": "Từ 11 – 13 / 9 , TP. HCM và nhiều tỉnh Nam Bộ tiếp tục có mưa to đến rất to , tập trung chủ yếu vào chiều tối . Đáng chú ý , đợt mưa trùng kỳ triều cường , làm tăng nguy cơ ngập tại các khu vực trũng thấp . Người dân nên chủ động lộ trình , hạn chế đi qua điểm ngập sâu và đề phòng dông , lốc , sét , gió giật mạnh . Theo dõi Thời tiết Du ký để cập nhật nhanh diễn biến thời tiết mỗi ngày .",
+    "http_status": 200,
+    "raw_response": "[{\"aspect\": \"TP. HCM\", \"opinion\": \"tiếp tục có mưa to đến rất to , tập trung chủ yếu vào chiều tối\", \"polarity\": \"NEU\"}, {\"aspect\": \"các khu vực trũng thấp\", \"opinion\": \"làm tăng nguy cơ ngập\", \"polarity\": \"NEU\"}]",
+    "reasoning": "The sentence is a weather forecast about TP.HCM and southern provinces. Aspect: \"TP. HCM\" — opinion: \"tiếp tục có mưa to đến rất to\" — polarity NEU. Also \"các khu vực trũng thấp\" — \"làm tăng nguy cơ ngập\" — NEU? It's a general area, not specific. Could include as NEU. Let's include TP. HCM with forecast, and maybe \"các khu vực trũng thấp\" with \"tăng nguy cơ ngập\" NEU.\n\nI'll return both.",
+    "predicted_triplets": [
+      [
+        "TP. HCM",
+        "tiếp tục có mưa to đến rất to , tập trung chủ yếu vào chiều tối",
+        "NEU"
+      ],
+      [
+        "các khu vực trũng thấp",
+        "làm tăng nguy cơ ngập",
+        "NEU"
+      ]
+    ],
+    "duration_sec": 3.91
+  },
+  {
+    "id": "sample_1",
+    "input_text": "Tại TP. Hồ Chí Minh , Có thời điểm , nước dâng ngập mặt đường khoảng 20 - 30cm , khiến việc chạy xe gặp nhiều khó khăn .",
+    "http_status": 200,
+    "raw_response": "[{\"aspect\": \"TP. Hồ Chí Minh\", \"opinion\": \"nước dâng ngập mặt đường khoảng 20 - 30cm , khiến việc chạy xe gặp nhiều khó khăn\", \"polarity\": \"NEG\"}]",
+    "reasoning": "The aspect: \"TP. Hồ Chí Minh\". Opinion: \"nước dâng ngập mặt đường khoảng 20 - 30cm , khiến việc chạy xe gặp nhiều khó khăn\" — polarity NEG.\n\nMust be exact substring. Let me use \"nước dâng ngập mặt đường khoảng 20 - 30cm , khiến việc chạy xe gặp nhiều khó khăn\".\n\nAspect \"TP. Hồ Chí Minh\" is substring.",
+    "predicted_triplets": [
+      [
+        "TP. Hồ Chí Minh",
+        "nước dâng ngập mặt đường khoảng 20 - 30cm , khiến việc chạy xe gặp nhiều khó khăn",
+        "NEG"
+      ]
+    ],
+    "duration_sec": 5.763
+  },
+  {
+    "id": "sample_16",
+    "input_text": "Mưa lớn kéo dài những ngày qua khiến nhiều tuyến đường TP. HCM ngập sâu , người dân chật vật di chuyển Theo Phụ nữ mới Ảnh & Clip : Di Anh",
+    "http_status": 200,
+    "raw_response": "[{\"aspect\": \"TP. HCM\", \"opinion\": \"ngập sâu\", \"polarity\": \"NEG\"}]",
+    "reasoning": "The sentence: \"Mưa lớn kéo dài những ngày qua khiến nhiều tuyến đường TP. HCM ngập sâu, người dân chật vật di chuyển\"\n\nAspect: \"TP. HCM\" with opinion \"ngập sâu\" NEG. Also \"nhiều tuyến đường\" — not a specific name. Fallback: TP. HCM.\n\nMaybe also \"người dân chật vật di chuyển\" — aspect? Not a geographic entity. Just one triplet.",
+    "predicted_triplets": [
+      [
+        "TP. HCM",
+        "ngập sâu",
+        "NEG"
+      ]
+    ],
+    "duration_sec": 1.493
+  },
+  {
+    "id": "sample_19",
+    "input_text": "Sài Gòn Mưa Lớn . Ngập Tràn",
+    "http_status": 200,
+    "raw_response": "[{\"aspect\": \"Sài Gòn\", \"opinion\": \"Mưa Lớn\", \"polarity\": \"NEU\"}, {\"aspect\": \"Sài Gòn\", \"opinion\": \"Ngập Tràn\", \"polarity\": \"NEG\"}]",
+    "reasoning": "The input: \"Sài Gòn Mưa Lớn . Ngập Tràn\" — aspects: \"Sài Gòn\" with opinion \"Mưa Lớn\" (NEU - forecast) and \"Ngập Tràn\" (NEG). Should I split into two triplets? The sentence mentions rain heavy (forecast/neutral) and flooding (negative). Both relate to Sài Gòn.\n\nI'll return two triplets.\n\nAspect must be verbatim substring: \"Sài Gòn\". Opinion \"Mưa Lớn\" NEU, \"Ngập Tràn\" NEG.",
+    "predicted_triplets": [
+      [
+        "Sài Gòn",
+        "Mưa Lớn",
+        "NEU"
+      ],
+      [
+        "Sài Gòn",
+        "Ngập Tràn",
+        "NEG"
+      ]
+    ],
+    "duration_sec": 2.222
+  },
+  {
+    "id": "sample_27",
+    "input_text": "Tại TP. Hồ Chí Minh , Một số người khác tìm cách len lỏi trên vỉa hè để tìm đường thoát nhưng đành bất lực vì cảnh ngập nước .",
+    "http_status": 200,
+    "raw_response": "[{\"aspect\": \"TP. Hồ Chí Minh\", \"opinion\": \"ngập nước\", \"polarity\": \"NEG\"}]",
+    "reasoning": "The sentence: \"Tại TP. Hồ Chí Minh , Một số người khác tìm cách len lỏi trên vỉa hè để tìm đường thoát nhưng đành bất lực vì cảnh ngập nước .\" Aspect: \"TP. Hồ Chí Minh\", opinion: \"ngập nước\" — polarity NEG.\n\nAspect must be verbatim substring: \"TP. Hồ Chí Minh\" appears. Opinion \"ngập nước\" verbatim.",
+    "predicted_triplets": [
+      [
+        "TP. Hồ Chí Minh",
+        "ngập nước",
+        "NEG"
+      ]
+    ],
+    "duration_sec": 1.202
+  }
+]

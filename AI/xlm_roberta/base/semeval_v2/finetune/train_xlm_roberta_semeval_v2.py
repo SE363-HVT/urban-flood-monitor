@@ -25,6 +25,7 @@ import math
 import time
 import argparse
 import random
+from functools import partial
 from typing import List, Dict, Tuple, Any, Optional
 
 try:
@@ -96,6 +97,11 @@ class SemEvalXLMRobertaASTEDataset(Dataset):
     def __init__(self, data_path: str, tokenizer, max_len: int = 256):
         self.tokenizer = tokenizer
         self.max_len = max_len
+        self.pad_token_id = (
+            int(tokenizer.pad_token_id)
+            if getattr(tokenizer, "pad_token_id", None) is not None
+            else 1
+        )
         self.samples = []
         raw_items = load_semeval_v2_items(data_path)
 
@@ -163,7 +169,10 @@ class SemEvalXLMRobertaASTEDataset(Dataset):
             self.samples.append({
                 "id": item.get("id", ""),
                 "words": words,
+                "tokens": words,
+                "sentence": item.get("sentence", " ".join(words)),
                 "input_ids": input_ids,
+                "pad_token_id": self.pad_token_id,
                 "attention_mask": attention_mask,
                 "bio_tags": bio_tags,
                 "gold_pairs": gold_pairs,
@@ -179,11 +188,16 @@ class SemEvalXLMRobertaASTEDataset(Dataset):
         return self.samples[idx]
 
 
-def semeval_collate_fn(batch: List[Dict[str, Any]]) -> Dict[str, Any]:
+def semeval_collate_fn(
+    batch: List[Dict[str, Any]],
+    pad_token_id: Optional[int] = None,
+) -> Dict[str, Any]:
     max_len = max(len(s["input_ids"]) for s in batch)
     B = len(batch)
+    if pad_token_id is None:
+        pad_token_id = batch[0].get("pad_token_id", 1) if batch else 1
 
-    input_ids = torch.zeros((B, max_len), dtype=torch.long)
+    input_ids = torch.full((B, max_len), fill_value=int(pad_token_id), dtype=torch.long)
     attention_mask = torch.zeros((B, max_len), dtype=torch.long)
     bio_tags = torch.full((B, max_len), fill_value=-100, dtype=torch.long)
 
@@ -448,7 +462,8 @@ def evaluate_val_triplet_f1(model, val_loader, device: torch.device) -> Dict[str
 
 
 def train(args):
-    seed_everything(RANDOM_SEED)
+    seed = getattr(args, "seed", RANDOM_SEED)
+    seed_everything(seed)
 
     device = torch.device(args.device if (torch.cuda.is_available() and "cuda" in args.device) else ("cuda" if torch.cuda.is_available() else "cpu"))
     gpu_name = torch.cuda.get_device_name(device) if device.type == "cuda" else "CPU"
@@ -459,6 +474,8 @@ def train(args):
     print(f"  • Thiết bị        : {device} ({gpu_name})")
     print(f"  • Data Directory  : {args.data_dir}")
     print(f"  • Checkpoint Dir  : {args.output_dir}")
+    print(f"  • Random Seed     : {seed}")
+    print(f"  • Max Length      : {args.max_len}")
     print(f"  • Batch Size      : {args.batch_size}")
     print(f"  • Learning Rate   : {args.learning_rate}")
     print(f"  • Weight Decay    : {args.weight_decay}")
@@ -467,6 +484,8 @@ def train(args):
     print("=" * 80)
 
     tokenizer = AutoTokenizer.from_pretrained(args.model_name)
+    pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else 1
+    collate_fn = partial(semeval_collate_fn, pad_token_id=pad_id)
 
     train_path, val_path, _ = resolve_split_files(args.data_dir)
 
@@ -477,7 +496,7 @@ def train(args):
     print(f"  ✓ Dev Set  : {len(val_ds):,} mẫu\n")
 
     g = torch.Generator()
-    g.manual_seed(RANDOM_SEED)
+    g.manual_seed(seed)
 
     train_loader = DataLoader(
         train_ds,
@@ -487,7 +506,7 @@ def train(args):
         worker_init_fn=seed_worker,
         num_workers=2,
         pin_memory=True,
-        collate_fn=semeval_collate_fn
+        collate_fn=collate_fn
     )
     val_loader = DataLoader(
         val_ds,
@@ -495,7 +514,7 @@ def train(args):
         shuffle=False,
         num_workers=2,
         pin_memory=True,
-        collate_fn=semeval_collate_fn
+        collate_fn=collate_fn
     )
 
     model = XLMRobertaForSemEvalASTE(model_name=args.model_name, dropout_rate=args.dropout).to(device)
@@ -599,14 +618,34 @@ def train(args):
                 print("=" * 80)
                 break
 
-    # Save training history
+    # Save training history & metadata
     with open(os.path.join(args.output_dir, "training_history.json"), "w", encoding="utf-8") as f:
         json.dump({
             "model_name": args.model_name,
+            "random_seed": seed,
+            "max_len": args.max_len,
             "best_epoch": best_epoch,
             "best_val_triplet_f1": best_val_f1,
             "best_val_loss": best_val_loss,
             "history": history
+        }, f, indent=2, ensure_ascii=False)
+
+    with open(os.path.join(args.output_dir, "training_meta.json"), "w", encoding="utf-8") as f:
+        json.dump({
+            "model_name": args.model_name,
+            "format": "semeval_v2",
+            "random_seed": seed,
+            "max_len": args.max_len,
+            "selection_criterion": "validation_strict_semeval_triplet_f1",
+            "best_epoch": best_epoch,
+            "best_val_triplet_f1": best_val_f1,
+            "best_val_loss": best_val_loss,
+            "batch_size": args.batch_size,
+            "learning_rate": args.learning_rate,
+            "weight_decay": args.weight_decay,
+            "total_epochs": args.epochs,
+            "early_stopping_patience": args.patience,
+            "history": history,
         }, f, indent=2, ensure_ascii=False)
 
     print("\n" + "=" * 80)
@@ -631,6 +670,7 @@ def main():
     parser.add_argument("--epochs", type=int, default=25)
     parser.add_argument("--patience", type=int, default=5)
     parser.add_argument("--device", type=str, default="cuda")
+    parser.add_argument("--seed", type=int, default=RANDOM_SEED)
     args = parser.parse_args()
 
     train(args)

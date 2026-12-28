@@ -1,0 +1,93 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 14.75,
+    "Recall": 26.23,
+    "F1": 18.88,
+    "Gold": 122,
+    "Predicted": 217,
+    "Correct": 32
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 35.94,
+    "Recall": 63.93,
+    "F1": 46.02,
+    "Gold": 122,
+    "Predicted": 217,
+    "Correct": 78
+  },
+  "Triplet_IoU_50": {
+    "Precision": 23.96,
+    "Recall": 42.62,
+    "F1": 30.68,
+    "Gold": 122,
+    "Predicted": 217,
+    "Correct": 52
+  },
+  "Aspect_Span": {
+    "Precision": 46.26,
+    "Recall": 87.61,
+    "F1": 60.55,
+    "Gold": 113,
+    "Predicted": 214,
+    "Correct": 99
+  },
+  "Opinion_Span": {
+    "Precision": 34.78,
+    "Recall": 43.48,
+    "F1": 38.65,
+    "Gold": 92,
+    "Predicted": 115,
+    "Correct": 40
+  },
+  "Macro_Polarity_F1": 14.41,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 15.64,
+      "Recall": 29.79,
+      "F1": 20.51,
+      "Gold": 94,
+      "Predicted": 179,
+      "Correct": 28
+    },
+    "POS": {
+      "Precision": 7.14,
+      "Recall": 12.5,
+      "F1": 9.09,
+      "Gold": 8,
+      "Predicted": 14,
+      "Correct": 1
+    },
+    "NEU": {
+      "Precision": 12.5,
+      "Recall": 15.0,
+      "F1": 13.64,
+      "Gold": 20,
+      "Predicted": 24,
+      "Correct": 3
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 10,
+    "Empty_Correct": 2,
+    "Empty_Hallucinated": 8,
+    "Empty_Rejection_Accuracy": 20.0,
+    "Empty_Rejection_Precision": 66.67,
+    "Empty_Rejection_F1": 30.77,
+    "NonEmpty_Gold": 78,
+    "NonEmpty_Predicted_Empty": 1
+  },
+  "model_name": "Heuristic Word Matching (Lexicon + Distance Pairing)",
+  "pairing_policy": "Nearest-Neighbor Span Distance with Collision Guard",
+  "format": "semeval_v2",
+  "data_dir": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_real_only",
+  "train_file": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_real_only/train_triplets.txt",
+  "test_file": "/home/counting/Workspaces/ryan/RadiNet/AI/results/diagnostics/iaa_heldout_frozen_a1.txt",
+  "train_md5": "03e9b141d8d1a5a11f5146786ae353fc",
+  "num_samples": 88,
+  "lexicon_stats": {
+    "unique_aspects_lexicon": 831,
+    "unique_opinions_lexicon": 2873
+  },
+  "unaligned_predicted_triplets": 0,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/AI/results/diagnostics/iaa88_preds/P0.7_Heuristic_iaa88.jsonl"
+}

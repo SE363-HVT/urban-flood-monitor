@@ -1,0 +1,85 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 43.58,
+    "Recall": 40.91,
+    "F1": 42.2,
+    "Gold": 880,
+    "Predicted": 826,
+    "Correct": 360
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 75.06,
+    "Recall": 70.45,
+    "F1": 72.68,
+    "Gold": 880,
+    "Predicted": 826,
+    "Correct": 620
+  },
+  "Triplet_IoU_50": {
+    "Precision": 58.47,
+    "Recall": 54.89,
+    "F1": 56.62,
+    "Gold": 880,
+    "Predicted": 826,
+    "Correct": 483
+  },
+  "Aspect_Span": {
+    "Precision": 85.93,
+    "Recall": 77.51,
+    "F1": 81.51,
+    "Gold": 796,
+    "Predicted": 718,
+    "Correct": 617
+  },
+  "Opinion_Span": {
+    "Precision": 48.16,
+    "Recall": 42.38,
+    "F1": 45.08,
+    "Gold": 741,
+    "Predicted": 652,
+    "Correct": 314
+  },
+  "Macro_Polarity_F1": 33.79,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 46.74,
+      "Recall": 45.43,
+      "F1": 46.07,
+      "Gold": 678,
+      "Predicted": 659,
+      "Correct": 308
+    },
+    "POS": {
+      "Precision": 29.09,
+      "Recall": 23.53,
+      "F1": 26.02,
+      "Gold": 68,
+      "Predicted": 55,
+      "Correct": 16
+    },
+    "NEU": {
+      "Precision": 32.14,
+      "Recall": 26.87,
+      "F1": 29.27,
+      "Gold": 134,
+      "Predicted": 112,
+      "Correct": 36
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 42,
+    "Empty_Hallucinated": 19,
+    "Empty_Rejection_Accuracy": 68.85,
+    "Empty_Rejection_Precision": 33.87,
+    "Empty_Rejection_F1": 45.41,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 82
+  },
+  "checkpoint_version": "p0_real_plus_v3syn",
+  "random_seed": 42,
+  "model_name": "xlm-roberta-base",
+  "test_file": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_real_plus_v3syn/test_triplets.txt",
+  "max_len": 256,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/AI/results/p0/p0_6_xlmr_real_plus_v3syn_predictions.jsonl"
+}
