@@ -1,0 +1,830 @@
+[
+  {
+    "group": "ha3",
+    "model": "phobert_base_v2",
+    "variant": "ablation_expert",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/ablation_6dirs/phobert_base_v2_ablation_expert_dev_pred.txt",
+      "sha256_lf": "d208199dc6f0d525c2c499544f5f0669a78aa052ec49d4b5401a780be8dc4690",
+      "strict": {
+        "gold": 954,
+        "pred": 1015,
+        "tp": 512,
+        "precision": 50.44,
+        "recall": 53.67,
+        "f1": 52.01
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 79,
+        "tp": 22,
+        "precision": 27.85,
+        "recall": 31.43,
+        "f1": 29.53
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/ablation_6dirs/phobert_base_v2_ablation_expert_test_pred.txt",
+      "sha256_lf": "2026378b136df9897ab225835123275c097d6011350472d156445eef3c5eb8e5",
+      "strict": {
+        "gold": 959,
+        "pred": 1003,
+        "tp": 490,
+        "precision": 48.85,
+        "recall": 51.09,
+        "f1": 49.95
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 67,
+        "tp": 26,
+        "precision": 38.81,
+        "recall": 39.39,
+        "f1": 39.1
+      }
+    }
+  },
+  {
+    "group": "ha1",
+    "model": "xlmr_base",
+    "variant": "allsyn",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/main_table/xlmr_base_allsyn_dev_pred.txt",
+      "sha256_lf": "a9ae08b987339bfd0c1a6825fa65e47610a49677696a33637361eac8ac2662c6",
+      "strict": {
+        "gold": 954,
+        "pred": 932,
+        "tp": 487,
+        "precision": 52.25,
+        "recall": 51.05,
+        "f1": 51.64
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 70,
+        "tp": 15,
+        "precision": 21.43,
+        "recall": 21.43,
+        "f1": 21.43
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/main_table/xlmr_base_allsyn_test_pred.txt",
+      "sha256_lf": "efaaabda7f7d4e3842c48a67d3771fa7c14dbe6583a346cba8d8f36afd592791",
+      "strict": {
+        "gold": 959,
+        "pred": 990,
+        "tp": 462,
+        "precision": 46.67,
+        "recall": 48.18,
+        "f1": 47.41
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 64,
+        "tp": 18,
+        "precision": 28.12,
+        "recall": 27.27,
+        "f1": 27.69
+      }
+    }
+  },
+  {
+    "group": "ha3",
+    "model": "phobert_base_v2",
+    "variant": "real_plus_v3syn",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/ablation_6dirs/phobert_base_v2_real_plus_v3syn_dev_pred.txt",
+      "sha256_lf": "f32f86e7afa3c1484c035ddeb70161fdd7bea96029cbed8d0c6c87a72e94c632",
+      "strict": {
+        "gold": 954,
+        "pred": 967,
+        "tp": 492,
+        "precision": 50.88,
+        "recall": 51.57,
+        "f1": 51.22
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 88,
+        "tp": 25,
+        "precision": 28.41,
+        "recall": 35.71,
+        "f1": 31.65
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/ablation_6dirs/phobert_base_v2_real_plus_v3syn_test_pred.txt",
+      "sha256_lf": "a066a9faa72222103b9ec758776b9eac7224ba4324c7822d466b5700c3db0bcb",
+      "strict": {
+        "gold": 959,
+        "pred": 980,
+        "tp": 457,
+        "precision": 46.63,
+        "recall": 47.65,
+        "f1": 47.14
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 68,
+        "tp": 20,
+        "precision": 29.41,
+        "recall": 30.3,
+        "f1": 29.85
+      }
+    }
+  },
+  {
+    "group": "ha1",
+    "model": "phobert_base_v2",
+    "variant": "allsyn",
+    "deployed": true,
+    "dev": {
+      "file": "results/v2_experiments/main_table/phobert_base_v2_allsyn_dev_pred.txt",
+      "sha256_lf": "591b2c582f79182b4a70556090d48ccb08eeb2e248c660b86606a730191a8dab",
+      "strict": {
+        "gold": 954,
+        "pred": 1001,
+        "tp": 495,
+        "precision": 49.45,
+        "recall": 51.89,
+        "f1": 50.64
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 77,
+        "tp": 19,
+        "precision": 24.68,
+        "recall": 27.14,
+        "f1": 25.85
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/main_table/phobert_base_v2_allsyn_test_pred.txt",
+      "sha256_lf": "15c103f66bc9a7ad6c8d7014c8223cc4a1b8ea9c70e569e0581a053b6a5a1975",
+      "strict": {
+        "gold": 959,
+        "pred": 1034,
+        "tp": 495,
+        "precision": 47.87,
+        "recall": 51.62,
+        "f1": 49.67
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 66,
+        "tp": 22,
+        "precision": 33.33,
+        "recall": 33.33,
+        "f1": 33.33
+      }
+    }
+  },
+  {
+    "group": "ha3",
+    "model": "phobert_base_v2",
+    "variant": "ablation_cda",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/ablation_6dirs/phobert_base_v2_ablation_cda_dev_pred.txt",
+      "sha256_lf": "bea017815f57954d896b9f7c93d8dfabc9d960c82a8b4b4d115582c2383ab2f2",
+      "strict": {
+        "gold": 954,
+        "pred": 1033,
+        "tp": 503,
+        "precision": 48.69,
+        "recall": 52.73,
+        "f1": 50.63
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 80,
+        "tp": 21,
+        "precision": 26.25,
+        "recall": 30.0,
+        "f1": 28.0
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/ablation_6dirs/phobert_base_v2_ablation_cda_test_pred.txt",
+      "sha256_lf": "e9c6cd608184b0ac0697c10b5862dfca947665e457080781af42c1fc73d9e719",
+      "strict": {
+        "gold": 959,
+        "pred": 1030,
+        "tp": 475,
+        "precision": 46.12,
+        "recall": 49.53,
+        "f1": 47.76
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 66,
+        "tp": 19,
+        "precision": 28.79,
+        "recall": 28.79,
+        "f1": 28.79
+      }
+    }
+  },
+  {
+    "group": "ha1",
+    "model": "phobert_base_v2",
+    "variant": "real_only",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/main_table/phobert_base_v2_real_only_dev_pred.txt",
+      "sha256_lf": "798808150723eeaa3246edbae9d9bb8b88b48859b0f6063e0b633a3004ce6f6f",
+      "strict": {
+        "gold": 954,
+        "pred": 1065,
+        "tp": 511,
+        "precision": 47.98,
+        "recall": 53.56,
+        "f1": 50.62
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 82,
+        "tp": 19,
+        "precision": 23.17,
+        "recall": 27.14,
+        "f1": 25.0
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/main_table/phobert_base_v2_real_only_test_pred.txt",
+      "sha256_lf": "b0ca18c2623dc338da0b089322e216df2fa4859d58049dae7ecf943dee75ca5b",
+      "strict": {
+        "gold": 959,
+        "pred": 1077,
+        "tp": 467,
+        "precision": 43.36,
+        "recall": 48.7,
+        "f1": 45.87
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 74,
+        "tp": 21,
+        "precision": 28.38,
+        "recall": 31.82,
+        "f1": 30.0
+      }
+    }
+  },
+  {
+    "group": "ha3",
+    "model": "phobert_base_v2",
+    "variant": "ablation_phase4",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/ablation_6dirs/phobert_base_v2_ablation_phase4_dev_pred.txt",
+      "sha256_lf": "9a50edd1783bef6c44c04f9290839d0cf61f30cc39b6cb85f7193b788eed3837",
+      "strict": {
+        "gold": 954,
+        "pred": 1061,
+        "tp": 505,
+        "precision": 47.6,
+        "recall": 52.94,
+        "f1": 50.12
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 79,
+        "tp": 23,
+        "precision": 29.11,
+        "recall": 32.86,
+        "f1": 30.87
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/ablation_6dirs/phobert_base_v2_ablation_phase4_test_pred.txt",
+      "sha256_lf": "19bd5adab11cb96138ad8e72cfe8a03f7c095acd59c83ba25f20e10fda88ddaa",
+      "strict": {
+        "gold": 959,
+        "pred": 1101,
+        "tp": 478,
+        "precision": 43.42,
+        "recall": 49.84,
+        "f1": 46.41
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 62,
+        "tp": 22,
+        "precision": 35.48,
+        "recall": 33.33,
+        "f1": 34.38
+      }
+    }
+  },
+  {
+    "group": "ha1",
+    "model": "vit5_base",
+    "variant": "allsyn",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/main_table/vit5_base_allsyn_dev_pred.txt",
+      "sha256_lf": "426ed531d7165057324e35137b9134765ba0df5c455d3ae76879605a0fbd54d5",
+      "strict": {
+        "gold": 954,
+        "pred": 979,
+        "tp": 475,
+        "precision": 48.52,
+        "recall": 49.79,
+        "f1": 49.15
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 80,
+        "tp": 21,
+        "precision": 26.25,
+        "recall": 30.0,
+        "f1": 28.0
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/main_table/vit5_base_allsyn_test_pred.txt",
+      "sha256_lf": "a8d57f4b30502df476bc09789d6e217c8f359f25a463fc739719c99901eea28f",
+      "strict": {
+        "gold": 959,
+        "pred": 943,
+        "tp": 464,
+        "precision": 49.2,
+        "recall": 48.38,
+        "f1": 48.79
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 65,
+        "tp": 19,
+        "precision": 29.23,
+        "recall": 28.79,
+        "f1": 29.01
+      }
+    }
+  },
+  {
+    "group": "ha1",
+    "model": "xlmr_base",
+    "variant": "real_only",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/main_table/xlmr_base_real_only_dev_pred.txt",
+      "sha256_lf": "c22aa7adb2d28c41ebabf980a22201c4fea8c7f73ff5d2846c472c045d35e443",
+      "strict": {
+        "gold": 954,
+        "pred": 997,
+        "tp": 467,
+        "precision": 46.84,
+        "recall": 48.95,
+        "f1": 47.87
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 85,
+        "tp": 19,
+        "precision": 22.35,
+        "recall": 27.14,
+        "f1": 24.52
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/main_table/xlmr_base_real_only_test_pred.txt",
+      "sha256_lf": "9e5aff1bd1350bc940f62491250cb9642c0e9ca27002f55110e85dde3d7d1807",
+      "strict": {
+        "gold": 959,
+        "pred": 972,
+        "tp": 449,
+        "precision": 46.19,
+        "recall": 46.82,
+        "f1": 46.5
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 55,
+        "tp": 16,
+        "precision": 29.09,
+        "recall": 24.24,
+        "f1": 26.45
+      }
+    }
+  },
+  {
+    "group": "ha1",
+    "model": "vit5_base",
+    "variant": "real_only",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/main_table/vit5_base_real_only_dev_pred.txt",
+      "sha256_lf": "05646bc4d59b1a7716d8fade4f02617049bb89ae1eaadcb0b286ecd899e61d37",
+      "strict": {
+        "gold": 954,
+        "pred": 870,
+        "tp": 428,
+        "precision": 49.2,
+        "recall": 44.86,
+        "f1": 46.93
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 67,
+        "tp": 17,
+        "precision": 25.37,
+        "recall": 24.29,
+        "f1": 24.82
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/main_table/vit5_base_real_only_test_pred.txt",
+      "sha256_lf": "46eafa7b0131e4ea11460f532e68103392ce9509f5504d8f71fad7b0b0ea0c5b",
+      "strict": {
+        "gold": 959,
+        "pred": 890,
+        "tp": 418,
+        "precision": 46.97,
+        "recall": 43.59,
+        "f1": 45.21
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 52,
+        "tp": 15,
+        "precision": 28.85,
+        "recall": 22.73,
+        "f1": 25.42
+      }
+    }
+  },
+  {
+    "group": "ha3",
+    "model": "bartpho_syllable",
+    "variant": "ablation_phase4",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/ablation_6dirs/bartpho_syllable_ablation_phase4_dev_pred.txt",
+      "sha256_lf": "c0bf095ce17b0090f81d5cb389baa7377f78fca3acdd1108784491f11129baf9",
+      "strict": {
+        "gold": 954,
+        "pred": 888,
+        "tp": 423,
+        "precision": 47.64,
+        "recall": 44.34,
+        "f1": 45.93
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 67,
+        "tp": 12,
+        "precision": 17.91,
+        "recall": 17.14,
+        "f1": 17.52
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/ablation_6dirs/bartpho_syllable_ablation_phase4_test_pred.txt",
+      "sha256_lf": "9866307d4863903cf8a54a409430f91cd35c42a502d388bc8d02e37a11e315fe",
+      "strict": {
+        "gold": 959,
+        "pred": 879,
+        "tp": 385,
+        "precision": 43.8,
+        "recall": 40.15,
+        "f1": 41.89
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 85,
+        "tp": 16,
+        "precision": 18.82,
+        "recall": 24.24,
+        "f1": 21.19
+      }
+    }
+  },
+  {
+    "group": "ha1",
+    "model": "bartpho_syllable",
+    "variant": "allsyn",
+    "deployed": true,
+    "dev": {
+      "file": "results/v2_experiments/main_table/bartpho_syllable_allsyn_dev_pred.txt",
+      "sha256_lf": "8746aca68a57f0b8fdf2f582dde3a944b27ada3d96aa8d7055c74ee60c5a5be1",
+      "strict": {
+        "gold": 954,
+        "pred": 852,
+        "tp": 408,
+        "precision": 47.89,
+        "recall": 42.77,
+        "f1": 45.18
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 72,
+        "tp": 16,
+        "precision": 22.22,
+        "recall": 22.86,
+        "f1": 22.54
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/main_table/bartpho_syllable_allsyn_test_pred.txt",
+      "sha256_lf": "bbfd4ce3a7e7151a99df5123e1a663bbca6de782912169f90d519c80b57ae627",
+      "strict": {
+        "gold": 959,
+        "pred": 882,
+        "tp": 394,
+        "precision": 44.67,
+        "recall": 41.08,
+        "f1": 42.8
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 81,
+        "tp": 13,
+        "precision": 16.05,
+        "recall": 19.7,
+        "f1": 17.69
+      }
+    }
+  },
+  {
+    "group": "ha3",
+    "model": "bartpho_syllable",
+    "variant": "ablation_expert",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/ablation_6dirs/bartpho_syllable_ablation_expert_dev_pred.txt",
+      "sha256_lf": "5f5b17fd84715bbfa8157b92d04749af3f49bbebf52270c0a3b2d4add34c796f",
+      "strict": {
+        "gold": 954,
+        "pred": 869,
+        "tp": 404,
+        "precision": 46.49,
+        "recall": 42.35,
+        "f1": 44.32
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 82,
+        "tp": 17,
+        "precision": 20.73,
+        "recall": 24.29,
+        "f1": 22.37
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/ablation_6dirs/bartpho_syllable_ablation_expert_test_pred.txt",
+      "sha256_lf": "be2b804649d477c8643e9326affb05deb169af52748a672ea2eb062c495718a5",
+      "strict": {
+        "gold": 959,
+        "pred": 883,
+        "tp": 382,
+        "precision": 43.26,
+        "recall": 39.83,
+        "f1": 41.48
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 89,
+        "tp": 14,
+        "precision": 15.73,
+        "recall": 21.21,
+        "f1": 18.06
+      }
+    }
+  },
+  {
+    "group": "ha3",
+    "model": "bartpho_syllable",
+    "variant": "ablation_cda",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/ablation_6dirs/bartpho_syllable_ablation_cda_dev_pred.txt",
+      "sha256_lf": "5f586ac38efc8812875506c65cfe0cca01873ecd6ee41f266ec2fdae18d2fc94",
+      "strict": {
+        "gold": 954,
+        "pred": 881,
+        "tp": 403,
+        "precision": 45.74,
+        "recall": 42.24,
+        "f1": 43.92
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 76,
+        "tp": 15,
+        "precision": 19.74,
+        "recall": 21.43,
+        "f1": 20.55
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/ablation_6dirs/bartpho_syllable_ablation_cda_test_pred.txt",
+      "sha256_lf": "469d7a70d2f931cf18c4b79c6e8e4690174ba8308755b16634ae88f9d0c2fed6",
+      "strict": {
+        "gold": 959,
+        "pred": 910,
+        "tp": 382,
+        "precision": 41.98,
+        "recall": 39.83,
+        "f1": 40.88
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 96,
+        "tp": 20,
+        "precision": 20.83,
+        "recall": 30.3,
+        "f1": 24.69
+      }
+    }
+  },
+  {
+    "group": "ha2",
+    "model": "bilstm_crf",
+    "variant": "real_only",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/classic_and_ensemble/bilstm_crf_real_only_dev_pred.txt",
+      "sha256_lf": "29cd6a266d44e4929c56b7c93ee577b4522418fa360f927c9ea0fd9aaf2b9bb6",
+      "strict": {
+        "gold": 954,
+        "pred": 960,
+        "tp": 406,
+        "precision": 42.29,
+        "recall": 42.56,
+        "f1": 42.42
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 73,
+        "tp": 16,
+        "precision": 21.92,
+        "recall": 22.86,
+        "f1": 22.38
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/classic_and_ensemble/bilstm_crf_real_only_test_pred.txt",
+      "sha256_lf": "b14091d603cbe3d416479702435123f58f9c5d515be5246f802cb492998c105d",
+      "strict": {
+        "gold": 959,
+        "pred": 963,
+        "tp": 410,
+        "precision": 42.58,
+        "recall": 42.75,
+        "f1": 42.66
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 66,
+        "tp": 16,
+        "precision": 24.24,
+        "recall": 24.24,
+        "f1": 24.24
+      }
+    }
+  },
+  {
+    "group": "ha3",
+    "model": "bartpho_syllable",
+    "variant": "real_plus_v3syn",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/ablation_6dirs/bartpho_syllable_real_plus_v3syn_dev_pred.txt",
+      "sha256_lf": "102b75eb1acf67a412cdda50a2a72b6e6910faf283da8a355f338bc2d145ff98",
+      "strict": {
+        "gold": 954,
+        "pred": 829,
+        "tp": 377,
+        "precision": 45.48,
+        "recall": 39.52,
+        "f1": 42.29
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 69,
+        "tp": 16,
+        "precision": 23.19,
+        "recall": 22.86,
+        "f1": 23.02
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/ablation_6dirs/bartpho_syllable_real_plus_v3syn_test_pred.txt",
+      "sha256_lf": "7d1d59959cf029e7c6e5f9f24fa776193f819cc3e7d7d6ecd72924b43415d3f4",
+      "strict": {
+        "gold": 959,
+        "pred": 831,
+        "tp": 340,
+        "precision": 40.91,
+        "recall": 35.45,
+        "f1": 37.99
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 76,
+        "tp": 16,
+        "precision": 21.05,
+        "recall": 24.24,
+        "f1": 22.54
+      }
+    }
+  },
+  {
+    "group": "ha1",
+    "model": "bartpho_syllable",
+    "variant": "real_only",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/main_table/bartpho_syllable_real_only_dev_pred.txt",
+      "sha256_lf": "6115aa4d2815ff50707ebb4b7c1f4261e712f501bac3ad281178e8c5691a132d",
+      "strict": {
+        "gold": 954,
+        "pred": 916,
+        "tp": 383,
+        "precision": 41.81,
+        "recall": 40.15,
+        "f1": 40.96
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 72,
+        "tp": 11,
+        "precision": 15.28,
+        "recall": 15.71,
+        "f1": 15.49
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/main_table/bartpho_syllable_real_only_test_pred.txt",
+      "sha256_lf": "ad714f15bd4403c6efb027b6cbc5e736afa67889d1fee23f8a151119ea50d6b8",
+      "strict": {
+        "gold": 959,
+        "pred": 943,
+        "tp": 377,
+        "precision": 39.98,
+        "recall": 39.31,
+        "f1": 39.64
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 85,
+        "tp": 14,
+        "precision": 16.47,
+        "recall": 21.21,
+        "f1": 18.54
+      }
+    }
+  },
+  {
+    "group": "ha2",
+    "model": "bilstm_crf",
+    "variant": "allsyn",
+    "deployed": false,
+    "dev": {
+      "file": "results/v2_experiments/classic_and_ensemble/bilstm_crf_allsyn_dev_pred.txt",
+      "sha256_lf": "0dbb6a20f5fd0ddb63e448b0813321977f61746889e6ed00d43228c3df475972",
+      "strict": {
+        "gold": 954,
+        "pred": 965,
+        "tp": 376,
+        "precision": 38.96,
+        "recall": 39.41,
+        "f1": 39.19
+      },
+      "pos": {
+        "gold": 70,
+        "pred": 74,
+        "tp": 14,
+        "precision": 18.92,
+        "recall": 20.0,
+        "f1": 19.44
+      }
+    },
+    "test": {
+      "file": "results/v2_experiments/classic_and_ensemble/bilstm_crf_allsyn_test_pred.txt",
+      "sha256_lf": "0d6435555d07dccb15b6a3ae894e74f64cd8042cdddd5e00d60ba0d75299688c",
+      "strict": {
+        "gold": 959,
+        "pred": 1003,
+        "tp": 432,
+        "precision": 43.07,
+        "recall": 45.05,
+        "f1": 44.04
+      },
+      "pos": {
+        "gold": 66,
+        "pred": 70,
+        "tp": 15,
+        "precision": 21.43,
+        "recall": 22.73,
+        "f1": 22.06
+      }
+    }
+  }
+]

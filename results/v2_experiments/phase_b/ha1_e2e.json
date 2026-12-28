@@ -1,0 +1,404 @@
+{
+  "stream": {
+    "health": {
+      "status": "healthy",
+      "ha1_revision": "a602095b4582e59945a3b2e4c877cb5a15956bdb",
+      "service": "RadiNet Multimodal AI Microservice v2.0",
+      "port": 8001,
+      "device": "cpu",
+      "vram_allocated_mb": 0,
+      "models": {
+        "branch_1_phobert_fast": "active",
+        "branch_2_clip_vision": "active",
+        "branch_2_whisper_asr": "active",
+        "branch_2_bartpho_aste": "active"
+      },
+      "timestamp": 1798485647
+    },
+    "scope": "simulation, text, synthetic 60s interarrival, v5 cached weather on common keys, historical requests otherwise. Missing location not served; no live crawl",
+    "kafka_input": 400,
+    "progress": [
+      {
+        "batch": 0,
+        "input": 119,
+        "duration_ms": 39835
+      },
+      {
+        "batch": 1,
+        "input": 118,
+        "duration_ms": 28942
+      },
+      {
+        "batch": 2,
+        "input": 119,
+        "duration_ms": 27081
+      },
+      {
+        "batch": 3,
+        "input": 44,
+        "duration_ms": 13975
+      }
+    ],
+    "raw_files": 400,
+    "normalized_files": 355,
+    "delta_rows": 355,
+    "hourly_input": 355,
+    "redis_dashboard_events": 193,
+    "dashboard_from": "redis",
+    "dashboard_file_redis_ids_equal": true,
+    "review_count": 9,
+    "hot_count": 202,
+    "elapsed_s": 127.39,
+    "ai": {
+      "friend_multimodal_ai": 355
+    },
+    "branches": {
+      "fast_path": 355
+    },
+    "models": {
+      "calibrated_logistic_cv5_v2": 355
+    },
+    "fallback": {
+      "None": 355
+    },
+    "weather": {
+      "True": 355
+    },
+    "a1": {
+      "persisted": 187,
+      "level": {
+        "n": 200,
+        "correct": 194,
+        "accuracy_pct": 97.0,
+        "ci95_low_pct": 93.61,
+        "ci95_high_pct": 98.62
+      },
+      "same_level_as_gis": 200,
+      "road": {
+        "n": 40,
+        "correct": 39,
+        "accuracy_pct": 97.5,
+        "ci95_low_pct": 87.12,
+        "ci95_high_pct": 99.56
+      },
+      "ward": {
+        "n": 12,
+        "correct": 12,
+        "accuracy_pct": 100.0,
+        "ci95_low_pct": 75.75,
+        "ci95_high_pct": 100.0
+      }
+    },
+    "a2": {
+      "persisted": 168,
+      "all_inputs": {
+        "confirmed": {
+          "tp": 97,
+          "fp": 0,
+          "tn": 100,
+          "fn": 3,
+          "precision_pct": 100.0,
+          "recall_pct": 97.0,
+          "f1_pct": 98.48,
+          "accuracy": {
+            "n": 200,
+            "correct": 197,
+            "accuracy_pct": 98.5,
+            "ci95_low_pct": 95.68,
+            "ci95_high_pct": 99.49
+          }
+        },
+        "confirmed_or_suspect": {
+          "tp": 98,
+          "fp": 0,
+          "tn": 100,
+          "fn": 2,
+          "precision_pct": 100.0,
+          "recall_pct": 98.0,
+          "f1_pct": 98.99,
+          "accuracy": {
+            "n": 200,
+            "correct": 198,
+            "accuracy_pct": 99.0,
+            "ci95_low_pct": 96.43,
+            "ci95_high_pct": 99.73
+          }
+        },
+        "status_counts": {
+          "confirmed": 97,
+          "not_served": 32,
+          "rejected": 70,
+          "suspect": 1
+        }
+      },
+      "only_persisted": {
+        "confirmed": {
+          "tp": 97,
+          "fp": 0,
+          "tn": 68,
+          "fn": 3,
+          "precision_pct": 100.0,
+          "recall_pct": 97.0,
+          "f1_pct": 98.48,
+          "accuracy": {
+            "n": 168,
+            "correct": 165,
+            "accuracy_pct": 98.21,
+            "ci95_low_pct": 94.88,
+            "ci95_high_pct": 99.39
+          }
+        },
+        "confirmed_or_suspect": {
+          "tp": 98,
+          "fp": 0,
+          "tn": 68,
+          "fn": 2,
+          "precision_pct": 100.0,
+          "recall_pct": 98.0,
+          "f1_pct": 98.99,
+          "accuracy": {
+            "n": 168,
+            "correct": 166,
+            "accuracy_pct": 98.81,
+            "ci95_low_pct": 95.76,
+            "ci95_high_pct": 99.67
+          }
+        },
+        "status_counts": {
+          "confirmed": 97,
+          "rejected": 70,
+          "suspect": 1
+        }
+      }
+    },
+    "matched_weather": {
+      "common": 353,
+      "checked": 353,
+      "unique_keys": 318
+    }
+  },
+  "media": {
+    "scope": "local transport/inference only; unrelated dashboard poster + project audio + test caption; no accuracy claim",
+    "async_stream": {
+      "first_snapshot_s": 0.106,
+      "final_snapshot_s": 4.949,
+      "status": "confirmed",
+      "primary_unchanged": true,
+      "state": "completed",
+      "transcript_chars": 250
+    },
+    "endpoint": "slow_path",
+    "latency_ms": 6236.98,
+    "transcript_chars": 250,
+    "visual": {
+      "checked": true,
+      "is_flood": false,
+      "confidence": 0.08,
+      "water_level_detected": "shallow"
+    },
+    "triplets": 2,
+    "score": 0.8,
+    "via_checker": {
+      "source": "friend_multimodal_ai",
+      "branch": "slow_path",
+      "elapsed_ms": 5436.2,
+      "timeout_used": 25.0,
+      "fallback_reason": null
+    },
+    "requests": {
+      "('GET', '/index.html')": 6,
+      "('GET', '/poster.png')": 3,
+      "('GET', '/sample.mp4')": 3
+    }
+  },
+  "previous": {
+    "health": {
+      "status": "healthy",
+      "service": "RadiNet Multimodal AI Microservice v2.0",
+      "port": 8001,
+      "device": "cpu",
+      "vram_allocated_mb": 0,
+      "models": {
+        "branch_1_phobert_fast": "active",
+        "branch_2_clip_vision": "active",
+        "branch_2_whisper_asr": "active",
+        "branch_2_bartpho_aste": "active"
+      },
+      "timestamp": 1798431682
+    },
+    "scope": "simulation, text, synthetic 60s interarrival, v5 cached weather on common keys, historical requests otherwise. Missing location not served; no live crawl",
+    "kafka_input": 400,
+    "progress": [
+      {
+        "batch": 0,
+        "input": 119,
+        "duration_ms": 35244
+      },
+      {
+        "batch": 1,
+        "input": 118,
+        "duration_ms": 25084
+      },
+      {
+        "batch": 2,
+        "input": 119,
+        "duration_ms": 25449
+      },
+      {
+        "batch": 3,
+        "input": 44,
+        "duration_ms": 14027
+      }
+    ],
+    "raw_files": 400,
+    "normalized_files": 355,
+    "delta_rows": 355,
+    "hourly_input": 355,
+    "redis_dashboard_events": 193,
+    "dashboard_from": "redis",
+    "dashboard_file_redis_ids_equal": true,
+    "review_count": 10,
+    "hot_count": 203,
+    "elapsed_s": 116.2,
+    "ai": {
+      "friend_multimodal_ai": 355
+    },
+    "branches": {
+      "fast_path": 355
+    },
+    "models": {
+      "calibrated_logistic_cv5_v2": 355
+    },
+    "fallback": {
+      "None": 355
+    },
+    "weather": {
+      "True": 355
+    },
+    "a1": {
+      "persisted": 187,
+      "level": {
+        "n": 200,
+        "correct": 194,
+        "accuracy_pct": 97.0,
+        "ci95_low_pct": 93.61,
+        "ci95_high_pct": 98.62
+      },
+      "same_level_as_gis": 200,
+      "road": {
+        "n": 40,
+        "correct": 39,
+        "accuracy_pct": 97.5,
+        "ci95_low_pct": 87.12,
+        "ci95_high_pct": 99.56
+      },
+      "ward": {
+        "n": 12,
+        "correct": 12,
+        "accuracy_pct": 100.0,
+        "ci95_low_pct": 75.75,
+        "ci95_high_pct": 100.0
+      }
+    },
+    "a2": {
+      "persisted": 168,
+      "all_inputs": {
+        "confirmed": {
+          "tp": 97,
+          "fp": 0,
+          "tn": 100,
+          "fn": 3,
+          "precision_pct": 100.0,
+          "recall_pct": 97.0,
+          "f1_pct": 98.48,
+          "accuracy": {
+            "n": 200,
+            "correct": 197,
+            "accuracy_pct": 98.5,
+            "ci95_low_pct": 95.68,
+            "ci95_high_pct": 99.49
+          }
+        },
+        "confirmed_or_suspect": {
+          "tp": 98,
+          "fp": 0,
+          "tn": 100,
+          "fn": 2,
+          "precision_pct": 100.0,
+          "recall_pct": 98.0,
+          "f1_pct": 98.99,
+          "accuracy": {
+            "n": 200,
+            "correct": 198,
+            "accuracy_pct": 99.0,
+            "ci95_low_pct": 96.43,
+            "ci95_high_pct": 99.73
+          }
+        },
+        "status_counts": {
+          "confirmed": 97,
+          "not_served": 32,
+          "rejected": 70,
+          "suspect": 1
+        }
+      },
+      "only_persisted": {
+        "confirmed": {
+          "tp": 97,
+          "fp": 0,
+          "tn": 68,
+          "fn": 3,
+          "precision_pct": 100.0,
+          "recall_pct": 97.0,
+          "f1_pct": 98.48,
+          "accuracy": {
+            "n": 168,
+            "correct": 165,
+            "accuracy_pct": 98.21,
+            "ci95_low_pct": 94.88,
+            "ci95_high_pct": 99.39
+          }
+        },
+        "confirmed_or_suspect": {
+          "tp": 98,
+          "fp": 0,
+          "tn": 68,
+          "fn": 2,
+          "precision_pct": 100.0,
+          "recall_pct": 98.0,
+          "f1_pct": 98.99,
+          "accuracy": {
+            "n": 168,
+            "correct": 166,
+            "accuracy_pct": 98.81,
+            "ci95_low_pct": 95.76,
+            "ci95_high_pct": 99.67
+          }
+        },
+        "status_counts": {
+          "confirmed": 97,
+          "rejected": 70,
+          "suspect": 1
+        }
+      }
+    },
+    "matched_weather": {
+      "common": 353,
+      "checked": 353,
+      "unique_keys": 318
+    }
+  },
+  "status_changes": {
+    "geo": 4,
+    "veracity": 0
+  },
+  "source_sha256": {
+    "stream.json": "620faa262e904e234cff73a8ca13c1a732304fadc52ec3360c800d3c92aa4479",
+    "stream_inputs.json": "fa07bc38750978f23ad2399b0e4eaaa7088f0e53502be7d8b573ce1c1c4f4289",
+    "stream_ai.py": "b18e420c503e3abea467d64d094f8c2137ba60458d77f4fd5130635d23d86c9d",
+    "replay_ai.py": "b249690e2dab7a0b996a81ba4fa1737c7e50721734eccc65866e9e81c72b4efa",
+    "weather.json": "43a6f3cfc71e4d73d0654fbc9a116c30df536ada4dd554849d3da8a34929cb42",
+    "a1.json": "e3f8f890ff5e61015b0748edb64a0c2400a3ee8cbf109abf9d419b73b70d592b",
+    "media.json": "e5cca5231da345d6144a0ab050e7356dd317eab5626c71c0c94b5e222e906452"
+  }
+}
