@@ -30,7 +30,7 @@ Chia làm **3 Đợt rõ ràng** — hoàn thành dứt điểm **Đợt A** là
 
 ### Luồng của HƯNG (Chạy Model & GPU — Ưu tiên #2, #3, #4 của Thầy)
 
-- [ ] **Task H-A1 — Bảng kết quả chính duy nhất trên `RadiNet v2.0 Clean` (Ưu tiên #2 Thầy):**
+- [x] **Task H-A1 — Bảng kết quả chính duy nhất trên `RadiNet v2.0 Clean` (Ưu tiên #2 Thầy):**
   - Chạy lại **4–5 mô hình cốt lõi** trên **`aste_frozen_v2_real_plus_allsyn`** *(và chạy kèm mốc `aste_frozen_v2_real_only` cho 2 mô hình chính để so `Real-only` vs `Real+AllSyn`)*:
     1. `PhoBERT-base-v2` *(tái sử dụng `scripts/training/train_phobert_aste.py` / `tune_and_train_phobert.py`)*
     2. `XLM-R-base` *(tái sử dụng `scripts/training/train_xlm_roberta_aste.py`)*
@@ -39,7 +39,7 @@ Chia làm **3 Đợt rõ ràng** — hoàn thành dứt điểm **Đợt A** là
     5. `Heuristic` / `LLM zero-few-shot` *(tái sử dụng `scripts/benchmarks/benchmark_heuristic_baseline.py` & `benchmark_llm_eval.py`)*
   - **Đầu ra:** `results/v2_experiments/main_table/{model}_{real_only|allsyn}_{metrics.json, test_pred.txt}` + đối chiếu trực tiếp mức tăng `v1-frozen` (`PhoBERT 44.27%`) → `v2.0 Clean`. *(Lưu ý: ưu tiên chạy đa seed `3–5` seeds nếu kịp GPU, tối thiểu `seed=42` chuẩn hóa trước để chốt bảng nhanh!)*
 
-- [ ] **Task H-A2 — Bổ sung mô hình tuần tự truyền thống & Ensemble (Ưu tiên #3 Thầy):**
+- [x] **Task H-A2 — Bổ sung mô hình tuần tự truyền thống & Ensemble (Ưu tiên #3 Thầy):**
   - **CRF hoặc BiLSTM-CRF** (mới: `scripts/training/train_bilstm_crf_aste.py`): trích xuất BIO cho Aspect/Opinion + phân loại cặp cực tính trên đúng `aste_frozen_v2_real_only` & `aste_frozen_v2_real_plus_allsyn`.
   - **Ensemble `PhoBERT + BARTpho`** (mới: `scripts/benchmarks/evaluate_ensemble_phobert_bartpho.py`): kết hợp trực tiếp từ `phobert_test_pred.txt` & `bartpho_test_pred.txt` (thử 2 chiến lược: *IoU≥0.5 Voting/Intersection* + *Union-Confidence Re-ranking*, tune ngưỡng trên `dev=688`, báo kết quả trên `test=688`).
   - **Đầu ra:** `results/v2_experiments/classic_and_ensemble/{bilstm_crf, ensemble_phobert_bartpho}_{metrics.json, test_pred.txt}`.

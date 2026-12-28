@@ -1,0 +1,120 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 21.05,
+    "Recall": 21.27,
+    "F1": 21.16,
+    "Gold": 959,
+    "Predicted": 969,
+    "Correct": 204
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 65.94,
+    "Recall": 66.63,
+    "F1": 66.29,
+    "Gold": 959,
+    "Predicted": 969,
+    "Correct": 639
+  },
+  "Triplet_IoU_50": {
+    "Precision": 38.29,
+    "Recall": 38.69,
+    "F1": 38.49,
+    "Gold": 959,
+    "Predicted": 969,
+    "Correct": 371
+  },
+  "Aspect_Span": {
+    "Precision": 59.47,
+    "Recall": 66.34,
+    "F1": 62.71,
+    "Gold": 805,
+    "Predicted": 898,
+    "Correct": 534
+  },
+  "Aspect_Span_IoU_50": {
+    "Precision": 69.49,
+    "Recall": 77.52,
+    "F1": 73.28,
+    "Gold": 805,
+    "Predicted": 898,
+    "Correct": 624
+  },
+  "Opinion_Span": {
+    "Precision": 33.08,
+    "Recall": 32.88,
+    "F1": 32.98,
+    "Gold": 806,
+    "Predicted": 801,
+    "Correct": 265
+  },
+  "Opinion_Span_IoU_50": {
+    "Precision": 50.94,
+    "Recall": 50.62,
+    "F1": 50.78,
+    "Gold": 806,
+    "Predicted": 801,
+    "Correct": 408
+  },
+  "Macro_Polarity_F1": 11.59,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 23.84,
+      "Recall": 25.62,
+      "F1": 24.7,
+      "Gold": 761,
+      "Predicted": 818,
+      "Correct": 195
+    },
+    "POS": {
+      "Precision": 4.62,
+      "Recall": 4.55,
+      "F1": 4.58,
+      "Gold": 66,
+      "Predicted": 65,
+      "Correct": 3
+    },
+    "NEU": {
+      "Precision": 6.98,
+      "Recall": 4.55,
+      "F1": 5.5,
+      "Gold": 132,
+      "Predicted": 86,
+      "Correct": 6
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 27,
+    "Empty_Hallucinated": 34,
+    "Empty_Rejection_Accuracy": 44.26,
+    "Empty_Rejection_Precision": 64.29,
+    "Empty_Rejection_F1": 52.43,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 15
+  },
+  "Surface_Text_Triplet_Match": {
+    "Precision": 20.97,
+    "Recall": 21.27,
+    "F1": 21.12,
+    "Gold": 959,
+    "Predicted": 973,
+    "Correct": 204
+  },
+  "Alignment_Stats": {
+    "Unaligned_Predicted_Triplets": 4,
+    "Empty_Content_With_Reasoning": 0
+  },
+  "model_name": "Gemma-4-26B",
+  "model_id": "gemma-4-26b",
+  "format": "semeval_v2",
+  "seed": 42,
+  "train_time": 0.0,
+  "train_time_sec": 0.0,
+  "few_shot": 0,
+  "test_file": "data/processed/aste_frozen_v2_real_only/test_triplets.txt",
+  "num_samples": 688,
+  "Evaluation_Time_Seconds": 0.0,
+  "Samples_Per_Second": 0.0,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/gemma_26b_zs0_predictions.jsonl",
+  "semeval_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/gemma_26b_zs0_test_pred.txt"
+}

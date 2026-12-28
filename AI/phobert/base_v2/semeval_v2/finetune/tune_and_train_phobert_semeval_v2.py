@@ -19,6 +19,7 @@ import time
 import argparse
 import random
 import subprocess
+from functools import partial
 from typing import Dict, Any, List
 
 try:
@@ -111,17 +112,25 @@ def run_training_cycle(
     dropout: float,
     save_checkpoint_path: str = None,
     patience: int = 5,
-    trial_prefix: str = ""
+    trial_prefix: str = "",
+    seed: int = RANDOM_SEED,
 ) -> Dict[str, Any]:
-    seed_everything(RANDOM_SEED)
+    seed_everything(seed)
     g = torch.Generator()
-    g.manual_seed(RANDOM_SEED)
+    g.manual_seed(seed)
+
+    pad_id = (
+        int(train_ds.tokenizer.pad_token_id)
+        if getattr(train_ds.tokenizer, "pad_token_id", None) is not None
+        else 1
+    )
+    collate_fn = partial(semeval_collate_fn, pad_token_id=pad_id)
 
     train_loader = DataLoader(
         train_ds,
         batch_size=batch_size,
         shuffle=True,
-        collate_fn=semeval_collate_fn,
+        collate_fn=collate_fn,
         generator=g,
         worker_init_fn=seed_worker,
         num_workers=2,
@@ -131,7 +140,7 @@ def run_training_cycle(
         val_ds,
         batch_size=batch_size,
         shuffle=False,
-        collate_fn=semeval_collate_fn,
+        collate_fn=collate_fn,
         num_workers=2,
         pin_memory=True
     )
@@ -157,6 +166,7 @@ def run_training_cycle(
     best_epoch = 0
     patience_cnt = 0
     history = []
+    cycle_t0 = time.time()
 
     for epoch in range(1, epochs + 1):
         t0 = time.time()
@@ -212,6 +222,7 @@ def run_training_cycle(
         "best_epoch": best_epoch,
         "best_val_f1": best_val_f1,
         "best_val_loss": best_val_loss,
+        "train_time_sec": round(time.time() - cycle_t0, 2),
         "history": history
     }
 
@@ -227,14 +238,41 @@ def main():
     parser.add_argument("--final_patience", type=int, default=5, help="Patience cho early stopping full training")
     parser.add_argument("--skip_optuna", action="store_true", help="Bỏ qua Optuna nếu đã có optuna_study.json")
     parser.add_argument("--max_len", type=int, default=256, help="Độ dài chuỗi tối đa (PhoBERT max=256)")
+    parser.add_argument("--seed", type=int, default=RANDOM_SEED, help="Random seed cho huấn luyện")
+    parser.add_argument("--device", type=str, default="cuda", help="Thiết bị chạy (ví dụ: cuda, cuda:0, cpu)")
+    parser.add_argument("--output_report", type=str, default=None, help="Đường dẫn file report JSON đầu ra")
+    parser.add_argument(
+        "--save_predictions",
+        nargs="?",
+        const="AUTO",
+        default=None,
+        help="Lưu dự đoán từng câu ra JSONL (mặc định tự đặt theo tên report, hoặc truyền đường dẫn).",
+    )
+    parser.add_argument(
+        "--save_semeval_txt",
+        nargs="?",
+        const="AUTO",
+        default=None,
+        help="Lưu dự đoán tập test ra định dạng SemEval-V2 .txt (tự động từ tên report hoặc truyền đường dẫn).",
+    )
+    parser.add_argument(
+        "--save_dev_pred_txt",
+        type=str,
+        default=None,
+        help="Tùy chọn xuất thêm dự đoán tập dev ra SemEval-V2 .txt (dùng tune ngưỡng Ensemble).",
+    )
     args = parser.parse_args()
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    pipeline_t0 = time.time()
+    seed_everything(args.seed)
+    device = torch.device(args.device if (torch.cuda.is_available() and "cuda" in args.device) else "cpu")
     print("=" * 80)
     print("🚀 PIPELINE OPTUNA & HUẤN LUYỆN: PHOBERT BASE V2 (SEMEVAL V2 FORMAT)")
-    print(f"  • Device          : {device} ({torch.cuda.get_device_name(0) if device.type == 'cuda' else 'CPU'})")
+    print(f"  • Device          : {device} ({torch.cuda.get_device_name(device) if device.type == 'cuda' else 'CPU'})")
     print(f"  • Data Directory  : {args.data_dir}")
     print(f"  • Checkpoints Dir : {args.checkpoints_dir}")
+    print(f"  • Random Seed     : {args.seed}")
+    print(f"  • Max Length      : {args.max_len}")
     print(f"  • Optuna Config   : {args.n_trials} trials x {args.trial_epochs} epochs")
     print(f"  • Full Train Ep   : {args.final_epochs} epochs (Early stopping patience = {args.final_patience})")
     print("=" * 80)
@@ -284,12 +322,17 @@ def main():
                 dropout=dropout,
                 save_checkpoint_path=None,
                 patience=args.trial_epochs,
-                trial_prefix=prefix
+                trial_prefix=prefix,
+                seed=args.seed,
             )
             print(f"{prefix}Hoàn tất! Best Val Triplet F1: {res['best_val_f1']:.2f}% (Epoch {res['best_epoch']})")
             return res["best_val_f1"]
 
-        study = optuna.create_study(direction="maximize", study_name="phobert_base_v2_semeval_v2")
+        study = optuna.create_study(
+            direction="maximize",
+            study_name="phobert_base_v2_semeval_v2",
+            sampler=optuna.samplers.TPESampler(seed=args.seed),
+        )
         study.optimize(objective, n_trials=args.n_trials)
 
         print("\n" + "=" * 80)
@@ -343,7 +386,8 @@ def main():
         dropout=best_params["dropout"],
         save_checkpoint_path=final_model_path,
         patience=args.final_patience,
-        trial_prefix="[Full Training] "
+        trial_prefix="[Full Training] ",
+        seed=args.seed,
     )
 
     tokenizer.save_pretrained(best_model_dir)
@@ -351,6 +395,28 @@ def main():
     history_path = os.path.join(best_model_dir, "training_history.json")
     with open(history_path, "w", encoding="utf-8") as f:
         json.dump(final_res, f, indent=2, ensure_ascii=False)
+
+    meta_path = os.path.join(best_model_dir, "training_meta.json")
+    with open(meta_path, "w", encoding="utf-8") as f:
+        json.dump(
+            {
+                "model_name": args.model_name,
+                "format": "semeval_v2",
+                "random_seed": args.seed,
+                "max_len": args.max_len,
+                "selection_criterion": "validation_strict_semeval_triplet_f1",
+                "best_epoch": final_res["best_epoch"],
+                "best_val_triplet_f1": final_res["best_val_f1"],
+                "best_val_loss": final_res["best_val_loss"],
+                "train_time_sec": final_res.get("train_time_sec"),
+                "total_tune_and_train_time_sec": round(time.time() - pipeline_t0, 2),
+                "best_params": best_params,
+                "data_dir": args.data_dir,
+            },
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
 
     print("\n" + "=" * 80)
     print("✅ HOÀN TẤT GIAI ĐOẠN 2 HUẤN LUYỆN!")
@@ -372,8 +438,32 @@ def main():
             "--checkpoint_dir", best_model_dir,
             "--test_file", test_path,
             "--max_len", str(args.max_len),
+            "--device", args.device,
         ]
+        if args.output_report:
+            cmd.extend(["--output_report", args.output_report])
+        if args.save_predictions:
+            if args.save_predictions == "AUTO":
+                cmd.append("--save_predictions")
+            else:
+                cmd.extend(["--save_predictions", args.save_predictions])
+        if args.save_semeval_txt:
+            if args.save_semeval_txt == "AUTO":
+                cmd.append("--save_semeval_txt")
+            else:
+                cmd.extend(["--save_semeval_txt", args.save_semeval_txt])
         subprocess.run(cmd, check=True)
+        if args.save_dev_pred_txt:
+            dev_cmd = [
+                sys.executable, eval_script,
+                "--checkpoint_dir", best_model_dir,
+                "--test_file", dev_path,
+                "--max_len", str(args.max_len),
+                "--device", args.device,
+                "--no_report",
+                "--save_semeval_txt", args.save_dev_pred_txt,
+            ]
+            subprocess.run(dev_cmd, check=True)
     else:
         print(f"⚠️ Không tìm thấy script đánh giá tại: {eval_script}")
 

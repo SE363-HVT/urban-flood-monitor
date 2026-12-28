@@ -1,0 +1,553 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 44.57,
+    "Recall": 47.97,
+    "F1": 46.21,
+    "Gold": 959,
+    "Predicted": 1032,
+    "Correct": 460
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 70.16,
+    "Recall": 75.5,
+    "F1": 72.73,
+    "Gold": 959,
+    "Predicted": 1032,
+    "Correct": 724
+  },
+  "Triplet_IoU_50": {
+    "Precision": 61.72,
+    "Recall": 66.42,
+    "F1": 63.99,
+    "Gold": 959,
+    "Predicted": 1032,
+    "Correct": 637
+  },
+  "Aspect_Span": {
+    "Precision": 82.58,
+    "Recall": 77.14,
+    "F1": 79.77,
+    "Gold": 805,
+    "Predicted": 752,
+    "Correct": 621
+  },
+  "Aspect_Span_IoU_50": {
+    "Precision": 88.83,
+    "Recall": 82.98,
+    "F1": 85.81,
+    "Gold": 805,
+    "Predicted": 752,
+    "Correct": 668
+  },
+  "Opinion_Span": {
+    "Precision": 51.45,
+    "Recall": 52.98,
+    "F1": 52.2,
+    "Gold": 806,
+    "Predicted": 830,
+    "Correct": 427
+  },
+  "Opinion_Span_IoU_50": {
+    "Precision": 67.35,
+    "Recall": 69.35,
+    "F1": 68.34,
+    "Gold": 806,
+    "Predicted": 830,
+    "Correct": 559
+  },
+  "Macro_Polarity_F1": 38.54,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 45.23,
+      "Recall": 52.3,
+      "F1": 48.51,
+      "Gold": 761,
+      "Predicted": 880,
+      "Correct": 398
+    },
+    "POS": {
+      "Precision": 48.28,
+      "Recall": 21.21,
+      "F1": 29.47,
+      "Gold": 66,
+      "Predicted": 29,
+      "Correct": 14
+    },
+    "NEU": {
+      "Precision": 39.02,
+      "Recall": 36.36,
+      "F1": 37.65,
+      "Gold": 132,
+      "Predicted": 123,
+      "Correct": 48
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 39,
+    "Empty_Hallucinated": 22,
+    "Empty_Rejection_Accuracy": 63.93,
+    "Empty_Rejection_Precision": 38.24,
+    "Empty_Rejection_F1": 47.85,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 63
+  },
+  "model_name": "Ensemble PhoBERT-base-v2 + BARTpho-syllable (union_confidence_rerank)",
+  "format": "semeval_v2",
+  "seed": 42,
+  "train_time": 30.12,
+  "train_time_sec": 30.12,
+  "selected_strategy": "union_confidence_rerank",
+  "selected_config": {
+    "prior_mode": "dev_pol_precision",
+    "w_p": 1.4,
+    "w_b": 0.6,
+    "w_agree": 0.4,
+    "tau_merge": 0.5,
+    "threshold": 0.5,
+    "span_selector": "phobert",
+    "nms_iou": 0.5,
+    "long_op_penalty": 0.0
+  },
+  "selection_criterion": "dev_688_triplet_strict_f1_then_iou50_f1",
+  "inputs": {
+    "dev_gold": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_v2_real_only/dev_triplets.txt",
+    "test_gold": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_v2_real_only/test_triplets.txt",
+    "phobert_dev_pred": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/phobert_base_v2_real_only_dev_pred.txt",
+    "bartpho_dev_pred": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/bartpho_syllable_real_only_dev_pred.txt",
+    "phobert_test_pred": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/phobert_base_v2_real_only_test_pred.txt",
+    "bartpho_test_pred": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/bartpho_syllable_real_only_test_pred.txt"
+  },
+  "dev_polarity_priors": {
+    "phobert": {
+      "NEG": 0.5006,
+      "POS": 0.23170000000000002,
+      "NEU": 0.5
+    },
+    "bartpho": {
+      "NEG": 0.4568,
+      "POS": 0.1528,
+      "NEU": 0.3492
+    }
+  },
+  "strategy_comparison": {
+    "single_phobert": {
+      "dev_strict_f1": 50.62,
+      "dev_iou50_f1": 64.49,
+      "test_metrics": {
+        "Triplet_Strict_Match": {
+          "Precision": 43.36,
+          "Recall": 48.7,
+          "F1": 45.87,
+          "Gold": 959,
+          "Predicted": 1077,
+          "Correct": 467
+        },
+        "Triplet_Relaxed_Overlap": {
+          "Precision": 68.34,
+          "Recall": 76.75,
+          "F1": 72.3,
+          "Gold": 959,
+          "Predicted": 1077,
+          "Correct": 736
+        },
+        "Triplet_IoU_50": {
+          "Precision": 60.07,
+          "Recall": 67.47,
+          "F1": 63.56,
+          "Gold": 959,
+          "Predicted": 1077,
+          "Correct": 647
+        },
+        "Aspect_Span": {
+          "Precision": 81.63,
+          "Recall": 78.39,
+          "F1": 79.97,
+          "Gold": 805,
+          "Predicted": 773,
+          "Correct": 631
+        },
+        "Aspect_Span_IoU_50": {
+          "Precision": 87.84,
+          "Recall": 84.35,
+          "F1": 86.06,
+          "Gold": 805,
+          "Predicted": 773,
+          "Correct": 679
+        },
+        "Opinion_Span": {
+          "Precision": 50.35,
+          "Recall": 53.72,
+          "F1": 51.98,
+          "Gold": 806,
+          "Predicted": 860,
+          "Correct": 433
+        },
+        "Opinion_Span_IoU_50": {
+          "Precision": 66.05,
+          "Recall": 70.47,
+          "F1": 68.19,
+          "Gold": 806,
+          "Predicted": 860,
+          "Correct": 568
+        },
+        "Macro_Polarity_F1": 38.72,
+        "Polarity_Per_Class": {
+          "NEG": {
+            "Precision": 45.23,
+            "Recall": 52.3,
+            "F1": 48.51,
+            "Gold": 761,
+            "Predicted": 880,
+            "Correct": 398
+          },
+          "POS": {
+            "Precision": 28.38,
+            "Recall": 31.82,
+            "F1": 30.0,
+            "Gold": 66,
+            "Predicted": 74,
+            "Correct": 21
+          },
+          "NEU": {
+            "Precision": 39.02,
+            "Recall": 36.36,
+            "F1": 37.65,
+            "Gold": 132,
+            "Predicted": 123,
+            "Correct": 48
+          }
+        },
+        "Empty_Samples": {
+          "Empty_Gold": 61,
+          "Empty_Correct": 39,
+          "Empty_Hallucinated": 22,
+          "Empty_Rejection_Accuracy": 63.93,
+          "Empty_Rejection_Precision": 42.86,
+          "Empty_Rejection_F1": 51.32,
+          "NonEmpty_Gold": 627,
+          "NonEmpty_Predicted_Empty": 52
+        }
+      }
+    },
+    "single_bartpho": {
+      "dev_strict_f1": 40.96,
+      "dev_iou50_f1": 57.22,
+      "test_metrics": {
+        "Triplet_Strict_Match": {
+          "Precision": 39.98,
+          "Recall": 39.31,
+          "F1": 39.64,
+          "Gold": 959,
+          "Predicted": 943,
+          "Correct": 377
+        },
+        "Triplet_Relaxed_Overlap": {
+          "Precision": 65.96,
+          "Recall": 64.86,
+          "F1": 65.4,
+          "Gold": 959,
+          "Predicted": 943,
+          "Correct": 622
+        },
+        "Triplet_IoU_50": {
+          "Precision": 56.52,
+          "Recall": 55.58,
+          "F1": 56.05,
+          "Gold": 959,
+          "Predicted": 943,
+          "Correct": 533
+        },
+        "Aspect_Span": {
+          "Precision": 72.22,
+          "Recall": 74.91,
+          "F1": 73.54,
+          "Gold": 805,
+          "Predicted": 835,
+          "Correct": 603
+        },
+        "Aspect_Span_IoU_50": {
+          "Precision": 79.76,
+          "Recall": 82.73,
+          "F1": 81.22,
+          "Gold": 805,
+          "Predicted": 835,
+          "Correct": 666
+        },
+        "Opinion_Span": {
+          "Precision": 52.47,
+          "Recall": 51.36,
+          "F1": 51.91,
+          "Gold": 806,
+          "Predicted": 789,
+          "Correct": 414
+        },
+        "Opinion_Span_IoU_50": {
+          "Precision": 67.55,
+          "Recall": 66.13,
+          "F1": 66.83,
+          "Gold": 806,
+          "Predicted": 789,
+          "Correct": 533
+        },
+        "Macro_Polarity_F1": 31.03,
+        "Polarity_Per_Class": {
+          "NEG": {
+            "Precision": 43.67,
+            "Recall": 42.58,
+            "F1": 43.11,
+            "Gold": 761,
+            "Predicted": 742,
+            "Correct": 324
+          },
+          "POS": {
+            "Precision": 16.47,
+            "Recall": 21.21,
+            "F1": 18.54,
+            "Gold": 66,
+            "Predicted": 85,
+            "Correct": 14
+          },
+          "NEU": {
+            "Precision": 33.62,
+            "Recall": 29.55,
+            "F1": 31.45,
+            "Gold": 132,
+            "Predicted": 116,
+            "Correct": 39
+          }
+        },
+        "Empty_Samples": {
+          "Empty_Gold": 61,
+          "Empty_Correct": 24,
+          "Empty_Hallucinated": 37,
+          "Empty_Rejection_Accuracy": 39.34,
+          "Empty_Rejection_Precision": 60.0,
+          "Empty_Rejection_F1": 47.52,
+          "NonEmpty_Gold": 627,
+          "NonEmpty_Predicted_Empty": 16
+        }
+      }
+    },
+    "iou_voting_intersection": {
+      "best_dev_config": {
+        "min_iou": 0.5,
+        "pol_tiebreak": "phobert",
+        "span_selector": "phobert"
+      },
+      "dev_strict_f1": 48.35,
+      "dev_iou50_f1": 60.41,
+      "test_metrics": {
+        "Triplet_Strict_Match": {
+          "Precision": 56.66,
+          "Recall": 36.39,
+          "F1": 44.32,
+          "Gold": 959,
+          "Predicted": 616,
+          "Correct": 349
+        },
+        "Triplet_Relaxed_Overlap": {
+          "Precision": 82.95,
+          "Recall": 53.28,
+          "F1": 64.89,
+          "Gold": 959,
+          "Predicted": 616,
+          "Correct": 511
+        },
+        "Triplet_IoU_50": {
+          "Precision": 75.49,
+          "Recall": 48.49,
+          "F1": 59.05,
+          "Gold": 959,
+          "Predicted": 616,
+          "Correct": 465
+        },
+        "Aspect_Span": {
+          "Precision": 87.61,
+          "Recall": 60.62,
+          "F1": 71.66,
+          "Gold": 805,
+          "Predicted": 557,
+          "Correct": 488
+        },
+        "Aspect_Span_IoU_50": {
+          "Precision": 92.28,
+          "Recall": 63.85,
+          "F1": 75.48,
+          "Gold": 805,
+          "Predicted": 557,
+          "Correct": 514
+        },
+        "Opinion_Span": {
+          "Precision": 61.25,
+          "Recall": 41.19,
+          "F1": 49.26,
+          "Gold": 806,
+          "Predicted": 542,
+          "Correct": 332
+        },
+        "Opinion_Span_IoU_50": {
+          "Precision": 79.7,
+          "Recall": 53.6,
+          "F1": 64.09,
+          "Gold": 806,
+          "Predicted": 542,
+          "Correct": 432
+        },
+        "Macro_Polarity_F1": 37.92,
+        "Polarity_Per_Class": {
+          "NEG": {
+            "Precision": 57.72,
+            "Recall": 39.29,
+            "F1": 46.76,
+            "Gold": 761,
+            "Predicted": 518,
+            "Correct": 299
+          },
+          "POS": {
+            "Precision": 50.0,
+            "Recall": 24.24,
+            "F1": 32.65,
+            "Gold": 66,
+            "Predicted": 32,
+            "Correct": 16
+          },
+          "NEU": {
+            "Precision": 51.52,
+            "Recall": 25.76,
+            "F1": 34.34,
+            "Gold": 132,
+            "Predicted": 66,
+            "Correct": 34
+          }
+        },
+        "Empty_Samples": {
+          "Empty_Gold": 61,
+          "Empty_Correct": 45,
+          "Empty_Hallucinated": 16,
+          "Empty_Rejection_Accuracy": 73.77,
+          "Empty_Rejection_Precision": 21.43,
+          "Empty_Rejection_F1": 33.21,
+          "NonEmpty_Gold": 627,
+          "NonEmpty_Predicted_Empty": 165
+        }
+      }
+    },
+    "union_confidence_rerank": {
+      "best_dev_config": {
+        "prior_mode": "dev_pol_precision",
+        "w_p": 1.4,
+        "w_b": 0.6,
+        "w_agree": 0.4,
+        "tau_merge": 0.5,
+        "threshold": 0.5,
+        "span_selector": "phobert",
+        "nms_iou": 0.5,
+        "long_op_penalty": 0.0
+      },
+      "dev_strict_f1": 51.14,
+      "dev_iou50_f1": 64.54,
+      "test_metrics": {
+        "Triplet_Strict_Match": {
+          "Precision": 44.57,
+          "Recall": 47.97,
+          "F1": 46.21,
+          "Gold": 959,
+          "Predicted": 1032,
+          "Correct": 460
+        },
+        "Triplet_Relaxed_Overlap": {
+          "Precision": 70.16,
+          "Recall": 75.5,
+          "F1": 72.73,
+          "Gold": 959,
+          "Predicted": 1032,
+          "Correct": 724
+        },
+        "Triplet_IoU_50": {
+          "Precision": 61.72,
+          "Recall": 66.42,
+          "F1": 63.99,
+          "Gold": 959,
+          "Predicted": 1032,
+          "Correct": 637
+        },
+        "Aspect_Span": {
+          "Precision": 82.58,
+          "Recall": 77.14,
+          "F1": 79.77,
+          "Gold": 805,
+          "Predicted": 752,
+          "Correct": 621
+        },
+        "Aspect_Span_IoU_50": {
+          "Precision": 88.83,
+          "Recall": 82.98,
+          "F1": 85.81,
+          "Gold": 805,
+          "Predicted": 752,
+          "Correct": 668
+        },
+        "Opinion_Span": {
+          "Precision": 51.45,
+          "Recall": 52.98,
+          "F1": 52.2,
+          "Gold": 806,
+          "Predicted": 830,
+          "Correct": 427
+        },
+        "Opinion_Span_IoU_50": {
+          "Precision": 67.35,
+          "Recall": 69.35,
+          "F1": 68.34,
+          "Gold": 806,
+          "Predicted": 830,
+          "Correct": 559
+        },
+        "Macro_Polarity_F1": 38.54,
+        "Polarity_Per_Class": {
+          "NEG": {
+            "Precision": 45.23,
+            "Recall": 52.3,
+            "F1": 48.51,
+            "Gold": 761,
+            "Predicted": 880,
+            "Correct": 398
+          },
+          "POS": {
+            "Precision": 48.28,
+            "Recall": 21.21,
+            "F1": 29.47,
+            "Gold": 66,
+            "Predicted": 29,
+            "Correct": 14
+          },
+          "NEU": {
+            "Precision": 39.02,
+            "Recall": 36.36,
+            "F1": 37.65,
+            "Gold": 132,
+            "Predicted": 123,
+            "Correct": 48
+          }
+        },
+        "Empty_Samples": {
+          "Empty_Gold": 61,
+          "Empty_Correct": 39,
+          "Empty_Hallucinated": 22,
+          "Empty_Rejection_Accuracy": 63.93,
+          "Empty_Rejection_Precision": 38.24,
+          "Empty_Rejection_F1": 47.85,
+          "NonEmpty_Gold": 627,
+          "NonEmpty_Predicted_Empty": 63
+        }
+      }
+    }
+  },
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/classic_and_ensemble/ensemble_phobert_bartpho_real_only_predictions.jsonl",
+  "semeval_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/classic_and_ensemble/ensemble_phobert_bartpho_real_only_test_pred.txt",
+  "strategy_prediction_files": {
+    "iou_voting_intersection": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/classic_and_ensemble/ensemble_phobert_bartpho_real_only_iou_voting_test_pred.txt",
+    "union_confidence_rerank": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/classic_and_ensemble/ensemble_phobert_bartpho_real_only_union_rerank_test_pred.txt"
+  }
+}

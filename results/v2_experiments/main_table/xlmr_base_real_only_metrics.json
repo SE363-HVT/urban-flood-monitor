@@ -1,0 +1,107 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 46.19,
+    "Recall": 46.82,
+    "F1": 46.5,
+    "Gold": 959,
+    "Predicted": 972,
+    "Correct": 449
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 70.99,
+    "Recall": 71.95,
+    "F1": 71.47,
+    "Gold": 959,
+    "Predicted": 972,
+    "Correct": 690
+  },
+  "Triplet_IoU_50": {
+    "Precision": 62.65,
+    "Recall": 63.5,
+    "F1": 63.08,
+    "Gold": 959,
+    "Predicted": 972,
+    "Correct": 609
+  },
+  "Aspect_Span": {
+    "Precision": 81.61,
+    "Recall": 75.53,
+    "F1": 78.45,
+    "Gold": 805,
+    "Predicted": 745,
+    "Correct": 608
+  },
+  "Aspect_Span_IoU_50": {
+    "Precision": 87.92,
+    "Recall": 81.37,
+    "F1": 84.52,
+    "Gold": 805,
+    "Predicted": 745,
+    "Correct": 655
+  },
+  "Opinion_Span": {
+    "Precision": 53.78,
+    "Recall": 51.24,
+    "F1": 52.48,
+    "Gold": 806,
+    "Predicted": 768,
+    "Correct": 413
+  },
+  "Opinion_Span_IoU_50": {
+    "Precision": 71.61,
+    "Recall": 68.24,
+    "F1": 69.89,
+    "Gold": 806,
+    "Predicted": 768,
+    "Correct": 550
+  },
+  "Macro_Polarity_F1": 35.88,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 50.78,
+      "Recall": 51.38,
+      "F1": 51.08,
+      "Gold": 761,
+      "Predicted": 770,
+      "Correct": 391
+    },
+    "POS": {
+      "Precision": 29.09,
+      "Recall": 24.24,
+      "F1": 26.45,
+      "Gold": 66,
+      "Predicted": 55,
+      "Correct": 16
+    },
+    "NEU": {
+      "Precision": 28.57,
+      "Recall": 31.82,
+      "F1": 30.11,
+      "Gold": 132,
+      "Predicted": 147,
+      "Correct": 42
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 42,
+    "Empty_Hallucinated": 19,
+    "Empty_Rejection_Accuracy": 68.85,
+    "Empty_Rejection_Precision": 38.53,
+    "Empty_Rejection_F1": 49.41,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 67
+  },
+  "checkpoint_version": "v2_ha1_real_only",
+  "seed": 42,
+  "random_seed": 42,
+  "train_time": 1010.02,
+  "train_time_sec": 1010.02,
+  "total_tune_and_train_time_sec": 1722.07,
+  "model_name": "xlm-roberta-base",
+  "format": "semeval_v2",
+  "test_file": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_v2_real_only/test_triplets.txt",
+  "max_len": 256,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/xlmr_base_real_only_predictions.jsonl",
+  "semeval_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/xlmr_base_real_only_test_pred.txt"
+}

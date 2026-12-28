@@ -1,0 +1,108 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 42.58,
+    "Recall": 42.75,
+    "F1": 42.66,
+    "Gold": 959,
+    "Predicted": 963,
+    "Correct": 410
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 68.95,
+    "Recall": 69.24,
+    "F1": 69.09,
+    "Gold": 959,
+    "Predicted": 963,
+    "Correct": 664
+  },
+  "Triplet_IoU_50": {
+    "Precision": 60.64,
+    "Recall": 60.9,
+    "F1": 60.77,
+    "Gold": 959,
+    "Predicted": 963,
+    "Correct": 584
+  },
+  "Aspect_Span": {
+    "Precision": 77.47,
+    "Recall": 72.17,
+    "F1": 74.73,
+    "Gold": 805,
+    "Predicted": 750,
+    "Correct": 581
+  },
+  "Aspect_Span_IoU_50": {
+    "Precision": 84.4,
+    "Recall": 78.63,
+    "F1": 81.41,
+    "Gold": 805,
+    "Predicted": 750,
+    "Correct": 633
+  },
+  "Opinion_Span": {
+    "Precision": 54.84,
+    "Recall": 49.88,
+    "F1": 52.24,
+    "Gold": 806,
+    "Predicted": 733,
+    "Correct": 402
+  },
+  "Opinion_Span_IoU_50": {
+    "Precision": 72.44,
+    "Recall": 65.88,
+    "F1": 69.01,
+    "Gold": 806,
+    "Predicted": 733,
+    "Correct": 531
+  },
+  "Macro_Polarity_F1": 34.11,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 44.36,
+      "Recall": 47.04,
+      "F1": 45.66,
+      "Gold": 761,
+      "Predicted": 807,
+      "Correct": 358
+    },
+    "POS": {
+      "Precision": 24.24,
+      "Recall": 24.24,
+      "F1": 24.24,
+      "Gold": 66,
+      "Predicted": 66,
+      "Correct": 16
+    },
+    "NEU": {
+      "Precision": 40.0,
+      "Recall": 27.27,
+      "F1": 32.43,
+      "Gold": 132,
+      "Predicted": 90,
+      "Correct": 36
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 44,
+    "Empty_Hallucinated": 17,
+    "Empty_Rejection_Accuracy": 72.13,
+    "Empty_Rejection_Precision": 33.33,
+    "Empty_Rejection_F1": 45.6,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 88
+  },
+  "model_name": "BiLSTM-CRF (CharCNN + 2L-BiLSTM + LinearChainCRF)",
+  "format": "semeval_v2",
+  "seed": 42,
+  "random_seed": 42,
+  "train_time": 832.1,
+  "train_time_sec": 832.1,
+  "best_epoch": 28,
+  "best_dev_strict_f1": 42.42,
+  "data_dir": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_v2_real_only",
+  "test_file": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_v2_real_only/test_triplets.txt",
+  "Evaluation_Time_Seconds": 0.94,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/classic_and_ensemble/bilstm_crf_real_only_predictions.jsonl",
+  "semeval_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/classic_and_ensemble/bilstm_crf_real_only_test_pred.txt"
+}
