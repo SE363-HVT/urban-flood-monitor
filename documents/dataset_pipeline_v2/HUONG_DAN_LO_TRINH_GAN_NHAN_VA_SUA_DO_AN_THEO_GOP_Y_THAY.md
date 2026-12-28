@@ -786,6 +786,8 @@ Cả hai chạy CPU trên cùng 688 câu dev với 954 bộ ba chuẩn. Một b�
 | Bộ | Kế hoạch ban đầu | Bản đã duyệt để huấn luyện và viết bài |
 |:---|:---|:---|
 | M2 | Cụm mô tả dài 3–6 token | Dùng `m2_short` dài **2–6 token**. Có 29/93 câu dùng cụm 2 token. Phương án ban đầu có KS 0,3786, vượt ngưỡng 0,25. Bản cuối có KS 0,1959. |
-| M5 | Sinh câu và tự phản biện bằng mô hình ngôn ngữ | **Sinh câu bằng mô hình ngôn ngữ, lọc bằng quy tắc, đối chiếu riêng bằng BARTpho.** Quy tắc loại 2/126 câu trước khi lấy mẫu. Sau duyệt giữ 123 câu. BARTpho không quyết định loại câu hoặc thay nhãn. Không báo cáo đây là thí nghiệm tự phản biện bằng mô hình ngôn ngữ. |
+| M5 | Sinh câu và tự phản biện bằng mô hình ngôn ngữ | **Sinh câu có kiểm soát và kiểm tra tính nhất quán của nhãn.** Mô hình ngôn ngữ tạo câu kèm nhãn, kể cả câu có nhiều địa điểm với trạng thái ngập khác nhau. Bộ quy tắc kiểm tra vị trí cụm từ và sắc thái, loại 2/126 câu trước khi lấy mẫu. Sau duyệt giữ 123 câu. BARTpho dự đoán từ văn bản để đối chiếu cách ghép từng địa điểm với mô tả tương ứng. [Phương pháp và ví dụ](../../results/v2_experiments/phase_b/SO_LIEU_PAPER_B1_B2.md#m5). |
 
 Bước 2.1 đã hoàn thành. Hiện Hưng chạy 2 mô hình × 5 bộ, trả 10 tệp dự đoán dev để Thuận làm M6, 10 tệp dự đoán test và 10 tệp chỉ số cho Bảng 6 và phân tích lỗi. Hưng chạy M6 sau khi Thuận bàn giao riêng. Các bước 2.3 và 2.4 giữ nguyên phân công.
+
+**Mốc so sánh của Bước 2.2.** M0 là tên bộ 5.504 câu thật đã dùng ở Đợt A. Kết quả Real-only của hai mô hình đã có sẵn. Hưng chạy 10 lượt trên M1–M5. [Tin nhắn chi tiết cho Hưng và agent](../../results/v2_experiments/phase_b/TIN_NHAN_GUI_HUNG_B2.md).

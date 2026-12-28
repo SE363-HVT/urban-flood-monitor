@@ -4,7 +4,7 @@
 >
 > Lấy bản mới nhất từ `origin/main`. Bước 2.1 đã xong. Việc cần làm ngay ở Bước 2.2 là huấn luyện **PhoBERT-base-v2 và BARTpho-syllable trên từng bộ M1–M5**. Tổng cộng 10 lượt theo cấu hình chuẩn. Thuận sẽ chuẩn bị M6 khi nhận đủ 10 dự đoán dev. Sau đó Hưng mới huấn luyện M6 để hoàn tất Bảng 6.
 >
-> [Đi thẳng đến lệnh dựng dữ liệu và danh sách tệp cần trả](#hung-b22) · [Kế hoạch Đợt B, mục 3](../../../documents/dataset_pipeline_v2/KE_HOACH_THUC_HIEN_GIAI_DOAN_8_10_THUC_NGHIEM_VA_CHAY_MODEL.md) · [Số liệu cho bài báo](SO_LIEU_PAPER_B1_B2.md)
+> [Tin nhắn gửi Hưng và agent](TIN_NHAN_GUI_HUNG_B2.md) · [Đi thẳng đến lệnh dựng dữ liệu và danh sách tệp cần trả](#hung-b22) · [Kế hoạch Đợt B, mục 3](../../../documents/dataset_pipeline_v2/KE_HOACH_THUC_HIEN_GIAI_DOAN_8_10_THUC_NGHIEM_VA_CHAY_MODEL.md) · [Số liệu cho bài báo](SO_LIEU_PAPER_B1_B2.md)
 
 **Bước 2.1 đã chốt.** Đối chiếu 16 tệp dự đoán trên cùng 688 câu test thật của Hưng, gồm 959 bộ ba địa điểm, mô tả và sắc thái. Khi chỉ huấn luyện trên dữ liệu thật, cả 8 hệ thống đều gặp nhiều nhất lỗi xác định địa điểm (E1). Riêng PhoBERT có 389/767 lượt lỗi thuộc nhóm này. F1 khi yêu cầu khớp chính xác toàn bộ bộ ba là 45,87% với PhoBERT và 46,50% với XLM-R. [Đối chiếu nguồn](source_audit.json) · [Phân tích từng mô hình](step21).
 
@@ -55,13 +55,15 @@ Nếu thư mục đích đã tồn tại, lệnh sẽ từ chối ghi đè. Có 
 | `aste_v2_aug_m2_short` | 5.597 | Cụm mô tả dài 2–6 token, giữ tên `m2_short` |
 | `aste_v2_aug_m3` | 5.625 | Đổi địa danh và kiểm tra ngữ cảnh |
 | `aste_v2_aug_m4` | 5.630 | Sinh câu từ nhãn POS và NEU |
-| `aste_v2_aug_m5` | 5.627 | Sinh câu, lọc bằng quy tắc, đối chiếu riêng bằng BARTpho |
+| `aste_v2_aug_m5` | 5.627 | [Sinh câu có kiểm soát và kiểm tra tính nhất quán của nhãn](SO_LIEU_PAPER_B1_B2.md#m5) |
 
-Mỗi bộ có 688 câu dev và 688 câu test theo đúng thứ tự M0. Nếu số câu khác bảng, kiểm tra lại nguồn trước khi train. Giữ nguyên thư mục Đợt A và dùng đường dẫn đầu ra riêng cho Đợt B.
+**M0 là bộ dữ liệu gốc của Đợt A.** Bộ này có 5.504 câu huấn luyện thật trong `data/processed/aste_frozen_v2_real_only/`. Hai kết quả Real-only đã có sẵn cho [PhoBERT](../main_table/phobert_base_v2_real_only_metrics.json) và [BARTpho](../main_table/bartpho_syllable_real_only_metrics.json). Hưng chỉ chạy 10 lượt cho M1–M5. Mỗi thư mục đã chứa 5.504 câu gốc và phần bổ sung tương ứng.
+
+Mỗi bộ có 688 câu dev và 688 câu test theo đúng thứ tự của bộ gốc. Nếu số câu khác bảng, kiểm tra lại nguồn trước khi train. Giữ nguyên thư mục Đợt A và dùng đường dẫn đầu ra riêng cho Đợt B.
 
 ### 3. Huấn luyện và trả kết quả
 
-1. Chạy riêng hai mô hình trên năm thư mục. Dùng cùng giao thức, seed và cách chấm với mốc M0 của từng mô hình. Lưu commit dữ liệu, mã băm tập train, cấu hình, seed, epoch và tiêu chí chọn checkpoint. Chọn bằng dev. Không dùng test để chọn checkpoint hay thành phần M6.
+1. Chạy riêng hai mô hình trên năm thư mục. Giữ quy trình và cách chấm của từng mô hình ở Đợt A, dùng seed 42. Lưu commit dữ liệu, mã băm tập train, cấu hình, seed, epoch và tiêu chí chọn checkpoint. Chọn bằng dev. Không dùng test để chọn checkpoint hay thành phần M6.
 2. Mỗi cặp mô hình và phương pháp cần **ba tệp**. Dùng cùng tiền tố `{model}_{method}` với `model` là `phobert_base_v2` hoặc `bartpho_syllable`, `method` là `m1`, `m2_short`, `m3`, `m4` hoặc `m5`.
 
 | Ví dụ cho PhoBERT trên M2 | Mục đích |

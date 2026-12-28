@@ -39,8 +39,18 @@ Phiếu có gợi ý, một người quyết định trên 100 câu mỗi phươ
 - **M2** dùng biến thể cụm mô tả 2–6 token. Có 29/93 câu dùng cụm 2 token. Phương án 3–6 token ban đầu có KS 0,3786, vượt ngưỡng 0,25.
 - **M3** thay địa danh cùng độ dài, giữ vị trí các nhãn. PhoBERT che 296/1.957 token ngoài nhãn (15,13%). Chỉ thay khi có từ phù hợp trong danh sách cho phép. Có 60/121 câu thay thêm từ ngữ cảnh.
 - **M4** tạo câu từ bộ ba POS hoặc NEU có thật trong train. Kiểm tra lại cặp cụm từ và nhãn trong câu gốc.
-- **M5** sinh 126 câu bằng mô hình ngôn ngữ. Bộ quy tắc loại 2/126 (1,59%) trước khi lấy mẫu. Sau duyệt còn 123 câu gồm 10 câu không có bộ ba (8,13%). [BARTpho đối chiếu riêng](m5_ha1_surface.json), không quyết định việc giữ câu. Gọi đúng tên biến thể kiểm tra bằng quy tắc. Chưa có thí nghiệm tách riêng tự phản biện bằng LLM.
+- **M5** bổ sung các trường hợp nhiều địa điểm có trạng thái ngập khác nhau và các câu có danh sách nhãn rỗng. [Xem phương pháp và ví dụ](#m5).
 - **M6** cần 10 đầu ra dev của hai mô hình trên M1–M5. Xếp hạng theo F1 bộ ba trung bình, dùng F1 POS khi bằng điểm. Với 5.504 câu thật, tỷ lệ 0,3 / 0,5 / 1,0 cần 1.651 / 2.752 / 5.504 câu thêm. Ba bộ lớn nhất hiện chỉ có 2.182 câu. Phải kiểm số câu phân biệt, KS và duyệt riêng 100 mẫu M6. Không nhân bản câu cho đủ tỷ lệ.
+
+<a id="m5"></a>
+
+**M5 · Sinh câu có kiểm soát và kiểm tra tính nhất quán của nhãn**
+
+M5 tạo các tình huống trong đó nhiều địa điểm có thể có trạng thái ngập khác nhau ngay trong cùng một câu. Ví dụ, trong câu “Đường Nguyễn Văn Linh ngập sâu còn đường số 9 nước rút”, nhãn ghép “Đường Nguyễn Văn Linh” với “ngập sâu” (NEG) và “đường số 9” với “nước rút” (POS). Bộ dữ liệu cũng có những câu như “Chiều nay đội công ích thay nắp hố ga trước cổng trường”, với danh sách nhãn rỗng để mô hình học khi nào cần bỏ qua một thông tin không mô tả tình trạng ngập.
+
+Mô hình ngôn ngữ sinh 126 câu kèm nhãn. Bộ quy tắc kiểm tra độ dài cụm mô tả, vị trí của địa điểm và mô tả, cùng sự phù hợp giữa từ ngữ và sắc thái. Có 2/126 câu bị loại (1,59%). Trong 124 câu còn lại, người duyệt chấp nhận 99/100 câu được lấy mẫu. Bộ cuối gồm 123 câu, trong đó 10 câu có danh sách nhãn rỗng (8,13%).
+
+Ở bước đối chiếu, BARTpho nhận văn bản gốc và tự dự đoán các bộ ba. So sánh dự đoán với nhãn đã gán giúp phân loại các trường hợp khác nhau về phạm vi cụm từ, cách ghép địa điểm với mô tả và số bộ ba. Quy tắc và kết quả duyệt quyết định tập huấn luyện. [Kết quả đối chiếu BARTpho](m5_ha1_surface.json) được lưu riêng để phân tích.
 
 **Bảng 6 của bài báo** cần kết quả mô hình do Hưng huấn luyện trên các bộ đã duyệt. Các số liệu phần 3 dưới đây thuộc Đợt A.
 

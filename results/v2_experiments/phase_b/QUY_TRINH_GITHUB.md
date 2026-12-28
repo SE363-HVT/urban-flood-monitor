@@ -8,11 +8,9 @@ Tỷ lệ chấp nhận có hỗ trợ bằng số câu Thuận đánh dấu Đ�
 
 Giữ riêng kết quả từng người chấm và kiểm tra tự động. Mẫu khảo sát được rút trước lượt lọc chất lượng bổ sung. Tỷ lệ của Thuận vẫn tính trên 100 câu mỗi bộ kể cả câu bị loại bằng luật sau đó. Bộ huấn luyện loại hợp của hai danh sách, mỗi câu bị loại một lần. Câu ngoài mẫu không được tính là đã chấm tay. Chạy lại kiểm tra chỉ số, KS và bất biến dev/test sau khi lọc.
 
-## M5
+## M5 · Sinh câu có kiểm soát và kiểm tra tính nhất quán của nhãn
 
-Tên dùng cho bản hiện tại là “Sinh câu bằng mô hình ngôn ngữ và kiểm tra bằng quy tắc, có đối chiếu BARTpho”. Mục tiêu là sinh cả câu nhiều địa danh với sắc thái khác nhau và câu không có bộ ba. Giữ 126 câu đầu vào trong scripts/dataset/phase_b_m5.txt, gồm nhãn được đánh dấu sẵn. Bộ quy tắc kiểm tra độ dài, giao nhau và tín hiệu ngôn ngữ, giữ 124 câu gồm 10 câu rỗng. Không có thí nghiệm tách riêng hiệu quả của bước tự phản biện. Không mô tả đây là hai LLM độc lập gán nhãn hay tự phản biện nhiều vòng.
-
-BARTpho đọc văn bản trần của 126 câu, không nhận nhãn hay quyết định của Thuận. So sánh tập bộ ba theo chuỗi, chuẩn hóa Unicode, khoảng trắng và hoa thường. Đây là phép đối chiếu riêng, không phải Strict F1 theo chỉ số từ. BARTpho là một kiến trúc cũng dùng trong thí nghiệm sau. Không dùng dự đoán của nó để xóa mẫu, sửa nhãn hoặc chọn tỷ lệ M6. Không dùng điểm khớp để suy ra độ chính xác nhãn. Xem m5_second_read.json và m5_disagreements.json. Không công bố trọng số mô hình. Tệp trọng số cục bộ không nằm trong Git, có mã băm để đối chiếu.
+Dữ liệu nguồn gồm 126 câu kèm nhãn trong `scripts/dataset/phase_b_m5.txt`. Bộ quy tắc giữ 124 câu trước khi lấy mẫu. Kết quả duyệt giữ 123 câu cho huấn luyện. BARTpho nhận văn bản và dự đoán để phân tích sự khác biệt so với nhãn gốc. Xem [phương pháp và ví dụ](SO_LIEU_PAPER_B1_B2.md#m5), [lượt đối chiếu ban đầu](m5_second_read.json) và [lượt HA1](m5_ha1_surface.json).
 
 ## Thuận chuẩn bị M6 sau khi Hưng trả đủ dự đoán
 
