@@ -1,0 +1,108 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 24.4,
+    "Recall": 26.48,
+    "F1": 25.4,
+    "Gold": 880,
+    "Predicted": 955,
+    "Correct": 233
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 64.4,
+    "Recall": 69.89,
+    "F1": 67.03,
+    "Gold": 880,
+    "Predicted": 955,
+    "Correct": 615
+  },
+  "Triplet_IoU_50": {
+    "Precision": 41.05,
+    "Recall": 44.55,
+    "F1": 42.72,
+    "Gold": 880,
+    "Predicted": 955,
+    "Correct": 392
+  },
+  "Aspect_Span": {
+    "Precision": 67.15,
+    "Recall": 76.01,
+    "F1": 71.3,
+    "Gold": 796,
+    "Predicted": 901,
+    "Correct": 605
+  },
+  "Opinion_Span": {
+    "Precision": 34.73,
+    "Recall": 35.76,
+    "F1": 35.24,
+    "Gold": 741,
+    "Predicted": 763,
+    "Correct": 265
+  },
+  "Macro_Polarity_F1": 15.82,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 27.47,
+      "Recall": 32.01,
+      "F1": 29.56,
+      "Gold": 678,
+      "Predicted": 790,
+      "Correct": 217
+    },
+    "POS": {
+      "Precision": 9.59,
+      "Recall": 10.29,
+      "F1": 9.93,
+      "Gold": 68,
+      "Predicted": 73,
+      "Correct": 7
+    },
+    "NEU": {
+      "Precision": 9.78,
+      "Recall": 6.72,
+      "F1": 7.96,
+      "Gold": 134,
+      "Predicted": 92,
+      "Correct": 9
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 27,
+    "Empty_Hallucinated": 34,
+    "Empty_Rejection_Accuracy": 44.26,
+    "Empty_Rejection_Precision": 54.0,
+    "Empty_Rejection_F1": 48.65,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 23
+  },
+  "Surface_Text_Triplet_Match": {
+    "Precision": 24.32,
+    "Recall": 26.59,
+    "F1": 25.41,
+    "Gold": 880,
+    "Predicted": 962,
+    "Correct": 234
+  },
+  "Alignment_Stats": {
+    "Unaligned_Predicted_Triplets": 7,
+    "Empty_Content_With_Reasoning": 0
+  },
+  "model_name": "Gemma-4-26B",
+  "model_id": "gemma-4-26b",
+  "format": "semeval_v2",
+  "few_shot": 5,
+  "few_shot_source": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_real_only/train_triplets.txt",
+  "few_shot_ids": [
+    "sample_3",
+    "sample_952",
+    "sample_73",
+    "sample_58",
+    "sample_11"
+  ],
+  "test_file": "data/processed/aste_frozen_real_only/test_triplets.txt",
+  "num_samples": 688,
+  "Evaluation_Time_Seconds": 59.66,
+  "Samples_Per_Second": 11.53,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/AI/llm/gemma_26b/test/predictions_frozen_test_fs5.jsonl"
+}

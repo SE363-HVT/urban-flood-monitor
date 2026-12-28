@@ -1,0 +1,36 @@
+{
+  "version": "v2_ha1_allsyn",
+  "created_at": "2026-12-27T03:18:24+0700",
+  "model_name": "xlm-roberta-base",
+  "weight_filename": "xlm_roberta_aste_weights.pt",
+  "weight_md5": "6ee331739d3708262dbb3e655a5babef",
+  "git_commit_sha": "b76601e6c8aea3f354e2d62588c5ed15d854101f",
+  "datasets": {
+    "train": {
+      "path": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_v2_real_plus_allsyn/train_triplets.txt",
+      "md5": "783c8077c9c317c872ce300f7b4a56b0"
+    },
+    "dev": {
+      "path": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_v2_real_plus_allsyn/dev_triplets.txt",
+      "md5": "23b3c2c85735d9acf5aef037d565f49f"
+    },
+    "test": {
+      "path": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_v2_real_plus_allsyn/test_triplets.txt",
+      "md5": "eec5761ff7d685bd98a4158061de21dd"
+    }
+  },
+  "best_params": {
+    "learning_rate": 2.2635615621050115e-05,
+    "dropout": 0.25,
+    "weight_decay": 0.0029106359131330704,
+    "batch_size": 16
+  },
+  "training_summary": {
+    "best_epoch": 17,
+    "best_val_f1": 51.64,
+    "best_val_loss": 1.5959,
+    "max_len": 256,
+    "random_seed": 42
+  },
+  "test_report_path": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/xlmr_base_allsyn_metrics.json"
+}

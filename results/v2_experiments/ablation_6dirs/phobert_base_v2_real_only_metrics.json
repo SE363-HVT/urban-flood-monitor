@@ -1,0 +1,106 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 43.36,
+    "Recall": 48.7,
+    "F1": 45.87,
+    "Gold": 959,
+    "Predicted": 1077,
+    "Correct": 467
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 68.34,
+    "Recall": 76.75,
+    "F1": 72.3,
+    "Gold": 959,
+    "Predicted": 1077,
+    "Correct": 736
+  },
+  "Triplet_IoU_50": {
+    "Precision": 60.07,
+    "Recall": 67.47,
+    "F1": 63.56,
+    "Gold": 959,
+    "Predicted": 1077,
+    "Correct": 647
+  },
+  "Aspect_Span": {
+    "Precision": 81.63,
+    "Recall": 78.39,
+    "F1": 79.97,
+    "Gold": 805,
+    "Predicted": 773,
+    "Correct": 631
+  },
+  "Aspect_Span_IoU_50": {
+    "Precision": 87.84,
+    "Recall": 84.35,
+    "F1": 86.06,
+    "Gold": 805,
+    "Predicted": 773,
+    "Correct": 679
+  },
+  "Opinion_Span": {
+    "Precision": 50.35,
+    "Recall": 53.72,
+    "F1": 51.98,
+    "Gold": 806,
+    "Predicted": 860,
+    "Correct": 433
+  },
+  "Opinion_Span_IoU_50": {
+    "Precision": 66.05,
+    "Recall": 70.47,
+    "F1": 68.19,
+    "Gold": 806,
+    "Predicted": 860,
+    "Correct": 568
+  },
+  "Macro_Polarity_F1": 38.72,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 45.23,
+      "Recall": 52.3,
+      "F1": 48.51,
+      "Gold": 761,
+      "Predicted": 880,
+      "Correct": 398
+    },
+    "POS": {
+      "Precision": 28.38,
+      "Recall": 31.82,
+      "F1": 30.0,
+      "Gold": 66,
+      "Predicted": 74,
+      "Correct": 21
+    },
+    "NEU": {
+      "Precision": 39.02,
+      "Recall": 36.36,
+      "F1": 37.65,
+      "Gold": 132,
+      "Predicted": 123,
+      "Correct": 48
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 39,
+    "Empty_Hallucinated": 22,
+    "Empty_Rejection_Accuracy": 63.93,
+    "Empty_Rejection_Precision": 42.86,
+    "Empty_Rejection_F1": 51.32,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 52
+  },
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/phobert_base_v2_real_only_predictions.jsonl",
+  "semeval_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/main_table/phobert_base_v2_real_only_test_pred.txt",
+  "model_name": "vinai/phobert-base-v2",
+  "format": "semeval_v2",
+  "test_file": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_v2_real_only/test_triplets.txt",
+  "max_len": 256,
+  "seed": 42,
+  "random_seed": 42,
+  "train_time": 579.41,
+  "train_time_sec": 579.41,
+  "total_tune_and_train_time_sec": 1086.73
+}

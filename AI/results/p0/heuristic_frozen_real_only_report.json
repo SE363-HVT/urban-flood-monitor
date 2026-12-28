@@ -1,0 +1,93 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 14.12,
+    "Recall": 26.59,
+    "F1": 18.45,
+    "Gold": 880,
+    "Predicted": 1657,
+    "Correct": 234
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 34.22,
+    "Recall": 64.43,
+    "F1": 44.7,
+    "Gold": 880,
+    "Predicted": 1657,
+    "Correct": 567
+  },
+  "Triplet_IoU_50": {
+    "Precision": 22.09,
+    "Recall": 41.59,
+    "F1": 28.85,
+    "Gold": 880,
+    "Predicted": 1657,
+    "Correct": 366
+  },
+  "Aspect_Span": {
+    "Precision": 41.06,
+    "Recall": 84.55,
+    "F1": 55.28,
+    "Gold": 796,
+    "Predicted": 1639,
+    "Correct": 673
+  },
+  "Opinion_Span": {
+    "Precision": 29.71,
+    "Recall": 35.36,
+    "F1": 32.29,
+    "Gold": 741,
+    "Predicted": 882,
+    "Correct": 262
+  },
+  "Macro_Polarity_F1": 17.67,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 14.0,
+      "Recall": 28.17,
+      "F1": 18.71,
+      "Gold": 678,
+      "Predicted": 1364,
+      "Correct": 191
+    },
+    "POS": {
+      "Precision": 12.12,
+      "Recall": 23.53,
+      "F1": 16.0,
+      "Gold": 68,
+      "Predicted": 132,
+      "Correct": 16
+    },
+    "NEU": {
+      "Precision": 16.77,
+      "Recall": 20.15,
+      "F1": 18.31,
+      "Gold": 134,
+      "Predicted": 161,
+      "Correct": 27
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 13,
+    "Empty_Hallucinated": 48,
+    "Empty_Rejection_Accuracy": 21.31,
+    "Empty_Rejection_Precision": 59.09,
+    "Empty_Rejection_F1": 31.33,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 9
+  },
+  "model_name": "Heuristic Word Matching (Lexicon + Distance Pairing)",
+  "pairing_policy": "Nearest-Neighbor Span Distance with Collision Guard",
+  "format": "semeval_v2",
+  "data_dir": "data/processed/aste_frozen_real_only",
+  "train_file": "data/processed/aste_frozen_real_only/train_triplets.txt",
+  "test_file": "data/processed/aste_frozen_real_only/test_triplets.txt",
+  "train_md5": "03e9b141d8d1a5a11f5146786ae353fc",
+  "num_samples": 688,
+  "lexicon_stats": {
+    "unique_aspects_lexicon": 831,
+    "unique_opinions_lexicon": 2873
+  },
+  "unaligned_predicted_triplets": 0,
+  "predictions_file": "AI/results/p0/heuristic_frozen_real_only_predictions.jsonl"
+}

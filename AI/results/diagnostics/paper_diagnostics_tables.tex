@@ -1,0 +1,40 @@
+% Table: Held-Out Frozen-Test IAA Evaluation (N=50)
+\begin{tabular}{lccc}
+\toprule
+System & Strict vs A1 / A2 & IoU$\geq$0.5 vs A1 / A2 & Relaxed vs A1 / A2 \\
+\midrule
+Human A1 vs A2 ($N=50$) & 35.58 & 46.63 & 67.48 \\
+\midrule
+P0.4\_PhoBERT\_AllSyn & 45.45 / 27.43 & 58.44 / 49.14 & 75.32 / 64.00 \\
+P0.5\_PhoBERT\_v3Syn & 56.95 / 27.91 & 64.90 / 41.86 & 74.17 / 65.12 \\
+P0.1\_PhoBERT\_RealOnly & 57.50 / 27.62 & 67.50 / 43.09 & 72.50 / 61.88 \\
+P0.6\_XLMR\_v3Syn & 52.05 / 26.35 & 61.64 / 35.93 & 71.23 / 56.29 \\
+P0.3\_XLMR\_AllSyn & 60.26 / 28.25 & 71.79 / 39.55 & 79.49 / 58.76 \\
+P0.2\_XLMR\_RealOnly & 54.19 / 28.41 & 69.68 / 36.36 & 80.00 / 59.09 \\
+Gemma-4-26B\_5shot & 26.21 / 27.71 & 46.90 / 48.19 & 70.34 / 65.06 \\
+Gemma-4-26B\_0shot & 23.29 / 34.73 & 42.47 / 53.89 & 64.38 / 68.26 \\
+P0.7\_Heuristic & 20.83 / 21.60 & 29.17 / 30.99 & 46.87 / 50.70 \\
+\bottomrule
+\end{tabular}
+
+% Table: Degenerate Baseline Calibration (N=688)
+\begin{tabular}{lccc}
+\toprule
+Baseline / Model & Strict F1 & IoU$\geq$0.50 F1 & Relaxed F1 \\
+\midrule
+Degenerate\_WholeSent\_NEG & 0.00 & 0.26 & 62.76 \\
+Degenerate\_Head2\_Rest\_NEG & 0.77 & 4.59 & 29.08 \\
+Degenerate\_Head3\_Rest\_NEG & 0.00 & 2.17 & 30.99 \\
+Degenerate\_PrePunct\_PostPunct\_NEG & 0.00 & 6.25 & 31.51 \\
+Degenerate\_OracleAsp\_Rest\_NEG & 1.79 & 15.99 & 64.08 \\
+P0.4\_PhoBERT\_AllSyn & 44.27 & 60.24 & 76.21 \\
+P0.5\_PhoBERT\_v3Syn & 44.13 & 57.29 & 73.85 \\
+P0.1\_PhoBERT\_RealOnly & 43.69 & 57.88 & 73.41 \\
+P0.6\_XLMR\_v3Syn & 42.20 & 56.62 & 72.68 \\
+P0.3\_XLMR\_AllSyn & 41.92 & 55.44 & 74.23 \\
+P0.2\_XLMR\_RealOnly & 41.57 & 56.98 & 73.17 \\
+Gemma-4-26B\_5shot & 25.40 & 42.72 & 67.03 \\
+Gemma-4-26B\_0shot & 21.53 & 39.81 & 66.52 \\
+P0.7\_Heuristic & 18.45 & 28.85 & 44.70 \\
+\bottomrule
+\end{tabular}

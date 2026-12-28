@@ -1,0 +1,90 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 48.21,
+    "Recall": 42.95,
+    "F1": 45.43,
+    "Gold": 880,
+    "Predicted": 784,
+    "Correct": 378
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 78.7,
+    "Recall": 70.11,
+    "F1": 74.16,
+    "Gold": 880,
+    "Predicted": 784,
+    "Correct": 617
+  },
+  "Triplet_IoU_50": {
+    "Precision": 61.61,
+    "Recall": 54.89,
+    "F1": 58.05,
+    "Gold": 880,
+    "Predicted": 784,
+    "Correct": 483
+  },
+  "Aspect_Span": {
+    "Precision": 84.96,
+    "Recall": 80.9,
+    "F1": 82.88,
+    "Gold": 796,
+    "Predicted": 758,
+    "Correct": 644
+  },
+  "Opinion_Span": {
+    "Precision": 52.53,
+    "Recall": 47.64,
+    "F1": 49.96,
+    "Gold": 741,
+    "Predicted": 672,
+    "Correct": 353
+  },
+  "Macro_Polarity_F1": 39.52,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 50.5,
+      "Recall": 45.13,
+      "F1": 47.66,
+      "Gold": 678,
+      "Predicted": 606,
+      "Correct": 306
+    },
+    "POS": {
+      "Precision": 29.03,
+      "Recall": 26.47,
+      "F1": 27.69,
+      "Gold": 68,
+      "Predicted": 62,
+      "Correct": 18
+    },
+    "NEU": {
+      "Precision": 46.55,
+      "Recall": 40.3,
+      "F1": 43.2,
+      "Gold": 134,
+      "Predicted": 116,
+      "Correct": 54
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 30,
+    "Empty_Hallucinated": 31,
+    "Empty_Rejection_Accuracy": 49.18,
+    "Empty_Rejection_Precision": 49.18,
+    "Empty_Rejection_F1": 49.18,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 31
+  },
+  "Unaligned_Predicted_Triplets": 33,
+  "model_name": "google/mt5-base",
+  "format": "semeval_v2",
+  "target_mode": "surface",
+  "num_beams": 4,
+  "random_seed": 42,
+  "test_file": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_real_only/test_triplets.txt",
+  "Test_Loss": 0.2953,
+  "Evaluation_Time_Seconds": 278.67,
+  "Samples_Per_Second": 2.47,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/AI/results/p1/p1_mt5_real_only_predictions.jsonl"
+}

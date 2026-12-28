@@ -1,0 +1,112 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 40.91,
+    "Recall": 35.45,
+    "F1": 37.99,
+    "Gold": 959,
+    "Predicted": 831,
+    "Correct": 340
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 70.16,
+    "Recall": 60.79,
+    "F1": 65.14,
+    "Gold": 959,
+    "Predicted": 831,
+    "Correct": 583
+  },
+  "Triplet_IoU_50": {
+    "Precision": 60.29,
+    "Recall": 52.24,
+    "F1": 55.98,
+    "Gold": 959,
+    "Predicted": 831,
+    "Correct": 501
+  },
+  "Aspect_Span": {
+    "Precision": 80.27,
+    "Recall": 73.79,
+    "F1": 76.89,
+    "Gold": 805,
+    "Predicted": 740,
+    "Correct": 594
+  },
+  "Aspect_Span_IoU_50": {
+    "Precision": 86.22,
+    "Recall": 79.25,
+    "F1": 82.59,
+    "Gold": 805,
+    "Predicted": 740,
+    "Correct": 638
+  },
+  "Opinion_Span": {
+    "Precision": 52.13,
+    "Recall": 47.15,
+    "F1": 49.51,
+    "Gold": 806,
+    "Predicted": 729,
+    "Correct": 380
+  },
+  "Opinion_Span_IoU_50": {
+    "Precision": 70.37,
+    "Recall": 63.65,
+    "F1": 66.84,
+    "Gold": 806,
+    "Predicted": 729,
+    "Correct": 513
+  },
+  "Macro_Polarity_F1": 30.6,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 45.03,
+      "Recall": 38.11,
+      "F1": 41.28,
+      "Gold": 761,
+      "Predicted": 644,
+      "Correct": 290
+    },
+    "POS": {
+      "Precision": 21.05,
+      "Recall": 24.24,
+      "F1": 22.54,
+      "Gold": 66,
+      "Predicted": 76,
+      "Correct": 16
+    },
+    "NEU": {
+      "Precision": 30.63,
+      "Recall": 25.76,
+      "F1": 27.98,
+      "Gold": 132,
+      "Predicted": 111,
+      "Correct": 34
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 40,
+    "Empty_Hallucinated": 21,
+    "Empty_Rejection_Accuracy": 65.57,
+    "Empty_Rejection_Precision": 54.05,
+    "Empty_Rejection_F1": 59.26,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 34
+  },
+  "Unaligned_Predicted_Triplets": 18,
+  "model_name": "vinai/bartpho-syllable-base",
+  "format": "semeval_v2",
+  "target_mode": "surface",
+  "surface_delimiter": "|",
+  "num_beams": 4,
+  "seed": 42,
+  "random_seed": 42,
+  "train_time": 1708.15,
+  "train_time_sec": 1708.15,
+  "total_tune_and_train_time_sec": 3201.16,
+  "test_file": "/home/counting/Workspaces/ryan/RadiNet/data/processed/aste_frozen_v2_real_plus_v3syn/test_triplets.txt",
+  "Test_Loss": 0.3057,
+  "Evaluation_Time_Seconds": 28.95,
+  "Samples_Per_Second": 23.77,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/ablation_6dirs/bartpho_syllable_real_plus_v3syn_predictions.jsonl",
+  "semeval_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/ablation_6dirs/bartpho_syllable_real_plus_v3syn_test_pred.txt"
+}

@@ -1,0 +1,45 @@
+{
+  "best_trial_number": 1,
+  "best_score": 42.04,
+  "best_params": {
+    "learning_rate": 2.2635615621050115e-05,
+    "dropout": 0.25,
+    "weight_decay": 0.0029106359131330704,
+    "batch_size": 16
+  },
+  "all_trials": [
+    {
+      "number": 1,
+      "value": 42.04,
+      "params": {
+        "learning_rate": 2.2635615621050115e-05,
+        "dropout": 0.25,
+        "weight_decay": 0.0029106359131330704,
+        "batch_size": 16
+      },
+      "state": "TrialState.COMPLETE"
+    },
+    {
+      "number": 2,
+      "value": 41.13,
+      "params": {
+        "learning_rate": 2.895502512943994e-05,
+        "dropout": 0.1,
+        "weight_decay": 0.00020511104188433984,
+        "batch_size": 16
+      },
+      "state": "TrialState.COMPLETE"
+    },
+    {
+      "number": 3,
+      "value": 40.04,
+      "params": {
+        "learning_rate": 1.5988369812334286e-05,
+        "dropout": 0.25,
+        "weight_decay": 0.0015930522616241021,
+        "batch_size": 16
+      },
+      "state": "TrialState.COMPLETE"
+    }
+  ]
+}
