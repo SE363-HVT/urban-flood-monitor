@@ -1,0 +1,766 @@
+{
+  "versions": {
+    "transformers": "5.21.0",
+    "torch": "2.14.1+cpu"
+  },
+  "checkpoint": "056b2c927af214b795ea1771d98e4550d2fd5fc44bd19654b6064a070174efd1",
+  "source": "0323875e48e60dfec62b55d26cc9b20727f88d365c9ac2018cacf482c8c4e392",
+  "checks": [
+    {
+      "source": "LLM-2",
+      "rule_pass": true,
+      "prediction": "(đường Lê Văn Việt | ngập sâu | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-3",
+      "rule_pass": true,
+      "prediction": "(đường Mã Lò | ngập nước | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-4",
+      "rule_pass": true,
+      "prediction": "(Hồ Học Lãm | ngập nặng | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-5",
+      "rule_pass": true,
+      "prediction": "(Thảo Điền | ngập lênh láng | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-6",
+      "rule_pass": true,
+      "prediction": "(Phan Huy Ích | chết máy hàng loạt vì nước cao | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-7",
+      "rule_pass": true,
+      "prediction": "(đường Kha Vạn Cân | ngập gần nửa mét | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-8",
+      "rule_pass": true,
+      "prediction": "(Bình Thạnh | ngập tới đầu gối | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-9",
+      "rule_pass": true,
+      "prediction": "(Quốc lộ 50 | ngập rồi | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-10",
+      "rule_pass": true,
+      "prediction": "(đường Nguyễn Xiển | nước tràn vào nhà | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-11",
+      "rule_pass": true,
+      "prediction": "(đường Nguyễn Duy Trinh | ngập cục bộ | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-12",
+      "rule_pass": true,
+      "prediction": "(chợ Thủ Đức | đang ngập sâu lắm | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-13",
+      "rule_pass": true,
+      "prediction": "(đoạn đường Quốc Hương | chìm trong nước | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-14",
+      "rule_pass": true,
+      "prediction": "(Bến Vân Đồn | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-15",
+      "rule_pass": true,
+      "prediction": "(Tân Kỳ Tân Quý | ngập trắng đường | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-16",
+      "rule_pass": true,
+      "prediction": "(Lương Định Của | ngập nặng | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-17",
+      "rule_pass": true,
+      "prediction": "(đường Đào Trí | ngập cả hai làn | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-18",
+      "rule_pass": true,
+      "prediction": "(đường Lê Đức Thọ | ngập | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-19",
+      "rule_pass": true,
+      "prediction": "(Bình Tân | ngập gần hết | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-20",
+      "rule_pass": true,
+      "prediction": "(An Dương Vương | ngập tới mắt cá chân | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-21",
+      "rule_pass": true,
+      "prediction": "(Đường số 8 | ngập nước | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-22",
+      "rule_pass": true,
+      "prediction": "(Nhiều hẻm | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-23",
+      "rule_pass": true,
+      "prediction": "(đường Huỳnh Tấn Phát | ngập quá bánh xe | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-24",
+      "rule_pass": true,
+      "prediction": "(đường Nguyễn Xí | ngập nặng | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-25",
+      "rule_pass": true,
+      "prediction": "(Khu nhà trọ | bị nước tràn vào | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-26",
+      "rule_pass": true,
+      "prediction": "(Đặng Văn Bi | ngập gần hết sàn | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-27",
+      "rule_pass": true,
+      "prediction": "(Đường Phạm Văn Chiêu | lại ngập sâu | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-28",
+      "rule_pass": true,
+      "prediction": "(đường Trần Não | ngập lút bánh xe | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-29",
+      "rule_pass": true,
+      "prediction": "(cầu Ông Lãnh | ngập cục bộ vì triều | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-30",
+      "rule_pass": true,
+      "prediction": "(Lê Văn Lương | ngập suốt | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-31",
+      "rule_pass": true,
+      "prediction": "(Nguyễn Văn Hưởng | ngập kéo dài | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-32",
+      "rule_pass": true,
+      "prediction": "(Đường Phú Thuận | ngập nặng | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-33",
+      "rule_pass": true,
+      "prediction": "(kênh Tẻ | ngập hết tầng trệt | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-35",
+      "rule_pass": true,
+      "prediction": "(đường Cây Trâm | hết ngập | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-36",
+      "rule_pass": true,
+      "prediction": "(đường Nguyễn Hữu Cảnh | nước rút hết | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-37",
+      "rule_pass": true,
+      "prediction": "(Phan Văn Trị | đã khô ráo | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-38",
+      "rule_pass": true,
+      "prediction": "(chợ Thủ Đức | không còn ngập nữa | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-39",
+      "rule_pass": true,
+      "prediction": "(nước | đang rút dần | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-40",
+      "rule_pass": true,
+      "prediction": "(Đường Song Hành | đã hết ngập | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-41",
+      "rule_pass": true,
+      "prediction": "(Nguyễn Oanh | thoát nước nhanh hơn | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-42",
+      "rule_pass": true,
+      "prediction": "(Bến Bình Đông | thấy nước xuống | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-43",
+      "rule_pass": true,
+      "prediction": "(đường Tô Ngọc Vân | giảm ngập rõ rệt | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-44",
+      "rule_pass": true,
+      "prediction": "(TP. Hồ Chí Minh | khô ráo trở lại | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-45",
+      "rule_pass": true,
+      "prediction": "(Trạm bơm | chống ngập | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-46",
+      "rule_pass": true,
+      "prediction": "(Phú Nhuận | ráo nước | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-47",
+      "rule_pass": true,
+      "prediction": "(Hầm chui An Phú | thông thoáng trở lại | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-48",
+      "rule_pass": true,
+      "prediction": "(đường Nguyễn Kiệm | thấy đã ráo nước | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-49",
+      "rule_pass": true,
+      "prediction": "(Dĩ An | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-50",
+      "rule_pass": true,
+      "prediction": "(Đường Sinco | hết ngập | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-51",
+      "rule_pass": true,
+      "prediction": "(nhà Bè | khơi thông dòng chảy | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-52",
+      "rule_pass": true,
+      "prediction": "(Đường Dương Quảng Hà | đã thoát hết nước | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-53",
+      "rule_pass": true,
+      "prediction": "(đường Trần Xuân Soạn | ngập ít hơn hẳn hôm rồi | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-54",
+      "rule_pass": true,
+      "prediction": "(Tân Phú | không ngập nữa | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-55",
+      "rule_pass": true,
+      "prediction": "(Lê Trọng Tấn | rút nước nhanh | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-56",
+      "rule_pass": true,
+      "prediction": "(Đường Thống Nhất | đã hết ngập | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-57",
+      "rule_pass": true,
+      "prediction": "(đội công ích | đã xử lý xong điểm ngập | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-58",
+      "rule_pass": true,
+      "prediction": "(Thạnh Mỹ Lợi | đã rút hết | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-59",
+      "rule_pass": true,
+      "prediction": "(Bạch Đằng | khô ráo | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-60",
+      "rule_pass": true,
+      "prediction": "(Thủ Đức | giảm ngập | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-61",
+      "rule_pass": true,
+      "prediction": "(Phạm Thế Hiển | không còn ngập sâu | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-62",
+      "rule_pass": true,
+      "prediction": "(đường số 12 | nước rút | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-63",
+      "rule_pass": true,
+      "prediction": "(cầu Rạch Đĩa | ráo nước | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-64",
+      "rule_pass": true,
+      "prediction": "(đường Trần Quang Diệu | hết ngập hẳn | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-66",
+      "rule_pass": true,
+      "prediction": "(đường Nguyễn Thị Thập | còn ngập không | NEU)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-67",
+      "rule_pass": true,
+      "prediction": "(đường Võ Văn Ngân | nguy cơ ngập | NEU)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-68",
+      "rule_pass": true,
+      "prediction": "(sông Sài Gòn | đạt đỉnh | NEU)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-69",
+      "rule_pass": true,
+      "prediction": "(Phường Trung Mỹ Tây | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-70",
+      "rule_pass": true,
+      "prediction": "(TP. Hồ Chí Minh | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-71",
+      "rule_pass": true,
+      "prediction": "(chợ Bình Tây | nguy cơ ngập sâu | NEU)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-72",
+      "rule_pass": true,
+      "prediction": "(trạm Phú An | dự kiến vượt báo động 3 | NEU)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-73",
+      "rule_pass": true,
+      "prediction": "(đường Lê Văn Khương | ngập nặng | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-74",
+      "rule_pass": true,
+      "prediction": "(Bình Chánh | ngập úng | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-75",
+      "rule_pass": true,
+      "prediction": "(Lò Lu | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-76",
+      "rule_pass": true,
+      "prediction": "(trạm Nhà Bè | đạt đỉnh | NEU)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-77",
+      "rule_pass": true,
+      "prediction": "(An Phú Đông | ngập tới đầu gối | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-78",
+      "rule_pass": true,
+      "prediction": "(Phạm Văn Đồng | ngập sâu | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-79",
+      "rule_pass": true,
+      "prediction": "(khu chế xuất Tân Thuận | nguy cơ ngập | NEU)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-80",
+      "rule_pass": true,
+      "prediction": "(Bình Quới | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-81",
+      "rule_pass": true,
+      "prediction": "(rạch Ông Lớn | đạt đỉnh | NEU)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-82",
+      "rule_pass": true,
+      "prediction": "(Bến xe Miền Đông | ngập nước | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-83",
+      "rule_pass": true,
+      "prediction": "(Ung Văn Khiêm | ngập cục bộ | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-84",
+      "rule_pass": true,
+      "prediction": "(Vĩnh Lộc | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-85",
+      "rule_pass": true,
+      "prediction": "(sông Đồng Điền | dự kiến lên nhanh | NEU)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-86",
+      "rule_pass": true,
+      "prediction": "(Đỗ Xuân Hợp | có nguy cơ ngập úng | NEU)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-87",
+      "rule_pass": true,
+      "prediction": "(C Cần Giờ | nguy cơ ngập | NEU)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-88",
+      "rule_pass": true,
+      "prediction": "(đường Bình Long | ngập sâu | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-89",
+      "rule_pass": true,
+      "prediction": "(Thủ Dầu Một | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-90",
+      "rule_pass": true,
+      "prediction": "(đường Nguyễn Văn Quá | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-91",
+      "rule_pass": true,
+      "prediction": "(Bình Lợi | có thể ngập | NEU)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-92",
+      "rule_pass": true,
+      "prediction": "(kênh Đôi | nước | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-93",
+      "rule_pass": false,
+      "prediction": "(Lý Thường Kiệt | ngập nước | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-94",
+      "rule_pass": true,
+      "prediction": "(Bến Cát | nguy cơ ngập | NEU)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-95",
+      "rule_pass": true,
+      "prediction": "(Thủy Chánh | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-97",
+      "rule_pass": true,
+      "prediction": "(đội công ích | thay nắp hố ga | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-98",
+      "rule_pass": true,
+      "prediction": "(xe buýt | không ? | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-99",
+      "rule_pass": true,
+      "prediction": "(TP. Hồ Chí Minh | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-100",
+      "rule_pass": true,
+      "prediction": "(TP. Hồ Chí Minh | Hội chợ | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-101",
+      "rule_pass": true,
+      "prediction": "(Mưa | hửng nắng | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-102",
+      "rule_pass": true,
+      "prediction": "(TP. Hồ Chí Minh | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-103",
+      "rule_pass": true,
+      "prediction": "(TP. Hồ Chí Minh | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-104",
+      "rule_pass": true,
+      "prediction": "(TP. Hồ Chí Minh | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-106",
+      "rule_pass": true,
+      "prediction": "(Nguyễn Văn Linh | ngập sâu | NEG) ; (đường số 9 | nước rút | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-107",
+      "rule_pass": true,
+      "prediction": "(Đường Tạ Quang Bửu | hết ngập | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-108",
+      "rule_pass": true,
+      "prediction": "(Mã Lộ | khô ráo | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-109",
+      "rule_pass": true,
+      "prediction": "(Đường Lê Văn Sỹ | ngập nặng | NEG) ; (đường Hoàng Sa | đã hết ngập | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-110",
+      "rule_pass": true,
+      "prediction": "(Đường Tân | ngập tới đầu gối | NEG) ; (Lũy Bán Bích | ráo nước | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-111",
+      "rule_pass": true,
+      "prediction": "(đường Ba Tháng Hai | không còn ngập | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-112",
+      "rule_pass": true,
+      "prediction": "(Đường Trần Não | ngập sâu | NEG) ; (đường Mai Chí Thọ | hết ngập | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-113",
+      "rule_pass": true,
+      "prediction": "(đường Lê Hồng Phong | đã ráo nước | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-114",
+      "rule_pass": true,
+      "prediction": "(Thạch Lam | khô ráo | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-115",
+      "rule_pass": true,
+      "prediction": "(Đường Nguyễn Duy Cung | không còn ngập | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-117",
+      "rule_pass": true,
+      "prediction": "(Lâm Văn Bền | đã hết ngập hoàn toàn | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-118",
+      "rule_pass": true,
+      "prediction": "(Bình Hưng | không còn ngập | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-119",
+      "rule_pass": true,
+      "prediction": "(Nguyễn Trãi | đã thoát hết nước mưa | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-120",
+      "rule_pass": true,
+      "prediction": "(Bùi Văn Ba | nước đã rút gần hết | POS)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-121",
+      "rule_pass": false,
+      "prediction": "(Bình Chánh | không còn bị ngập nữa | POS)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-123",
+      "rule_pass": true,
+      "prediction": "(Hiệp Bình Phước | nước tràn vào nhiều nhà | NEG)",
+      "status": "same"
+    },
+    {
+      "source": "LLM-124",
+      "rule_pass": true,
+      "prediction": "(Tỉnh Lộ 10 | ngập đến tận yên xe | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-125",
+      "rule_pass": true,
+      "prediction": "(đường Lã Xuân Oai | vẫn ngập hơn nửa bánh xe | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-126",
+      "rule_pass": true,
+      "prediction": "(chợ Bà Chiểu | ngập tới đầu gối | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-127",
+      "rule_pass": true,
+      "prediction": "(Phan Đình Phùng | ngập gần hết mặt đường | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-129",
+      "rule_pass": true,
+      "prediction": "(TP. Hồ Chí Minh | ngập | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-130",
+      "rule_pass": true,
+      "prediction": "(nhà dân | tràn vào | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-131",
+      "rule_pass": true,
+      "prediction": "(đường Nguyễn Hữu Thọ | nguy cơ ngập nặng | NEU)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-132",
+      "rule_pass": true,
+      "prediction": "(Phạm Tân | ngập tới nửa bánh xe | NEG)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-134",
+      "rule_pass": true,
+      "prediction": "(Chuyến phà | khởi hành muộn hơn thường lệ | NEU)",
+      "status": "different"
+    },
+    {
+      "source": "LLM-135",
+      "rule_pass": true,
+      "prediction": "(Nhà văn hóa | ngập | NEG)",
+      "status": "different"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+ "review_version": "cdf75a6de13a7f86",
+ "method": "One reviewer with suggestions. Automatic QA applied separately.",
+ "methods": {
+  "m1": {
+   "reviewed": 100,
+   "human_accepted": 100,
+   "assisted_human_accept_pct": 100,
+   "auto_pass_in_sample": 100,
+   "both_pass": 100,
+   "human_only_excluded": 0,
+   "auto_only_excluded_in_sample": 0,
+   "both_excluded": 0,
+   "initial_pool": 1933,
+   "retained": 1933,
+   "ks": 0.23680805505324878
+  },
+  "m2_short": {
+   "reviewed": 100,
+   "human_accepted": 100,
+   "assisted_human_accept_pct": 100,
+   "auto_pass_in_sample": 89,
+   "both_pass": 89,
+   "human_only_excluded": 0,
+   "auto_only_excluded_in_sample": 11,
+   "both_excluded": 0,
+   "initial_pool": 105,
+   "retained": 93,
+   "ks": 0.19593504221237001
+  },
+  "m3": {
+   "reviewed": 100,
+   "human_accepted": 95,
+   "assisted_human_accept_pct": 95,
+   "auto_pass_in_sample": 85,
+   "both_pass": 81,
+   "human_only_excluded": 4,
+   "auto_only_excluded_in_sample": 14,
+   "both_excluded": 1,
+   "initial_pool": 147,
+   "retained": 121,
+   "ks": 0.17990656239255987
+  },
+  "m4": {
+   "reviewed": 100,
+   "human_accepted": 99,
+   "assisted_human_accept_pct": 99,
+   "auto_pass_in_sample": 100,
+   "both_pass": 99,
+   "human_only_excluded": 1,
+   "auto_only_excluded_in_sample": 0,
+   "both_excluded": 0,
+   "initial_pool": 127,
+   "retained": 126,
+   "ks": 0.12139848040321977
+  },
+  "m5": {
+   "reviewed": 100,
+   "human_accepted": 99,
+   "assisted_human_accept_pct": 99,
+   "auto_pass_in_sample": 100,
+   "both_pass": 99,
+   "human_only_excluded": 1,
+   "auto_only_excluded_in_sample": 0,
+   "both_excluded": 0,
+   "initial_pool": 124,
+   "retained": 123,
+   "ks": 0.19042756778278702
+  }
+ },
+ "inputs": {
+  "dev_triplets.txt": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+  "test_triplets.txt": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+  "train_triplets.txt": "1524a0b38d5769c155b1cdda001d9e003ed6d8af31fc919d4a0ca7d280afa30f"
+ },
+ "additions": {
+  "m1.json": "c5287c31b7e328e2b5fb943cdba7b38fdaa9d24165c9495db585b5147093ecc2",
+  "m2_short.json": "977a10f4c40c67cd09394770ee74e76a3b3534c2c3d6632d62b39211b14c5a9c",
+  "m3.json": "22ea24ea5008999ab1abfcf8be065b8044a6721ba174459f77bff161de4fbb18",
+  "m4.json": "dc1a4d72678db9c9087f2c46762660bf31b6f15c75a2326d46bb188e4eb57717",
+  "m5.json": "7da78b6b330980d52443afee8640de0d25b4f57d9e27bc8819c7ed4c2b3bcfa4"
+ }
+}

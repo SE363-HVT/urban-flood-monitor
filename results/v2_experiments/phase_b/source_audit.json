@@ -1,0 +1,130 @@
+[
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/bartpho_syllable_allsyn_test_pred.txt",
+    "rows": 688,
+    "sha256": "8e9c0e0e82e5a450b7c673bc79feedd1710034590a2689263d17e563f8c20c2c",
+    "report": "results/v2_experiments/phase_b/supplement/bartpho_syllable_allsyn.json",
+    "strict": 42.8
+  },
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/bartpho_syllable_real_only_test_pred.txt",
+    "rows": 688,
+    "sha256": "cb8ec2665e027372f637757452f5dcc0b65ae2fbbc4c8f2e396c28467f35db18",
+    "report": "results/v2_experiments/phase_b/step21/bartpho_syllable.json",
+    "strict": 39.64
+  },
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/gemma_26b_fs5_test_pred.txt",
+    "rows": 688,
+    "sha256": "20687864f1db145d2fa72a3c6338a154bcf62aa951d1390d2c83281cf83b7fd7",
+    "report": "results/v2_experiments/phase_b/supplement/gemma_26b_fs5.json",
+    "strict": 23.43
+  },
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/gemma_26b_zs0_test_pred.txt",
+    "rows": 688,
+    "sha256": "4585cf2079f3322e5f450f7d8c36498a145359b8dce5a8fc9e0d106b0fbd03e6",
+    "report": "results/v2_experiments/phase_b/supplement/gemma_26b_zs0.json",
+    "strict": 21.16
+  },
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/heuristic_allsyn_test_pred.txt",
+    "rows": 688,
+    "sha256": "0f2186c3c1f2a6a723eea1aa197314def1c0c0df60fb00d61cb636a7234bd5e9",
+    "report": "results/v2_experiments/phase_b/supplement/heuristic_allsyn.json",
+    "strict": 18.78
+  },
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/heuristic_real_only_test_pred.txt",
+    "rows": 688,
+    "sha256": "614e4e952c1f558ee44ffaed79ebbdcca32b64f6b23d34a865eabddbf62e0200",
+    "report": "results/v2_experiments/phase_b/step21/heuristic.json",
+    "strict": 18.56
+  },
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/mt5_base_allsyn_test_pred.txt",
+    "rows": 688,
+    "sha256": "8aa1fa2ad67afa0f0922832ca2327649850a9ac64a2479b166cfea9e28cd6e4e",
+    "report": "results/v2_experiments/phase_b/supplement/mt5_base_allsyn.json",
+    "strict": 48.23
+  },
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/mt5_base_real_only_test_pred.txt",
+    "rows": 688,
+    "sha256": "0572dea87d99531ee588a59aafee4764fff4a103d6f9bd5473e18490ccb7426e",
+    "report": "results/v2_experiments/phase_b/step21/mt5_base.json",
+    "strict": 45.0
+  },
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/phobert_base_v2_allsyn_test_pred.txt",
+    "rows": 688,
+    "sha256": "1888eca67825ec60191b274da136cd0f70e4837e43b4a294d88f230b46a0e319",
+    "report": "results/v2_experiments/phase_b/supplement/phobert_base_v2_allsyn.json",
+    "strict": 49.67
+  },
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/phobert_base_v2_real_only_test_pred.txt",
+    "rows": 688,
+    "sha256": "00d1228042871b73f57d194926d270a7f5c1dae63a1c4759964908be004e239d",
+    "report": "results/v2_experiments/phase_b/step21/phobert_base_v2.json",
+    "strict": 45.87
+  },
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/vit5_base_allsyn_test_pred.txt",
+    "rows": 688,
+    "sha256": "fe2a761998fe8f5e02aaa24818ea8b1b46ea6914a56c9f7585282fc60fc01ce6",
+    "report": "results/v2_experiments/phase_b/supplement/vit5_base_allsyn.json",
+    "strict": 48.79
+  },
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/vit5_base_real_only_test_pred.txt",
+    "rows": 688,
+    "sha256": "bd883e96a12fda2ce0486b8fdfe5ead5471a73a9a8cf0910e8fd6e6f683a6759",
+    "report": "results/v2_experiments/phase_b/step21/vit5_base.json",
+    "strict": 45.21
+  },
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/xlmr_base_allsyn_test_pred.txt",
+    "rows": 688,
+    "sha256": "abf1af727b3216cc65add0949046bf54149c2ad223c2e3e3f30c3162118b63c4",
+    "report": "results/v2_experiments/phase_b/supplement/xlmr_base_allsyn.json",
+    "strict": 47.41
+  },
+  {
+    "task": "H-A1",
+    "file": "results/v2_experiments/main_table/xlmr_base_real_only_test_pred.txt",
+    "rows": 688,
+    "sha256": "4e52bf6cec62c134dd8d07b7ff0c658dbb69732a2ca2cc22960315a67b011ec4",
+    "report": "results/v2_experiments/phase_b/step21/xlmr_base.json",
+    "strict": 46.5
+  },
+  {
+    "task": "H-A2",
+    "file": "results/v2_experiments/classic_and_ensemble/bilstm_crf_real_only_test_pred.txt",
+    "rows": 688,
+    "sha256": "48af53353b80d2bfd3756a3311933f6aa8a262e3b0be243411e3d3ab5b78c893",
+    "report": "results/v2_experiments/phase_b/step21/bilstm_crf.json",
+    "strict": 42.66
+  },
+  {
+    "task": "H-A2",
+    "file": "results/v2_experiments/classic_and_ensemble/ensemble_phobert_bartpho_real_only_test_pred.txt",
+    "rows": 688,
+    "sha256": "a7b08a838d104c82c27b62cb9c84c37b0329c4ed375d6f0c74316f93951b7ff2",
+    "report": "results/v2_experiments/phase_b/step21/ensemble_phobert_bartpho.json",
+    "strict": 46.21
+  }
+]

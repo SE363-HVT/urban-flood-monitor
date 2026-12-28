@@ -666,3 +666,87 @@ Trong 34 bài bỏ sót, 12 bài không có vị trí, 13 bị bác bỏ và 9 c
 - Đối chiếu cây Git và bản sao SHA-256. Không xóa đường dẫn nào so với main của Hưng. Ba tệp metadata checkpoint cũ đã bị loại từ phía main còn trong lịch sử b76601e và bản sao cục bộ.
 - Môi trường .venv thiếu pytest nên dùng unittest. Lượt đầu 116 kiểm thử có 2 lỗi nhập thư viện, bỏ qua 1. Đã cài scipy và optuna, bổ sung khai báo optuna. Chạy lại `python -B -m unittest discover -v -s tests` đạt 129/130, bỏ qua Spark theo cấu hình. Bật SE363_RUN_SPARK_INTEGRATION=1, chạy tests.test_stage1_eval_tooling và tests.test_hourly_rollup_integration đạt 12/12 gồm ViT5 và Spark/Delta thật. Tổng cộng 130 kiểm thử khác nhau đã đạt, không cộng trùng. Không huấn luyện lại.
 - Minh chứng cục bộ trong D:/RadiNet_backup_20261228_A gồm manifest.json, unit.log, focused.log, retest.log, final.log và optional.log. Ba tệp trạng thái chạy, cache thời tiết và 3 tệp chứa số điện thoại (heuristic_v2_real_only_test_pred.txt, veracity_logreg_200.json, veracity_logreg_200_v1_before_fix.json) giữ trên máy Thuận, không công bố nội dung mới của chúng.
+
+### 28/12/2026 21:05 giờ Việt Nam · Codex · Đợt B của Thuận · Bản trình duyệt cdf75a6de13a7f86
+
+**Bước 2.1 hoàn thành.** Nhánh thuan/dot-b từ b23d444. Chạy scripts/eval/phase_b_baseline.py với 8 đầu ra Real-only của Hưng. Cùng 688 câu, 959 bộ ba (761 NEG, 132 NEU, 66 POS), 10.000 lần Bootstrap seed 42. Chạy lại từ dự đoán vào thư mục tạm, khớp 8/8 JSON. Không dùng test để xếp hạng chọn M6.
+
+| Mô hình | Strict F1 (%) | POS F1 (%) | E1 / tổng sự kiện | F1 câu dưới 40 token (%) | F1 câu từ 40 token (%) |
+|---|---:|---:|---:|---:|---:|
+| bilstm_crf | 42,66 | 24,24 | 370 / 772 | 45,64 | 37,15 |
+| ensemble_phobert_bartpho | 46,21 | 29,47 | 356 / 743 | 49,39 | 40,12 |
+| bartpho_syllable | 39,64 | 18,54 | 431 / 788 | 42,45 | 33,97 |
+| heuristic | 18,56 | 18,27 | 1154 / 1677 | 19,91 | 16,20 |
+| mt5_base | 45,00 | 29,31 | 337 / 663 | 46,46 | 42,02 |
+| phobert_base_v2 | 45,87 | 30,00 | 389 / 767 | 49,59 | 38,93 |
+| vit5_base | 45,21 | 25,42 | 352 / 674 | 48,25 | 38,71 |
+| xlmr_base | 46,50 | 26,45 | 344 / 731 | 48,53 | 42,69 |
+
+Nhóm câu ngắn có 520 câu, nhóm dài 168 câu. Mốc 40 token phục vụ mô tả. E1 bao gồm sai biên đối tượng, bộ thừa và bộ thiếu chưa ghép được. Với PhoBERT, 389 sự kiện E1 gồm 71 sai biên, 237 thừa và 81 thiếu.
+
+**Bước 2.2 đang trình duyệt.** M0 giữ nguyên 5.504 câu. Mỗi bộ giữ nguyên dev và test từng byte (688 câu mỗi tập). KS tính riêng trên cụm mô tả trong các câu thêm so với 7.596 bộ ba train gốc. Chỉ tính trên từng bộ, không cộng các tập có chung dữ liệu gốc.
+
+| Bộ | Thêm | Tổng train | KS | Lỗi chỉ số | Câu thêm có cảnh báo audit |
+|---|---:|---:|---:|---:|---:|
+| M1 lọc | 1.933 | 7.437 | 0,2368 | 0 | 0 |
+| M2 ngắn | 105 | 5.609 | 0,1972 | 0 | 2 |
+| M3 | 147 | 5.651 | 0,1625 | 0 | 25 |
+| M4 | 127 | 5.631 | 0,1175 | 0 | 20 |
+| M5 | 124 | 5.628 | 0,1906 | 0 | 26 |
+
+- Lượt chưa đạt gồm M1 gốc 2.483 câu KS 0,2764, M2 giới hạn 3–6 token KS 0,3786, M4 ban đầu 101 câu KS 0,3121, M5 ban đầu 109 câu KS 0,2671. M1 đã giảm phần dư độ dài 4. M2 từng chỉ có 79 câu, biến thể 81 câu. Đã thêm cảnh báo NEU, sửa lỗi gán POS cho câu cảnh báo trong bản nháp và loại đầu vào bị cắt. Bản 109 câu còn câu dở dang nên giảm còn 105. Bản đúng 3–6 token không đạt vì 37,86% cụm thật dài tối đa 2. M2 ngắn có 31 cụm 2 token, toàn bộ gồm 53 POS và 52 NEU.
+- M3 từng lỗi nạp cache PhoBERT và bộ tách từ không đúng kích thước. Đã dùng PhobertTokenizer tương ứng 64.001 mục, chạy CPU. Bản nháp 168 câu có từ thay không tự nhiên, bản giới hạn đầu 160 câu ít thay đổi, sau chạy lại 161 câu còn vị trí mâu thuẫn. Bản hiện tại đã che 371/2.444 token ngoài cụm, thay 105 token ở 74 câu, cả 147 câu đều đổi tên đường cùng độ dài.
+- M4 do Codex viết theo cặp thật, đã loại hai cặp không có trong train và bổ sung cụm dài. M5 do Codex viết, bộ kiểm tra quy tắc từ chối 2/126 câu (1,59%), còn 10/124 câu rỗng (8,06%). Chưa dùng mô hình kiểm chứng thứ hai. Không gọi API trả phí. Các đầu ra có số lượng khác nhau. Không dùng điểm của Expert cũ thay cho M1 lọc.
+- Không trùng văn bản chuẩn hóa giữa 2.436 câu thêm hoặc với tập gốc. Không tìm thấy câu thêm trùng gần dev/test theo Jaccard từ 0,8 trên nhóm 5 ký tự liên tiếp. Audit gốc có 1.677 câu cần rà. Không suy ra nhãn ngữ nghĩa hoàn hảo từ ERROR=0.
+- Đã kiểm tra trên Chrome đủ 500 mẫu, 50 trang, 348 dòng có thể duyệt nhóm sau khi đọc, 152 dòng duyệt riêng. Mỗi bộ lấy ngẫu nhiên 100 câu seed 42. Chưa có tỷ lệ Thuận duyệt thật. Đã thử tệp thiếu quyết định, thiếu đồng ý, phiếu mô phỏng và chống ghi đè trong thư mục tạm. 18/18 kiểm thử đạt, PDF đủ 4 trang. Không dùng phiếu mô phỏng để báo kết quả.
+- M6 chờ điểm dev do Hưng trả trên đúng các bộ sau duyệt. Đã thử luồng đóng gói bằng thứ tự giả lập M1 rồi M2 và M3, không dùng làm kết quả. Các tỷ lệ 0,3 / 0,5 / 1,0 cần 1.651 / 2.752 / 5.504 câu. Ba nguồn lớn nhất tối đa 2.207 câu trước duyệt. Không nhân bản câu để đủ số lượng. Cần sinh bổ sung theo nguồn thắng và duyệt M6 riêng.
+- [Báo cáo](../../results/v2_experiments/phase_b/Tong_hop_B1_B2.pdf) · [Phiếu duyệt](../../results/v2_experiments/phase_b/Thuan_duyet_500.html) · [Quy trình nhận phiếu và bàn giao](../../results/v2_experiments/phase_b/README.md) · [Kết quả kiểm tra](../../results/v2_experiments/phase_b/verification.log) · [Mã băm](../../results/v2_experiments/phase_b/SHA256.json).
+- Đã ghi nối tiếp vào nhật ký bàn giao, lộ trình và kế hoạch giai đoạn 8–10. Chưa push hoặc gửi Hưng. Dữ liệu khóa, báo cáo Đợt A và các tệp vận hành cục bộ giữ nguyên.
+
+### 28/12/2026 21:45 giờ Việt Nam · Codex · Đợt B · Đối chiếu nguồn và gói GPU thăm dò
+
+- Bước 2.1 hoàn tất. Dùng [16 tệp dự đoán](../../results/v2_experiments/phase_b/source_audit.json) trên cùng test 688 câu thật, 959 bộ ba. Đối chiếu đúng thứ tự từng câu và Strict F1 khớp chỉ số từng tệp. H-A1 gồm 6 Real-only chính, 6 AllSyn và 2 Gemma bổ sung. H-A2 thêm 2 đối chứng Real-only. Dev 688 tách biệt, train thật 5.504. Giữ nguyên 81 mã băm cũ.
+- Bước 2.2 Thuận thông báo xem sơ bộ và đồng ý chung với các đề xuất. Không có phiếu cá nhân từng dòng, Human Accept-Rate để trống. Không gán kết quả tự động thành nhãn người. Quy tắc QC sau xem xét áp dụng trên toàn bộ 2.436 câu, loại 34 do nguy cơ gán sai nguồn sau thay địa danh, lỗi diễn đạt hoặc ngữ cảnh sự kiện cũ. Giữ 2.402 câu. Các số sau là kết quả tự động trên bộ thăm dò, không dùng làm đánh giá con người.
+ 
+| Nhánh | Giữ / ứng viên | KS | Qua lọc trong 100 câu ban đầu |
+|---|---:|---:|---:|
+| m1 | 1933/1933 | 0.2368 | 100/100 |
+| m2_short | 93/105 | 0.1959 | 89/100 |
+| m3 | 125/147 | 0.1761 | 85/100 |
+| m4 | 127/127 | 0.1175 | 100/100 |
+| m5 | 124/124 | 0.1906 | 100/100 |
+
+- Tất cả 5 bộ audit ERROR=0, giữ dev/test. Gói mới dùng scripts/dataset/phase_b_pilot.py, tách khỏi quy trình phiếu cá nhân. M1 lọc là nhánh mới, M2 ngắn là biến thể, M3 dùng MLM có giới hạn, M4 do Codex soạn và M5 do Codex soạn rồi kiểm bằng luật. Chưa có chứng cứ về mức tăng F1 do từng phương pháp. Không huấn luyện lại Đợt A.
+- [Trang mở nhanh](../../MO_DOT_B.html) · [Kết quả lọc](../../results/v2_experiments/phase_b/gpu_pilot/qa.json) · [Gói nội bộ](../../results/v2_experiments/phase_b/GUI_HUNG_B2_PILOT.zip) · [Hướng dẫn](../../results/v2_experiments/phase_b/GUI_HUNG.md). Đã giải nén và đối chiếu 48 tệp. Thử luồng M6 bằng 10 tệp dev giả lập tạm, không dùng để chốt hay xếp hạng. Hai thử nghiệm tỷ lệ 0,3 trong mô phỏng tạo được dữ liệu, bốn thử nghiệm 0,5 và 1,0 bị chặn vì không đủ câu khác nhau. Ba nguồn lớn nhất thực tế chỉ có 2.185 câu. Chờ 10 tệp dev thật từ Hưng và sinh thêm dữ liệu cho các tỷ lệ thiếu. Không push, chưa gửi Hưng.
+
+### 28/12/2026 22:09 giờ Việt Nam · Codex · M5 và quy trình nhận phiếu trên nhánh thuan/dot-b
+
+- Thuận đã đồng ý M1–M4 và đang chấm 500 câu. Giữ nguyên phiên bản cdf75a6de13a7f86 và toàn bộ 81 mã băm trước đó. Thư mục thu_nhan_json cạnh phiếu đã được loại khỏi Git. Chưa tính Human Accept-Rate thật. scripts/dataset/phase_b_human.py tính riêng điểm Thuận chấm có hỗ trợ, điểm máy và phần giao trên mẫu cố định. Loại hợp các câu không đạt khi tạo bộ train. Không giảm mẫu số khảo sát theo số câu máy giữ lại.
+- M5 có 126 câu sinh bởi Codex, bộ luật giữ 124, loại 2. Chạy scripts/dataset/phase_b_m5_check.py trên CPU với BARTpho-syllable-base đã tinh chỉnh, chỉ nhận văn bản. scripts/dataset/phase_b_m5_audit.py phân loại bất đồng theo tập bộ ba so bằng chuỗi chuẩn hóa. Lượt đối chiếu đầu vướng tuple so với list của JSON, đã chuẩn hóa kiểu và xác nhận đúng 124 bản ghi cũ. 41/126 trùng toàn bộ, 61 khác cụm hoặc cách ghép khi cùng số bộ, 8 chỉ khác sắc thái, 6 khác số bộ ở câu có nhãn và 10 dự đoán thừa trên câu rỗng. Trong 124 câu qua luật có 40 trùng và 84 khác, trong 2 câu bị luật loại có 1 trùng. Không suy ra nhãn đúng từ mô hình, không lọc theo BARTpho. Đây là đối chiếu bổ sung, không phải phép đo hiệu quả tự phản biện LLM.
+- Kiểm thử bằng phiếu tạm, 21/21 đạt với python -B -m unittest tests.test_phase_b_human tests.test_phase_b tests.test_error_analysis_aste. Có kiểm tra từ chối tệp thiếu, trùng khóa, thiếu xác nhận phát hành, loại không tính hai lần, sửa dữ liệu và khôi phục 5 bộ. Thử 6 cấu hình trộn bằng dữ liệu giả lập trong thư mục tạm, không dùng làm số đo thực nghiệm. M6 thật đợi fetch 10 dự đoán dev từ Hưng theo đúng phiên bản phát hành. Không giao ZIP. Chưa push vì chưa có quyết định cá nhân đầy đủ.
+- [Quy trình GitHub](../../results/v2_experiments/phase_b/QUY_TRINH_GITHUB.md) · [Dự đoán M5](../../results/v2_experiments/phase_b/m5_second_read.json) · [Đối chiếu M5](../../results/v2_experiments/phase_b/m5_disagreements.json). Ghi nối tiếp vào nhật ký, lộ trình và kế hoạch giai đoạn 8–10.
+
+### 28/12/2026 22:46 giờ Việt Nam · Thuận và Codex · Bước 2.1 và 2.2 · release_v1
+
+**Bước 2.1 đã chốt.** Đối chiếu 16 tệp dự đoán trên cùng 688 câu test thật của Hưng, gồm 959 bộ ba địa điểm, mô tả và sắc thái. Khi chỉ huấn luyện trên dữ liệu thật, cả 8 hệ thống đều gặp nhiều nhất lỗi xác định địa điểm (E1). Riêng PhoBERT có 389/767 lượt lỗi thuộc nhóm này. F1 khi yêu cầu khớp chính xác toàn bộ bộ ba là 45,87% với PhoBERT và 46,50% với XLM-R. [Đối chiếu nguồn](../../results/v2_experiments/phase_b/source_audit.json) · [Phân tích từng mô hình](../../results/v2_experiments/phase_b/step21).
+
+**Bước 2.2 đã chốt phần M1–M5 của Thuận.** Thuận quyết định Đạt hoặc Loại trên 100 câu mỗi phương pháp. Phiếu hiển thị gợi ý để tham khảo. Cột “Thuận duyệt” tính theo quyết định cuối của Thuận. Cột “Qua quy tắc” tính riêng theo kiểm tra tự động trên cùng 100 câu. Cột “Cùng đạt” đếm các câu thỏa cả hai điều kiện.
+
+| Phương pháp | Thuận duyệt | Qua quy tắc | Cùng đạt | Số câu ban đầu | Giữ để thêm | Tổng câu train | KS |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| M1 · Lọc câu chuyên gia | 100 | 100 | 100 | 1.933 | 1.933 | 7.437 | 0,2368 |
+| M2 · Sửa cụm mô tả ngắn | 100 | 89 | 89 | 105 | 93 | 5.597 | 0,1959 |
+| M3 · Đổi địa danh, kiểm tra theo ngữ cảnh | 95 | 85 | 81 | 147 | 121 | 5.625 | 0,1799 |
+| M4 · Viết câu từ nhãn cho trước | 99 | 100 | 99 | 127 | 126 | 5.630 | 0,1214 |
+| M5 · Sinh câu, kiểm tra bằng quy tắc và đối chiếu BARTpho | 99 | 100 | 99 | 124 | 123 | 5.627 | 0,1904 |
+| **Tổng** | **493/500** | **474/500** | **468/500** | **2.436** | **2.396** | — | — |
+
+- **Tỷ lệ người chấm chấp nhận là 98,6%.** Trong 500 câu, 468 câu cùng đạt, 25 câu chỉ Thuận duyệt, 6 câu chỉ qua quy tắc và 1 câu bị cả hai loại. Bốn nhóm cộng đủ 500. Tỷ lệ cùng đạt là 93,6%.
+- **Trên toàn bộ 2.436 câu**, quy tắc loại 34 câu, Thuận loại 7 câu trong mẫu đã chấm. Có 1 câu trùng giữa hai danh sách nên loại 40 câu khác nhau. Còn 2.396 câu phân biệt, gồm 468 câu cùng đạt và 1.928 câu ngoài mẫu vượt kiểm tra tự động. Riêng M5 có 126 câu sinh ban đầu, 2 câu bị loại trước khi lấy mẫu, 123 câu cuối gồm 10 câu không có bộ ba.
+- **Mỗi lần huấn luyện** dùng 5.504 câu thật cộng đúng một dòng ở cột “Giữ để thêm”. Không cộng năm cột train với nhau. Dev và test giữ nguyên 688 câu mỗi tập. KS đo độ lệch lớn nhất giữa hai phân phối tích lũy về số từ trong cụm mô tả của câu thêm và câu train thật. Cả 5 bộ đều dưới ngưỡng 0,25 và không có lỗi chỉ số từ. Đây là kết quả kiểm tra dữ liệu đầu vào. Điểm mô hình sau huấn luyện được đo riêng.
+
+**Kiểm tra và bàn giao**
+
+- Tệp JSON gốc có 499/500 quyết định. Thuận xác nhận M3-145 Đạt trực tiếp. Bổ sung đúng một câu vào bản riêng `thu_nhan_json/completed.json`, giữ JSON gốc và không đưa phiếu, ghi chú riêng hay bản sao tập thật lên GitHub. Phiên bản phiếu `cdf75a6de13a7f86`. Đối chiếu lại 81/81 mã băm cũ trùng khớp.
+- Bản cục bộ nằm tại `results/v2_experiments/phase_b/verified_v1`. Kiểm tra nhanh tính duy nhất ban đầu thiếu import hàm norm, đã chạy lại và xác nhận 2.396/2.396 câu khác nhau sau chuẩn hóa. Kiểm thử release, phiếu, đánh giá và hợp đồng API đạt 27/27 trong unittest. PowerShell diễn giải đầu ra stderr thành trạng thái lỗi, unittest ghi OK. Dựng lại từ Git trong thư mục tạm bằng tests.test_phase_b_release_v1 và lệnh --restore, so đủ 15/15 tệp train, dev, test trùng nội dung.
+- [Hướng dẫn Hưng chạy 5 bộ](../../results/v2_experiments/phase_b/BAN_GIAO_B1_B2.md) · [Số liệu phát hành](../../results/v2_experiments/phase_b/release_v1/manifest.json). Nhánh `thuan/dot-b`. Phần tiếp theo là Hưng chạy 2 mô hình × 5 bộ. Thuận dùng 10 tệp dev cho M6 theo thỏa thuận. Chưa trộn bằng kết quả pilot hay test.

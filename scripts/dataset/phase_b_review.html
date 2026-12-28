@@ -1,0 +1,35 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RadiNet · Duyệt mẫu Đợt B</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:1060px;background:#f3f6fa;color:#152c48;font:16px/1.55 system-ui;padding:18px}h1{font-size:26px;margin:0}nav,article{background:white;padding:16px;border-radius:14px;margin:12px 0;border:1px solid #dae4ec}nav{position:sticky;top:0;z-index:2;box-shadow:0 5px 20px #20365110}button,select,input{font:inherit;border:1px solid #c9d4dc;border-radius:8px;background:white;padding:6px 11px;margin:3px;cursor:pointer}button:hover,.on{background:#174673;color:white}button:disabled{opacity:.45;cursor:default}small{color:#506780}b{color:#007467}i{color:#884304;font-style:normal}.bad{border-left:5px solid #b55316}.ok{border-left:5px solid #00836f}p{margin:7px 0}strong{color:#164f91}article input{max-width:94%;width:360px}progress{accent-color:#00836f}summary{cursor:pointer}footer{text-align:center}</style>
+<h1>RadiNet · Phiếu duyệt dữ liệu trước huấn luyện</h1>
+<p>Đọc cả câu và từng cặp <strong>địa điểm → cụm mô tả</strong>. Chọn Đạt nếu câu tự nhiên, đúng vị trí, đủ cặp và đúng nhãn. NEG là ngập hoặc thiệt hại, POS là phục hồi hoặc giảm ngập, NEU là dự báo, cảnh báo hoặc câu hỏi. Câu rỗng phải không có bộ ba cần trích xuất.</p>
+<p>Đề xuất tự động chỉ hỗ trợ đọc. Hãy đọc hết các dòng trước khi duyệt nhóm. Các dòng cần xem kỹ luôn phải duyệt riêng. Bản M2 ngắn cho phép cụm 2 token. M1 đã lọc theo KS. Dữ liệu tổng hợp chỉ dùng nghiên cứu.</p>
+<article><b>Xác nhận phương án trước khi bàn giao</b><br>
+<label><input type=checkbox id=protocol style="width:auto"> Tôi đồng ý dùng bản M1 lọc, M2 có thêm cụm 2 token và M5 kiểm chứng bằng quy tắc. Tôi đã đọc tiêu chí trên.</label><br>
+<small>M3 dùng PhoBERT điền từ có giới hạn. M4 và M5 là các câu do Codex soạn. Nếu chưa đồng ý, vẫn có thể lưu tiến độ để trao đổi.</small></article>
+<details><summary>Lưu tiến độ và mở lại</summary>Trình duyệt cố lưu tại máy. Hãy tải JSON trước khi đóng và gửi tệp đó cho Codex. Có thể nhập lại nếu đổi máy. Tỷ lệ chỉ chốt khi đủ 100 quyết định cho từng phương pháp. <input type=file id=upload accept=".json"></details>
+<nav><select id=method></select><button id=prev>←</button><span id=page></span><button id=next>→</button><button id=bulk>Duyệt nhóm không có cảnh báo trên trang</button><button id=save class=on>Tải JSON</button><div id=counts></div><small id=notice></small></nav><main id=cards></main><footer><button onclick="move(1)">Trang sau →</button></footer>
+<script>
+const data=__DATA__, version="__KEY__", $=s=>document.getElementById(s), names=Object.keys(data);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let votes={},pg=0;const consent=$('protocol');
+try{votes=JSON.parse(localStorage.getItem(version)||'{}');consent.checked=localStorage.getItem(version+'ok')==='yes'}catch{};consent.onchange=()=>persist()
+function persist(){try{localStorage.setItem(version+'ok',consent.checked?'yes':'no');localStorage.setItem(version,JSON.stringify(votes));$('notice').textContent='Đã lưu trên trình duyệt này. Nhớ tải JSON trước khi đóng.'}catch{$('notice').textContent='Không thể tự lưu. Hãy tải JSON để giữ tiến độ.'}}
+function paint(){
+let name=$('method').value,list=data[name], slice=list.slice(pg*10,pg*10+10);
+$('page').textContent=(pg+1)+' / '+Math.ceil(list.length/10);$('prev').disabled=pg===0;$('next').disabled=(pg+1)*10>=list.length;
+$('counts').textContent=names.map(n=>{let a=data[n].map(r=>votes[r.id]?.v).filter(Boolean);return n+' '+a.length+'/'+data[n].length+(a.length===100?' · đạt '+a.filter(x=>x==='yes').length+'%':'')}).join('   |   ');
+$('cards').innerHTML=slice.map(r=>{
+let v=votes[r.id]||{};return '<article class="'+(v.v==='yes'?'ok':v.v==='no'?'bad':'')+'"><small>'+r.id+'</small><p>'+esc(r.text)+'</p><strong>'+r.pairs.map(esc).join('<br>')+'</strong><p>'+(r.flag?'<i>'+esc(r.advice)+' · '+esc(r.flag)+'</i>':'<b>Đề xuất đạt · '+esc(r.reason)+'</b>')+'</p>'+
+(r.orig?'<details><summary>Xem câu nguồn</summary>'+esc(r.orig)+'</details>':'')+
+['yes','no',''].map((z,i)=>'<button class="'+(v.v===z?'on':'')+'" data-id="'+r.id+'" data-v="'+z+'">'+['Đạt','Loại','Bỏ chọn'][i]+'</button>').join('')+
+'<input placeholder="Ghi chú nếu cần" data-id="'+r.id+'" value="'+esc(v.note||'')+'"></article>'}).join('');
+}
+function record(id,v){votes[id]={...votes[id],v}}
+$('cards').onclick=e=>{if(e.target.tagName==='BUTTON'){record(e.target.dataset.id,e.target.dataset.v);persist();paint()}};
+$('cards').oninput=e=>{let id=e.target.dataset.id;votes[id]={...votes[id],note:e.target.value};persist()};
+function move(n){pg=Math.max(0,Math.min(pg+n,Math.ceil(data[$('method').value].length/10)-1));paint();window.scrollTo(0,0)}
+$('method').innerHTML=names.map(n=>'<option>'+n+'</option>').join('');$('method').onchange=()=>{pg=0;move(0)};$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('bulk').onclick=()=>{let a=data[$('method').value].slice(pg*10,pg*10+10).filter(r=>!r.flag&&!votes[r.id]?.v);if(a.length&&confirm('Bạn đã đọc và đồng ý với '+a.length+' mẫu không có cảnh báo chưa chọn trên trang này?')){a.forEach(r=>record(r.id,'yes'));persist();paint()}};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version,votes,protocolApproved:consent.checked},null,2)],{type:'application/json'}));a.download='Thuan_duyet_'+version+'.json';a.click()};
+$('upload').onchange=async e=>{try{let r=JSON.parse(await e.target.files[0].text());if(r.version!==version||!r.votes)throw Error();if(confirm('Nạp tiến độ từ tệp thay cho các lựa chọn hiện tại?')){votes=r.votes;consent.checked=r.protocolApproved===true;persist();paint()}}catch{alert('Tệp không cùng phiên bản.')}};paint()
+</script></html>

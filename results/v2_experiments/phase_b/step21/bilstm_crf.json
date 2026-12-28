@@ -1,0 +1,1617 @@
+{
+  "overall": {
+    "n_sentences": 688,
+    "triplet_strict": {
+      "gold": 959,
+      "pred": 963,
+      "tp": 410,
+      "precision": 42.58,
+      "recall": 42.75,
+      "f1": 42.66
+    },
+    "triplet_iou50": {
+      "gold": 959,
+      "pred": 963,
+      "tp": 584,
+      "precision": 60.64,
+      "recall": 60.9,
+      "f1": 60.77
+    },
+    "aspect_strict": {
+      "gold": 805,
+      "pred": 750,
+      "tp": 581,
+      "precision": 77.47,
+      "recall": 72.17,
+      "f1": 74.73
+    },
+    "aspect_iou50": {
+      "gold": 805,
+      "pred": 750,
+      "tp": 633,
+      "precision": 84.4,
+      "recall": 78.63,
+      "f1": 81.41
+    },
+    "opinion_strict": {
+      "gold": 806,
+      "pred": 733,
+      "tp": 402,
+      "precision": 54.84,
+      "recall": 49.88,
+      "f1": 52.24
+    },
+    "opinion_iou50": {
+      "gold": 806,
+      "pred": 733,
+      "tp": 531,
+      "precision": 72.44,
+      "recall": 65.88,
+      "f1": 69.01
+    },
+    "empty_sentence": {
+      "gold": 61,
+      "pred": 132,
+      "tp": 44,
+      "precision": 33.33,
+      "recall": 72.13,
+      "f1": 45.6
+    },
+    "per_polarity": {
+      "NEG": {
+        "strict": {
+          "gold": 761,
+          "pred": 807,
+          "tp": 358,
+          "precision": 44.36,
+          "recall": 47.04,
+          "f1": 45.66
+        },
+        "iou50": {
+          "gold": 761,
+          "pred": 807,
+          "tp": 509,
+          "precision": 63.07,
+          "recall": 66.89,
+          "f1": 64.92
+        }
+      },
+      "NEU": {
+        "strict": {
+          "gold": 132,
+          "pred": 90,
+          "tp": 36,
+          "precision": 40.0,
+          "recall": 27.27,
+          "f1": 32.43
+        },
+        "iou50": {
+          "gold": 132,
+          "pred": 90,
+          "tp": 54,
+          "precision": 60.0,
+          "recall": 40.91,
+          "f1": 48.65
+        }
+      },
+      "POS": {
+        "strict": {
+          "gold": 66,
+          "pred": 66,
+          "tp": 16,
+          "precision": 24.24,
+          "recall": 24.24,
+          "f1": 24.24
+        },
+        "iou50": {
+          "gold": 66,
+          "pred": 66,
+          "tp": 21,
+          "precision": 31.82,
+          "recall": 31.82,
+          "f1": 31.82
+        }
+      }
+    },
+    "macro_polarity_f1": 34.11
+  },
+  "bootstrap_95ci": {
+    "n_resamples": 10000,
+    "seed": 42,
+    "triplet_strict_f1": {
+      "f1": 42.66,
+      "ci95_low": 38.9,
+      "ci95_high": 46.45
+    },
+    "triplet_iou50_f1": {
+      "f1": 60.77,
+      "ci95_low": 56.85,
+      "ci95_high": 64.54
+    },
+    "aspect_strict_f1": {
+      "f1": 74.73,
+      "ci95_low": 71.39,
+      "ci95_high": 77.95
+    },
+    "opinion_strict_f1": {
+      "f1": 52.24,
+      "ci95_low": 48.77,
+      "ci95_high": 55.59
+    },
+    "NEG_f1": {
+      "f1": 45.66,
+      "ci95_low": 41.33,
+      "ci95_high": 49.93
+    },
+    "NEU_f1": {
+      "f1": 32.43,
+      "ci95_low": 23.11,
+      "ci95_high": 41.78
+    },
+    "POS_f1": {
+      "f1": 24.24,
+      "ci95_low": 13.33,
+      "ci95_high": 35.85
+    }
+  },
+  "error_taxonomy_e1_e6": {
+    "total_error_events": 772,
+    "total_fn": 549,
+    "total_fp": 553,
+    "share_pct_sum": 99.99,
+    "buckets": {
+      "E1": {
+        "name": "Aspect Boundary / Missing / Spurious",
+        "error_events": 370,
+        "share_pct": 47.93,
+        "fn_count": 180,
+        "fp_count": 261,
+        "subtypes": {
+          "missed_aspect_or_triplet_fn": 109,
+          "aspect_boundary_drift": 71,
+          "spurious_aspect_or_triplet_fp": 190
+        }
+      },
+      "E2": {
+        "name": "Opinion Boundary Drift (Near-Miss IoU>=0.5)",
+        "error_events": 126,
+        "share_pct": 16.32,
+        "fn_count": 126,
+        "fp_count": 126,
+        "subtypes": {
+          "opinion_boundary_near_miss": 126
+        }
+      },
+      "E3": {
+        "name": "Multi-Clause / Comma Truncation (IoU<0.5)",
+        "error_events": 97,
+        "share_pct": 12.56,
+        "fn_count": 97,
+        "fp_count": 97,
+        "subtypes": {
+          "comma_clause_wrong_opinion": 22,
+          "comma_clause_severe_drift": 54,
+          "opinion_severe_drift_lt05": 19,
+          "wrong_opinion_span": 2
+        }
+      },
+      "E4": {
+        "name": "Multi-Triplet Pairing Mismatch",
+        "error_events": 15,
+        "share_pct": 1.94,
+        "fn_count": 15,
+        "fp_count": 15,
+        "subtypes": {
+          "wrong_ao_pairing": 15
+        }
+      },
+      "E5": {
+        "name": "Polarity Confusion (NEG/NEU/POS)",
+        "error_events": 21,
+        "share_pct": 2.72,
+        "fn_count": 21,
+        "fp_count": 21,
+        "subtypes": {
+          "near_o_wrong_pol": 13,
+          "exact_ao_wrong_pol": 8
+        }
+      },
+      "E6": {
+        "name": "Empty-Sentence Hallucination / Missed",
+        "error_events": 143,
+        "share_pct": 18.52,
+        "fn_count": 110,
+        "fp_count": 33,
+        "subtypes": {
+          "empty_missed_fn": 110,
+          "empty_hallucination_fp": 33
+        }
+      }
+    }
+  },
+  "opinion_length_curve": {
+    "1-2": {
+      "strict": {
+        "gold": 373,
+        "pred": 399,
+        "tp": 179,
+        "precision": 44.86,
+        "recall": 47.99,
+        "f1": 46.37
+      },
+      "iou50": {
+        "gold": 373,
+        "pred": 399,
+        "tp_recall": 234,
+        "tp_precision": 226,
+        "precision": 56.64,
+        "recall": 62.73,
+        "f1": 59.53
+      }
+    },
+    "3-4": {
+      "strict": {
+        "gold": 299,
+        "pred": 315,
+        "tp": 150,
+        "precision": 47.62,
+        "recall": 50.17,
+        "f1": 48.86
+      },
+      "iou50": {
+        "gold": 299,
+        "pred": 315,
+        "tp_recall": 218,
+        "tp_precision": 222,
+        "precision": 70.48,
+        "recall": 72.91,
+        "f1": 71.67
+      }
+    },
+    "5-7": {
+      "strict": {
+        "gold": 232,
+        "pred": 191,
+        "tp": 72,
+        "precision": 37.7,
+        "recall": 31.03,
+        "f1": 34.04
+      },
+      "iou50": {
+        "gold": 232,
+        "pred": 191,
+        "tp_recall": 110,
+        "tp_precision": 117,
+        "precision": 61.26,
+        "recall": 47.41,
+        "f1": 53.45
+      }
+    },
+    "8+": {
+      "strict": {
+        "gold": 55,
+        "pred": 58,
+        "tp": 9,
+        "precision": 15.52,
+        "recall": 16.36,
+        "f1": 15.93
+      },
+      "iou50": {
+        "gold": 55,
+        "pred": 58,
+        "tp_recall": 22,
+        "tp_precision": 19,
+        "precision": 32.76,
+        "recall": 40.0,
+        "f1": 36.02
+      }
+    }
+  },
+  "comma_analysis": {
+    "by_sentence": {
+      "sentence_no_comma": {
+        "n_sentences": 142,
+        "triplet_strict": {
+          "gold": 139,
+          "pred": 133,
+          "tp": 52,
+          "precision": 39.1,
+          "recall": 37.41,
+          "f1": 38.24
+        },
+        "triplet_iou50": {
+          "gold": 139,
+          "pred": 133,
+          "tp": 76,
+          "precision": 57.14,
+          "recall": 54.68,
+          "f1": 55.88
+        },
+        "aspect_strict": {
+          "gold": 134,
+          "pred": 129,
+          "tp": 100,
+          "precision": 77.52,
+          "recall": 74.63,
+          "f1": 76.05
+        },
+        "aspect_iou50": {
+          "gold": 134,
+          "pred": 129,
+          "tp": 106,
+          "precision": 82.17,
+          "recall": 79.1,
+          "f1": 80.61
+        },
+        "opinion_strict": {
+          "gold": 135,
+          "pred": 119,
+          "tp": 61,
+          "precision": 51.26,
+          "recall": 45.19,
+          "f1": 48.03
+        },
+        "opinion_iou50": {
+          "gold": 135,
+          "pred": 119,
+          "tp": 87,
+          "precision": 73.11,
+          "recall": 64.44,
+          "f1": 68.5
+        },
+        "empty_sentence": {
+          "gold": 13,
+          "pred": 28,
+          "tp": 10,
+          "precision": 35.71,
+          "recall": 76.92,
+          "f1": 48.78
+        },
+        "per_polarity": {
+          "NEG": {
+            "strict": {
+              "gold": 104,
+              "pred": 106,
+              "tp": 43,
+              "precision": 40.57,
+              "recall": 41.35,
+              "f1": 40.95
+            },
+            "iou50": {
+              "gold": 104,
+              "pred": 106,
+              "tp": 65,
+              "precision": 61.32,
+              "recall": 62.5,
+              "f1": 61.9
+            }
+          },
+          "NEU": {
+            "strict": {
+              "gold": 28,
+              "pred": 14,
+              "tp": 6,
+              "precision": 42.86,
+              "recall": 21.43,
+              "f1": 28.57
+            },
+            "iou50": {
+              "gold": 28,
+              "pred": 14,
+              "tp": 8,
+              "precision": 57.14,
+              "recall": 28.57,
+              "f1": 38.1
+            }
+          },
+          "POS": {
+            "strict": {
+              "gold": 7,
+              "pred": 13,
+              "tp": 3,
+              "precision": 23.08,
+              "recall": 42.86,
+              "f1": 30.0
+            },
+            "iou50": {
+              "gold": 7,
+              "pred": 13,
+              "tp": 3,
+              "precision": 23.08,
+              "recall": 42.86,
+              "f1": 30.0
+            }
+          }
+        },
+        "macro_polarity_f1": 33.17
+      },
+      "sentence_has_comma": {
+        "n_sentences": 546,
+        "triplet_strict": {
+          "gold": 820,
+          "pred": 830,
+          "tp": 358,
+          "precision": 43.13,
+          "recall": 43.66,
+          "f1": 43.39
+        },
+        "triplet_iou50": {
+          "gold": 820,
+          "pred": 830,
+          "tp": 508,
+          "precision": 61.2,
+          "recall": 61.95,
+          "f1": 61.58
+        },
+        "aspect_strict": {
+          "gold": 671,
+          "pred": 621,
+          "tp": 481,
+          "precision": 77.46,
+          "recall": 71.68,
+          "f1": 74.46
+        },
+        "aspect_iou50": {
+          "gold": 671,
+          "pred": 621,
+          "tp": 527,
+          "precision": 84.86,
+          "recall": 78.54,
+          "f1": 81.58
+        },
+        "opinion_strict": {
+          "gold": 671,
+          "pred": 614,
+          "tp": 341,
+          "precision": 55.54,
+          "recall": 50.82,
+          "f1": 53.07
+        },
+        "opinion_iou50": {
+          "gold": 671,
+          "pred": 614,
+          "tp": 444,
+          "precision": 72.31,
+          "recall": 66.17,
+          "f1": 69.11
+        },
+        "empty_sentence": {
+          "gold": 48,
+          "pred": 104,
+          "tp": 34,
+          "precision": 32.69,
+          "recall": 70.83,
+          "f1": 44.74
+        },
+        "per_polarity": {
+          "NEG": {
+            "strict": {
+              "gold": 657,
+              "pred": 701,
+              "tp": 315,
+              "precision": 44.94,
+              "recall": 47.95,
+              "f1": 46.39
+            },
+            "iou50": {
+              "gold": 657,
+              "pred": 701,
+              "tp": 444,
+              "precision": 63.34,
+              "recall": 67.58,
+              "f1": 65.39
+            }
+          },
+          "NEU": {
+            "strict": {
+              "gold": 104,
+              "pred": 76,
+              "tp": 30,
+              "precision": 39.47,
+              "recall": 28.85,
+              "f1": 33.33
+            },
+            "iou50": {
+              "gold": 104,
+              "pred": 76,
+              "tp": 46,
+              "precision": 60.53,
+              "recall": 44.23,
+              "f1": 51.11
+            }
+          },
+          "POS": {
+            "strict": {
+              "gold": 59,
+              "pred": 53,
+              "tp": 13,
+              "precision": 24.53,
+              "recall": 22.03,
+              "f1": 23.21
+            },
+            "iou50": {
+              "gold": 59,
+              "pred": 53,
+              "tp": 18,
+              "precision": 33.96,
+              "recall": 30.51,
+              "f1": 32.14
+            }
+          }
+        },
+        "macro_polarity_f1": 34.31
+      }
+    },
+    "by_opinion_span": {
+      "opinion_no_comma": {
+        "gold": 955,
+        "pred": 959,
+        "tp": 408,
+        "precision": 42.54,
+        "recall": 42.72,
+        "f1": 42.63
+      },
+      "opinion_has_comma": {
+        "gold": 4,
+        "pred": 4,
+        "tp": 2,
+        "precision": 50.0,
+        "recall": 50.0,
+        "f1": 50.0
+      }
+    }
+  },
+  "provenance_slices": {
+    "by_source_group": {
+      "news": {
+        "n_sentences": 316,
+        "triplet_strict": {
+          "gold": 422,
+          "pred": 434,
+          "tp": 190,
+          "precision": 43.78,
+          "recall": 45.02,
+          "f1": 44.39
+        },
+        "triplet_iou50": {
+          "gold": 422,
+          "pred": 434,
+          "tp": 267,
+          "precision": 61.52,
+          "recall": 63.27,
+          "f1": 62.38
+        },
+        "aspect_strict": {
+          "gold": 370,
+          "pred": 349,
+          "tp": 276,
+          "precision": 79.08,
+          "recall": 74.59,
+          "f1": 76.77
+        },
+        "aspect_iou50": {
+          "gold": 370,
+          "pred": 349,
+          "tp": 299,
+          "precision": 85.67,
+          "recall": 80.81,
+          "f1": 83.17
+        },
+        "opinion_strict": {
+          "gold": 354,
+          "pred": 333,
+          "tp": 177,
+          "precision": 53.15,
+          "recall": 50.0,
+          "f1": 51.53
+        },
+        "opinion_iou50": {
+          "gold": 354,
+          "pred": 333,
+          "tp": 230,
+          "precision": 69.07,
+          "recall": 64.97,
+          "f1": 66.96
+        },
+        "empty_sentence": {
+          "gold": 19,
+          "pred": 58,
+          "tp": 15,
+          "precision": 25.86,
+          "recall": 78.95,
+          "f1": 38.96
+        },
+        "per_polarity": {
+          "NEG": {
+            "strict": {
+              "gold": 351,
+              "pred": 370,
+              "tp": 170,
+              "precision": 45.95,
+              "recall": 48.43,
+              "f1": 47.16
+            },
+            "iou50": {
+              "gold": 351,
+              "pred": 370,
+              "tp": 240,
+              "precision": 64.86,
+              "recall": 68.38,
+              "f1": 66.57
+            }
+          },
+          "NEU": {
+            "strict": {
+              "gold": 35,
+              "pred": 32,
+              "tp": 10,
+              "precision": 31.25,
+              "recall": 28.57,
+              "f1": 29.85
+            },
+            "iou50": {
+              "gold": 35,
+              "pred": 32,
+              "tp": 15,
+              "precision": 46.88,
+              "recall": 42.86,
+              "f1": 44.78
+            }
+          },
+          "POS": {
+            "strict": {
+              "gold": 36,
+              "pred": 32,
+              "tp": 10,
+              "precision": 31.25,
+              "recall": 27.78,
+              "f1": 29.41
+            },
+            "iou50": {
+              "gold": 36,
+              "pred": 32,
+              "tp": 12,
+              "precision": 37.5,
+              "recall": 33.33,
+              "f1": 35.29
+            }
+          }
+        },
+        "macro_polarity_f1": 35.47
+      },
+      "social": {
+        "n_sentences": 372,
+        "triplet_strict": {
+          "gold": 537,
+          "pred": 529,
+          "tp": 220,
+          "precision": 41.59,
+          "recall": 40.97,
+          "f1": 41.28
+        },
+        "triplet_iou50": {
+          "gold": 537,
+          "pred": 529,
+          "tp": 317,
+          "precision": 59.92,
+          "recall": 59.03,
+          "f1": 59.47
+        },
+        "aspect_strict": {
+          "gold": 435,
+          "pred": 401,
+          "tp": 305,
+          "precision": 76.06,
+          "recall": 70.11,
+          "f1": 72.97
+        },
+        "aspect_iou50": {
+          "gold": 435,
+          "pred": 401,
+          "tp": 334,
+          "precision": 83.29,
+          "recall": 76.78,
+          "f1": 79.9
+        },
+        "opinion_strict": {
+          "gold": 452,
+          "pred": 400,
+          "tp": 225,
+          "precision": 56.25,
+          "recall": 49.78,
+          "f1": 52.82
+        },
+        "opinion_iou50": {
+          "gold": 452,
+          "pred": 400,
+          "tp": 301,
+          "precision": 75.25,
+          "recall": 66.59,
+          "f1": 70.66
+        },
+        "empty_sentence": {
+          "gold": 42,
+          "pred": 74,
+          "tp": 29,
+          "precision": 39.19,
+          "recall": 69.05,
+          "f1": 50.0
+        },
+        "per_polarity": {
+          "NEG": {
+            "strict": {
+              "gold": 410,
+              "pred": 437,
+              "tp": 188,
+              "precision": 43.02,
+              "recall": 45.85,
+              "f1": 44.39
+            },
+            "iou50": {
+              "gold": 410,
+              "pred": 437,
+              "tp": 269,
+              "precision": 61.56,
+              "recall": 65.61,
+              "f1": 63.52
+            }
+          },
+          "NEU": {
+            "strict": {
+              "gold": 97,
+              "pred": 58,
+              "tp": 26,
+              "precision": 44.83,
+              "recall": 26.8,
+              "f1": 33.55
+            },
+            "iou50": {
+              "gold": 97,
+              "pred": 58,
+              "tp": 39,
+              "precision": 67.24,
+              "recall": 40.21,
+              "f1": 50.32
+            }
+          },
+          "POS": {
+            "strict": {
+              "gold": 30,
+              "pred": 34,
+              "tp": 6,
+              "precision": 17.65,
+              "recall": 20.0,
+              "f1": 18.75
+            },
+            "iou50": {
+              "gold": 30,
+              "pred": 34,
+              "tp": 9,
+              "precision": 26.47,
+              "recall": 30.0,
+              "f1": 28.12
+            }
+          }
+        },
+        "macro_polarity_f1": 32.23
+      }
+    },
+    "by_platform": {
+      "facebook": {
+        "n_sentences": 227,
+        "triplet_strict": {
+          "gold": 364,
+          "pred": 356,
+          "tp": 165,
+          "precision": 46.35,
+          "recall": 45.33,
+          "f1": 45.83
+        },
+        "triplet_iou50": {
+          "gold": 364,
+          "pred": 356,
+          "tp": 226,
+          "precision": 63.48,
+          "recall": 62.09,
+          "f1": 62.78
+        },
+        "aspect_strict": {
+          "gold": 287,
+          "pred": 265,
+          "tp": 202,
+          "precision": 76.23,
+          "recall": 70.38,
+          "f1": 73.19
+        },
+        "aspect_iou50": {
+          "gold": 287,
+          "pred": 265,
+          "tp": 223,
+          "precision": 84.15,
+          "recall": 77.7,
+          "f1": 80.8
+        },
+        "opinion_strict": {
+          "gold": 298,
+          "pred": 272,
+          "tp": 161,
+          "precision": 59.19,
+          "recall": 54.03,
+          "f1": 56.49
+        },
+        "opinion_iou50": {
+          "gold": 298,
+          "pred": 272,
+          "tp": 206,
+          "precision": 75.74,
+          "recall": 69.13,
+          "f1": 72.28
+        },
+        "empty_sentence": {
+          "gold": 20,
+          "pred": 34,
+          "tp": 11,
+          "precision": 32.35,
+          "recall": 55.0,
+          "f1": 40.74
+        },
+        "per_polarity": {
+          "NEG": {
+            "strict": {
+              "gold": 282,
+              "pred": 284,
+              "tp": 141,
+              "precision": 49.65,
+              "recall": 50.0,
+              "f1": 49.82
+            },
+            "iou50": {
+              "gold": 282,
+              "pred": 284,
+              "tp": 190,
+              "precision": 66.9,
+              "recall": 67.38,
+              "f1": 67.14
+            }
+          },
+          "NEU": {
+            "strict": {
+              "gold": 65,
+              "pred": 44,
+              "tp": 18,
+              "precision": 40.91,
+              "recall": 27.69,
+              "f1": 33.03
+            },
+            "iou50": {
+              "gold": 65,
+              "pred": 44,
+              "tp": 29,
+              "precision": 65.91,
+              "recall": 44.62,
+              "f1": 53.21
+            }
+          },
+          "POS": {
+            "strict": {
+              "gold": 17,
+              "pred": 28,
+              "tp": 6,
+              "precision": 21.43,
+              "recall": 35.29,
+              "f1": 26.67
+            },
+            "iou50": {
+              "gold": 17,
+              "pred": 28,
+              "tp": 7,
+              "precision": 25.0,
+              "recall": 41.18,
+              "f1": 31.11
+            }
+          }
+        },
+        "macro_polarity_f1": 36.51
+      },
+      "news": {
+        "n_sentences": 316,
+        "triplet_strict": {
+          "gold": 422,
+          "pred": 434,
+          "tp": 190,
+          "precision": 43.78,
+          "recall": 45.02,
+          "f1": 44.39
+        },
+        "triplet_iou50": {
+          "gold": 422,
+          "pred": 434,
+          "tp": 267,
+          "precision": 61.52,
+          "recall": 63.27,
+          "f1": 62.38
+        },
+        "aspect_strict": {
+          "gold": 370,
+          "pred": 349,
+          "tp": 276,
+          "precision": 79.08,
+          "recall": 74.59,
+          "f1": 76.77
+        },
+        "aspect_iou50": {
+          "gold": 370,
+          "pred": 349,
+          "tp": 299,
+          "precision": 85.67,
+          "recall": 80.81,
+          "f1": 83.17
+        },
+        "opinion_strict": {
+          "gold": 354,
+          "pred": 333,
+          "tp": 177,
+          "precision": 53.15,
+          "recall": 50.0,
+          "f1": 51.53
+        },
+        "opinion_iou50": {
+          "gold": 354,
+          "pred": 333,
+          "tp": 230,
+          "precision": 69.07,
+          "recall": 64.97,
+          "f1": 66.96
+        },
+        "empty_sentence": {
+          "gold": 19,
+          "pred": 58,
+          "tp": 15,
+          "precision": 25.86,
+          "recall": 78.95,
+          "f1": 38.96
+        },
+        "per_polarity": {
+          "NEG": {
+            "strict": {
+              "gold": 351,
+              "pred": 370,
+              "tp": 170,
+              "precision": 45.95,
+              "recall": 48.43,
+              "f1": 47.16
+            },
+            "iou50": {
+              "gold": 351,
+              "pred": 370,
+              "tp": 240,
+              "precision": 64.86,
+              "recall": 68.38,
+              "f1": 66.57
+            }
+          },
+          "NEU": {
+            "strict": {
+              "gold": 35,
+              "pred": 32,
+              "tp": 10,
+              "precision": 31.25,
+              "recall": 28.57,
+              "f1": 29.85
+            },
+            "iou50": {
+              "gold": 35,
+              "pred": 32,
+              "tp": 15,
+              "precision": 46.88,
+              "recall": 42.86,
+              "f1": 44.78
+            }
+          },
+          "POS": {
+            "strict": {
+              "gold": 36,
+              "pred": 32,
+              "tp": 10,
+              "precision": 31.25,
+              "recall": 27.78,
+              "f1": 29.41
+            },
+            "iou50": {
+              "gold": 36,
+              "pred": 32,
+              "tp": 12,
+              "precision": 37.5,
+              "recall": 33.33,
+              "f1": 35.29
+            }
+          }
+        },
+        "macro_polarity_f1": 35.47
+      },
+      "tiktok": {
+        "n_sentences": 138,
+        "triplet_strict": {
+          "gold": 165,
+          "pred": 164,
+          "tp": 50,
+          "precision": 30.49,
+          "recall": 30.3,
+          "f1": 30.4
+        },
+        "triplet_iou50": {
+          "gold": 165,
+          "pred": 164,
+          "tp": 85,
+          "precision": 51.83,
+          "recall": 51.52,
+          "f1": 51.67
+        },
+        "aspect_strict": {
+          "gold": 141,
+          "pred": 129,
+          "tp": 96,
+          "precision": 74.42,
+          "recall": 68.09,
+          "f1": 71.11
+        },
+        "aspect_iou50": {
+          "gold": 141,
+          "pred": 129,
+          "tp": 104,
+          "precision": 80.62,
+          "recall": 73.76,
+          "f1": 77.04
+        },
+        "opinion_strict": {
+          "gold": 146,
+          "pred": 119,
+          "tp": 59,
+          "precision": 49.58,
+          "recall": 40.41,
+          "f1": 44.53
+        },
+        "opinion_iou50": {
+          "gold": 146,
+          "pred": 119,
+          "tp": 89,
+          "precision": 74.79,
+          "recall": 60.96,
+          "f1": 67.17
+        },
+        "empty_sentence": {
+          "gold": 22,
+          "pred": 40,
+          "tp": 18,
+          "precision": 45.0,
+          "recall": 81.82,
+          "f1": 58.06
+        },
+        "per_polarity": {
+          "NEG": {
+            "strict": {
+              "gold": 121,
+              "pred": 145,
+              "tp": 43,
+              "precision": 29.66,
+              "recall": 35.54,
+              "f1": 32.33
+            },
+            "iou50": {
+              "gold": 121,
+              "pred": 145,
+              "tp": 74,
+              "precision": 51.03,
+              "recall": 61.16,
+              "f1": 55.64
+            }
+          },
+          "NEU": {
+            "strict": {
+              "gold": 31,
+              "pred": 13,
+              "tp": 7,
+              "precision": 53.85,
+              "recall": 22.58,
+              "f1": 31.82
+            },
+            "iou50": {
+              "gold": 31,
+              "pred": 13,
+              "tp": 9,
+              "precision": 69.23,
+              "recall": 29.03,
+              "f1": 40.91
+            }
+          },
+          "POS": {
+            "strict": {
+              "gold": 13,
+              "pred": 6,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "iou50": {
+              "gold": 13,
+              "pred": 6,
+              "tp": 2,
+              "precision": 33.33,
+              "recall": 15.38,
+              "f1": 21.05
+            }
+          }
+        },
+        "macro_polarity_f1": 21.38
+      },
+      "youtube": {
+        "n_sentences": 7,
+        "triplet_strict": {
+          "gold": 8,
+          "pred": 9,
+          "tp": 5,
+          "precision": 55.56,
+          "recall": 62.5,
+          "f1": 58.82
+        },
+        "triplet_iou50": {
+          "gold": 8,
+          "pred": 9,
+          "tp": 6,
+          "precision": 66.67,
+          "recall": 75.0,
+          "f1": 70.59
+        },
+        "aspect_strict": {
+          "gold": 7,
+          "pred": 7,
+          "tp": 7,
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0
+        },
+        "aspect_iou50": {
+          "gold": 7,
+          "pred": 7,
+          "tp": 7,
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0
+        },
+        "opinion_strict": {
+          "gold": 8,
+          "pred": 9,
+          "tp": 5,
+          "precision": 55.56,
+          "recall": 62.5,
+          "f1": 58.82
+        },
+        "opinion_iou50": {
+          "gold": 8,
+          "pred": 9,
+          "tp": 6,
+          "precision": 66.67,
+          "recall": 75.0,
+          "f1": 70.59
+        },
+        "empty_sentence": {
+          "gold": 0,
+          "pred": 0,
+          "tp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "per_polarity": {
+          "NEG": {
+            "strict": {
+              "gold": 7,
+              "pred": 8,
+              "tp": 4,
+              "precision": 50.0,
+              "recall": 57.14,
+              "f1": 53.33
+            },
+            "iou50": {
+              "gold": 7,
+              "pred": 8,
+              "tp": 5,
+              "precision": 62.5,
+              "recall": 71.43,
+              "f1": 66.67
+            }
+          },
+          "NEU": {
+            "strict": {
+              "gold": 1,
+              "pred": 1,
+              "tp": 1,
+              "precision": 100.0,
+              "recall": 100.0,
+              "f1": 100.0
+            },
+            "iou50": {
+              "gold": 1,
+              "pred": 1,
+              "tp": 1,
+              "precision": 100.0,
+              "recall": 100.0,
+              "f1": 100.0
+            }
+          },
+          "POS": {
+            "strict": {
+              "gold": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "iou50": {
+              "gold": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        },
+        "macro_polarity_f1": 51.11
+      }
+    },
+    "by_prefix_doc_fallback": {
+      "prefix_doc_fallback": {
+        "n_sentences": 203,
+        "triplet_strict": {
+          "gold": 232,
+          "pred": 209,
+          "tp": 87,
+          "precision": 41.63,
+          "recall": 37.5,
+          "f1": 39.46
+        },
+        "triplet_iou50": {
+          "gold": 232,
+          "pred": 209,
+          "tp": 136,
+          "precision": 65.07,
+          "recall": 58.62,
+          "f1": 61.68
+        },
+        "aspect_strict": {
+          "gold": 186,
+          "pred": 156,
+          "tp": 139,
+          "precision": 89.1,
+          "recall": 74.73,
+          "f1": 81.29
+        },
+        "aspect_iou50": {
+          "gold": 186,
+          "pred": 156,
+          "tp": 140,
+          "precision": 89.74,
+          "recall": 75.27,
+          "f1": 81.87
+        },
+        "opinion_strict": {
+          "gold": 227,
+          "pred": 195,
+          "tp": 90,
+          "precision": 46.15,
+          "recall": 39.65,
+          "f1": 42.65
+        },
+        "opinion_iou50": {
+          "gold": 227,
+          "pred": 195,
+          "tp": 142,
+          "precision": 72.82,
+          "recall": 62.56,
+          "f1": 67.3
+        },
+        "empty_sentence": {
+          "gold": 24,
+          "pred": 58,
+          "tp": 18,
+          "precision": 31.03,
+          "recall": 75.0,
+          "f1": 43.9
+        },
+        "per_polarity": {
+          "NEG": {
+            "strict": {
+              "gold": 186,
+              "pred": 175,
+              "tp": 78,
+              "precision": 44.57,
+              "recall": 41.94,
+              "f1": 43.21
+            },
+            "iou50": {
+              "gold": 186,
+              "pred": 175,
+              "tp": 119,
+              "precision": 68.0,
+              "recall": 63.98,
+              "f1": 65.93
+            }
+          },
+          "NEU": {
+            "strict": {
+              "gold": 27,
+              "pred": 21,
+              "tp": 5,
+              "precision": 23.81,
+              "recall": 18.52,
+              "f1": 20.83
+            },
+            "iou50": {
+              "gold": 27,
+              "pred": 21,
+              "tp": 11,
+              "precision": 52.38,
+              "recall": 40.74,
+              "f1": 45.83
+            }
+          },
+          "POS": {
+            "strict": {
+              "gold": 19,
+              "pred": 13,
+              "tp": 4,
+              "precision": 30.77,
+              "recall": 21.05,
+              "f1": 25.0
+            },
+            "iou50": {
+              "gold": 19,
+              "pred": 13,
+              "tp": 6,
+              "precision": 46.15,
+              "recall": 31.58,
+              "f1": 37.5
+            }
+          }
+        },
+        "macro_polarity_f1": 29.68
+      },
+      "non_prefix_organic": {
+        "n_sentences": 485,
+        "triplet_strict": {
+          "gold": 727,
+          "pred": 754,
+          "tp": 323,
+          "precision": 42.84,
+          "recall": 44.43,
+          "f1": 43.62
+        },
+        "triplet_iou50": {
+          "gold": 727,
+          "pred": 754,
+          "tp": 448,
+          "precision": 59.42,
+          "recall": 61.62,
+          "f1": 60.5
+        },
+        "aspect_strict": {
+          "gold": 619,
+          "pred": 594,
+          "tp": 442,
+          "precision": 74.41,
+          "recall": 71.41,
+          "f1": 72.88
+        },
+        "aspect_iou50": {
+          "gold": 619,
+          "pred": 594,
+          "tp": 493,
+          "precision": 83.0,
+          "recall": 79.64,
+          "f1": 81.29
+        },
+        "opinion_strict": {
+          "gold": 579,
+          "pred": 538,
+          "tp": 312,
+          "precision": 57.99,
+          "recall": 53.89,
+          "f1": 55.86
+        },
+        "opinion_iou50": {
+          "gold": 579,
+          "pred": 538,
+          "tp": 389,
+          "precision": 72.3,
+          "recall": 67.18,
+          "f1": 69.65
+        },
+        "empty_sentence": {
+          "gold": 37,
+          "pred": 74,
+          "tp": 26,
+          "precision": 35.14,
+          "recall": 70.27,
+          "f1": 46.85
+        },
+        "per_polarity": {
+          "NEG": {
+            "strict": {
+              "gold": 575,
+              "pred": 632,
+              "tp": 280,
+              "precision": 44.3,
+              "recall": 48.7,
+              "f1": 46.4
+            },
+            "iou50": {
+              "gold": 575,
+              "pred": 632,
+              "tp": 390,
+              "precision": 61.71,
+              "recall": 67.83,
+              "f1": 64.62
+            }
+          },
+          "NEU": {
+            "strict": {
+              "gold": 105,
+              "pred": 69,
+              "tp": 31,
+              "precision": 44.93,
+              "recall": 29.52,
+              "f1": 35.63
+            },
+            "iou50": {
+              "gold": 105,
+              "pred": 69,
+              "tp": 43,
+              "precision": 62.32,
+              "recall": 40.95,
+              "f1": 49.43
+            }
+          },
+          "POS": {
+            "strict": {
+              "gold": 47,
+              "pred": 53,
+              "tp": 12,
+              "precision": 22.64,
+              "recall": 25.53,
+              "f1": 24.0
+            },
+            "iou50": {
+              "gold": 47,
+              "pred": 53,
+              "tp": 15,
+              "precision": 28.3,
+              "recall": 31.91,
+              "f1": 30.0
+            }
+          }
+        },
+        "macro_polarity_f1": 35.34
+      }
+    }
+  },
+  "polarity_confusion_matrix_3x3": {
+    "NEG": {
+      "NEG": 467,
+      "NEU": 4,
+      "POS": 1
+    },
+    "NEU": {
+      "NEG": 8,
+      "NEU": 49,
+      "POS": 5
+    },
+    "POS": {
+      "NEG": 2,
+      "NEU": 1,
+      "POS": 20
+    }
+  },
+  "qualitative_case_studies_top12": {
+    "E1": [
+      {
+        "line_idx": 0,
+        "subtype": "missed_aspect_or_triplet_fn",
+        "gold": "(kênh Tẻ | dâng nhanh | NEG)",
+        "pred": null,
+        "text": "Chiều 12 / 9 , ghi nhận của phóng viên Dân trí , nước từ kênh Tẻ dâng nhanh , tràn qua hệ thống cống , gây ngập nhiều đoạn trên đường Trần Xuân Soạn ."
+      },
+      {
+        "line_idx": 4,
+        "subtype": "aspect_boundary_drift",
+        "gold": "(Trần Xuân Soạn | ngập | NEG)",
+        "pred": "(đường Trần Xuân Soạn | ngập | NEG)",
+        "text": "Ông Trần Văn Hoàng ( ngụ phường Tân Thuận ) cho biết , đường Trần Xuân Soạn thường xuyên xảy ra tình trạng ngập khi triều cường dâng cao ."
+      }
+    ],
+    "E2": [
+      {
+        "line_idx": 16,
+        "subtype": "opinion_boundary_near_miss",
+        "gold": "(TP. HCM | chật vật di chuyển | NEG)",
+        "pred": "(TP. HCM | chật vật di chuyển Theo Phụ nữ | NEG)",
+        "text": "Mưa lớn kéo dài những ngày qua khiến nhiều tuyến đường TP. HCM ngập sâu , người dân chật vật di chuyển Theo Phụ nữ mới Ảnh & Clip : Di Anh"
+      },
+      {
+        "line_idx": 25,
+        "subtype": "opinion_boundary_near_miss",
+        "gold": "(TP. Hồ Chí Minh | ngập | NEG)",
+        "pred": "(TP. Hồ Chí Minh | nước ngập | NEG)",
+        "text": "Tại TP. Hồ Chí Minh , Ngay sau đó , các phương tiện khi đến đây không dám di chuyển vì nước ngập và bắt đầu ùn ứ kéo dài ."
+      }
+    ],
+    "E3": [
+      {
+        "line_idx": 5,
+        "subtype": "comma_clause_wrong_opinion",
+        "gold": "(triều cường ở TPHCM | đạt đỉnh | NEU)",
+        "pred": "(triều cường ở TPHCM | nước lại dâng lên | NEG)",
+        "text": "Cứ đến đợt triều cường ở TPHCM , nước lại dâng lên , nhất là vào lúc triều đạt đỉnh ."
+      },
+      {
+        "line_idx": 21,
+        "subtype": "comma_clause_severe_drift",
+        "gold": "(Quốc lộ 50 | ngập trong và sau cơn mưa | NEG)",
+        "pred": "(Quốc lộ 50 | ngập | NEG)",
+        "text": "Quốc lộ 50 , đường số 1 , đường số 10 , đường số 13 ( xã Bình Hưng ) , một số tuyến đường ở phường Bình Đông . . . ngập trong và sau cơn mưa ."
+      }
+    ],
+    "E4": [
+      {
+        "line_idx": 63,
+        "subtype": "wrong_ao_pairing",
+        "gold": "(Bến Nghé | chống ngập | POS)",
+        "pred": "(Bến Nghé | ngập triền miên | NEG)",
+        "text": "Mưa lớn cộng triều cường , Khu Nam ngập triền miên . Vậy có cách nào chống ngập không ? 🌧 ️ Dự án chống ngập 10 . 000 tỷ đồng với 6 cống ngăn triều : Bến Nghé , Tân Thuận , Phú Xuân , Mương Chuối , Cây Khô , Phú Định , v"
+      },
+      {
+        "line_idx": 81,
+        "subtype": "wrong_ao_pairing",
+        "gold": "(sông Sài Gòn | tràn qua đê chắn | NEG)",
+        "pred": "(Thanh Đa | tràn qua đê chắn | NEG)",
+        "text": "Tại khu vực Thanh Đa , phường Bình Quới , nước từ sông Sài Gòn tràn qua đê chắn , ồ ạt đổ vào khu dân cư , biến toàn tuyến đường thành sông ."
+      }
+    ],
+    "E5": [
+      {
+        "line_idx": 14,
+        "subtype": "near_o_wrong_pol",
+        "gold": "(TP. Hồ Chí Minh | ngập mưa | NEU)",
+        "pred": "(TP. Hồ Chí Minh | ngập mưa liền | NEG)",
+        "text": "Tại TP. Hồ Chí Minh , Nhìn phát bik ngay ở đâu ngập mưa liền"
+      },
+      {
+        "line_idx": 110,
+        "subtype": "near_o_wrong_pol",
+        "gold": "(TPHCM | ngăn nước tràn vào nhà | POS)",
+        "pred": "(TPHCM | dùng bao cát ngăn nước tràn vào nhà | NEG)",
+        "text": "Tại TPHCM , Người dân dùng bao cát ngăn nước tràn vào nhà ."
+      }
+    ],
+    "E6": [
+      {
+        "line_idx": 9,
+        "subtype": "empty_missed_fn",
+        "gold": "(Công trình | chống ngập triệt để | POS)",
+        "pred": null,
+        "text": "Công trình có tổng mức đầu tư gần 7_800 tỷ đồng từ nguồn vốn ngân sách thành phố , giúp giải quyết tình trạng ô nhiễm , sạt lở và chống ngập triệt để cho khu vực phía Nam ."
+      },
+      {
+        "line_idx": 10,
+        "subtype": "empty_missed_fn",
+        "gold": "(dự án | tiêu thoát nước và giảm ngập trực tiếp | POS)",
+        "pred": null,
+        "text": "Mục tiêu lớn nhất của dự án là tiêu thoát nước và giảm ngập trực tiếp cho lưu vực rộng khoảng 470ha ."
+      }
+    ]
+  },
+  "gold_file": "D:\\SE363_RAWDATA\\data\\processed\\aste_frozen_v2_real_only\\test_triplets.txt",
+  "pred_file": "results\\v2_experiments\\classic_and_ensemble\\bilstm_crf_real_only_test_pred.txt"
+}

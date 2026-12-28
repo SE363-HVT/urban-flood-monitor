@@ -1,0 +1,78 @@
+{
+ "sample_version": "cdf75a6de13a7f86",
+ "approval": "Thuận accepted suggestions collectively after a preliminary review. No item-level human vote recorded.",
+ "human_accept_rate": null,
+ "methods": {
+  "m1": {
+   "original": 1933,
+   "retained": 1933,
+   "ks": 0.23680805505324878,
+   "auto_retained_in_sample": 100,
+   "excluded": {}
+  },
+  "m2_short": {
+   "original": 105,
+   "retained": 93,
+   "ks": 0.19593504221237001,
+   "auto_retained_in_sample": 89,
+   "excluded": {
+    "m2_short-3": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m2_short-5": "Câu bị lỗi hoặc không nhất quán sau thay thế",
+    "m2_short-16": "Câu bị lỗi hoặc không nhất quán sau thay thế",
+    "m2_short-21": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m2_short-23": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m2_short-24": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m2_short-30": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m2_short-50": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m2_short-61": "Ngữ cảnh còn mô tả sự kiện cũ",
+    "m2_short-76": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m2_short-90": "Ngữ cảnh còn mô tả sự kiện cũ",
+    "m2_short-99": "Dễ gán sai phát ngôn hoặc nguồn tin có thật"
+   }
+  },
+  "m3": {
+   "original": 147,
+   "retained": 125,
+   "ks": 0.17613796735123755,
+   "auto_retained_in_sample": 85,
+   "excluded": {
+    "m3-3": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-6": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-8": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-12": "Câu bị lỗi hoặc không nhất quán sau thay thế",
+    "m3-23": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-37": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-44": "Câu bị lỗi hoặc không nhất quán sau thay thế",
+    "m3-54": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-59": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-68": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-103": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-104": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-113": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-115": "Câu bị lỗi hoặc không nhất quán sau thay thế",
+    "m3-116": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-118": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-130": "Câu bị lỗi hoặc không nhất quán sau thay thế",
+    "m3-133": "Câu bị lỗi hoặc không nhất quán sau thay thế",
+    "m3-135": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-137": "Câu bị lỗi hoặc không nhất quán sau thay thế",
+    "m3-140": "Dễ gán sai phát ngôn hoặc nguồn tin có thật",
+    "m3-144": "Dễ gán sai phát ngôn hoặc nguồn tin có thật"
+   }
+  },
+  "m4": {
+   "original": 127,
+   "retained": 127,
+   "ks": 0.1174551048417527,
+   "auto_retained_in_sample": 100,
+   "excluded": {}
+  },
+  "m5": {
+   "original": 124,
+   "retained": 124,
+   "ks": 0.1905586981263484,
+   "auto_retained_in_sample": 100,
+   "excluded": {}
+  }
+ }
+}

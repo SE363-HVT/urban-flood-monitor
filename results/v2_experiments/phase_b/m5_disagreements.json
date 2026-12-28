@@ -1,0 +1,767 @@
+{
+ "counts": {
+  "equal": 41,
+  "span_or_pair": 61,
+  "polarity_only": 8,
+  "spurious_on_empty": 10,
+  "count": 6
+ },
+ "rows": [
+  {
+   "source": "LLM-2",
+   "id": "m5-1",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-3",
+   "id": "m5-2",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-4",
+   "id": "m5-3",
+   "review_sample": false,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-5",
+   "id": "m5-4",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-6",
+   "id": "m5-5",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-7",
+   "id": "m5-6",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-8",
+   "id": "m5-7",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-9",
+   "id": "m5-8",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-10",
+   "id": "m5-9",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-11",
+   "id": "m5-10",
+   "review_sample": false,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-12",
+   "id": "m5-11",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-13",
+   "id": "m5-12",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-14",
+   "id": "m5-13",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-15",
+   "id": "m5-14",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-16",
+   "id": "m5-15",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-17",
+   "id": "m5-16",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-18",
+   "id": "m5-17",
+   "review_sample": false,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-19",
+   "id": "m5-18",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-20",
+   "id": "m5-19",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-21",
+   "id": "m5-20",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-22",
+   "id": "m5-21",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-23",
+   "id": "m5-22",
+   "review_sample": false,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-24",
+   "id": "m5-23",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-25",
+   "id": "m5-24",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-26",
+   "id": "m5-25",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-27",
+   "id": "m5-26",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-28",
+   "id": "m5-27",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-29",
+   "id": "m5-28",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-30",
+   "id": "m5-29",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-31",
+   "id": "m5-30",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-32",
+   "id": "m5-31",
+   "review_sample": false,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-33",
+   "id": "m5-32",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-35",
+   "id": "m5-33",
+   "review_sample": false,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-36",
+   "id": "m5-34",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-37",
+   "id": "m5-35",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-38",
+   "id": "m5-36",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-39",
+   "id": "m5-37",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-40",
+   "id": "m5-38",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-41",
+   "id": "m5-39",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-42",
+   "id": "m5-40",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-43",
+   "id": "m5-41",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-44",
+   "id": "m5-42",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-45",
+   "id": "m5-43",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-46",
+   "id": "m5-44",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-47",
+   "id": "m5-45",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-48",
+   "id": "m5-46",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-49",
+   "id": "m5-47",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-50",
+   "id": "m5-48",
+   "review_sample": false,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-51",
+   "id": "m5-49",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-52",
+   "id": "m5-50",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-53",
+   "id": "m5-51",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-54",
+   "id": "m5-52",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-55",
+   "id": "m5-53",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-56",
+   "id": "m5-54",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-57",
+   "id": "m5-55",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-58",
+   "id": "m5-56",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-59",
+   "id": "m5-57",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-60",
+   "id": "m5-58",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-61",
+   "id": "m5-59",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-62",
+   "id": "m5-60",
+   "review_sample": false,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-63",
+   "id": "m5-61",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-64",
+   "id": "m5-62",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-66",
+   "id": "m5-63",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-67",
+   "id": "m5-64",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-68",
+   "id": "m5-65",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-69",
+   "id": "m5-66",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-70",
+   "id": "m5-67",
+   "review_sample": false,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-71",
+   "id": "m5-68",
+   "review_sample": false,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-72",
+   "id": "m5-69",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-73",
+   "id": "m5-70",
+   "review_sample": true,
+   "category": "polarity_only"
+  },
+  {
+   "source": "LLM-74",
+   "id": "m5-71",
+   "review_sample": true,
+   "category": "polarity_only"
+  },
+  {
+   "source": "LLM-75",
+   "id": "m5-72",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-76",
+   "id": "m5-73",
+   "review_sample": false,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-77",
+   "id": "m5-74",
+   "review_sample": true,
+   "category": "polarity_only"
+  },
+  {
+   "source": "LLM-78",
+   "id": "m5-75",
+   "review_sample": false,
+   "category": "polarity_only"
+  },
+  {
+   "source": "LLM-79",
+   "id": "m5-76",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-80",
+   "id": "m5-77",
+   "review_sample": false,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-81",
+   "id": "m5-78",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-82",
+   "id": "m5-79",
+   "review_sample": true,
+   "category": "polarity_only"
+  },
+  {
+   "source": "LLM-83",
+   "id": "m5-80",
+   "review_sample": false,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-84",
+   "id": "m5-81",
+   "review_sample": true,
+   "category": "polarity_only"
+  },
+  {
+   "source": "LLM-85",
+   "id": "m5-82",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-86",
+   "id": "m5-83",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-87",
+   "id": "m5-84",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-88",
+   "id": "m5-85",
+   "review_sample": true,
+   "category": "polarity_only"
+  },
+  {
+   "source": "LLM-89",
+   "id": "m5-86",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-90",
+   "id": "m5-87",
+   "review_sample": true,
+   "category": "polarity_only"
+  },
+  {
+   "source": "LLM-91",
+   "id": "m5-88",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-92",
+   "id": "m5-89",
+   "review_sample": false,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-93",
+   "id": null,
+   "review_sample": false,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-94",
+   "id": "m5-90",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-95",
+   "id": "m5-91",
+   "review_sample": false,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-97",
+   "id": "m5-92",
+   "review_sample": true,
+   "category": "spurious_on_empty"
+  },
+  {
+   "source": "LLM-98",
+   "id": "m5-93",
+   "review_sample": false,
+   "category": "spurious_on_empty"
+  },
+  {
+   "source": "LLM-99",
+   "id": "m5-94",
+   "review_sample": true,
+   "category": "spurious_on_empty"
+  },
+  {
+   "source": "LLM-100",
+   "id": "m5-95",
+   "review_sample": true,
+   "category": "spurious_on_empty"
+  },
+  {
+   "source": "LLM-101",
+   "id": "m5-96",
+   "review_sample": true,
+   "category": "spurious_on_empty"
+  },
+  {
+   "source": "LLM-102",
+   "id": "m5-97",
+   "review_sample": false,
+   "category": "spurious_on_empty"
+  },
+  {
+   "source": "LLM-103",
+   "id": "m5-98",
+   "review_sample": false,
+   "category": "spurious_on_empty"
+  },
+  {
+   "source": "LLM-104",
+   "id": "m5-99",
+   "review_sample": false,
+   "category": "spurious_on_empty"
+  },
+  {
+   "source": "LLM-106",
+   "id": "m5-100",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-107",
+   "id": "m5-101",
+   "review_sample": false,
+   "category": "count"
+  },
+  {
+   "source": "LLM-108",
+   "id": "m5-102",
+   "review_sample": false,
+   "category": "count"
+  },
+  {
+   "source": "LLM-109",
+   "id": "m5-103",
+   "review_sample": false,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-110",
+   "id": "m5-104",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-111",
+   "id": "m5-105",
+   "review_sample": true,
+   "category": "count"
+  },
+  {
+   "source": "LLM-112",
+   "id": "m5-106",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-113",
+   "id": "m5-107",
+   "review_sample": true,
+   "category": "count"
+  },
+  {
+   "source": "LLM-114",
+   "id": "m5-108",
+   "review_sample": true,
+   "category": "count"
+  },
+  {
+   "source": "LLM-115",
+   "id": "m5-109",
+   "review_sample": true,
+   "category": "count"
+  },
+  {
+   "source": "LLM-117",
+   "id": "m5-110",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-118",
+   "id": "m5-111",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-119",
+   "id": "m5-112",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-120",
+   "id": "m5-113",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-121",
+   "id": null,
+   "review_sample": false,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-123",
+   "id": "m5-114",
+   "review_sample": true,
+   "category": "equal"
+  },
+  {
+   "source": "LLM-124",
+   "id": "m5-115",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-125",
+   "id": "m5-116",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-126",
+   "id": "m5-117",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-127",
+   "id": "m5-118",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-129",
+   "id": "m5-119",
+   "review_sample": false,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-130",
+   "id": "m5-120",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-131",
+   "id": "m5-121",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-132",
+   "id": "m5-122",
+   "review_sample": true,
+   "category": "span_or_pair"
+  },
+  {
+   "source": "LLM-134",
+   "id": "m5-123",
+   "review_sample": true,
+   "category": "spurious_on_empty"
+  },
+  {
+   "source": "LLM-135",
+   "id": "m5-124",
+   "review_sample": true,
+   "category": "spurious_on_empty"
+  }
+ ]
+}
