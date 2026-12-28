@@ -175,3 +175,9 @@ python scripts/eval/error_analysis_aste.py --pred results/v2_experiments/heurist
 - Đối chiếu cây Git và bản sao SHA-256. Không xóa đường dẫn nào so với main của Hưng. Ba tệp metadata checkpoint cũ đã bị loại từ phía main còn trong lịch sử b76601e và bản sao cục bộ.
 - Môi trường .venv thiếu pytest nên dùng unittest. Lượt đầu 116 kiểm thử có 2 lỗi nhập thư viện, bỏ qua 1. Đã cài scipy và optuna, bổ sung khai báo optuna. Chạy lại `python -B -m unittest discover -v -s tests` đạt 129/130, bỏ qua Spark theo cấu hình. Bật SE363_RUN_SPARK_INTEGRATION=1, chạy tests.test_stage1_eval_tooling và tests.test_hourly_rollup_integration đạt 12/12 gồm ViT5 và Spark/Delta thật. Tổng cộng 130 kiểm thử khác nhau đã đạt, không cộng trùng. Không huấn luyện lại.
 - Minh chứng cục bộ trong D:/RadiNet_backup_20261228_A gồm manifest.json, unit.log, focused.log, retest.log, final.log và optional.log. Ba tệp trạng thái chạy, cache thời tiết và 3 tệp chứa số điện thoại (heuristic_v2_real_only_test_pred.txt, veracity_logreg_200.json, veracity_logreg_200_v1_before_fix.json) giữ trên máy Thuận, không công bố nội dung mới của chúng.
+
+### 28/12/2026 18:55 giờ Việt Nam · Codex · Đối chiếu sau PR #5 và bổ sung minh chứng
+
+- Xác nhận main cf20686, cây Git, 427 tệp sao lưu và nội dung hai nhánh. Tệp chung nhận hai dấu hoàn thành H-A1 và H-A2 từ Hưng, H-A3 được xác nhận khi ghép. Ba metadata checkpoint cũ khớp bản sao với b76601e sau chuẩn hóa xuống dòng.
+- [Bản công khai](../../results/v2_experiments/phase_a_public/) giữ mọi trường Veracity trừ text_snippet. Lượt kiểm tra ban đầu chọn lẫn tệp mới, đã giới hạn lại đúng thư mục và đối chiếu thành công cả hai JSON. Phục hồi đủ 688 dòng Heuristic và chạy lại T-A3, JSON chỉ khác đường dẫn pred_file. Không phát sinh chỉ số mô hình mới. Không thay ba bản gốc hay dữ liệu đã khóa.
+- Quét mẫu khóa phổ biến trên phần bổ sung, không phát hiện khóa. Văn bản gốc trong kho cũ có thông tin liên hệ, cần xử lý riêng nếu công bố lại dữ liệu.
