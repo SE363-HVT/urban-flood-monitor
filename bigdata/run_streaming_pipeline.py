@@ -155,17 +155,22 @@ def main():
                     break
                 try:
                     with urllib.request.urlopen("http://127.0.0.1:8001/health", timeout=0.5) as resp:
-                        resp.read()
-                        if resp.status == 200:
+                        health = json.load(resp)
+                        if resp.status == 200 and health.get("status") == "healthy":
                             ai_ready = True
                             break
                 except Exception:
                     pass
                 time.sleep(0.5)
             if ai_ready:
-                print("   ✅ AI Microservice đã sẵn sàng (4/4 mô hình) tại: http://localhost:8001")
+                active = sum(value == "active" for value in health.get("models", {}).values())
+                revision = health.get("ha1_revision")
+                label = f"HA1 AllSyn {revision[:8]}" if revision else "chưa xác nhận cặp HA1"
+                print(f"   AI Microservice tại http://localhost:8001 ({active}/4 mô hình, {label})")
+            elif p_ai.poll() is not None:
+                print("   AI Microservice đã dừng trước khi sẵn sàng.")
             else:
-                print("   ✅ AI Microservice đang khởi động nền tại: http://localhost:8001")
+                print("   Chưa nhận được phản hồi từ AI Microservice tại http://localhost:8001")
         else:
             print("\n[2/5] Multimodal AI Microservice: TẮT (Tiết kiệm RAM & CPU, dùng Heuristic Baseline)")
 

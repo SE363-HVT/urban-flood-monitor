@@ -1,0 +1,89 @@
+{
+  "health": {
+    "status": "healthy",
+    "ha1_revision": "a602095b4582e59945a3b2e4c877cb5a15956bdb",
+    "service": "RadiNet Multimodal AI Microservice v2.0",
+    "port": 8001,
+    "device": "cpu",
+    "vram_allocated_mb": 0,
+    "models": {
+      "branch_1_phobert_fast": "active",
+      "branch_2_clip_vision": "active",
+      "branch_2_whisper_asr": "active",
+      "branch_2_bartpho_aste": "active"
+    },
+    "timestamp": 1798484634
+  },
+  "0": {
+    "text": "Đường Võ Văn Ngân ngập sâu, xe chết máy.",
+    "fast": {
+      "triples": [],
+      "ms": 43.97
+    },
+    "multimodal": {
+      "triples": [],
+      "ms": 33.47
+    }
+  },
+  "1": {
+    "text": "Đường Võ Văn Ngân ngập sâu.",
+    "fast": {
+      "triples": [
+        {
+          "aspect": "Đường Võ Văn Ngân",
+          "opinion": "ngập sâu",
+          "polarity": "NEG",
+          "confidence": 1.0
+        }
+      ],
+      "ms": 39.85
+    },
+    "multimodal": {
+      "triples": [
+        {
+          "aspect": "Đường Võ Văn Ngân",
+          "opinion": "ngập sâu",
+          "polarity": "NEG",
+          "confidence": 1.0
+        }
+      ],
+      "ms": 27.17
+    }
+  },
+  "2": {
+    "text": "Tại TP. Hồ Chí Minh , Cơn mưa tối 10 / 09 Ngập gần cả mét . Nước cuồn cuộn như lũ .",
+    "fast": {
+      "triples": [
+        {
+          "aspect": "TP. Hồ Chí Minh",
+          "opinion": "Ngập gần cả mét",
+          "polarity": "NEG",
+          "confidence": 1.0
+        }
+      ],
+      "ms": 41.71
+    },
+    "multimodal": {
+      "triples": [
+        {
+          "aspect": "TP. Hồ Chí Minh",
+          "opinion": "Ngập gần cả mét",
+          "polarity": "NEG",
+          "confidence": 1.0
+        }
+      ],
+      "ms": 36.58
+    }
+  },
+  "3": {
+    "text": "Hôm nay trời nắng đẹp.",
+    "fast": {
+      "triples": [],
+      "ms": 26.81
+    },
+    "multimodal": {
+      "triples": [],
+      "ms": 25.23
+    }
+  }
+}

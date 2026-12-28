@@ -2,6 +2,8 @@
 """Serving adapters for `semeval_v2` ASTE checkpoints inside `ai_microservice.py`."""
 
 import os
+import json
+from pathlib import Path
 import re
 import sys
 import unicodedata
@@ -91,11 +93,17 @@ class PhoBertSemEvalASTEPredictor:
             raise FileNotFoundError(f"Checkpoint file not found: {weights_path}")
 
         self.tokenizer = _load_tokenizer(checkpoint_dir, model_name)
-        self.model = PhoBertForSemEvalASTE(model_name=model_name, dropout_rate=0.15)
-        try:
-            state_dict = torch.load(weights_path, map_location="cpu", weights_only=True)
-        except Exception:
-            state_dict = torch.load(weights_path, map_location="cpu", weights_only=False)
+        # HA1 contains the full encoder. Recreate the published PhoBERT-v2
+        # architecture offline and require every parameter to match.
+        config = None
+        if model_name == "vinai/phobert-base-v2":
+            from transformers import RobertaConfig
+            config = RobertaConfig(vocab_size=64001, max_position_embeddings=258,
+                                   type_vocab_size=1, layer_norm_eps=1e-5,
+                                   pad_token_id=1, bos_token_id=0, eos_token_id=2)
+        self.model = PhoBertForSemEvalASTE(model_name=model_name, dropout_rate=0.15,
+                                           encoder_config=config)
+        state_dict = torch.load(weights_path, map_location="cpu", weights_only=True)
         self.model.load_state_dict(state_dict)
         if use_fp16 and self.device.type == "cuda":
             self.model = self.model.half()
@@ -226,11 +234,13 @@ class PhoBertSemEvalASTEPredictor:
 class BartphoSemEvalAdapter:
     """Thin wrapper around `semeval_v2` BARTpho `ASTEPredictor` for raw text alignment."""
 
+    surface = False  # Default for legacy index-based predictors.
+
     def __init__(
         self,
         checkpoint_dir: str,
         device: Optional[str] = None,
-        num_beams: int = 1,
+        num_beams: Optional[int] = None,
         use_fp16: bool = True,
     ):
         target_device = torch.device(device or ("cuda:0" if torch.cuda.is_available() else "cpu"))
@@ -240,7 +250,11 @@ class BartphoSemEvalAdapter:
             self.predictor.model = self.predictor.model.half()
         self.predictor.model = self.predictor.model.to(target_device)
         self.predictor.device = target_device
-        self.num_beams = num_beams
+        meta_path = Path(checkpoint_dir) / "training_meta.json"
+        meta = json.loads(meta_path.read_bytes()) if meta_path.is_file() else {}
+        self.num_beams = num_beams if num_beams is not None else int(meta.get("num_beams", 1))
+        self.surface = meta.get("target_mode") == "surface"
+        self.delimiter = meta.get("surface_delimiter", "|")
 
     @property
     def model(self):
@@ -250,7 +264,7 @@ class BartphoSemEvalAdapter:
     def model(self, value):
         self.predictor.model = value
 
-    def predict(self, text: str, max_length: int = 160, num_beams: Optional[int] = None) -> Dict[str, Any]:
+    def predict(self, text: str, max_length: Optional[int] = None, num_beams: Optional[int] = None) -> Dict[str, Any]:
         if not text or not text.strip():
             return {"input_text": "", "raw_output": "[]", "triplets": [], "semeval_triplets": []}
 
@@ -258,10 +272,20 @@ class BartphoSemEvalAdapter:
         spaced_text = " ".join(tokens)
         beams = self.num_beams if num_beams is None else num_beams
         with torch.inference_mode():
-            res = self.predictor.predict(spaced_text, max_length=max_length, num_beams=beams)
+            # Repeated locations in separate triples are valid in surface mode.
+            res = self.predictor.predict(
+                spaced_text, max_length=max_length or (216 if self.surface else 160),
+                num_beams=beams, **({"no_repeat_ngram_size": 0} if self.surface else {}),
+            )
 
         semeval_triplets = res.get("semeval_triplets") or []
-        if not semeval_triplets:
+        if self.surface:
+            from AI.adapters.semeval_v2_loader import (
+                parse_semeval_v2_surface_string, align_text_triplets_to_indices,
+            )
+            surface = parse_semeval_v2_surface_string(res["raw_output"], self.delimiter)
+            semeval_triplets, _ = align_text_triplets_to_indices(tokens, surface)
+        elif not semeval_triplets:
             return res
 
         triplets: List[Dict[str, Any]] = []

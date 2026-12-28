@@ -96,7 +96,7 @@ class ASTEPredictor:
         self.model.eval()
         print("[+] Nạp mô hình BARTpho Syllable ASTE thành công!")
 
-    def predict(self, text: str, max_length: int = 160, num_beams: int = 4) -> Dict[str, Any]:
+    def predict(self, text: str, max_length: int = 160, num_beams: int = 4, no_repeat_ngram_size: int = 3) -> Dict[str, Any]:
         if not text or len(text.strip()) == 0:
             return {"input_text": "", "raw_output": "[]", "triplets": [], "semeval_triplets": []}
 
@@ -114,8 +114,9 @@ class ASTEPredictor:
                 **inputs,
                 max_length=max_length,
                 num_beams=num_beams,
-                early_stopping=True,
-                no_repeat_ngram_size=3
+                early_stopping=(num_beams > 1),
+                use_cache=True,
+                no_repeat_ngram_size=no_repeat_ngram_size
             )
 
         raw_str = self.tokenizer.decode(outputs[0], skip_special_tokens=True).strip()

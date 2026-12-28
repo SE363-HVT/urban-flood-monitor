@@ -1,0 +1,32 @@
+{
+  "revision": "a602095b4582e59945a3b2e4c877cb5a15956bdb",
+  "device": "cpu",
+  "split": "dev",
+  "n": 16,
+  "models": {
+    "branch_1_phobert_fast": "active",
+    "branch_2_clip_vision": "active",
+    "branch_2_whisper_asr": "active",
+    "branch_2_bartpho_aste": "active"
+  },
+  "default_revision": "a602095b4582e59945a3b2e4c877cb5a15956bdb",
+  "phobert_base_v2": [],
+  "bartpho_syllable": [],
+  "fast_ms": [
+    42.94,
+    42.97,
+    40.88,
+    32.95,
+    39.54,
+    43.03,
+    40.13
+  ],
+  "slow_ms": [
+    597.5,
+    833.0,
+    485.11,
+    389.39,
+    448.46,
+    439.16
+  ]
+}

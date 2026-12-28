@@ -1,0 +1,96 @@
+{
+  "repo": "RyanWithIT/radinet-v2-ha-checkpoints",
+  "revision": "a602095b4582e59945a3b2e4c877cb5a15956bdb",
+  "weights": [
+    {
+      "path": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_aste_model/model.safetensors",
+      "sha256": "c47c557744562524de71796d158236c9f10bc0fe5a2375f127aa0e478dc0673d",
+      "used_in_service": true
+    },
+    {
+      "path": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_ha1_real_only/best_aste_model/model.safetensors",
+      "sha256": "ad2e06b4f3ec4c10a2d47583973cf0f8389ce967846066543468c66f1b3db9d6",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_ha3_ablation_cda/best_aste_model/model.safetensors",
+      "sha256": "c959bcfaaf17e4e8e363eb6d3d5729af9ab7a6f4796c107529d7b19acd3ca7eb",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_ha3_ablation_expert/best_aste_model/model.safetensors",
+      "sha256": "fd70e0bdc44b2c20716be3a8684489a9bcc07d61f5cf05f81fddd48190607084",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_ha3_ablation_phase4/best_aste_model/model.safetensors",
+      "sha256": "47c27aac0a2aa257b7948ddcb6b8c08e9154084d145822ef957e420a22aead9b",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_ha3_real_plus_v3syn/best_aste_model/model.safetensors",
+      "sha256": "1f4e238ddabe7a3dad4e3df7893174f19f47a09ffeaab8fa6aa224a588c89933",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/bilstm_crf/checkpoints_v2_ha2_allsyn/bilstm_crf_best.pt",
+      "sha256": "1cb772bc28e2a3f705f279fa1ca960c5e679375fbed23461f860f0bac3e3b84f",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/bilstm_crf/checkpoints_v2_ha2_real_only/bilstm_crf_best.pt",
+      "sha256": "2cd89885c374e7ea6bd558608eb88152fa5869bb5d04904ace4f78569e2b41c2",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_model/phobert_aste_weights.pt",
+      "sha256": "ceacdc09eb418aa611ee57684c9e9d77065e22574a99bd7ff365fa844c395101",
+      "used_in_service": true
+    },
+    {
+      "path": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_ha1_real_only/best_model/phobert_aste_weights.pt",
+      "sha256": "df814402694955d6b41845cd3d745a548d49c993a9e5a647c1b18b71bd83ea24",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_ha3_ablation_cda/best_model/phobert_aste_weights.pt",
+      "sha256": "7917abf23adb40d896a15a15491c811d30fe3c5f073e31f7040b59d19b7a4cf6",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_ha3_ablation_expert/best_model/phobert_aste_weights.pt",
+      "sha256": "fe68a1855d0351b4a73bdd6b3c8f5b9e2f719355a8fa16395c37f0c41d87c97c",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_ha3_ablation_phase4/best_model/phobert_aste_weights.pt",
+      "sha256": "76dbb2c1416a0216ff8283131bc4efb93530274ee0fcd2a936bec3d3d2022918",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_ha3_real_plus_v3syn/best_model/phobert_aste_weights.pt",
+      "sha256": "c37496d1efc0eddb380ac67b9c8c510f76b504091c891e520dfd0a1f8679a115",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/vit5/base/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_aste_model/model.safetensors",
+      "sha256": "8e037a7b10131ca6a6af002443fd4efb47d035acb4e0def63e55618b80be6554",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/vit5/base/semeval_v2/finetune/checkpoints_v2_ha1_real_only/best_aste_model/model.safetensors",
+      "sha256": "5a32d7b694416316cca8938ea5d07cf8174cbd7364ecf4cd01d8ac907f7b6bea",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/xlm_roberta/base/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_model/xlm_roberta_aste_weights.pt",
+      "sha256": "83afb740c34875c3977b1d1bce3ffcfa2773d06473b59fe4d270cf69a054ebab",
+      "used_in_service": false
+    },
+    {
+      "path": "AI/xlm_roberta/base/semeval_v2/finetune/checkpoints_v2_ha1_real_only/best_model/xlm_roberta_aste_weights.pt",
+      "sha256": "ba5830af39a8830e7f8063f9e370733fd9f859de8af07495ebe9ca2c370b3ea1",
+      "used_in_service": false
+    }
+  ]
+}

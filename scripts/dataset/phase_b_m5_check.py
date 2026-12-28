@@ -16,7 +16,7 @@ def decode(s):
         result.add((normalized(parts[0]),normalized(parts[1]),parts[2].upper()))
     return result or None
 
-def predict(texts,ck):
+def predict(texts,ck, *, max_length=160, no_repeat_ngram_size=3):
     import torch,transformers
     from transformers import BartphoTokenizer,AutoModelForSeq2SeqLM
     torch.set_num_threads(4)
@@ -26,7 +26,7 @@ def predict(texts,ck):
     with torch.inference_mode():
         for i in range(0,len(texts),8):
             inputs=tok(texts[i:i+8],padding=True,truncation=True,max_length=256,return_tensors='pt')
-            y=model.generate(input_ids=inputs.input_ids,attention_mask=inputs.attention_mask,max_length=160,num_beams=4,early_stopping=True,no_repeat_ngram_size=3)
+            y=model.generate(input_ids=inputs.input_ids,attention_mask=inputs.attention_mask,max_length=max_length,num_beams=4,early_stopping=True,no_repeat_ngram_size=no_repeat_ngram_size)
             outputs.extend(tok.batch_decode(y,skip_special_tokens=True))
             if i==0: print(outputs[:2],flush=True)
     return outputs,dict(transformers=transformers.__version__,torch=torch.__version__)

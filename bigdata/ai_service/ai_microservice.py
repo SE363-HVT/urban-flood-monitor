@@ -88,9 +88,18 @@ def load_all_models():
     print(f"\n[*] Initializing RadiNet AI Models on device: {DEVICE_STR}...")
     t0 = time.time()
 
+    ha = {}
+    if not (os.getenv("AI_PHOBERT_CHECKPOINT_DIR") or os.getenv("AI_BARTPHO_CHECKPOINT_DIR")):
+        try:
+            from scripts.benchmarks.install_ha1 import active_pair
+            ha = active_pair()
+        except Exception as exc:
+            print(f"HA1 verification failed, using previous defaults: {exc}")
+    MODELS["ha1_revision"] = None
+    MODELS["phobert_fast"] = MODELS["bartpho_predictor"] = None
     # 1. Fast Path: PhoBERT-base-v2 ASTE (semeval_v2 checkpoint first, legacy fallback)
     try:
-        semeval_phobert_ckpt = os.environ.get("AI_PHOBERT_CHECKPOINT_DIR") or os.path.join(
+        semeval_phobert_ckpt = os.environ.get("AI_PHOBERT_CHECKPOINT_DIR") or ha.get("phobert") or os.path.join(
             ROOT_DIR, "AI", "phobert", "base_v2", "semeval_v2", "finetune", "checkpoints", "best_model"
         )
         legacy_phobert_ckpt = os.path.join(ROOT_DIR, "AI", "phobert", "base_v2", "finetune", "checkpoints")
@@ -153,7 +162,7 @@ def load_all_models():
         )
 
     try:
-        semeval_bart_ckpt = os.environ.get("AI_BARTPHO_CHECKPOINT_DIR") or os.path.join(
+        semeval_bart_ckpt = os.environ.get("AI_BARTPHO_CHECKPOINT_DIR") or ha.get("bartpho") or os.path.join(
             ROOT_DIR, "AI", "bartpho", "syllable_base", "semeval_v2", "finetune", "checkpoints", "best_aste_model"
         )
         legacy_bart_ckpt = os.path.join(ROOT_DIR, "AI", "bartpho", "syllable_base", "finetune", "checkpoints", "best_aste_model")
@@ -180,6 +189,8 @@ def load_all_models():
     except Exception as e:
         print(f"    [-] Warning: Could not load BARTpho model: {e}")
 
+    if ha and MODELS["phobert_fast"] and MODELS["bartpho_predictor"]:
+        MODELS["ha1_revision"] = ha["revision"]
     MODELS["is_ready"] = True
     vram_mb = torch.cuda.memory_allocated(DEVICE) / (1024 * 1024) if torch.cuda.is_available() else 0
     print(f"[*] All models initialized in {time.time() - t0:.2f}s! VRAM allocated: {vram_mb:.1f} MB\n")
@@ -351,6 +362,7 @@ def health_check():
     vram_mb = torch.cuda.memory_allocated(DEVICE) / (1024 * 1024) if torch.cuda.is_available() else 0
     return {
         "status": "healthy",
+        "ha1_revision": MODELS.get("ha1_revision"),
         "service": "RadiNet Multimodal AI Microservice v2.0",
         "port": PORT,
         "device": DEVICE_STR,

@@ -242,9 +242,10 @@ def semeval_collate_fn(
 
 class PhoBertForSemEvalASTE(nn.Module):
     """Joint Token Tagger + Span-Pair Polarity Classifier for ASTE."""
-    def __init__(self, model_name: str = "vinai/phobert-base-v2", dropout_rate: float = 0.15):
+    def __init__(self, model_name: str = "vinai/phobert-base-v2", dropout_rate: float = 0.15, encoder_config=None):
         super().__init__()
-        self.encoder = AutoModel.from_pretrained(model_name)
+        self.encoder = (AutoModel.from_config(encoder_config) if encoder_config is not None
+                        else AutoModel.from_pretrained(model_name))
         hidden_size = self.encoder.config.hidden_size  # 768
 
         self.dropout = nn.Dropout(dropout_rate)

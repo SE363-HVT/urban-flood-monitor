@@ -1,0 +1,1017 @@
+{
+  "revision": "a602095b4582e59945a3b2e4c877cb5a15956bdb",
+  "versions": {
+    "transformers": "5.21.0",
+    "torch": "2.14.1+cpu"
+  },
+  "checks": [
+    {
+      "source": "LLM-2",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Lê Văn Việt | ngập sâu ngay lối vào chợ | NEG )"
+    },
+    {
+      "source": "LLM-3",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Mã Lò | ngập nước | NEG )"
+    },
+    {
+      "source": "LLM-4",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Hồ Học Lãm | ngập nặng từ đầu hẻm tới ngã ba | NEG )"
+    },
+    {
+      "source": "LLM-5",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Thảo Điền | đang ngập lênh láng | NEG )"
+    },
+    {
+      "source": "LLM-6",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Phan Huy Ích | chết máy hàng loạt | NEG )"
+    },
+    {
+      "source": "LLM-7",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Kha Vạn Cân | ngập gần nửa mét | NEG )"
+    },
+    {
+      "source": "LLM-8",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( Bình Thạnh | ngập tới đầu gối | NEG )"
+    },
+    {
+      "source": "LLM-9",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Quốc lộ 50 | ngập rồi | NEG )"
+    },
+    {
+      "source": "LLM-10",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Nguyễn Xiển | nước tràn vào nhà | NEG )"
+    },
+    {
+      "source": "LLM-11",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Nguyễn Duy Trinh | ngập cục bộ sau mưa | NEG )"
+    },
+    {
+      "source": "LLM-12",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( chợ Thủ Đức | ngập sâu lắm | NEG )"
+    },
+    {
+      "source": "LLM-13",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Quốc Hương | chìm trong nước từ chiều | NEG )"
+    },
+    {
+      "source": "LLM-14",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Bến Vân Đồn | ngập sát vỉa hè đúng giờ cao điểm | NEG )"
+    },
+    {
+      "source": "LLM-15",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Tân Kỳ Tân Quý | đã ngập trắng đường | NEG )"
+    },
+    {
+      "source": "LLM-16",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( Lương Định Của | ngập nặng | NEG )"
+    },
+    {
+      "source": "LLM-17",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Đào Trí | ngập cả hai làn | NEG )"
+    },
+    {
+      "source": "LLM-18",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Lê Đức Thọ | ngập | NEG )"
+    },
+    {
+      "source": "LLM-19",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( Bình Tân | ngập gần hết | NEG )"
+    },
+    {
+      "source": "LLM-20",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường An Dương Vương | ngập tới mắt cá chân | NEG )"
+    },
+    {
+      "source": "LLM-21",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Đường số 8 | ngập nước ngay trước cổng trường | NEG )"
+    },
+    {
+      "source": "LLM-22",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( Gò Vấp | ngập | NEG )"
+    },
+    {
+      "source": "LLM-23",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Huỳnh Tấn Phát | ngập quá bánh xe | NEG )"
+    },
+    {
+      "source": "LLM-24",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Nguyễn Xí | đã ngập nặng | NEG )"
+    },
+    {
+      "source": "LLM-25",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Nhà Bè | bị nước tràn | NEG )"
+    },
+    {
+      "source": "LLM-26",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Đặng Văn Bi | ngập gần hết sàn | NEG )"
+    },
+    {
+      "source": "LLM-27",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Đường Phạm Văn Chiêu | lại ngập sâu | NEG )"
+    },
+    {
+      "source": "LLM-28",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Trần Não | ngập lút bánh xe rồi | NEG )"
+    },
+    {
+      "source": "LLM-29",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( cầu Ông Lãnh | đang ngập cục bộ vì triều | NEG )"
+    },
+    {
+      "source": "LLM-30",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Lê Văn Lương | ngập suốt từ lúc mình đi làm về | NEG )"
+    },
+    {
+      "source": "LLM-31",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Nguyễn Văn Hưởng | ngập kéo dài | NEG )"
+    },
+    {
+      "source": "LLM-32",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( Đường Phú Thuận | ngập nặng | NEG )"
+    },
+    {
+      "source": "LLM-33",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( kênh Tẻ | ngập hết tầng trệt | NEG )"
+    },
+    {
+      "source": "LLM-35",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Cây Trâm | hết ngập rồi | POS )"
+    },
+    {
+      "source": "LLM-36",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Nguyễn Hữu Cảnh | nước rút hết rồi | POS )"
+    },
+    {
+      "source": "LLM-37",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Phan Văn Trị | đã khô ráo | POS )"
+    },
+    {
+      "source": "LLM-38",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( chợ Thủ Đức | không còn ngập nữa | POS )"
+    },
+    {
+      "source": "LLM-39",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Thủ Thiêm | báo nước đang rút dần | POS )"
+    },
+    {
+      "source": "LLM-40",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Đường Song Hành | đã hết ngập trước khi trời tối | POS )"
+    },
+    {
+      "source": "LLM-41",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Nguyễn Oanh | thoát nước nhanh hơn | POS )"
+    },
+    {
+      "source": "LLM-42",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Bến Bình Đông | nước xuống rồi | POS )"
+    },
+    {
+      "source": "LLM-43",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Tô Ngọc Vân | giảm ngập rõ rệt | POS )"
+    },
+    {
+      "source": "LLM-44",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( hẻm 48 | khô ráo trở lại rồi | POS )"
+    },
+    {
+      "source": "LLM-45",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( quận 8 | đang chống ngập cho khu dân cư | POS )"
+    },
+    {
+      "source": "LLM-46",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Phú Nhuận | ráo nước sau nửa giờ | POS )"
+    },
+    {
+      "source": "LLM-47",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( Hầm chui An Phú | thông thoáng trở lại | POS )"
+    },
+    {
+      "source": "LLM-48",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Nguyễn Kiệm | đã ráo nước | POS )"
+    },
+    {
+      "source": "LLM-49",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Dĩ An | thoát cảnh ngập nhờ tuyến mương mới | POS )"
+    },
+    {
+      "source": "LLM-50",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( Đường Sinco | hết ngập | POS )"
+    },
+    {
+      "source": "LLM-51",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Nhà Bè | vừa khơi thông dòng chảy | POS )"
+    },
+    {
+      "source": "LLM-52",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( Đường Dương Quảng Hàm | đã thoát hết nước | POS )"
+    },
+    {
+      "source": "LLM-53",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Trần Xuân Soạn | ngập ít hơn hẳn hôm rồi | POS )"
+    },
+    {
+      "source": "LLM-54",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Tân Phú | không ngập nữa từ ngày nâng nền | POS )"
+    },
+    {
+      "source": "LLM-55",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Lê Trọng Tấn | rút nước nhanh | POS )"
+    },
+    {
+      "source": "LLM-56",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Đường Thống Nhất | đã hết ngập cả hai phía | POS )"
+    },
+    {
+      "source": "LLM-57",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( quận 7 | đã xử lý xong điểm ngập | POS )"
+    },
+    {
+      "source": "LLM-58",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Thạnh Mỹ Lợi | nước trong sân trường | POS )"
+    },
+    {
+      "source": "LLM-59",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Đường Bạch Đằng | khô ráo | POS ) ; ( Đường Bạch Đằng | qua lại dễ dàng rồi | POS )"
+    },
+    {
+      "source": "LLM-60",
+      "empty": false,
+      "legacy": true,
+      "ha1": true,
+      "invalid": false,
+      "output": "( Thủ Đức | giảm ngập | POS )"
+    },
+    {
+      "source": "LLM-61",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Phạm Thế Hiển | không còn ngập sâu | POS )"
+    },
+    {
+      "source": "LLM-62",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường số 12 | vừa báo nước rút rồi | POS )"
+    },
+    {
+      "source": "LLM-63",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( cầu Rạch Đĩa | ráo nước từ đầu giờ | POS )"
+    },
+    {
+      "source": "LLM-64",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Trần Quang Diệu | hết ngập hẳn | POS )"
+    },
+    {
+      "source": "LLM-66",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Nguyễn Thị Thập | còn ngập | NEU )"
+    },
+    {
+      "source": "LLM-67",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Võ Văn Ngân | có nguy cơ ngập | NEU )"
+    },
+    {
+      "source": "LLM-68",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( sông Sài Gòn | có đạt đỉnh không | NEU )"
+    },
+    {
+      "source": "LLM-69",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( quận 12 | ngập cục bộ vào tối nay | NEU )"
+    },
+    {
+      "source": "LLM-70",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Tân Bình | ngập nước chưa | NEU )"
+    },
+    {
+      "source": "LLM-71",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( chợ Bình Tây | Cảnh báo nguy cơ ngập sâu | NEU )"
+    },
+    {
+      "source": "LLM-72",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( trạm Phú An | vượt báo động 3 | NEU )"
+    },
+    {
+      "source": "LLM-73",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Lê Văn Khương | có ngập nặng không | NEU )"
+    },
+    {
+      "source": "LLM-74",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Bình Chánh | có thể ngập úng ở vùng thấp | NEU )"
+    },
+    {
+      "source": "LLM-75",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Lò Lu | đang ngập hay khô vậy | NEU )"
+    },
+    {
+      "source": "LLM-76",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( trạm Nhà Bè | sắp đạt đỉnh | NEU )"
+    },
+    {
+      "source": "LLM-77",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( An Phú Đông | có ngập tới đầu gối nữa không | NEU )"
+    },
+    {
+      "source": "LLM-78",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Phạm Văn Đồng | có ngập sâu không | NEU )"
+    },
+    {
+      "source": "LLM-79",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( khu chế xuất Tân Thuận | ngập | NEU )"
+    },
+    {
+      "source": "LLM-80",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Bình Quới | có thể bị ngập lúc nước lớn | NEU )"
+    },
+    {
+      "source": "LLM-81",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( rạch Ông Lớn | mới đạt đỉnh vậy | NEU )"
+    },
+    {
+      "source": "LLM-82",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": true,
+      "output": "( Đường vào bến xe Miền Đông giờ có ngập nước không | NEU )"
+    },
+    {
+      "source": "LLM-83",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Ung Văn Khiêm | được dự báo ngập cục bộ sau mưa | NEU )"
+    },
+    {
+      "source": "LLM-84",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Vĩnh Lộc | có ngập nữa không | NEU )"
+    },
+    {
+      "source": "LLM-85",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( sông Đồng Điền | lên nhanh trong đêm | NEU )"
+    },
+    {
+      "source": "LLM-86",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Đỗ Xuân Hợp | nguy cơ ngập úng khi triều dâng | NEU )"
+    },
+    {
+      "source": "LLM-87",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "None"
+    },
+    {
+      "source": "LLM-88",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Bình Long | dễ ngập sâu | NEU )"
+    },
+    {
+      "source": "LLM-89",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Thủ Dầu Một | có thể ngập | NEU )"
+    },
+    {
+      "source": "LLM-90",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Nguyễn Văn Quá | ngập chưa vậy | NEU )"
+    },
+    {
+      "source": "LLM-91",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Bình Lợi | có thể ngập sau 17 giờ | NEU )"
+    },
+    {
+      "source": "LLM-92",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( kênh Đôi | có tràn bờ không | NEU )"
+    },
+    {
+      "source": "LLM-93",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Lý Thường Kiệt | có ngập nước sau trận này không | NEU )"
+    },
+    {
+      "source": "LLM-94",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Bến Cát | được cảnh báo nguy cơ ngập cục bộ | NEU )"
+    },
+    {
+      "source": "LLM-95",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Hiệp Bình Chánh | có dự báo ngập chiều nay không | NEU )"
+    },
+    {
+      "source": "LLM-97",
+      "empty": true,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "None"
+    },
+    {
+      "source": "LLM-98",
+      "empty": true,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "None"
+    },
+    {
+      "source": "LLM-99",
+      "empty": true,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "None"
+    },
+    {
+      "source": "LLM-100",
+      "empty": true,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "None"
+    },
+    {
+      "source": "LLM-101",
+      "empty": true,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "None"
+    },
+    {
+      "source": "LLM-102",
+      "empty": true,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "None"
+    },
+    {
+      "source": "LLM-103",
+      "empty": true,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "None"
+    },
+    {
+      "source": "LLM-104",
+      "empty": true,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "None"
+    },
+    {
+      "source": "LLM-106",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Đường Nguyễn Văn Linh | ngập sâu | NEG )"
+    },
+    {
+      "source": "LLM-107",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Phạm Hùng | hết ngập rồi | POS )"
+    },
+    {
+      "source": "LLM-108",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Mã Lò | khô ráo | POS )"
+    },
+    {
+      "source": "LLM-109",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Đường Lê Văn Sỹ | đã hết ngập | POS )"
+    },
+    {
+      "source": "LLM-110",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Đường Tân | ngập tới đầu gối | NEG ) ; ( Đường Tân | ráo nước rồi | POS )"
+    },
+    {
+      "source": "LLM-111",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Đường Âu Cơ | không còn ngập | POS )"
+    },
+    {
+      "source": "LLM-112",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Đường Trần Não | hết ngập rồi | POS )"
+    },
+    {
+      "source": "LLM-113",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Đường 3 Tháng 2 | đã ráo nước | POS )"
+    },
+    {
+      "source": "LLM-114",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Đường Vườn Lài | khô ráo | POS )"
+    },
+    {
+      "source": "LLM-115",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Đường Nguyễn Duy Cung | không còn ngập | POS )"
+    },
+    {
+      "source": "LLM-117",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Lâm Văn Bền | đã hết ngập hoàn toàn | POS )"
+    },
+    {
+      "source": "LLM-118",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Bình Hưng | không còn ngập khi mưa nhờ mương mới | POS )"
+    },
+    {
+      "source": "LLM-119",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Nguyễn Trãi | đã thoát hết nước mưa | POS )"
+    },
+    {
+      "source": "LLM-120",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Bùi Văn Ba | nước đã rút gần hết | POS )"
+    },
+    {
+      "source": "LLM-121",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Bình Chánh | không còn bị ngập nữa từ đầu mùa | POS )"
+    },
+    {
+      "source": "LLM-123",
+      "empty": false,
+      "legacy": true,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Hiệp Bình Phước | báo nước tràn vào nhiều nhà | NEU )"
+    },
+    {
+      "source": "LLM-124",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Tỉnh Lộ 10 | ngập đến tận yên xe | NEG )"
+    },
+    {
+      "source": "LLM-125",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Lã Xuân Oai | ngập hơn nửa bánh xe | NEG )"
+    },
+    {
+      "source": "LLM-126",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( chợ Bà Chiểu | ngập tới đầu gối người lớn | NEG )"
+    },
+    {
+      "source": "LLM-127",
+      "empty": false,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "( đường Phan Đình Phùng | ngập gần hết mặt đường | NEG )"
+    },
+    {
+      "source": "LLM-129",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( Hóc Môn | ngập trên diện rộng | NEU )"
+    },
+    {
+      "source": "LLM-130",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( rạch Chiếc | có tràn vào nhà dân | NEU )"
+    },
+    {
+      "source": "LLM-131",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( đường Nguyễn Hữu Thọ | nguy cơ ngập nặng | NEU )"
+    },
+    {
+      "source": "LLM-132",
+      "empty": false,
+      "legacy": false,
+      "ha1": false,
+      "invalid": false,
+      "output": "( quận 6 | ngập tới nửa bánh xe không | NEU )"
+    },
+    {
+      "source": "LLM-134",
+      "empty": true,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "None"
+    },
+    {
+      "source": "LLM-135",
+      "empty": true,
+      "legacy": false,
+      "ha1": true,
+      "invalid": false,
+      "output": "None"
+    }
+  ]
+}

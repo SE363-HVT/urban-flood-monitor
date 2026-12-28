@@ -1,0 +1,90 @@
+{
+  "revision": "a602095b4582e59945a3b2e4c877cb5a15956bdb",
+  "files": [
+    {
+      "rfilename": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_aste_model/config.json",
+      "blobId": "6cdc34eb6da545677ffa33157a19f104af682b36",
+      "size": 934
+    },
+    {
+      "rfilename": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_aste_model/dict.txt",
+      "blobId": "105fa545a4bdfdea381cabae659aa1b72f79700e",
+      "size": 360025
+    },
+    {
+      "rfilename": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_aste_model/generation_config.json",
+      "blobId": "06170411cec01a4fabb9a02e39ea84f4c95d5dc3",
+      "size": 212
+    },
+    {
+      "rfilename": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_aste_model/model.safetensors",
+      "blobId": "870154ed1c9805f18724255fc7adad60bd9813db",
+      "size": 526442440,
+      "lfs": {
+        "sha256": "c47c557744562524de71796d158236c9f10bc0fe5a2375f127aa0e478dc0673d",
+        "size": 526442440,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_aste_model/sentencepiece.bpe.model",
+      "blobId": "7a3f40a75f870bc1f21700cd414dc2acc431583c",
+      "size": 5069051,
+      "lfs": {
+        "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "size": 5069051,
+        "pointerSize": 132
+      }
+    },
+    {
+      "rfilename": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_aste_model/tokenizer_config.json",
+      "blobId": "6c3b95416c0bf02fbd28b7a132de7639079b9b28",
+      "size": 1236
+    },
+    {
+      "rfilename": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_aste_model/training_meta.json",
+      "blobId": "3e9d6f47a166f320c019cbde8847ecdd35181aa1",
+      "size": 9958
+    },
+    {
+      "rfilename": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_model/added_tokens.json",
+      "blobId": "1f6ddcea4cb4f94f751b1315127d0d24ac2a17c8",
+      "size": 22
+    },
+    {
+      "rfilename": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_model/bpe.codes",
+      "blobId": "b9a70c1a314ef0c6d97dffd98b34a1c60b988a6e",
+      "size": 1135173
+    },
+    {
+      "rfilename": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_model/phobert_aste_weights.pt",
+      "blobId": "7b8d991fe55c512726004460cbfce34397470c5f",
+      "size": 551908135,
+      "lfs": {
+        "sha256": "ceacdc09eb418aa611ee57684c9e9d77065e22574a99bd7ff365fa844c395101",
+        "size": 551908135,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_model/tokenizer_config.json",
+      "blobId": "c99accbfb5f508b5f2517646f03f75b240d8c419",
+      "size": 1204
+    },
+    {
+      "rfilename": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_model/training_history.json",
+      "blobId": "a24712854e042459dd4b3259aa5c2ab995b2a89c",
+      "size": 6067
+    },
+    {
+      "rfilename": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_model/training_meta.json",
+      "blobId": "0fc59bc11a883323b7878f97ef5fa127c9634879",
+      "size": 581
+    },
+    {
+      "rfilename": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_ha1_allsyn/best_model/vocab.txt",
+      "blobId": "0dbdec11459dd9d1f6e985bf6c58dbcf6adaeabd",
+      "size": 895321
+    }
+  ]
+}

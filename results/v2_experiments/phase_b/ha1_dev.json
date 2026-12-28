@@ -1,0 +1,49 @@
+{
+  "revision": "a602095b4582e59945a3b2e4c877cb5a15956bdb",
+  "split": "dev",
+  "rows": 688,
+  "versions": {
+    "transformers": "5.21.0",
+    "torch": "2.14.1+cpu"
+  },
+  "bartpho_syllable": {
+    "different_indices": [],
+    "matched": 688,
+    "reference": {
+      "gold": 954,
+      "pred": 852,
+      "tp": 408,
+      "precision": 47.89,
+      "recall": 42.77,
+      "f1": 45.18
+    },
+    "cpu": {
+      "gold": 954,
+      "pred": 852,
+      "tp": 408,
+      "precision": 47.89,
+      "recall": 42.77,
+      "f1": 45.18
+    }
+  },
+  "phobert_base_v2": {
+    "different_indices": [],
+    "matched": 688,
+    "reference": {
+      "gold": 954,
+      "pred": 1001,
+      "tp": 495,
+      "precision": 49.45,
+      "recall": 51.89,
+      "f1": 50.64
+    },
+    "cpu": {
+      "gold": 954,
+      "pred": 1001,
+      "tp": 495,
+      "precision": 49.45,
+      "recall": 51.89,
+      "f1": 50.64
+    }
+  }
+}
