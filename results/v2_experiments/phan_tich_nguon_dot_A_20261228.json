@@ -1,0 +1,72 @@
+{
+  "verified": 283,
+  "sources": {
+    "all": {
+      "n": 251,
+      "tn": 96,
+      "tp": 104,
+      "unscored": 69,
+      "unscored_alerts": 8,
+      "fn": 34,
+      "miss_rejected": 13,
+      "fp": 17,
+      "miss_not_served": 12,
+      "miss_suspect": 9,
+      "total": 320,
+      "f1": 80.31
+    },
+    "facebook": {
+      "n": 82,
+      "fn": 8,
+      "miss_rejected": 3,
+      "tp": 31,
+      "tn": 36,
+      "unscored": 10,
+      "unscored_alerts": 2,
+      "fp": 7,
+      "miss_not_served": 1,
+      "miss_suspect": 4,
+      "total": 92,
+      "f1": 80.52
+    },
+    "news": {
+      "n": 80,
+      "tn": 21,
+      "tp": 49,
+      "unscored": 10,
+      "unscored_alerts": 4,
+      "fn": 4,
+      "miss_rejected": 3,
+      "fp": 6,
+      "miss_suspect": 1,
+      "total": 90,
+      "f1": 90.74
+    },
+    "tiktok": {
+      "n": 84,
+      "tn": 37,
+      "unscored": 48,
+      "unscored_alerts": 2,
+      "fn": 21,
+      "miss_rejected": 7,
+      "tp": 23,
+      "miss_not_served": 11,
+      "miss_suspect": 3,
+      "fp": 3,
+      "total": 132,
+      "f1": 65.71
+    },
+    "youtube": {
+      "n": 5,
+      "fp": 1,
+      "tn": 2,
+      "tp": 1,
+      "fn": 1,
+      "miss_suspect": 1,
+      "unscored": 1,
+      "unscored_alerts": 0,
+      "total": 6,
+      "f1": 50.0
+    }
+  }
+}

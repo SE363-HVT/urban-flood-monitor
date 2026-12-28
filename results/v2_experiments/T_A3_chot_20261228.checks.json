@@ -1,0 +1,122 @@
+{
+  "tests": "test_e1_aspect_boundary_and_missing (tests.test_error_analysis_aste.TestErrorAnalysisASTE.test_e1_aspect_boundary_and_missing) ... ok\r\ntest_e2_opinion_boundary_drift (tests.test_error_analysis_aste.TestErrorAnalysisASTE.test_e2_opinion_boundary_drift) ... ok\r\ntest_e3_comma_truncation (tests.test_error_analysis_aste.TestErrorAnalysisASTE.test_e3_comma_truncation) ... ok\r\ntest_e4_multi_triplet_pairing_mismatch (tests.test_error_analysis_aste.TestErrorAnalysisASTE.test_e4_multi_triplet_pairing_mismatch) ... ok\r\ntest_e5_polarity_confusion_and_matrix (tests.test_error_analysis_aste.TestErrorAnalysisASTE.test_e5_polarity_confusion_and_matrix) ... ok\r\ntest_e6_empty_hallucination_and_missed (tests.test_error_analysis_aste.TestErrorAnalysisASTE.test_e6_empty_hallucination_and_missed) ... ok\r\ntest_full_pipeline_invariants_and_paired_bootstrap (tests.test_error_analysis_aste.TestErrorAnalysisASTE.test_full_pipeline_invariants_and_paired_bootstrap) ... ok\r\ntest_parse_semeval_line (tests.test_error_analysis_aste.TestErrorAnalysisASTE.test_parse_semeval_line) ... ok\r\ntest_bad_parameters_and_path_collision (tests.test_error_analysis_aste.TestReleaseASTE.test_bad_parameters_and_path_collision) ... ok\r\ntest_bootstrap_known_differences (tests.test_error_analysis_aste.TestReleaseASTE.test_bootstrap_known_differences) ... ok\r\ntest_invalid_both_roles (tests.test_error_analysis_aste.TestReleaseASTE.test_invalid_both_roles) ... ok\r\ntest_matrix_threshold_and_symmetry (tests.test_error_analysis_aste.TestReleaseASTE.test_matrix_threshold_and_symmetry) ... ok\r\ntest_paired_export (tests.test_error_analysis_aste.TestReleaseASTE.test_paired_export) ... ok\r\ntest_reject_malformed_rows (tests.test_error_analysis_aste.TestReleaseASTE.test_reject_malformed_rows) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 14 tests in 0.329s\r\n\r\nOK\r\n",
+  "unchanged_sections": [
+    "overall",
+    "bootstrap_95ci",
+    "error_taxonomy_e1_e6",
+    "opinion_length_curve",
+    "comma_analysis",
+    "provenance_slices",
+    "qualitative_case_studies_top12"
+  ],
+  "paired_self": {
+    "n_resamples": 10000,
+    "seed": 42,
+    "metrics": {
+      "triplet_strict_f1": {
+        "model_a_f1": 20.81,
+        "model_b_f1": 20.81,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      },
+      "triplet_iou50_f1": {
+        "model_a_f1": 33.84,
+        "model_b_f1": 33.84,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      },
+      "aspect_strict_f1": {
+        "model_a_f1": 58.19,
+        "model_b_f1": 58.19,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      },
+      "opinion_strict_f1": {
+        "model_a_f1": 34.08,
+        "model_b_f1": 34.08,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      },
+      "NEG_f1": {
+        "model_a_f1": 20.93,
+        "model_b_f1": 20.93,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      },
+      "NEU_f1": {
+        "model_a_f1": 24.1,
+        "model_b_f1": 24.1,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      },
+      "POS_f1": {
+        "model_a_f1": 14.46,
+        "model_b_f1": 14.46,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      }
+    }
+  },
+  "invalid": {
+    "swap_pred": "error_analysis_aste.py: error: C:\\Users\\USER\\AppData\\Local\\Temp\\tmpwslh_dmy\\bad.txt: text mismatch at line 1",
+    "swap_compare": "error_analysis_aste.py: error: C:\\Users\\USER\\AppData\\Local\\Temp\\tmpwslh_dmy\\bad.txt: text mismatch at line 1",
+    "short_pred": "error_analysis_aste.py: error: C:\\Users\\USER\\AppData\\Local\\Temp\\tmpwslh_dmy\\bad.txt: expected 688 sentences, got 687",
+    "short_compare": "error_analysis_aste.py: error: C:\\Users\\USER\\AppData\\Local\\Temp\\tmpwslh_dmy\\bad.txt: expected 688 sentences, got 687",
+    "index_pred": "error_analysis_aste.py: error: C:\\Users\\USER\\AppData\\Local\\Temp\\tmpwslh_dmy\\bad.txt: Line 1: invalid contiguous token span [9999]",
+    "index_compare": "error_analysis_aste.py: error: C:\\Users\\USER\\AppData\\Local\\Temp\\tmpwslh_dmy\\bad.txt: Line 1: invalid contiguous token span [9999]",
+    "label_pred": "error_analysis_aste.py: error: C:\\Users\\USER\\AppData\\Local\\Temp\\tmpwslh_dmy\\bad.txt: Line 1: invalid polarity 'BAD'",
+    "label_compare": "error_analysis_aste.py: error: C:\\Users\\USER\\AppData\\Local\\Temp\\tmpwslh_dmy\\bad.txt: Line 1: invalid polarity 'BAD'"
+  },
+  "sha256": {
+    "scripts\\eval\\error_analysis_aste.py": "6ef4525f5b9e043d0415c8bb53655d53f90918b675099ca3b3349f8d94761920",
+    "tests\\test_error_analysis_aste.py": "8ecd71e30cccc01854a9e1da376f3355c7f7fd403b3346237cb52bee761e51f0",
+    "results\\v2_experiments\\heuristic_v2_real_only_test_pred.txt": "cb4af8932d6ee1ba8f456c8c0ea84f56750209c02ade10bced37764d00379b8d",
+    "results\\v2_experiments\\error_analysis_heuristic_baseline_v2.json": "a5724500ed6b82a07a1a9859881e03687eca53b48f3b0e431a74034efcc5ac66",
+    "data\\processed\\aste_frozen_v2_real_only\\test_triplets.txt": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+    "results\\v2_experiments\\T_A3_chot_20261228.md": "ae04756313d976cd032a69dbcdaa06990ed94b480821a5a0b3561ec0913a30cd",
+    "results\\v2_experiments\\T_A3_chot_20261228.fig2.png": "9d130f1922862647465ba7573967d63d2f6dec3ce4fac82fb8e4463f01928d41",
+    "results\\v2_experiments\\T_A3_chot_20261228.json": "e0c03911d67b32ba7c84490c6e421fc451285e275918016c0c7b79f40c0c0e11"
+  }
+}

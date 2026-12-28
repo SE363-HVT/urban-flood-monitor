@@ -1,0 +1,2211 @@
+{
+  "health": {
+    "status": "healthy",
+    "service": "RadiNet Multimodal AI Microservice v2.0",
+    "port": 8001,
+    "device": "cpu",
+    "vram_allocated_mb": 0,
+    "models": {
+      "branch_1_phobert_fast": "active",
+      "branch_2_clip_vision": "active",
+      "branch_2_whisper_asr": "active",
+      "branch_2_bartpho_aste": "active"
+    },
+    "timestamp": 1798431389
+  },
+  "scope": "GIS only; AI up, not used by GIS",
+  "metrics": {
+    "level_accuracy": {
+      "n": 200,
+      "correct": 194,
+      "accuracy_pct": 97.0,
+      "ci95_low_pct": 93.61,
+      "ci95_high_pct": 98.62
+    },
+    "road_accuracy": {
+      "n": 40,
+      "correct": 39,
+      "accuracy_pct": 97.5,
+      "ci95_low_pct": 87.12,
+      "ci95_high_pct": 99.56
+    },
+    "ward_accuracy": {
+      "n": 12,
+      "correct": 12,
+      "accuracy_pct": 100.0,
+      "ci95_low_pct": 75.75,
+      "ci95_high_pct": 100.0
+    },
+    "on_centerline_rate": {
+      "n": 43,
+      "correct": 43,
+      "accuracy_pct": 100.0,
+      "ci95_low_pct": 91.8,
+      "ci95_high_pct": 100.0
+    }
+  },
+  "predictions": [
+    {
+      "id": "GEO_001",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_002",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_003",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_004",
+      "level": "unresolved",
+      "street": "",
+      "ward": "",
+      "pin": null,
+      "reason": null
+    },
+    {
+      "id": "GEO_005",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_006",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_007",
+      "level": "street",
+      "street": "Hầm chui Nút giao An Phú",
+      "ward": "Phường An Khánh",
+      "pin": [
+        10.791,
+        106.7514
+      ],
+      "reason": "verified_landmark_poi"
+    },
+    {
+      "id": "GEO_008",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "road_unverified"
+    },
+    {
+      "id": "GEO_009",
+      "level": "street",
+      "street": "Chợ Thủ Đức",
+      "ward": "Phường Thủ Đức",
+      "pin": [
+        10.8505,
+        106.7543
+      ],
+      "reason": "verified_landmark_poi"
+    },
+    {
+      "id": "GEO_010",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_011",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_012",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_013",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_014",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "road_unverified"
+    },
+    {
+      "id": "GEO_015",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_016",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_017",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_018",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_019",
+      "level": "ward",
+      "street": "",
+      "ward": "Xã Hưng Long",
+      "pin": [
+        10.6587154,
+        106.6388556
+      ],
+      "reason": "joined_admin_hashtag"
+    },
+    {
+      "id": "GEO_020",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_021",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_022",
+      "level": "street",
+      "street": "Đường Phan Huy Ích",
+      "ward": "Phường An Hội Tây",
+      "pin": [
+        10.837192595025698,
+        106.6362177765744
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_023",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_024",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_025",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_026",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_027",
+      "level": "street",
+      "street": "Cầu Ba Son (Đường R12)",
+      "ward": "Phường An Khánh",
+      "pin": [
+        10.778773700901846,
+        106.71148507771613
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_028",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_029",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_030",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_031",
+      "level": "street",
+      "street": "Đường Phan Huy Ích",
+      "ward": "Phường An Hội Tây",
+      "pin": [
+        10.837192595025698,
+        106.6362177765744
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_032",
+      "level": "street",
+      "street": "Mã Lò",
+      "ward": "Phường Bình Trị Đông",
+      "pin": [
+        10.759537448934408,
+        106.60567705941861
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_033",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_034",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_035",
+      "level": "street",
+      "street": "Trần Xuân Soạn",
+      "ward": "Phường Tân Hưng",
+      "pin": [
+        10.751859225057737,
+        106.71450365596378
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_036",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_037",
+      "level": "street",
+      "street": "Đường Phan Huy Ích",
+      "ward": "Phường An Hội Tây",
+      "pin": [
+        10.837192595025698,
+        106.6362177765744
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_038",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_039",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_040",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "road_unverified"
+    },
+    {
+      "id": "GEO_041",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_042",
+      "level": "street",
+      "street": "Đường Nguyễn Hữu Cảnh",
+      "ward": "Phường Thạnh Mỹ Tây",
+      "pin": [
+        10.792999698778585,
+        106.71806571139562
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_043",
+      "level": "unresolved",
+      "street": "",
+      "ward": "",
+      "pin": null,
+      "reason": null
+    },
+    {
+      "id": "GEO_044",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_045",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_046",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_047",
+      "level": "unresolved",
+      "street": "",
+      "ward": "",
+      "pin": null,
+      "reason": null
+    },
+    {
+      "id": "GEO_048",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_049",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_050",
+      "level": "street",
+      "street": "Đường Nguyễn Bình",
+      "ward": "Xã Hiệp Phước",
+      "pin": [
+        10.6707591,
+        106.7206086
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_051",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_052",
+      "level": "unresolved",
+      "street": "",
+      "ward": "",
+      "pin": null,
+      "reason": null
+    },
+    {
+      "id": "GEO_053",
+      "level": "street",
+      "street": "Đường Bình Quới",
+      "ward": "Phường Bình Quới",
+      "pin": [
+        10.82535004931503,
+        106.73471511501324
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_054",
+      "level": "street",
+      "street": "Trần Xuân Soạn",
+      "ward": "Phường Tân Hưng",
+      "pin": [
+        10.751859225057737,
+        106.71450365596378
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_055",
+      "level": "street",
+      "street": "Đường Chu Văn An",
+      "ward": "Phường Bình Thạnh",
+      "pin": [
+        10.8106732,
+        106.70812335
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_056",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_057",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_058",
+      "level": "ward",
+      "street": "",
+      "ward": "Phường Thủ Đức",
+      "pin": [
+        10.836984399999999,
+        106.75312212941787
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "GEO_059",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_060",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_061",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_062",
+      "level": "street",
+      "street": "Khu đô thị Phú Mỹ Hưng",
+      "ward": "Phường Tân Mỹ",
+      "pin": [
+        10.729,
+        106.7215
+      ],
+      "reason": "verified_landmark_poi"
+    },
+    {
+      "id": "GEO_063",
+      "level": "unresolved",
+      "street": "",
+      "ward": "",
+      "pin": null,
+      "reason": null
+    },
+    {
+      "id": "GEO_064",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_065",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_066",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_067",
+      "level": "street",
+      "street": "Đường Đào Sư Tích",
+      "ward": "Xã Nhà Bè",
+      "pin": [
+        10.713148735758393,
+        106.69980003692028
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_068",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_069",
+      "level": "ward",
+      "street": "",
+      "ward": "Phường Gò Vấp",
+      "pin": [
+        10.832656475,
+        106.67245023179929
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "GEO_070",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_071",
+      "level": "ward",
+      "street": "",
+      "ward": "Phường Thủ Dầu Một",
+      "pin": [
+        10.982856,
+        106.64825643027059
+      ],
+      "reason": "road_unverified"
+    },
+    {
+      "id": "GEO_072",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_073",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_074",
+      "level": "street",
+      "street": "Đường Kinh Dương Vương",
+      "ward": "Phường An Lạc",
+      "pin": [
+        10.743918765581451,
+        106.62149359595242
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_075",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_076",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_077",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_078",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_079",
+      "level": "street",
+      "street": "Tỉnh lộ 43",
+      "ward": "Phường Tam Bình",
+      "pin": [
+        10.877342614996703,
+        106.73195735875265
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_080",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_081",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_082",
+      "level": "street",
+      "street": "Khu vực Ngã tư 550",
+      "ward": "Phường Thuận An",
+      "pin": [
+        10.908,
+        106.702
+      ],
+      "reason": "verified_landmark_poi"
+    },
+    {
+      "id": "GEO_083",
+      "level": "street",
+      "street": "Trần Xuân Soạn",
+      "ward": "Phường Tân Thuận",
+      "pin": [
+        10.751859225057737,
+        106.71450365596378
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_084",
+      "level": "street",
+      "street": "Đường Tô Ngọc Vân",
+      "ward": "Phường Tam Bình",
+      "pin": [
+        10.854002017690378,
+        106.75100376255274
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_085",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_086",
+      "level": "street",
+      "street": "Khu đô thị Phú Mỹ Hưng",
+      "ward": "Phường Tân Mỹ",
+      "pin": [
+        10.729,
+        106.7215
+      ],
+      "reason": "verified_landmark_poi"
+    },
+    {
+      "id": "GEO_087",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_088",
+      "level": "street",
+      "street": "Đường Nguyễn Văn Hưởng",
+      "ward": "Phường An Khánh",
+      "pin": [
+        10.809688973576181,
+        106.73170239268161
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_089",
+      "level": "street",
+      "street": "Đường Huỳnh Tấn Phát",
+      "ward": "Phường Phú Thuận",
+      "pin": [
+        10.734249463998676,
+        106.7308670855876
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_090",
+      "level": "street",
+      "street": "Cầu Ba Son (Đường R12)",
+      "ward": "Phường An Khánh",
+      "pin": [
+        10.778773700901846,
+        106.71148507771613
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_091",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_092",
+      "level": "ward",
+      "street": "",
+      "ward": "Phường Tam Bình",
+      "pin": [
+        10.87077075,
+        106.73578574193431
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "GEO_093",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_094",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_095",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_096",
+      "level": "unresolved",
+      "street": "",
+      "ward": "",
+      "pin": null,
+      "reason": null
+    },
+    {
+      "id": "GEO_097",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_098",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_099",
+      "level": "unresolved",
+      "street": "",
+      "ward": "",
+      "pin": null,
+      "reason": null
+    },
+    {
+      "id": "GEO_100",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_101",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_102",
+      "level": "street",
+      "street": "Phạm Hữu Lầu",
+      "ward": "Phường Tân Mỹ",
+      "pin": [
+        10.704885699999998,
+        106.7352597
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_103",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "road_unverified"
+    },
+    {
+      "id": "GEO_104",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_105",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_106",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_107",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_108",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_109",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_110",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_111",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_112",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_113",
+      "level": "street",
+      "street": "Đường Phan Huy Ích",
+      "ward": "Phường Tân Sơn",
+      "pin": [
+        10.8323388,
+        106.6339538
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_114",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_115",
+      "level": "street",
+      "street": "Lê Văn Việt",
+      "ward": "Phường Tăng Nhơn Phú",
+      "pin": [
+        10.845614555373004,
+        106.7947644610408
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_116",
+      "level": "street",
+      "street": "Đường Nguyễn Gia Trí",
+      "ward": "",
+      "pin": [
+        10.8048581,
+        106.71591165
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_117",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_118",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_119",
+      "level": "street",
+      "street": "Đường Huỳnh Tấn Phát",
+      "ward": "Phường Phú Thuận",
+      "pin": [
+        10.734249463998676,
+        106.7308670855876
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_120",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_121",
+      "level": "street",
+      "street": "Mã Lò",
+      "ward": "Phường Bình Trị Đông",
+      "pin": [
+        10.759537448934408,
+        106.60567705941861
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_122",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_123",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_124",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_125",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_126",
+      "level": "street",
+      "street": "Mã Lò",
+      "ward": "Phường Bình Trị Đông",
+      "pin": [
+        10.759537448934408,
+        106.60567705941861
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_127",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_128",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_129",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_130",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_131",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_132",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "road_unverified"
+    },
+    {
+      "id": "GEO_133",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_134",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_135",
+      "level": "unresolved",
+      "street": "",
+      "ward": "",
+      "pin": null,
+      "reason": null
+    },
+    {
+      "id": "GEO_136",
+      "level": "street",
+      "street": "Đường Phan Huy Ích",
+      "ward": "Phường An Hội Tây",
+      "pin": [
+        10.837192595025698,
+        106.6362177765744
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_137",
+      "level": "unresolved",
+      "street": "",
+      "ward": "",
+      "pin": null,
+      "reason": null
+    },
+    {
+      "id": "GEO_138",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_139",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "road_unverified"
+    },
+    {
+      "id": "GEO_140",
+      "level": "street",
+      "street": "Bệnh viện Quân y 175",
+      "ward": "Phường Hạnh Thông",
+      "pin": [
+        10.8226,
+        106.6787
+      ],
+      "reason": "verified_landmark_poi"
+    },
+    {
+      "id": "GEO_141",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_142",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_143",
+      "level": "unresolved",
+      "street": "",
+      "ward": "",
+      "pin": null,
+      "reason": null
+    },
+    {
+      "id": "GEO_144",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_145",
+      "level": "street",
+      "street": "Đường Nguyễn Hữu Cảnh",
+      "ward": "Phường Thạnh Mỹ Tây",
+      "pin": [
+        10.792999698778585,
+        106.71806571139562
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_146",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_147",
+      "level": "street",
+      "street": "Chợ Thủ Đức",
+      "ward": "Phường Thủ Đức",
+      "pin": [
+        10.8505,
+        106.7543
+      ],
+      "reason": "verified_landmark_poi"
+    },
+    {
+      "id": "GEO_148",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_149",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_150",
+      "level": "street",
+      "street": "Đường Tô Ngọc Vân",
+      "ward": "Phường Tam Bình",
+      "pin": [
+        10.854002017690378,
+        106.75100376255274
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_151",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_152",
+      "level": "street",
+      "street": "Mã Lò",
+      "ward": "Phường Bình Trị Đông",
+      "pin": [
+        10.759537448934408,
+        106.60567705941861
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_153",
+      "level": "street",
+      "street": "Đường Bình Quới",
+      "ward": "Phường Bình Quới",
+      "pin": [
+        10.82535004931503,
+        106.73471511501324
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_154",
+      "level": "street",
+      "street": "Đường Lê Văn Thọ",
+      "ward": "Phường An Hội Đông",
+      "pin": [
+        10.8477059,
+        106.6568792
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_155",
+      "level": "ward",
+      "street": "",
+      "ward": "Phường Bình Đông",
+      "pin": [
+        10.731,
+        106.643
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "GEO_156",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_157",
+      "level": "street",
+      "street": "Lê Văn Lương",
+      "ward": "Xã Nhà Bè",
+      "pin": [
+        10.705094379262095,
+        106.7035583184149
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_158",
+      "level": "street",
+      "street": "Chợ Thủ Đức",
+      "ward": "Phường Thủ Đức",
+      "pin": [
+        10.8505,
+        106.7543
+      ],
+      "reason": "verified_landmark_poi"
+    },
+    {
+      "id": "GEO_159",
+      "level": "street",
+      "street": "Chợ Thủ Đức",
+      "ward": "Phường Thủ Đức",
+      "pin": [
+        10.8505,
+        106.7543
+      ],
+      "reason": "verified_landmark_poi"
+    },
+    {
+      "id": "GEO_160",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_161",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_162",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_163",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_164",
+      "level": "unresolved",
+      "street": "",
+      "ward": "",
+      "pin": null,
+      "reason": null
+    },
+    {
+      "id": "GEO_165",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_166",
+      "level": "street",
+      "street": "Chợ Thủ Đức",
+      "ward": "Phường Thủ Đức",
+      "pin": [
+        10.8505,
+        106.7543
+      ],
+      "reason": "verified_landmark_poi"
+    },
+    {
+      "id": "GEO_167",
+      "level": "street",
+      "street": "Đường Nguyễn Hữu Cảnh",
+      "ward": "Phường Thạnh Mỹ Tây",
+      "pin": [
+        10.792999698778585,
+        106.71806571139562
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_168",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_169",
+      "level": "street",
+      "street": "Bến Nghé",
+      "ward": "Phường Tân Thuận",
+      "pin": [
+        10.75747119085647,
+        106.73255849657994
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_170",
+      "level": "street",
+      "street": "Đường Nguyễn Văn Quá",
+      "ward": "Phường Đông Hưng Thuận",
+      "pin": [
+        10.834818078569059,
+        106.62864794569109
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_171",
+      "level": "street",
+      "street": "Đường Kinh Dương Vương",
+      "ward": "Phường An Lạc",
+      "pin": [
+        10.743918765581451,
+        106.62149359595242
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_172",
+      "level": "street",
+      "street": "Trần Xuân Soạn",
+      "ward": "Phường Tân Hưng",
+      "pin": [
+        10.751859225057737,
+        106.71450365596378
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_173",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_174",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_175",
+      "level": "street",
+      "street": "Đường Nguyễn Hữu Cảnh",
+      "ward": "Phường Thạnh Mỹ Tây",
+      "pin": [
+        10.792999698778585,
+        106.71806571139562
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_176",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_177",
+      "level": "street",
+      "street": "Đường Bùi Văn Ba",
+      "ward": "Phường Tân Thuận",
+      "pin": [
+        10.750274540976038,
+        106.73182866293823
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_178",
+      "level": "street",
+      "street": "Trần Xuân Soạn",
+      "ward": "Phường Tân Hưng",
+      "pin": [
+        10.751859225057737,
+        106.71450365596378
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_179",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_180",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_181",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_182",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_183",
+      "level": "unresolved",
+      "street": "",
+      "ward": "",
+      "pin": null,
+      "reason": null
+    },
+    {
+      "id": "GEO_184",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_185",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_186",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "road_unverified"
+    },
+    {
+      "id": "GEO_187",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_188",
+      "level": "street",
+      "street": "Công viên Lê Thị Riêng",
+      "ward": "Phường Hòa Hưng",
+      "pin": [
+        10.7867,
+        106.6642
+      ],
+      "reason": "verified_landmark_poi"
+    },
+    {
+      "id": "GEO_189",
+      "level": "street",
+      "street": "Takashimaya (Saigon Centre)",
+      "ward": "Phường Sài Gòn",
+      "pin": [
+        10.7731,
+        106.7007
+      ],
+      "reason": "verified_landmark_poi"
+    },
+    {
+      "id": "GEO_190",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_191",
+      "level": "street",
+      "street": "Đường Bình Quới",
+      "ward": "Phường Bình Quới",
+      "pin": [
+        10.82535004931503,
+        106.73471511501324
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_192",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_193",
+      "level": "street",
+      "street": "Đường Xô Viết Nghệ Tĩnh",
+      "ward": "Phường Bình Thạnh",
+      "pin": [
+        10.803850706993707,
+        106.71145823231893
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_194",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_195",
+      "level": "street",
+      "street": "Trần Hưng Đạo",
+      "ward": "Phường An Đông",
+      "pin": [
+        10.755851879911027,
+        106.68330947779006
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_196",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_197",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    },
+    {
+      "id": "GEO_198",
+      "level": "unresolved",
+      "street": "",
+      "ward": "",
+      "pin": null,
+      "reason": null
+    },
+    {
+      "id": "GEO_199",
+      "level": "street",
+      "street": "Đường Lê Văn Thọ",
+      "ward": "Phường Thông Tây Hội",
+      "pin": [
+        10.8443385,
+        106.6570721
+      ],
+      "reason": "named_road"
+    },
+    {
+      "id": "GEO_200",
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "pin": [
+        10.7769,
+        106.7009
+      ],
+      "reason": "city_only"
+    }
+  ],
+  "same_predictions_as_locked": false
+}

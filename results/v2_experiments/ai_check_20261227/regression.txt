@@ -1,0 +1,34 @@
+test_homonym_protection_phu_my_hung_and_tram_phu_an (tests.test_geo_and_veracity_root_fixes.GeoRootCauseFixTests.test_homonym_protection_phu_my_hung_and_tram_phu_an) ... ok
+test_legacy_districts_do_not_collapse_to_single_ward_and_do_not_block_streets (tests.test_geo_and_veracity_root_fixes.GeoRootCauseFixTests.test_legacy_districts_do_not_collapse_to_single_ward_and_do_not_block_streets) ... ok
+test_no_bogus_duong_o_extraction (tests.test_geo_and_veracity_root_fixes.GeoRootCauseFixTests.test_no_bogus_duong_o_extraction) ... ok
+test_regional_simile_and_tp_dot_normalization (tests.test_geo_and_veracity_root_fixes.GeoRootCauseFixTests.test_regional_simile_and_tp_dot_normalization) ... ok
+test_three_region_greater_hcmc_namesake_disambiguation (tests.test_geo_and_veracity_root_fixes.GeoRootCauseFixTests.test_three_region_greater_hcmc_namesake_disambiguation)
+Bình Dương & Bà Rịa - Vũng Tàu remain first-class regions of Greater TP.HCM with zero 65 km cross-jumps. ... ok
+test_zero_far_jumps_across_all_curated_street_hotspots (tests.test_geo_and_veracity_root_fixes.GeoRootCauseFixTests.test_zero_far_jumps_across_all_curated_street_hotspots)
+No anchored street hotspot may ever jump > 1.5 km to a namesake street in another city. ... ok
+test_non_flood_1975_festive_and_policy_guards (tests.test_geo_and_veracity_root_fixes.VeracityRootCauseFixTests.test_non_flood_1975_festive_and_policy_guards) ... ok
+test_semantic_content_score_separates_real_vs_noise (tests.test_geo_and_veracity_root_fixes.VeracityRootCauseFixTests.test_semantic_content_score_separates_real_vs_noise) ... ok
+test_ambiguous_names_and_distant_anchor_are_rejected (tests.test_road_geometry.RoadGeometryTests.test_ambiguous_names_and_distant_anchor_are_rejected) ... ok
+test_live_matcher_uses_verified_geometry_and_retries_temporary_failures (tests.test_road_geometry.RoadGeometryTests.test_live_matcher_uses_verified_geometry_and_retries_temporary_failures) ... ok
+test_local_index_matches_all_official_units_and_archived_labels (tests.test_road_geometry.RoadGeometryTests.test_local_index_matches_all_official_units_and_archived_labels) ... ok
+test_local_index_requires_nearby_road_with_matching_name (tests.test_road_geometry.RoadGeometryTests.test_local_index_requires_nearby_road_with_matching_name) ... ok
+test_multiple_road_ward_pairs_are_preserved_for_live (tests.test_road_geometry.RoadGeometryTests.test_multiple_road_ward_pairs_are_preserved_for_live) ... ok
+test_simulation_uses_shared_osm_pin_and_protects_historical_road (tests.test_road_geometry.RoadGeometryTests.test_simulation_uses_shared_osm_pin_and_protects_historical_road) ... ok
+test_three_levels_and_service_boundary (tests.test_road_geometry.RoadGeometryTests.test_three_levels_and_service_boundary) ... ok
+test_uses_linestring_and_rejects_wrong_name_ward_and_places (tests.test_road_geometry.RoadGeometryTests.test_uses_linestring_and_rejects_wrong_name_ward_and_places) ... ok
+test_fast_path_respects_active_model_empty_vs_heuristic_fallback (tests.test_ai_microservice_contract.AIMicroserviceContractTests.test_fast_path_respects_active_model_empty_vs_heuristic_fallback) ... ok
+test_health_reports_mock_fallback_and_active_states (tests.test_ai_microservice_contract.AIMicroserviceContractTests.test_health_reports_mock_fallback_and_active_states) ... ok
+test_slow_path_and_multimodal_auto_routing (tests.test_ai_microservice_contract.AIMicroserviceContractTests.test_slow_path_and_multimodal_auto_routing) ... ok
+test_veracity_checker_consumes_fast_and_slow_path_responses_cleanly (tests.test_ai_microservice_contract.VeracityCheckerIntegrationTests.test_veracity_checker_consumes_fast_and_slow_path_responses_cleanly) ... ok
+test_veracity_checker_falls_back_cleanly_when_service_unreachable (tests.test_ai_microservice_contract.VeracityCheckerIntegrationTests.test_veracity_checker_falls_back_cleanly_when_service_unreachable) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 109.793s
+
+OK
+[*] Shutting down AI Microservice.
+[*] Shutting down AI Microservice.
+[*] Shutting down AI Microservice.
+[*] Shutting down AI Microservice.
+[*] Shutting down AI Microservice.
+[*] Shutting down AI Microservice.

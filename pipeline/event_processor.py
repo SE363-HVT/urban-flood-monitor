@@ -524,8 +524,75 @@ BDS_REGEX_PATTERNS = [
     re.compile(r'\bib\s+\d{8,12}\b', re.IGNORECASE),
 ]
 
+HISTORICAL_AND_FESTIVE_NOISE_KEYWORDS = [
+    # Historical 1975 "Sài Gòn thất thủ" & non-flood historical/archive topics
+    "30/4/1975", "30.4.1975", "30 tháng 4 năm 1975", "29 tháng 4 năm 1975",
+    "tháng 4/1975", "tháng 5/1975", "trước 1975", "sau 1975", "năm 1975",
+    "fall of saigon", "vnch", "quân lực việt nam cộng hòa", "chánh quyền quốc gia",
+    "đại sứ quán hoa kỳ", "thực tập sinh 1975", "phước long thất thủ",
+    # Festive / holiday / food / metaphor "ngập tràn" / "tràn ngập" non-flood posts
+    "ngập tràn không khí", "ngập không khí", "không khí giáng sinh", "sắc giáng sinh",
+    "không khí noel", "giáng sinh ngập tràn", "sắc xuân tràn ngập", "không khí mùa xuân",
+    "không khí tết trung thu", "không khí halloween", "cờ đỏ sao vàng tràn ngập",
+    "ngập tràn cây xanh", "tràn ngập hương thơm", "nhân ngập tràn", "tràn ngập tinh tế",
+    "ngập kèo", "rút căm vô vỏ", "ngập rác",
+    # Entertainment / movie trailer / sewer-cleaning / flood-door ads / civil tips
+    "trailer phim", "ra mắt trailer", "cầu cạn vành đai 3", "trước ngày thông xe",
+    "thông nghẹt cống", "thông nghẹt bồn cầu", "rút hầm cầu",
+    "cửa chống ngập", "triển lãm", "bí kíp để xe không chết máy",
+    "bánh tráng gói ram", "cứu cánh cho dân sài gòn mùa ngập",
+]
+
+POLICY_OR_FORECAST_CUES = [
+    "dự án chống ngập", "siêu dự án chống ngập", "siêu dự án 10.000", "10.000 tỷ", "10.000 tỉ",
+    "140.000 tỷ", "140.000 tỉ", "142.000 tỷ", "142.000 tỉ", "quỹ đất thanh toán",
+    "tái cấp vốn", "tháo gỡ nút thắt", 'tháo gỡ "nút thắt"', "tái khởi động dự án",
+    "khởi động lại dự án", "sắp vận hành dự án", "sắp về đích", "bài toán thoát ngập",
+    "lên kế hoạch xóa sổ", "cách nào 'xóa sổ'", "cách nào xóa sổ",
+    "cảnh báo 122 điểm", "danh sách 122 điểm", "122 điểm có nguy cơ ngập", "122 điểm ngập",
+    "159 điểm ngập", "tra cứu 159 điểm", "3 bí kíp đường về nhà",
+    "dự báo đỉnh triều", "đỉnh triều dự báo", "dự báo triều cường", "dự báo thời tiết",
+    "được dự báo", "dự báo mưa", "dự báo tp. hồ chí minh", "bản tin cảnh báo triều cường",
+    "cảnh báo triều cường trên sông", "cảnh báo triều cường lên cao", "nhận định của chúng tôi",
+]
+
+ACTIVE_OBSERVED_INCIDENT_CUES = [
+    "ngay lúc này", "đang ngập sâu", "hiện đang ngập", "xe chết máy la liệt",
+    "chết máy hàng loạt", "tràn vào nhà dân", "nước tràn vào hàng trăm nhà",
+    "lội nước về nhà", "bì bõm lội nước", "ngập hơn 1m", "ngập tới 1 mét",
+    "ngập sâu hơn 1 mét", "ngập ngang yên xe", "nhiều phương tiện chết máy",
+    "nhiều xe chết máy", "vẫn ngập sâu", "đã xảy ra ngập", "chìm trong biển nước",
+]
+
+
+def is_policy_or_forecast_non_incident(text: str) -> bool:
+    """
+    Phân biệt bài tin chính sách/dự án chống ngập, danh sách tĩnh 122/159 điểm hoặc
+    bản tin dự báo tương lai (không phải sự cố ngập đang diễn ra tại hiện trường).
+    """
+    if not text:
+        return False
+    tl = unicodedata.normalize("NFC", text).lower()
+    if any(k in tl for k in POLICY_OR_FORECAST_CUES):
+        # Boilerplate "cảnh báo 122 điểm" / "dự án 10.000 tỷ" / "dự báo đỉnh triều" luôn là non-incident
+        strong_static = (
+            "122 điểm", "159 điểm", "10.000 tỷ", "10.000 tỉ", "140.000 tỷ", "142.000 tỷ",
+            "dự báo đỉnh triều", "đỉnh triều dự báo", "dự báo thời tiết", "được dự báo",
+            "tái khởi động dự án", "khởi động lại dự án", "tái cấp vốn", "sắp vận hành",
+            "lên kế hoạch xóa sổ", "bài toán thoát ngập", "3 bí kíp", "quỹ đất thanh toán",
+            "bản tin cảnh báo", "dự báo tp. hồ chí minh",
+        )
+        if any(sk in tl for sk in strong_static):
+            return True
+        if not any(ak in tl for ak in ACTIVE_OBSERVED_INCIDENT_CUES):
+            return True
+    return False
+
+
 def contains_spam_or_noise(text: str) -> bool:
     text_lower = text.lower()
+    if any(k in text_lower for k in HISTORICAL_AND_FESTIVE_NOISE_KEYWORDS):
+        return True
     if any(p.search(text_lower) for p in BDS_REGEX_PATTERNS):
         return True
     if any(k in text_lower for k in BDS_SPAM_KEYWORDS):
@@ -568,6 +635,14 @@ def clean_stream_text(raw_text: str) -> Optional[str]:
     return text
 
 
+# Waiting for flood water to recede is different from observing a cleared road.
+_WAIT_FOR_WATER = re.compile(r"\b(?:chờ|đợi)(?:\s+cho)?\s+nước\s+rút\b")
+_OBSERVED_TIDE = re.compile(
+    r"\b(?:bì bõm|tràn (?:qua )?vào nhà|lội nước|ngập (?:sâu|nặng|lênh láng))\b"
+)
+_FUTURE_TIDE = re.compile(r"\b(?:sẽ|dự báo|có thể|nguy cơ|dự kiến|đề phòng|khả năng)\b")
+
+
 def analyze_severity_heuristic(text: str) -> Optional[Dict[str, Any]]:
     """
     Phân tích mức độ nghiêm trọng và trích xuất thực thể biểu hiện ngập lụt.
@@ -602,7 +677,8 @@ def analyze_severity_heuristic(text: str) -> Optional[Dict[str, Any]]:
         "nước đã rút", "nước rút", "đã rút hết", "khô ráo", "thông thoáng",
         "hết ngập", "xe cộ lưu thông bình thường", "nước rút dần", "không còn ngập"
     ]
-    if any(pk in lower_raw for pk in pos_keywords):
+    recovery_text = _WAIT_FOR_WATER.sub(" ", lower_raw)
+    if any(pk in recovery_text for pk in pos_keywords):
         return {
             "opinion": "nước đã rút / thông thoáng",
             "sentiment": "positive",
@@ -616,6 +692,12 @@ def analyze_severity_heuristic(text: str) -> Optional[Dict[str, Any]]:
         "dự báo triều cường", "cảnh báo triều cường", "dự báo ngập",
         "cảnh báo ngập", "có thể gây ngập", "triều cường đạt đỉnh", "khả năng ngập"
     ]
+    if ("triều cường đạt đỉnh" in lower_raw and _OBSERVED_TIDE.search(lower_raw)
+            and not _FUTURE_TIDE.search(lower_raw)):
+        return {
+            "opinion": "ngập do triều cường", "sentiment": "negative",
+            "polarity": "NEG", "severity_level": "high", "weight": 3.0,
+        }
     if any(nk in lower_raw for nk in neu_keywords) and not any(hk in clean_text for hk in HIGH_SEVERITY_KEYWORDS):
         return {
             "opinion": "dự báo triều cường",

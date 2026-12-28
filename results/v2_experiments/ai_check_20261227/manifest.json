@@ -1,0 +1,37 @@
+{
+  "version": "2026-12-27",
+  "documents": {
+    "documents\\dataset_pipeline_v2\\HUONG_DAN_LO_TRINH_GAN_NHAN_VA_SUA_DO_AN_THEO_GOP_Y_THAY.md": {
+      "prefix_bytes": 48265,
+      "prefix_sha256": "030207ed366ae07448f49b2444718f6015827fad7ea7b674544e9a8010e5cc86",
+      "after_append_sha256": "865b8b2499ffbccb14e8b32280776ba74eeab637f9eee7c554491e94a09094a9"
+    },
+    "documents\\dataset_pipeline_v2\\KE_HOACH_THUC_HIEN_GIAI_DOAN_8_10_THUC_NGHIEM_VA_CHAY_MODEL.md": {
+      "prefix_bytes": 27070,
+      "prefix_sha256": "c71d40f7dbc086fcca19bfec69dd70bb09158422de0c550550ae4f84fc227d95",
+      "after_append_sha256": "3aca2e033be65cb0e96539ffb676a18b9d689ac1ad3d967641643100422d065c"
+    }
+  },
+  "metrics_sha256": {
+    "a1.json": "e28a688083bd582b7be197deb71d8fe6c1a510732353d79d693cee93c4c5147a",
+    "a2.json": "e0bf786f749160709abf3e99e16e3d03ed226b675c1e52346d6c12bd3824544d",
+    "checks.json": "ea240d07fdbf4127e37aebbd2ab6375ffdd2f6ef81bd09f4561f9d942988bca7",
+    "diagnostics.py": "328f8e240c3a59abd38e307955fb542567ee6bdddce55dba970e7a2be130ce15",
+    "inputs.json": "6e18c4c9c9904f5af97a5554f44c6ab917da9e6e6e8a848ff1cbe2d4a71d09c6",
+    "integrity.json": "bda8c6110fc4fb2cd7947bc04d0366b3721967105400ff914d3b09f837e48ce9",
+    "media.json": "7fc8fc15acb42dd1a8b9d084cb93b88e23d085137bf468d2bee9c95c07fe4c33",
+    "media_probe.py": "c5cfa34a335ffe51bdf85947acafbae683cbe3ea949145b914300d9d967601e4",
+    "regression.txt": "38052871bbaef03a32ac6788c3836cfb05cbcf8881ebf31ac640d7408fc8ef8d",
+    "replay_ai.py": "713d98e30394971d603d091b8f6b0628768ea06c604793be6ffc7068c6192d18",
+    "stream.json": "8c01abb5054d747e35e00506800b2a06f03e69a372331dcf78016dc4f62b4c8b",
+    "stream_ai.py": "e610006284e5a51dae6ef17a2f2e9f7ed38a009438a82201ed5346fbfb7e7c2a",
+    "verify_stream.py": "8429c9de0beebd47d782850507b509f91cc035043f3e9aa54071328488738a95",
+    "repeat/a1.json": "e28a688083bd582b7be197deb71d8fe6c1a510732353d79d693cee93c4c5147a",
+    "repeat/integrity.json": "bda8c6110fc4fb2cd7947bc04d0366b3721967105400ff914d3b09f837e48ce9",
+    "repeat/stream.json": "42d5549aa9ab48e8a0917878612f6cbf08e0de3158728febef1346ef9b66e1ab"
+  },
+  "identical_stream_rows": true,
+  "repeat_python_exit": 0,
+  "first_full_shell_exit": 1,
+  "tests": 21
+}

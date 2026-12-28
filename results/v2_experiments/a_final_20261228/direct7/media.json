@@ -1,0 +1,34 @@
+{
+  "scope": "local transport/inference only; unrelated dashboard poster + project audio + test caption; no accuracy claim",
+  "async_stream": {
+    "first_snapshot_s": 0.082,
+    "final_snapshot_s": 4.538,
+    "status": "confirmed",
+    "primary_unchanged": true,
+    "state": "completed",
+    "transcript_chars": 250
+  },
+  "endpoint": "slow_path",
+  "latency_ms": 7191.0,
+  "transcript_chars": 250,
+  "visual": {
+    "checked": true,
+    "is_flood": false,
+    "confidence": 0.08,
+    "water_level_detected": "shallow"
+  },
+  "triplets": 1,
+  "score": 0.8,
+  "via_checker": {
+    "source": "friend_multimodal_ai",
+    "branch": "slow_path",
+    "elapsed_ms": 5262.9,
+    "timeout_used": 25.0,
+    "fallback_reason": null
+  },
+  "requests": {
+    "('GET', '/index.html')": 6,
+    "('GET', '/poster.png')": 3,
+    "('GET', '/sample.mp4')": 3
+  }
+}

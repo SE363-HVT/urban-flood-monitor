@@ -1,0 +1,1058 @@
+{
+  "checks": {
+    "kafka": 400,
+    "raw_unique": 400,
+    "delta_unique": 353,
+    "delta_commits": 4,
+    "hourly_input": 353,
+    "verified_redis_geo_timeline_file": 319,
+    "ai_in_records": 353,
+    "unchanged_hashed_inputs": true,
+    "a1_serialized_predictions_equal": true,
+    "a2_negative_confirmed_roots_on_map": 51,
+    "control_only": "rescore of saved feature vectors without changing routing/AI outputs, not a deployed change",
+    "simulated_semantic_content": {
+      "confirmed": {
+        "tp": 90,
+        "fp": 2,
+        "tn": 98,
+        "fn": 10,
+        "precision_pct": 97.83,
+        "recall_pct": 90.0,
+        "f1_pct": 93.75,
+        "accuracy": {
+          "n": 200,
+          "correct": 188,
+          "accuracy_pct": 94.0,
+          "ci95_low_pct": 89.81,
+          "ci95_high_pct": 96.53
+        }
+      },
+      "confirmed_or_suspect": {
+        "tp": 94,
+        "fp": 2,
+        "tn": 98,
+        "fn": 6,
+        "precision_pct": 97.92,
+        "recall_pct": 94.0,
+        "f1_pct": 95.92,
+        "accuracy": {
+          "n": 200,
+          "correct": 192,
+          "accuracy_pct": 96.0,
+          "ci95_low_pct": 92.31,
+          "ci95_high_pct": 97.96
+        }
+      },
+      "status_counts": {
+        "unverified": 5,
+        "not_served": 33,
+        "rejected": 66,
+        "confirmed": 92,
+        "suspect": 4
+      }
+    }
+  },
+  "simulated_rows": [
+    {
+      "id": "VER_001",
+      "is_real_flood": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "VER_002",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_003",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_004",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_005",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_006",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_007",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_008",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_009",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_010",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_011",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_012",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_013",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_014",
+      "is_real_flood": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "VER_015",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_016",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_017",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_018",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_019",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_020",
+      "is_real_flood": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "VER_021",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_022",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_023",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_024",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_025",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_026",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_027",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_028",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_029",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_030",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_031",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_032",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_033",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_034",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_035",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_036",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_037",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_038",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_039",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_040",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_041",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_042",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_043",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_044",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_045",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_046",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_047",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_048",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_049",
+      "is_real_flood": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "VER_050",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_051",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_052",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_053",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_054",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_055",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_056",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_057",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_058",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_059",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_060",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_061",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_062",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_063",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_064",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_065",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_066",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_067",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_068",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_069",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_070",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_071",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_072",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_073",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_074",
+      "is_real_flood": 1,
+      "status": "suspect"
+    },
+    {
+      "id": "VER_075",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_076",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_077",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_078",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_079",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_080",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_081",
+      "is_real_flood": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "VER_082",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_083",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_084",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_085",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_086",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_087",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_088",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_089",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_090",
+      "is_real_flood": 0,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_091",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_092",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_093",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_094",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_095",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_096",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_097",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_098",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_099",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_100",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_101",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_102",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_103",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_104",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_105",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_106",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_107",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_108",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_109",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_110",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_111",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_112",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_113",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_114",
+      "is_real_flood": 1,
+      "status": "suspect"
+    },
+    {
+      "id": "VER_115",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_116",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_117",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_118",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_119",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_120",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_121",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_122",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_123",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_124",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_125",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_126",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_127",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_128",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_129",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_130",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_131",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_132",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_133",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_134",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_135",
+      "is_real_flood": 0,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_136",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_137",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_138",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_139",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_140",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_141",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_142",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_143",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_144",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_145",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_146",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_147",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_148",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_149",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_150",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_151",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_152",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_153",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_154",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_155",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_156",
+      "is_real_flood": 1,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_157",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_158",
+      "is_real_flood": 1,
+      "status": "suspect"
+    },
+    {
+      "id": "VER_159",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_160",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_161",
+      "is_real_flood": 1,
+      "status": "suspect"
+    },
+    {
+      "id": "VER_162",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_163",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_164",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_165",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_166",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_167",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_168",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_169",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_170",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_171",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_172",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_173",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_174",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_175",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_176",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_177",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_178",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_179",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_180",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_181",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_182",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_183",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_184",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_185",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_186",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_187",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_188",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_189",
+      "is_real_flood": 0,
+      "status": "not_served"
+    },
+    {
+      "id": "VER_190",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_191",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_192",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_193",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_194",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_195",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_196",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_197",
+      "is_real_flood": 0,
+      "status": "rejected"
+    },
+    {
+      "id": "VER_198",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_199",
+      "is_real_flood": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "VER_200",
+      "is_real_flood": 0,
+      "status": "rejected"
+    }
+  ]
+}

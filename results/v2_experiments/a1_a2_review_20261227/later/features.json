@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "NEW_003",
+    "cleaned": false,
+    "text_sha256": "1e1e321578912d5eb7df04068a99ef405a3ffb1ad4387e5708bf7b9100ea32be",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798384048,
+    "historical_timestamp": 1795936739,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_080",
+    "cleaned": true,
+    "text_sha256": "3fd5054ce90b25e7ada6ac37d92f47a577e33e40f978be5536c458215f50ee6a",
+    "location": {
+      "street": "Trần Xuân Soạn",
+      "ward": "Phường Tân Hưng",
+      "lat": 10.751859225057737,
+      "lon": 106.71450365596378,
+      "cause": "tide",
+      "precision": "street"
+    },
+    "create_time": 1798382308,
+    "historical_timestamp": 1795782083,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 1.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (1.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_022",
+    "cleaned": false,
+    "text_sha256": "51c66e6c81a07f89b69313ae7004e842efa99ff20cca4c16ed26c5a22394a076",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798384168,
+    "historical_timestamp": 1795938380,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_067",
+    "cleaned": false,
+    "text_sha256": "efb9c8a9090bddfa70b6de7f593fea6499a530184aaabd499c4dd9af78f9063c",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798382008,
+    "historical_timestamp": 1795678605,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_059",
+    "cleaned": false,
+    "text_sha256": "a3bb3eaccca9ed2b30d348ef1f5c9a1bf47bbf28c9e2536bb64f62202a0b746c",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798382608,
+    "historical_timestamp": 1795842121,
+    "tidal": false,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_009",
+    "cleaned": true,
+    "text_sha256": "860d2b61af8e05c833a40e29ded9a20f4733886bb8daf973e1669f667e6f0220",
+    "location": {
+      "street": "",
+      "ward": "Phường Tân Mỹ",
+      "lat": 10.728286275,
+      "lon": 106.7249272540434,
+      "cause": "rain",
+      "precision": "ward"
+    },
+    "create_time": 1798380268,
+    "historical_timestamp": 1795398732,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_025",
+    "cleaned": false,
+    "text_sha256": "445c595772b8006e9519edfa2219e41b7e3532ccea026769cecb60de2bac1996",
+    "location": {
+      "street": "Nguyễn Văn Quỳ",
+      "ward": "Phường Phú Thuận",
+      "lat": 10.738543207447563,
+      "lon": 106.73243879513277,
+      "cause": "tide",
+      "precision": "street"
+    },
+    "create_time": 1798384288,
+    "historical_timestamp": 1795939820,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_058",
+    "cleaned": false,
+    "text_sha256": "eac847c731228c40aba7dd6d6ac610504f8047f2ea7501465c624abf09076630",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798379788,
+    "historical_timestamp": 1794402900,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.5,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.5 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_023",
+    "cleaned": true,
+    "text_sha256": "5e9ed37f07f9ade699669d97e61fea62e3cbb2820e9dc1a826c02dfc61923f39",
+    "location": {
+      "street": "",
+      "ward": "Xã Hiệp Phước",
+      "lat": 10.664852075,
+      "lon": 106.70865088727587,
+      "cause": "rain",
+      "precision": "ward"
+    },
+    "create_time": 1798382188,
+    "historical_timestamp": 1795747998,
+    "tidal": true,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_072",
+    "cleaned": true,
+    "text_sha256": "9ab27c6f1a73f97b7db5aefa72abd1607854fe3e5367e72427fb0ddcd94a0487",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798381168,
+    "historical_timestamp": 1795599743,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.2,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.2 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_016",
+    "cleaned": false,
+    "text_sha256": "8e50306a7e95f1d9808e62a5f03f961787c1418b8def06d467c84ee14bdcae93",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798381588,
+    "historical_timestamp": 1795615901,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_005",
+    "cleaned": false,
+    "text_sha256": "0e17c5829fd2f3a8647136bdf25c07c44205f80106c3eae1bdb484564eb0de58",
+    "location": {
+      "street": "",
+      "ward": "Xã Đông Thạnh",
+      "lat": 10.911998125,
+      "lon": 106.65183904736335,
+      "cause": "rain",
+      "precision": "ward"
+    },
+    "create_time": 1798384408,
+    "historical_timestamp": 1795941794,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.3,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.3 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_007",
+    "cleaned": false,
+    "text_sha256": "a8fb4eb67f89b56483a9cf37613ca3b347228afff8c8de5ee1ccb2f18da85d60",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798380148,
+    "historical_timestamp": 1795348851,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_038",
+    "cleaned": true,
+    "text_sha256": "697ce349911d524bfd79a96f6a0d16bb1ea711e457ec5fce5f983ce8cf435172",
+    "location": {
+      "street": "Đường Bùi Văn Ba",
+      "ward": "Phường Tân Thuận",
+      "lat": 10.750274540976038,
+      "lon": 106.73182866293823,
+      "cause": "rain",
+      "precision": "street"
+    },
+    "create_time": 1798384228,
+    "historical_timestamp": 1795938488,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_050",
+    "cleaned": true,
+    "text_sha256": "eb76cd9bcee55a9e705208ba6b11ca4811995c9dcd0ad79f6b8a8b75c3fd5124",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798383208,
+    "historical_timestamp": 1795880793,
+    "tidal": true,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_049",
+    "cleaned": true,
+    "text_sha256": "38adb481c35e3999057dd5c8ae8b20bc44859886059e57741606c8488e5254de",
+    "location": {
+      "street": "",
+      "ward": "Phường An Lạc",
+      "lat": 10.74642455,
+      "lon": 106.61303320956998,
+      "cause": "rain",
+      "precision": "ward"
+    },
+    "create_time": 1798383508,
+    "historical_timestamp": 1795920898,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_043",
+    "cleaned": true,
+    "text_sha256": "f24be5f4ed48ee057effb36e51d5d94cb47b85562b8928ed43294b8dd50e75ff",
+    "location": {
+      "street": "Lê Văn Lương",
+      "ward": "Xã Nhà Bè",
+      "lat": 10.705094379262095,
+      "lon": 106.7035583184149,
+      "cause": "tide",
+      "precision": "street"
+    },
+    "create_time": 1798381768,
+    "historical_timestamp": 1795657639,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_075",
+    "cleaned": false,
+    "text_sha256": "b9eef41875784bf1797f33c725fc6862b5decb5fe92281444c27a1ed2e107619",
+    "location": {
+      "street": "Đường Huỳnh Tấn Phát",
+      "ward": "Phường Phú Thuận",
+      "lat": 10.734249463998676,
+      "lon": 106.7308670855876,
+      "cause": "rain",
+      "precision": "street"
+    },
+    "create_time": 1798381288,
+    "historical_timestamp": 1795600286,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.3,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.3 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_055",
+    "cleaned": false,
+    "text_sha256": "78774d6d36b2bd13c7224b56516cc2908429b2641449654e42e7b3ac1a2ef9d4",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798380388,
+    "historical_timestamp": 1795400163,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_070",
+    "cleaned": true,
+    "text_sha256": "b02d29f63c4d17416fa34a4d5455ed64219e1dc8da86b635298681b2bc852802",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798379968,
+    "historical_timestamp": 1795241181,
+    "tidal": true,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_013",
+    "cleaned": false,
+    "text_sha256": "7470d4579b01c56facf3e3421202e722770cf418caee593ef8cea1aaf42bef03",
+    "location": {
+      "street": "Trần Xuân Soạn",
+      "ward": "Phường Tân Hưng",
+      "lat": 10.751859225057737,
+      "lon": 106.71450365596378,
+      "cause": "tide",
+      "precision": "street"
+    },
+    "create_time": 1798383268,
+    "historical_timestamp": 1795911200,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_035",
+    "cleaned": false,
+    "text_sha256": "82a6f0ef446ff5bed3a9605128388f753812c6bf56c81549861545c4808d67f6",
+    "location": {
+      "street": "Trần Xuân Soạn",
+      "ward": "Phường Tân Hưng",
+      "lat": 10.751859225057737,
+      "lon": 106.71450365596378,
+      "cause": "tide",
+      "precision": "street"
+    },
+    "create_time": 1798382908,
+    "historical_timestamp": 1795858800,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 3.2,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (3.2 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_029",
+    "cleaned": false,
+    "text_sha256": "21ed9ad7fc647b79e790b9f0796b402f186f4a46120ccc473966950b1e0d7c5f",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798380988,
+    "historical_timestamp": 1795592345,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_018",
+    "cleaned": true,
+    "text_sha256": "87f857e1df4d5f9aa1935b9a5b36a6a8dcb0790769a06a1434bbb9cff0d289f3",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798381948,
+    "historical_timestamp": 1795671047,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_079",
+    "cleaned": false,
+    "text_sha256": "c71c155179965ac0186433b5313b1df7df3f712d782e6aba46d47d0431a0499e",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798384348,
+    "historical_timestamp": 1795940715,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_061",
+    "cleaned": false,
+    "text_sha256": "8c11cfdbca3b324e0326154d096d88ac86c6f84684cb4d7deed9e309a05b6512",
+    "location": {
+      "street": "",
+      "ward": "Phường Thới An",
+      "lat": 10.87847015,
+      "lon": 106.66352171303278,
+      "cause": "rain",
+      "precision": "ward"
+    },
+    "create_time": 1798383688,
+    "historical_timestamp": 1795927712,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_037",
+    "cleaned": false,
+    "text_sha256": "6a7bc47dcde60026075c878d06a8697f0de6f9362af6d49cec9944bfb1963a1e",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798379728,
+    "historical_timestamp": 1794354464,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_071",
+    "cleaned": false,
+    "text_sha256": "7b60bcea8a3ee0f588ecb86126f66544631cdd6e394f802f5aa62072b798b70e",
+    "location": {
+      "street": "",
+      "ward": "Phường Phú An",
+      "lat": 11.030062449999999,
+      "lon": 106.61934349819262,
+      "cause": "rain",
+      "precision": "ward"
+    },
+    "create_time": 1798380448,
+    "historical_timestamp": 1795401600,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_076",
+    "cleaned": true,
+    "text_sha256": "9710dc4173706ae1b942e71f1c45041a32b86469ac1d13b10c5d68ce229402b0",
+    "location": {
+      "street": "Võ Văn Kiệt",
+      "ward": "Phường An Lạc",
+      "lat": 10.743190498897526,
+      "lon": 106.64928831492615,
+      "cause": "tide",
+      "precision": "street"
+    },
+    "create_time": 1798382248,
+    "historical_timestamp": 1795780810,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 1.0,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (1.0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_078",
+    "cleaned": true,
+    "text_sha256": "6b133db9efbba1c4603f1887f802493485486dfe3cd872df059feb66135723fe",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798379668,
+    "historical_timestamp": 1794124800,
+    "tidal": true,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_033",
+    "cleaned": false,
+    "text_sha256": "585afa3c8d6c1abdb91ab15081fcbe4d0bd225cc3c61fe2caba8744e469879fb",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798380088,
+    "historical_timestamp": 1795339572,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_036",
+    "cleaned": false,
+    "text_sha256": "a7790d513a868e2759bb1d2a7c88f4191473cb8fe28aad14f23ed900c308ac32",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798381828,
+    "historical_timestamp": 1795664700,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_040",
+    "cleaned": true,
+    "text_sha256": "d9e1f66b22a7e22678bcc1c23b224e6b44f9c5a035d8941a9a191e828fe73028",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798381048,
+    "historical_timestamp": 1795593941,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_065",
+    "cleaned": false,
+    "text_sha256": "7479c9a1092b647bfc1d220de8d80fb1791fa7c29c88e044efaa7ca55dc674a3",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798384528,
+    "historical_timestamp": 1797428771,
+    "tidal": true,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_081",
+    "cleaned": false,
+    "text_sha256": "cfb7a3dbac29038993aeab5513dafed937d968167392338c06da3096b4914cb8",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798384108,
+    "historical_timestamp": 1795937483,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_012",
+    "cleaned": false,
+    "text_sha256": "08868a6b69afcd3e3f7a9072933d74ae3eaf6c5ad0eef4ea80cd94aa26547ddb",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798382488,
+    "historical_timestamp": 1795827966,
+    "tidal": true,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_064",
+    "cleaned": false,
+    "text_sha256": "3fb6ceb0a0f3111e42738ce75803f9a692214c8a8cda80918e00be0d0240fc59",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798382848,
+    "historical_timestamp": 1795856400,
+    "tidal": false,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_046",
+    "cleaned": false,
+    "text_sha256": "fddd369193757144edc144fc4e4605f12d2f2648be592951edb6edd7923d7a2a",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798381228,
+    "historical_timestamp": 1795600018,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.2,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.2 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_082",
+    "cleaned": false,
+    "text_sha256": "79b96c5f97a43539e1f042e92d10531e84c8e731469e09b7d94792b4ce68d3d0",
+    "location": {
+      "street": "Trần Xuân Soạn",
+      "ward": "Phường Tân Hưng",
+      "lat": 10.751859225057737,
+      "lon": 106.71450365596378,
+      "cause": "tide",
+      "precision": "street"
+    },
+    "create_time": 1798383028,
+    "historical_timestamp": 1795872960,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 1.3,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (1.3 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_015",
+    "cleaned": false,
+    "text_sha256": "fd0a2256e9fc276f6ad8483a2732bc2daa3bfab238f6dfbd368bd9671f423bfd",
+    "location": {
+      "street": "",
+      "ward": "Phường Tam Bình",
+      "lat": 10.87077075,
+      "lon": 106.73578574193431,
+      "cause": "rain",
+      "precision": "ward"
+    },
+    "create_time": 1798383868,
+    "historical_timestamp": 1795931076,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_028",
+    "cleaned": false,
+    "text_sha256": "175000c1cbaf99af8c3281b0f59b4fddd0192630d2659623a42f94f78a4ab499",
+    "location": {
+      "street": "Trần Xuân Soạn",
+      "ward": "Phường Tân Hưng",
+      "lat": 10.751859225057737,
+      "lon": 106.71450365596378,
+      "cause": "tide",
+      "precision": "street"
+    },
+    "create_time": 1798381468,
+    "historical_timestamp": 1795615200,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_057",
+    "cleaned": false,
+    "text_sha256": "7714345420ddf8fa2664364c6fe132af9825ab0c9e7c6d810a544bf5826d4c2d",
+    "location": {
+      "street": "",
+      "ward": "Phường Gia Định",
+      "lat": 10.801419,
+      "lon": 106.70174930703126,
+      "cause": "rain",
+      "precision": "ward"
+    },
+    "create_time": 1798384468,
+    "historical_timestamp": 1797401937,
+    "tidal": false,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_066",
+    "cleaned": true,
+    "text_sha256": "7078a5b77effc64cdb4f0ed491168fbf5ffbb271b4742e7a5e45cb1526f10657",
+    "location": {
+      "street": "Bến Nghé",
+      "ward": "Phường Tân Thuận",
+      "lat": 10.75747119085647,
+      "lon": 106.73255849657994,
+      "cause": "tide",
+      "precision": "street"
+    },
+    "create_time": 1798381888,
+    "historical_timestamp": 1795670272,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_030",
+    "cleaned": true,
+    "text_sha256": "9f863780fd621f914bd839324dc0c9714958df23cff0ffb8e6e72812ecd7c718",
+    "location": {
+      "street": "Đường Nguyễn Bình",
+      "ward": "Xã Hiệp Phước",
+      "lat": 10.6707591,
+      "lon": 106.7206086,
+      "cause": "rain",
+      "precision": "street"
+    },
+    "create_time": 1798381348,
+    "historical_timestamp": 1795607934,
+    "tidal": true,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_031",
+    "cleaned": false,
+    "text_sha256": "7696279ba08034790b33ede71cfaa656d7c684b861e97f2920c09f31d2d6b56d",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798383988,
+    "historical_timestamp": 1795935121,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_069",
+    "cleaned": false,
+    "text_sha256": "883655d6638fb794bb22f53f01fcc7f977f73907a8f0d9aacb51dbd62f7863dc",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798381528,
+    "historical_timestamp": 1795615437,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_053",
+    "cleaned": false,
+    "text_sha256": "7ac96795ebba9c51d8b315b556d38e036b2053330e11d3775918eb0ea87dcd6a",
+    "location": {
+      "street": "Lê Văn Lương",
+      "ward": "Xã Nhà Bè",
+      "lat": 10.705094379262095,
+      "lon": 106.7035583184149,
+      "cause": "tide",
+      "precision": "street"
+    },
+    "create_time": 1798380928,
+    "historical_timestamp": 1795586231,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_032",
+    "cleaned": false,
+    "text_sha256": "33ee0f90f0dfc5facef6f7ee98b4e4d1c51956d317de72045fc06d31914d7cd1",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798383748,
+    "historical_timestamp": 1795928429,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_010",
+    "cleaned": true,
+    "text_sha256": "147421fb60f2569f82f8a091aa151058038e7f51c82867f2bbbba34fcceb2d55",
+    "location": {
+      "street": "",
+      "ward": "Xã Nhà Bè",
+      "lat": 10.69541185,
+      "lon": 106.71482950890694,
+      "cause": "rain",
+      "precision": "ward"
+    },
+    "create_time": 1798381648,
+    "historical_timestamp": 1795650589,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_041",
+    "cleaned": true,
+    "text_sha256": "d83b055b84f900d1a1c7b483d29995075e110e26b62941b28454b5b548710291",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798382548,
+    "historical_timestamp": 1795840717,
+    "tidal": true,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_017",
+    "cleaned": false,
+    "text_sha256": "d572b138f3430e056f9bbac57cd0f0be1fa29a82bf5b834bb8f3e2fd343214bd",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798380208,
+    "historical_timestamp": 1795354134,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_062",
+    "cleaned": false,
+    "text_sha256": "e48776629da470f5e6c425aa9068574180211691bc7a8a988dbd8bbd570c0ce2",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798383628,
+    "historical_timestamp": 1795925876,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_054",
+    "cleaned": false,
+    "text_sha256": "f0f97b540b6aaa1c1928af856a76c001bf3143b6b658cd92ec57c9bc2d266e7a",
+    "location": {
+      "street": "Võ Văn Kiệt",
+      "ward": "Phường An Lạc",
+      "lat": 10.743190498897526,
+      "lon": 106.64928831492615,
+      "cause": "tide",
+      "precision": "street"
+    },
+    "create_time": 1798383808,
+    "historical_timestamp": 1795928447,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_027",
+    "cleaned": false,
+    "text_sha256": "0c3de39e900e0355e76a99ddb408f707634327fc4220f58810508973749bf3ec",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798382428,
+    "historical_timestamp": 1795798141,
+    "tidal": false,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_021",
+    "cleaned": false,
+    "text_sha256": "71116b661908e9f70a083db0bfa13af46af4c9e72b897c1ff0f073e14f49221b",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798382728,
+    "historical_timestamp": 1795852886,
+    "tidal": true,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_026",
+    "cleaned": false,
+    "text_sha256": "05d136f43a07164d8fc38497150977449f4925cc2323db0815709b860953b7c9",
+    "location": {
+      "street": "Đường Phan Huy Ích",
+      "ward": "Phường An Hội Tây",
+      "lat": 10.837192595025698,
+      "lon": 106.6362177765744,
+      "cause": "rain",
+      "precision": "street"
+    },
+    "create_time": 1798380028,
+    "historical_timestamp": 1795337718,
+    "tidal": false,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_024",
+    "cleaned": false,
+    "text_sha256": "bf5625fd055ab3352b6766b5a8792fc8c845e2c72c374bb9126fd3d96728209d",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798380508,
+    "historical_timestamp": 1795401953,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_044",
+    "cleaned": false,
+    "text_sha256": "6052a9ea81a8b1e36bfe40b892ce3e978713a895423426beecf9a0e1ef8caa1e",
+    "location": {
+      "street": "",
+      "ward": "Xã Bình Châu",
+      "lat": 10.54,
+      "lon": 107.535,
+      "cause": "rain",
+      "precision": "ward"
+    },
+    "create_time": 1798383928,
+    "historical_timestamp": 1795935069,
+    "tidal": false,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_052",
+    "cleaned": false,
+    "text_sha256": "d66b8f9579f0c5e59a58c92ce3700a6e9014a4783e88ff0dbf750b60470da782",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798380688,
+    "historical_timestamp": 1795421026,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_020",
+    "cleaned": false,
+    "text_sha256": "d27806b5dd7468ad5c0b7008364982943b46d7d0b5fd4fc3e842d58a51fef521",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798380328,
+    "historical_timestamp": 1795399202,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_074",
+    "cleaned": false,
+    "text_sha256": "714f26efa5919c461c72556490f73bc1dffe07e6d114a16a06d4187fcd193049",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798383148,
+    "historical_timestamp": 1795877116,
+    "tidal": true,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_060",
+    "cleaned": true,
+    "text_sha256": "4e54e6f6834ee04abe8deb4b74355eca5a127a77d7a0ba666085c4e32830c940",
+    "location": {
+      "street": "Đường Nguyễn Bình",
+      "ward": "Xã Hiệp Phước",
+      "lat": 10.6707591,
+      "lon": 106.7206086,
+      "cause": "rain",
+      "precision": "street"
+    },
+    "create_time": 1798380868,
+    "historical_timestamp": 1795521277,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 6.0,
+      "score": 1.0,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận mưa lớn (6.0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_014",
+    "cleaned": true,
+    "text_sha256": "2cd854ec994c8dd1d0af7e4a0b6b94a7a6ba3f44c2bba01fea9770563b21bcc0",
+    "location": {
+      "street": "Đường Mã Lò",
+      "ward": "Phường Bình Trị Đông",
+      "lat": 10.759537448934408,
+      "lon": 106.60567705941861,
+      "cause": "rain",
+      "precision": "street"
+    },
+    "create_time": 1798382068,
+    "historical_timestamp": 1795683999,
+    "tidal": false,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_042",
+    "cleaned": true,
+    "text_sha256": "0b31f3edbb93b7524c944339927bcdefffe1b2402820462bfe6842aee023315e",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798382788,
+    "historical_timestamp": 1795855419,
+    "tidal": true,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_047",
+    "cleaned": false,
+    "text_sha256": "2f04f6e0eee8a015a0dc4ded7fcc3e58e899be477881484cb1844b5ab06824d8",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798380568,
+    "historical_timestamp": 1795403275,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_063",
+    "cleaned": true,
+    "text_sha256": "b341e70a8f9198af21795518a1d39a8a4157077c03719808220da800d646085a",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798383568,
+    "historical_timestamp": 1795923565,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_004",
+    "cleaned": true,
+    "text_sha256": "eb76b44d4f129d09c9f6c2ebb83f9dd2dd85c0c739086b8c0f197cff74ac0d95",
+    "location": {
+      "street": "Bến Nghé",
+      "ward": "Phường Tân Thuận",
+      "lat": 10.75747119085647,
+      "lon": 106.73255849657994,
+      "cause": "tide",
+      "precision": "street"
+    },
+    "create_time": 1798380748,
+    "historical_timestamp": 1795422649,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_019",
+    "cleaned": true,
+    "text_sha256": "b4333febbd02254a37f7ca3dea37a623f877f7138121ffa79c2ce663fa76587a",
+    "location": {
+      "street": "Trần Xuân Soạn",
+      "ward": "Phường Tân Hưng",
+      "lat": 10.751859225057737,
+      "lon": 106.71450365596378,
+      "cause": "tide",
+      "precision": "street"
+    },
+    "create_time": 1798382128,
+    "historical_timestamp": 1795703208,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.2,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.2 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_039",
+    "cleaned": false,
+    "text_sha256": "309613548efca126c9e93e16042b19ef1bddb758428fc5e79cddd4c9758226f5",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798380628,
+    "historical_timestamp": 1795403935,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_002",
+    "cleaned": true,
+    "text_sha256": "9c9c31bb29bdd29aefa191eee343c1fd977ce269c795f7fb2dae80657bcd685d",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798382968,
+    "historical_timestamp": 1795865400,
+    "tidal": false,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_056",
+    "cleaned": false,
+    "text_sha256": "00c9437f5754f6bd0026881f3a9e77c932c00cdfd78cc5d435565d7efde098d8",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798382368,
+    "historical_timestamp": 1795786775,
+    "tidal": false,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_006",
+    "cleaned": false,
+    "text_sha256": "c634299f26244a9231c9bd920db2c1576b2e99bf2e2c71aa8feabf446b51b871",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798383328,
+    "historical_timestamp": 1795918557,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.0,
+      "score": 0.5,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận không mưa (0 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_034",
+    "cleaned": true,
+    "text_sha256": "66c83a32920cb6f4e83c4d565f2ca73b1e81177e610be2961a2f1c152d19b932",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798381108,
+    "historical_timestamp": 1795596924,
+    "tidal": true,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.1,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.1 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_008",
+    "cleaned": false,
+    "text_sha256": "7ceb71e84a69e893816bcf5c4caaa966798c46e627647449cde97feef867076e",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798380808,
+    "historical_timestamp": 1795514400,
+    "tidal": false,
+    "weather": {
+      "checked": true,
+      "precipitation_mm": 0.6,
+      "score": 0.85,
+      "plausible": true,
+      "reason": "Open-Meteo ghi nhận có mưa (0.6 mm/h)",
+      "source": "open_meteo_archive"
+    }
+  },
+  {
+    "id": "NEW_077",
+    "cleaned": false,
+    "text_sha256": "1631f13c59a7f54f8de3267c25fa26c9a4cc4c370e115313d987e7a239f7a553",
+    "location": {
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "cause": "rain",
+      "precision": "city"
+    },
+    "create_time": 1798382668,
+    "historical_timestamp": 1795848010,
+    "tidal": false,
+    "weather": {
+      "checked": false,
+      "precipitation_mm": null,
+      "score": 0.6,
+      "plausible": true,
+      "reason": "Open-Meteo thiếu dữ liệu giờ đăng (URLError)",
+      "source": "open_meteo_archive"
+    }
+  }
+]

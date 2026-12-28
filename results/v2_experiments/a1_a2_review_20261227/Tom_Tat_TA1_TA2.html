@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><title>RadiNet · Đợt A · Kiểm định định vị và xác nhận ngập</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}
+body{margin:0;background:#e8edf2;color:#19344a;font:10.5pt/1.36 "Segoe UI",Arial,sans-serif;-webkit-print-color-adjust:exact}
+section{width:210mm;min-height:296mm;margin:0 auto;background:white;padding:15mm 16mm 12mm;break-after:page;display:flex;flex-direction:column}
+section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;color:#086b68;align-items:center;font-size:9.2pt;font-weight:600}
+header{border-top:4px solid #0a706c;padding-top:10px;letter-spacing:1px}
+footer{border-top:1px solid #bed3d7;margin-top:auto;padding-top:9px;color:#476476}
+h1{font-size:23pt;line-height:1.2;margin:19px 0 7px;letter-spacing:-.7px;color:#11314c}
+h2{font-size:14pt;line-height:1.25;margin:15px 0 5px;color:#075e61}
+p{margin:5px 0}table{font-size:10pt;border-collapse:collapse;width:100%;margin:7px 0}
+th,td{text-align:right;padding:7px 7px;border-bottom:1px solid #dae3e9;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{background:#173951;color:white;font-weight:600}
+tr.em{background:#e2f4f1;color:#004d4a;font-weight:700}
+aside{padding:12px 15px;background:#eef5f7;border-left:4px solid #00807b;margin:10px 0 5px}
+.note{color:#4a6578;font-size:9.6pt}.warn{background:#fff3dd;border-color:#c58018;color:#624210}
+.bar{display:flex;gap:8px;margin:10px 0 6px}.bar div{flex:1;padding:10px 12px;background:#e2f4f1;color:#005e59;font-size:10pt}.bar b{display:block;font-size:17pt;line-height:1.25}
+@media screen{section{margin:20px auto;box-shadow:0 3px 14px #0002}}
+</style>
+<section>
+<header><span>RADINET　/　NHÓM 09　/　ĐỢT A</span><span>28.12.2026　 ·　 01 / 02</span></header>
+<h1>Hệ thống xác định vị trí ngập đến đâu?</h1>
+<p><b>T-A1 · Góp ý 3.4.</b> Thầy đề nghị mở rộng phép thử 16 mẫu lên 150–200 địa điểm ngẫu nhiên và báo khoảng tin cậy. Phép đo tách riêng khả năng đọc đúng tên địa danh và khả năng hiểu bài đăng tự nhiên.</p>
+<h2>Thử trên bài đăng thực tế</h2>
+<p>Rút ngẫu nhiên 150 bài từ 1.210 bài ngắn có địa danh và từ khóa liên quan ngập. Chấm xem hệ thống xác định đúng mức chi tiết mà bài cung cấp hay không.</p>
+<table><tr><th>Phép đo</th><th>Đúng / Tổng</th><th>Tỷ lệ</th><th>Khoảng 95%</th></tr>
+<tr><td>Đúng cấp trên bộ phát triển</td><td>194 / 200</td><td>97,00%</td><td>93,61–98,62%</td></tr>
+<tr class="em"><td>Đúng cấp trên bộ rút ngẫu nhiên</td><td>133 / 150</td><td>88,67%</td><td>82,60–92,80%</td></tr>
+<tr><td>Đúng tên đường trong bộ ngẫu nhiên</td><td>20 / 23</td><td>86,96%</td><td>67,87–95,46%</td></tr></table>
+<p class="note">Nhãn tạm gồm 120 bài chỉ xác định khu vực rộng, 7 bài xác định đến phường/xã hoặc khu tương đương và 23 bài có tên đường. Các khoảng 95% được tính theo phương pháp Wilson.</p>
+<aside><b>Ví dụ về đúng cấp địa danh</b><br>“Đường Lê Lai” cho phép xác định đến cấp đường. “Chợ Thủ Đức” chỉ nêu tên chợ. Nếu tự suy thành tên đường, hệ thống có thể đặt điểm báo ngập sai vị trí. Hai ví dụ này đều nằm trong 17 bài sai cấp.</aside>
+<h2>Thử riêng với 150 tên địa danh</h2>
+<p>Rút ngẫu nhiên 150 đơn vị trong danh mục 168 đơn vị hành chính. Mỗi tên xuất hiện một lần trong câu “Ghi nhận ngập sau mưa tại [tên đơn vị], TP.HCM.”</p>
+<div class="bar"><div><b>150 / 150</b>Đúng cả cấp và tên</div><div><b>100%</b>Tên viết đầy đủ</div><div><b>97,50–100%</b>Khoảng Wilson 95%</div></div>
+<p>Hệ thống cũng dùng danh mục này khi tra cứu. Phép thử cho biết khả năng đọc tên chuẩn. Bài đăng thường viết tắt, nhắc nhiều nơi hoặc chỉ nêu một địa điểm quen thuộc.</p>
+<aside class="warn"><b>Phạm vi kết luận</b><br>Trên 150 bài ngẫu nhiên, hệ thống xác định đúng cấp địa danh ở 88,67% số bài. Chưa có tọa độ thực địa để kết luận sai số điểm ghim theo mét. Hai bộ bài có thành phần khác nhau nên không thể dùng chênh lệch tỷ lệ để kết luận bản sửa làm giảm độ chính xác.</aside>
+<footer><span>T-A1　 ·　 Định vị trên văn bản</span><span>Minh chứng　 geo150.json　 /　 places150.json</span></footer></section>
+<section>
+<header><span>RADINET　/　NHÓM 09　/　ĐỢT A</span><span>28.12.2026　 ·　 02 / 02</span></header>
+<h1>Khi nào hệ thống xác nhận ngập?</h1>
+<p><b>T-A2 · Góp ý 3.5.</b> So sánh cách đặt trọng số bằng tay với cách học từ 200 bài có nhãn. Ba yếu tố gồm nội dung, thời tiết và mức đồng thuận giữa các bài.</p>
+<h2>Học trọng số giúp giảm báo nhầm</h2>
+<table><tr><th>Cùng ngưỡng 0,50 trên 200 bài</th><th>Báo nhầm</th><th>Bỏ sót</th><th>F1</th></tr>
+<tr><td>Đặt tay 0,40 / 0,35 / 0,25</td><td>29</td><td>1</td><td>86,84%</td></tr>
+<tr class="em"><td>Logistic Regression · kiểm định chéo 5 phần</td><td>3</td><td>6</td><td>95,43%</td></tr></table>
+<p>F1 tăng 8,59 điểm phần trăm. Hệ thống giảm 26 lần báo nhầm và bỏ sót thêm 5 bài. Khi vận hành, hệ thống còn xét bằng chứng trong bài, ngưỡng 0,75 và mức đồng thuận. Vì vậy cần đo riêng quyết định cuối cùng.</p>
+<h2>Khi bật AI và phát lại bài đăng</h2>
+<p>Đã phân biệt “đợi nước rút” với “nước đã rút”, kiểm tra ngày của clip đăng lại và tách dự báo khỏi mô tả ngập đang xảy ra. Giữ nguyên hệ số đã học.</p>
+<table><tr><th>Tập dùng để chấm</th><th>F1 trước</th><th>F1 cuối</th><th>Báo nhầm</th><th>Bỏ sót</th></tr>
+<tr><td>200 bài phát triển</td><td>94,24%</td><td>98,48%</td><td>0</td><td>3</td></tr>
+<tr><td>34/40 bài thăm dò</td><td>70,27%</td><td>100%</td><td>0</td><td>0</td></tr>
+<tr><td>75/83 bài đã dùng để sửa tiếp</td><td>32,00%</td><td>92,31%</td><td>0</td><td>2</td></tr>
+<tr class="em"><td>88/100 bài để riêng đến cuối</td><td>63,49%</td><td>65,57%</td><td>18</td><td>3</td></tr></table>
+<div class="bar"><div><b>20 / 38</b>Cảnh báo đúng · 52,63%</div><div><b>20 / 23</b>Bài ngập tìm được · 86,96%</div></div>
+<p>Trong 18 lần báo nhầm có 11 bài dùng “ngập” theo nghĩa khác, chẳng hạn quảng cáo món ăn “ngập nhân”. Hai trong ba bài bị bỏ sót nhắc Thảo Điền nhưng hệ thống không xác định được vị trí.</p>
+<aside class="warn"><b>Kết luận trên 88 bài để riêng</b><br>Giảm 2 lần báo nhầm, vẫn bỏ sót 3 bài. F1 tăng 2,08 điểm phần trăm. Khoảng 95% của mức tăng là 0,00–5,40 điểm, còn chứa 0. Cần kiểm tra trên các đợt mưa khác và có người chấm độc lập trước khi kết luận mức cải thiện ổn định.</aside>
+<p class="note">Nhãn bổ sung do trợ lý AI đọc văn bản, chưa xác minh thực địa. Bỏ riêng 12 bài chưa rõ nhãn. Vẫn tính 17 bài có nhãn nhưng thiếu vị trí. So khâu quyết định với cùng vị trí, thời gian và thời tiết. Lấy mẫu lại 10.000 lần theo cặp bài. F1 cân bằng tỷ lệ cảnh báo đúng và tỷ lệ phát hiện bài ngập.</p>
+<footer><span>T-A2　 ·　 Xác nhận ngập trước khi gộp bài</span><span>Minh chứng　 results.json　 /　 error_review.json</span></footer></section></html>

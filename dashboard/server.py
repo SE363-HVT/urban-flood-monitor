@@ -35,7 +35,7 @@ from datetime import datetime, timezone
 from pipeline.multi_poller import MultiPlatformPoller
 from pipeline.live_free_crawler import LiveFreeSocialCrawler
 from pipeline.veracity_checker import AI_MICROSERVICE_URL, VeracityChecker
-from pipeline.spatio_temporal_clusterer import SpatioTemporalClusterer
+from pipeline.spatio_temporal_clusterer import SpatioTemporalClusterer, veracity_bucket
 from pipeline.event_processor import format_relative_time
 from bigdata.streaming.stream_storage import crawler_heartbeat_path, write_json_atomic
 from core.config import APIFY_TOKEN, DEFAULT_PORT, DEFAULT_WINDOW_MINUTES, FB_CRAWL_STRATEGY
@@ -208,7 +208,7 @@ def get_serving_snapshot():
                 )
                 if redis_mode == mode:
                     events = fetch_events_from_redis(client)
-                    if events:
+                    if events or updated_at:
                         snapshot.update(events=events, window=window or snapshot["window"],
                                         updated_at=int(updated_at) if updated_at else snapshot["updated_at"],
                                         served_from="redis")
@@ -225,6 +225,9 @@ def get_serving_snapshot():
                                     served_from="local_file_buffer")
             except (OSError, ValueError, TypeError):
                 pass
+        records = snapshot["events"]
+        snapshot["events"] = [e for e in records if veracity_bucket(e) == "confirmed"]
+        snapshot["review"] = [e for e in records if veracity_bucket(e) == "review"]
         _SNAPSHOT = snapshot
         return snapshot
 
@@ -422,7 +425,7 @@ def compute_dashboard_summary() -> Dict[str, Any]:
     events = snapshot["events"]
     admin_wards = compute_admin_ward_metrics(events)
     time_series = compute_time_series_metrics(events)
-    throughput = compute_throughput_metrics(events)
+    throughput = compute_throughput_metrics(events + snapshot.get("review", []))
     location_quality = {}
     for event in events:
         reason = (event.get("location") or {}).get("resolution_reason")
@@ -557,7 +560,7 @@ def enrich_events_with_veracity(events: List[Dict[str, Any]]) -> List[Dict[str, 
         ev["timestamp"] = ctime
         ev["create_time"] = ctime
         ref_t = ev.get("historical_timestamp") or ctime
-        verified = VERACITY_CHECKER.verify_event(ev, reference_time=ref_t)
+        verified = VERACITY_CHECKER.verify_event(ev, reference_time=ref_t, defer_media=True)
         verified["relative_time"] = format_relative_time(ctime, now_ts)
         age = max(0, now_ts - ctime)
         if age <= 7200:
@@ -622,42 +625,21 @@ def merge_and_deduplicate_events(base_events: List[Dict[str, Any]], new_events: 
     seen_ids = set()
     seen_semantics = set()
 
-    # 1. Nạp sự kiện mới (ưu tiên cao)
-    for ev in (new_events or []):
+    # A newer decision supersedes every copy of the same report. Different
+    # review states must not suppress each other merely because the text matches.
+    for ev in [*(new_events or []), *(base_events or [])]:
         cid = str(ev.get("canonical_id") or ev.get("id") or "")
-        loc = ev.get("location", {}) or {}
+        loc = ev.get("location") or {}
         street = str(loc.get("street") or "")
         opinion = str(ev.get("opinion") or "")
         txt = str(ev.get("text") or ev.get("title") or "")[:35].strip().lower()
-        sem_sig = (street.lower(), opinion.lower(), txt)
-
+        sem_sig = (veracity_bucket(ev), street.lower(), opinion.lower(), txt)
         if cid and cid in seen_ids:
             continue
-        if street and sem_sig in seen_semantics:
-            continue
-
         if cid:
             seen_ids.add(cid)
-        if street:
-            seen_semantics.add(sem_sig)
-        combined.append(ev)
-
-    # 2. Nạp sự kiện hiện tại (Freecrawl / hệ thống)
-    for ev in (base_events or []):
-        cid = str(ev.get("canonical_id") or ev.get("id") or "")
-        loc = ev.get("location", {}) or {}
-        street = str(loc.get("street") or "")
-        opinion = str(ev.get("opinion") or "")
-        txt = str(ev.get("text") or ev.get("title") or "")[:35].strip().lower()
-        sem_sig = (street.lower(), opinion.lower(), txt)
-
-        if cid and cid in seen_ids:
+        if street and sem_sig in seen_semantics and veracity_bucket(ev) != "rejected":
             continue
-        if street and sem_sig in seen_semantics:
-            continue
-
-        if cid:
-            seen_ids.add(cid)
         if street:
             seen_semantics.add(sem_sig)
         combined.append(ev)
@@ -704,7 +686,14 @@ def sync_to_storage(events: List[Dict[str, Any]], mode: str, window_label: str):
                 lon = loc.get("lon") or ev.get("lon")
                 ctime = ev.get("create_time", int(time.time()))
 
-                if lat and lon:
+                if veracity_bucket(ev) == "rejected":
+                    pipe.zrem("flood:timeline:zset", cid)
+                    pipe.zrem("flood:geo:index", cid)
+                    pipe.delete(f"flood:event:{cid}")
+                    continue
+                if veracity_bucket(ev) != "confirmed":
+                    pipe.zrem("flood:geo:index", cid)
+                elif lat and lon:
                     pipe.geoadd("flood:geo:index", (lon, lat, cid))
                 pipe.zadd("flood:timeline:zset", {cid: ctime})
                 pipe.set(f"flood:event:{cid}", json.dumps(ev, ensure_ascii=False), ex=86400)
@@ -716,6 +705,7 @@ def sync_to_storage(events: List[Dict[str, Any]], mode: str, window_label: str):
         except Exception as e:
             print(f"[Dashboard Server] Lỗi đồng bộ Redis: {e}")
 
+    events = [e for e in events if veracity_bucket(e) != "rejected"]
     # Ghi file fallback
     stream_state_file = os.path.join(ROOT_DIR, "data", "live_stream_state.json")
     try:
@@ -817,8 +807,8 @@ class HeatmapRequestHandler(http.server.SimpleHTTPRequestHandler):
             return
 
         elif self.path.startswith("/api/metrics/throughput"):
-            events = get_current_active_events()
-            data = compute_throughput_metrics(events)
+            snapshot = get_serving_snapshot()
+            data = compute_throughput_metrics(snapshot["events"] + snapshot["review"])
             body = json.dumps(data, ensure_ascii=False).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -841,9 +831,10 @@ class HeatmapRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(body)
             return
 
-        elif self.path.startswith("/api/realtime-heatmap"):
+        elif self.path.split("?")[0] in ("/api/realtime-heatmap", "/api/review-events"):
             snapshot = get_serving_snapshot()
-            events = snapshot["events"]
+            review = self.path.startswith("/api/review-events")
+            events = snapshot["review" if review else "events"]
 
             ward_counts = {}
             citywide_count = 0
@@ -860,6 +851,7 @@ class HeatmapRequestHandler(http.server.SimpleHTTPRequestHandler):
                 "mode": snapshot["mode"],
                 "window": snapshot["window"] or f"{GLOBAL_STATE['window_minutes']} phút",
                 "total_events": len(events),
+                "review_count": len(snapshot["review"]),
                 "last_updated": snapshot["updated_at"],
                 "served_from": snapshot["served_from"],
                 "events": events,

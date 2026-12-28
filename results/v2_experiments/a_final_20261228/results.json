@@ -1,0 +1,678 @@
+{
+  "traffic": {
+    "before": {
+      "kafka_input": 240,
+      "raw_files": 240,
+      "delta_rows": 184,
+      "hourly_input": 184,
+      "ai": {
+        "friend_multimodal_ai": 184
+      },
+      "fallback": {
+        "None": 184
+      },
+      "redis_dashboard_events": 92,
+      "review_count": 12,
+      "weather": {
+        "True": 184
+      },
+      "weather_reused": null,
+      "matched_weather": null
+    },
+    "after": {
+      "kafka_input": 240,
+      "raw_files": 240,
+      "delta_rows": 186,
+      "hourly_input": 186,
+      "ai": {
+        "friend_multimodal_ai": 186
+      },
+      "fallback": {
+        "None": 186
+      },
+      "redis_dashboard_events": 88,
+      "review_count": 10,
+      "weather": {
+        "True": 186
+      },
+      "weather_reused": 183,
+      "matched_weather": null
+    },
+    "archive": {
+      "kafka_input": 100,
+      "raw_files": 100,
+      "delta_rows": 87,
+      "hourly_input": 87,
+      "ai": {
+        "friend_multimodal_ai": 87
+      },
+      "fallback": {
+        "None": 87
+      },
+      "redis_dashboard_events": 29,
+      "review_count": 2,
+      "weather": {
+        "True": 87
+      },
+      "weather_reused": 87,
+      "matched_weather": null
+    },
+    "later": {
+      "kafka_input": 83,
+      "raw_files": 83,
+      "delta_rows": 75,
+      "hourly_input": 75,
+      "ai": {
+        "friend_multimodal_ai": 75
+      },
+      "fallback": {
+        "None": 75
+      },
+      "redis_dashboard_events": 12,
+      "review_count": 11,
+      "weather": {
+        "False": 21,
+        "True": 54
+      },
+      "weather_reused": 75,
+      "matched_weather": null
+    },
+    "extended": {
+      "kafka_input": 80,
+      "raw_files": 80,
+      "delta_rows": 60,
+      "hourly_input": 60,
+      "ai": {
+        "friend_multimodal_ai": 60
+      },
+      "fallback": {
+        "None": 60
+      },
+      "redis_dashboard_events": 28,
+      "review_count": 4,
+      "weather": {
+        "True": 60
+      },
+      "weather_reused": 60,
+      "matched_weather": null
+    },
+    "core400": {
+      "kafka_input": 400,
+      "raw_files": 400,
+      "delta_rows": 355,
+      "hourly_input": 355,
+      "ai": {
+        "friend_multimodal_ai": 355
+      },
+      "fallback": {
+        "None": 355
+      },
+      "redis_dashboard_events": 193,
+      "review_count": 10,
+      "weather": {
+        "True": 355
+      },
+      "weather_reused": null,
+      "matched_weather": {
+        "common": 353,
+        "checked": 353,
+        "unique_keys": 318
+      }
+    }
+  },
+  "draw_frozen": {
+    "before": {
+      "n": 189,
+      "tp": 80,
+      "fp": 18,
+      "tn": 67,
+      "fn": 24,
+      "precision": 81.63,
+      "recall": 76.92,
+      "f1": 79.21
+    },
+    "after": {
+      "n": 189,
+      "tp": 78,
+      "fp": 13,
+      "tn": 72,
+      "fn": 26,
+      "precision": 85.71,
+      "recall": 75.0,
+      "f1": 80.0
+    },
+    "delta95": [
+      -2.43,
+      3.88
+    ],
+    "f1_interval": [
+      73.45,
+      85.85
+    ],
+    "corrected": [
+      "DEC_001",
+      "DEC_104",
+      "DEC_183",
+      "DEC_197",
+      "DEC_207",
+      "DEC_209",
+      "DEC_213"
+    ],
+    "regressed": [
+      "DEC_002",
+      "DEC_036",
+      "DEC_184",
+      "DEC_232"
+    ],
+    "false_alarms": [
+      "DEC_012",
+      "DEC_022",
+      "DEC_056",
+      "DEC_058",
+      "DEC_080",
+      "DEC_099",
+      "DEC_107",
+      "DEC_108",
+      "DEC_153",
+      "DEC_184",
+      "DEC_202",
+      "DEC_205",
+      "DEC_222"
+    ],
+    "misses": [
+      "DEC_002",
+      "DEC_006",
+      "DEC_020",
+      "DEC_025",
+      "DEC_028",
+      "DEC_036",
+      "DEC_039",
+      "DEC_048",
+      "DEC_064",
+      "DEC_081",
+      "DEC_105",
+      "DEC_111",
+      "DEC_112",
+      "DEC_123",
+      "DEC_124",
+      "DEC_128",
+      "DEC_134",
+      "DEC_152",
+      "DEC_156",
+      "DEC_157",
+      "DEC_188",
+      "DEC_211",
+      "DEC_216",
+      "DEC_232",
+      "DEC_237",
+      "DEC_239"
+    ]
+  },
+  "extended": {
+    "after": {
+      "n": 62,
+      "tp": 25,
+      "fp": 4,
+      "tn": 24,
+      "fn": 9,
+      "precision": 86.21,
+      "recall": 73.53,
+      "f1": 79.37
+    },
+    "f1_interval": [
+      66.67,
+      89.19
+    ],
+    "false_alarms": [
+      "EXT_016",
+      "EXT_036",
+      "EXT_038",
+      "EXT_069"
+    ],
+    "misses": [
+      "EXT_002",
+      "EXT_013",
+      "EXT_022",
+      "EXT_026",
+      "EXT_027",
+      "EXT_030",
+      "EXT_044",
+      "EXT_065",
+      "EXT_079"
+    ]
+  },
+  "combined": {
+    "after": {
+      "n": 251,
+      "tp": 104,
+      "fp": 17,
+      "tn": 96,
+      "fn": 34,
+      "precision": 85.95,
+      "recall": 75.36,
+      "f1": 80.31
+    },
+    "f1_interval": [
+      74.71,
+      85.36
+    ],
+    "false_alarms": [
+      "DEC_012",
+      "DEC_022",
+      "DEC_056",
+      "DEC_058",
+      "DEC_080",
+      "DEC_099",
+      "DEC_107",
+      "DEC_108",
+      "DEC_153",
+      "DEC_184",
+      "DEC_202",
+      "DEC_205",
+      "DEC_222",
+      "EXT_016",
+      "EXT_036",
+      "EXT_038",
+      "EXT_069"
+    ],
+    "misses": [
+      "DEC_006",
+      "DEC_020",
+      "DEC_025",
+      "DEC_028",
+      "DEC_036",
+      "DEC_039",
+      "DEC_048",
+      "DEC_064",
+      "DEC_081",
+      "DEC_105",
+      "DEC_111",
+      "DEC_112",
+      "DEC_123",
+      "DEC_124",
+      "DEC_128",
+      "DEC_134",
+      "DEC_152",
+      "DEC_156",
+      "DEC_157",
+      "DEC_188",
+      "DEC_211",
+      "DEC_216",
+      "DEC_232",
+      "DEC_237",
+      "DEC_239",
+      "EXT_002",
+      "EXT_013",
+      "EXT_022",
+      "EXT_026",
+      "EXT_027",
+      "EXT_030",
+      "EXT_044",
+      "EXT_065",
+      "EXT_079"
+    ]
+  },
+  "draw": {
+    "before": {
+      "n": 189,
+      "tp": 80,
+      "fp": 18,
+      "tn": 67,
+      "fn": 24,
+      "precision": 81.63,
+      "recall": 76.92,
+      "f1": 79.21
+    },
+    "after": {
+      "n": 189,
+      "tp": 79,
+      "fp": 13,
+      "tn": 72,
+      "fn": 25,
+      "precision": 85.87,
+      "recall": 75.96,
+      "f1": 80.61
+    },
+    "delta95": [
+      -1.55,
+      4.36
+    ],
+    "f1_interval": [
+      74.16,
+      86.26
+    ],
+    "corrected": [
+      "DEC_001",
+      "DEC_104",
+      "DEC_183",
+      "DEC_197",
+      "DEC_207",
+      "DEC_209",
+      "DEC_213"
+    ],
+    "regressed": [
+      "DEC_036",
+      "DEC_184",
+      "DEC_232"
+    ],
+    "false_alarms": [
+      "DEC_012",
+      "DEC_022",
+      "DEC_056",
+      "DEC_058",
+      "DEC_080",
+      "DEC_099",
+      "DEC_107",
+      "DEC_108",
+      "DEC_153",
+      "DEC_184",
+      "DEC_202",
+      "DEC_205",
+      "DEC_222"
+    ],
+    "misses": [
+      "DEC_006",
+      "DEC_020",
+      "DEC_025",
+      "DEC_028",
+      "DEC_036",
+      "DEC_039",
+      "DEC_048",
+      "DEC_064",
+      "DEC_081",
+      "DEC_105",
+      "DEC_111",
+      "DEC_112",
+      "DEC_123",
+      "DEC_124",
+      "DEC_128",
+      "DEC_134",
+      "DEC_152",
+      "DEC_156",
+      "DEC_157",
+      "DEC_188",
+      "DEC_211",
+      "DEC_216",
+      "DEC_232",
+      "DEC_237",
+      "DEC_239"
+    ]
+  },
+  "archive": {
+    "before": {
+      "n": 88,
+      "tp": 20,
+      "fp": 18,
+      "tn": 47,
+      "fn": 3,
+      "precision": 52.63,
+      "recall": 86.96,
+      "f1": 65.57
+    },
+    "after": {
+      "n": 88,
+      "tp": 23,
+      "fp": 0,
+      "tn": 65,
+      "fn": 0,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0
+    },
+    "delta95": [
+      21.88,
+      50.0
+    ],
+    "f1_interval": [
+      100.0,
+      100.0
+    ],
+    "corrected": [
+      "ARC_001",
+      "ARC_006",
+      "ARC_009",
+      "ARC_014",
+      "ARC_018",
+      "ARC_020",
+      "ARC_022",
+      "ARC_027",
+      "ARC_038",
+      "ARC_045",
+      "ARC_046",
+      "ARC_050",
+      "ARC_058",
+      "ARC_065",
+      "ARC_075",
+      "ARC_079",
+      "ARC_085",
+      "ARC_088",
+      "ARC_089",
+      "ARC_092",
+      "ARC_099"
+    ],
+    "regressed": [],
+    "false_alarms": [],
+    "misses": []
+  },
+  "later": {
+    "before": {
+      "n": 75,
+      "tp": 12,
+      "fp": 0,
+      "tn": 61,
+      "fn": 2,
+      "precision": 100.0,
+      "recall": 85.71,
+      "f1": 92.31
+    },
+    "after": {
+      "n": 75,
+      "tp": 12,
+      "fp": 0,
+      "tn": 61,
+      "fn": 2,
+      "precision": 100.0,
+      "recall": 85.71,
+      "f1": 92.31
+    },
+    "delta95": [
+      0.0,
+      0.0
+    ],
+    "f1_interval": [
+      78.26,
+      100.0
+    ],
+    "corrected": [],
+    "regressed": [],
+    "false_alarms": [],
+    "misses": [
+      "NEW_013",
+      "NEW_082"
+    ]
+  },
+  "core": {
+    "before": {
+      "n": 200,
+      "tp": 97,
+      "fp": 0,
+      "tn": 100,
+      "fn": 3,
+      "precision": 100.0,
+      "recall": 97.0,
+      "f1": 98.48
+    },
+    "after": {
+      "n": 200,
+      "tp": 97,
+      "fp": 0,
+      "tn": 100,
+      "fn": 3,
+      "precision": 100.0,
+      "recall": 97.0,
+      "f1": 98.48
+    },
+    "delta95": [
+      0.0,
+      0.0
+    ],
+    "f1_interval": [
+      96.51,
+      100.0
+    ],
+    "corrected": [],
+    "regressed": [],
+    "false_alarms": [],
+    "misses": [
+      "VER_039",
+      "VER_156",
+      "VER_158"
+    ]
+  },
+  "direct": {
+    "before": {
+      "n": 200,
+      "tp": 97,
+      "fp": 0,
+      "tn": 100,
+      "fn": 3,
+      "precision": 100.0,
+      "recall": 97.0,
+      "f1": 98.48
+    },
+    "after": {
+      "n": 200,
+      "tp": 97,
+      "fp": 0,
+      "tn": 100,
+      "fn": 3,
+      "precision": 100.0,
+      "recall": 97.0,
+      "f1": 98.48
+    },
+    "delta95": [
+      0.0,
+      0.0
+    ],
+    "f1_interval": [
+      96.51,
+      100.0
+    ],
+    "corrected": [],
+    "regressed": [],
+    "false_alarms": [],
+    "misses": [
+      "VER_039",
+      "VER_156",
+      "VER_158"
+    ]
+  },
+  "extra": {
+    "before": {
+      "n": 34,
+      "tp": 15,
+      "fp": 0,
+      "tn": 19,
+      "fn": 0,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0
+    },
+    "after": {
+      "n": 34,
+      "tp": 15,
+      "fp": 0,
+      "tn": 19,
+      "fn": 0,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0
+    },
+    "delta95": [
+      0.0,
+      0.0
+    ],
+    "f1_interval": [
+      100.0,
+      100.0
+    ],
+    "corrected": [],
+    "regressed": [],
+    "false_alarms": [],
+    "misses": []
+  },
+  "gis": {
+    "direct7/a1": {
+      "level_accuracy": {
+        "n": 200,
+        "correct": 194,
+        "accuracy_pct": 97.0,
+        "ci95_low_pct": 93.61,
+        "ci95_high_pct": 98.62
+      },
+      "road_accuracy": {
+        "n": 40,
+        "correct": 39,
+        "accuracy_pct": 97.5,
+        "ci95_low_pct": 87.12,
+        "ci95_high_pct": 99.56
+      },
+      "ward_accuracy": {
+        "n": 12,
+        "correct": 12,
+        "accuracy_pct": 100.0,
+        "ci95_low_pct": 75.75,
+        "ci95_high_pct": 100.0
+      },
+      "on_centerline_rate": {
+        "n": 43,
+        "correct": 43,
+        "accuracy_pct": 100.0,
+        "ci95_low_pct": 91.8,
+        "ci95_high_pct": 100.0
+      }
+    },
+    "geo150": {
+      "level_accuracy": {
+        "n": 150,
+        "correct": 135,
+        "accuracy_pct": 90.0,
+        "ci95_low_pct": 84.16,
+        "ci95_high_pct": 93.85
+      },
+      "road_accuracy": {
+        "n": 23,
+        "correct": 20,
+        "accuracy_pct": 86.96,
+        "ci95_low_pct": 67.87,
+        "ci95_high_pct": 95.46
+      },
+      "ward_accuracy": null,
+      "on_centerline_rate": {
+        "n": 24,
+        "correct": 24,
+        "accuracy_pct": 100.0,
+        "ci95_low_pct": 86.2,
+        "ci95_high_pct": 100.0
+      }
+    },
+    "places150": {
+      "level_accuracy": {
+        "n": 150,
+        "correct": 150,
+        "accuracy_pct": 100.0,
+        "ci95_low_pct": 97.5,
+        "ci95_high_pct": 100.0
+      },
+      "road_accuracy": null,
+      "ward_accuracy": {
+        "n": 150,
+        "correct": 150,
+        "accuracy_pct": 100.0,
+        "ci95_low_pct": 97.5,
+        "ci95_high_pct": 100.0
+      },
+      "on_centerline_rate": null
+    }
+  }
+}

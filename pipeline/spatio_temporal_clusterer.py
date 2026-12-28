@@ -15,6 +15,14 @@ from copy import deepcopy
 from typing import List, Dict, Any
 from pipeline.event_processor import report_url
 
+
+def veracity_bucket(event):
+    """Fail closed for absent or unknown decisions, including legacy snapshots."""
+    status = str((event.get("veracity") or {}).get("status") or "").strip().lower()
+    if status in {"confirmed", "verified", "passed", "cluster_confirmed"}:
+        return "confirmed"
+    return "rejected" if status == "rejected" else "review"
+
 try:
     from pipeline.veracity_checker import haversine_distance_meters
 except ImportError:
@@ -76,6 +84,8 @@ class SpatioTemporalClusterer:
             tokens = {("id", identity)} if identity else set()
             if url:
                 tokens.add(("url", url))
+            bucket = veracity_bucket(event)
+            tokens = {(bucket, token) for token in tokens}
             if tokens & seen:
                 continue
             seen.update(tokens)
@@ -91,6 +101,8 @@ class SpatioTemporalClusterer:
                     difference = timestamp - event_time(candidate)
                     if difference > self.window:
                         break
+                    if veracity_bucket(candidate) != bucket:
+                        continue
                     other = candidate.get("location") or {}
                     other_lat = other.get("lat") or candidate.get("lat")
                     other_lon = other.get("lon") or candidate.get("lon")

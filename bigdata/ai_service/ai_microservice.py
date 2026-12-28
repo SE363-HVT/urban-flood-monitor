@@ -50,6 +50,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
+from pipeline.incident_score import incident_score
 from pipeline.multimodal_streamer import stream_thumbnail_in_memory, stream_audio_in_memory
 
 PORT = int(os.environ.get("AI_SERVICE_PORT", 8001))
@@ -58,6 +59,7 @@ DEVICE = torch.device(DEVICE_STR)
 _MODEL_LOCK = threading.Lock()
 _FAST_PATH_LOCK = threading.Lock()
 _SLOW_PATH_LOCK = threading.Lock()
+_MEDIA_CAPACITY = threading.BoundedSemaphore(2)
 
 # Global Model Registry
 MODELS = {
@@ -257,8 +259,17 @@ def execute_fast_path(text: str) -> List[Dict[str, Any]]:
 
 
 def execute_slow_path(text: str, video_url: Optional[str]) -> Dict[str, Any]:
-    """Runs Multimodal Slow Path (CLIP + PhoWhisper + BARTpho)."""
-    visual_result = {"is_flood": False, "confidence": 0.50, "water_level_detected": "normal"}
+    """Cap concurrent downloads and inference even if a client disconnects."""
+    if not _MEDIA_CAPACITY.acquire(blocking=False):
+        raise HTTPException(status_code=503, detail="media_capacity")
+    try:
+        return _run_media(text, video_url)
+    finally:
+        _MEDIA_CAPACITY.release()
+
+
+def _run_media(text, video_url):
+    visual_result = {"checked": False, "is_flood": False, "confidence": 0.50, "water_level_detected": "normal"}
     audio_transcript = ""
     triplets = []
 
@@ -280,6 +291,7 @@ def execute_slow_path(text: str, video_url: Optional[str]) -> Dict[str, Any]:
                 
                 flood_prob = probs[0]
                 visual_result = {
+                    "checked": True,
                     "is_flood": bool(flood_prob >= 0.50),
                     "confidence": round(float(flood_prob), 2),
                     "water_level_detected": "deep" if flood_prob >= 0.85 else "shallow"
@@ -318,14 +330,13 @@ def execute_slow_path(text: str, video_url: Optional[str]) -> Dict[str, Any]:
     if not triplets and text:
         triplets = execute_fast_path(text)
 
-    # Compute overall content score
-    vis_score = visual_result["confidence"] if visual_result.get("is_flood") else 0.50
-    content_score = round(0.5 * vis_score + 0.5 * (0.90 if triplets else 0.50), 2)
-
+    # Visual and language predictions remain separate from incident verification.
+    content_score, reason = incident_score(text)
     return {
         "visual_prediction": visual_result,
         "audio_transcript": audio_transcript,
         "aste_triplets": triplets,
+        "content_reason": reason,
         "content_confidence_score": content_score
     }
 
@@ -371,7 +382,7 @@ def predict_fast(req: FastPredictionRequest):
         "latency_ms": latency_ms,
         "triplets": triplets,
         "visual_verified": False,
-        "content_confidence_score": 0.85 if triplets else 0.40
+        "content_confidence_score": incident_score(req.text)[0]
     }
 
 
@@ -432,7 +443,7 @@ def predict_multimodal(req: UnifiedPredictionRequest):
             },
             "audio_transcript": "",
             "aste_triplets": triplets,
-            "content_confidence_score": 0.85 if triplets else 0.40
+            "content_confidence_score": incident_score(req.text)[0]
         }
 
 

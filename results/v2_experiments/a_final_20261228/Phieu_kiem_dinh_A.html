@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><title>RadiNet · Đợt A · Kiểm định định vị và xác nhận ngập</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}
+body{margin:0;background:#e8edf2;color:#19344a;font:10.2pt/1.31 "Segoe UI",Arial,sans-serif;-webkit-print-color-adjust:exact}
+section{width:210mm;min-height:296mm;margin:0 auto;background:white;padding:13mm 16mm 10mm;break-after:page;display:flex;flex-direction:column}
+section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;color:#086b68;align-items:center;font-size:9.2pt;font-weight:600}
+header{border-top:4px solid #0a706c;padding-top:10px;letter-spacing:1px}
+footer{border-top:1px solid #bed3d7;margin-top:auto;padding-top:9px;color:#476476}
+h1{font-size:23pt;line-height:1.2;margin:19px 0 7px;letter-spacing:-.7px;color:#11314c}
+h2{font-size:14pt;line-height:1.25;margin:15px 0 5px;color:#075e61}
+p{margin:5px 0}table{font-size:10pt;border-collapse:collapse;width:100%;margin:7px 0}
+th,td{text-align:right;padding:6px 7px;border-bottom:1px solid #dae3e9;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{background:#173951;color:white;font-weight:600}
+tr.em{background:#e2f4f1;color:#004d4a;font-weight:700}
+aside{padding:12px 15px;background:#eef5f7;border-left:4px solid #00807b;margin:10px 0 5px}
+.note{color:#4a6578;font-size:9.6pt}.warn{background:#fff3dd;border-color:#c58018;color:#624210}
+.bar{display:flex;gap:8px;margin:10px 0 6px}.bar div{flex:1;padding:10px 12px;background:#e2f4f1;color:#005e59;font-size:10pt}.bar b{display:block;font-size:17pt;line-height:1.25}
+@media screen{section{margin:20px auto;box-shadow:0 3px 14px #0002}}
+</style>
+<section>
+<header><span>RADINET　/　NHÓM 09　/　ĐỢT A</span><span>28.12.2026　 ·　 01 / 02</span></header>
+<h1>Đọc địa điểm và nhận biết tin ngập</h1>
+<p>Đợt kiểm định bổ sung theo góp ý 3.4 và 3.5. Phát lại bài đăng bằng Kafka và Spark, bật AI, kiểm tra dữ liệu đã lưu và đối chiếu với các điểm hiển thị trên bản đồ.</p>
+<h2>T-A1 · Từ 16 mẫu ban đầu đến kiểm tra ngẫu nhiên</h2>
+<p>Cấp địa danh cho biết bài mô tả vị trí cụ thể đến đâu. Nếu bài chỉ nhắc khu vực, tự gán một tên đường có thể làm người xem hiểu sai vị trí ngập.</p>
+<table><tr><th>Định vị</th><th>Trước vá</th><th>Sau vá</th><th>Khoảng 95%</th></tr>
+<tr><td>Đúng cấp trên bộ phát triển</td><td>194/200</td><td>194/200</td><td>93,61–98,62%</td></tr>
+<tr class="em"><td>Đúng cấp trên bài ngẫu nhiên</td><td>133/150</td><td>135/150</td><td>84,16–93,85%</td></tr>
+<tr><td>Đúng tên đường khi bài ghi tên</td><td>20/23</td><td>20/23</td><td>67,87–95,46%</td></tr>
+<tr><td>Tên hành chính trong câu mẫu</td><td>150/150</td><td>150/150</td><td>97,50–100%</td></tr></table>
+<aside><b>Vì sao cần phân biệt “khu” và “đường”?</b><br>“Khu Thảo Điền ngập” chỉ cho phép xác định đến phường An Khánh theo danh mục hành chính. Khi bài ghi “đường Thảo Điền”, hệ thống mới có cơ sở chọn tuyến đường.</aside>
+<p class="note">Rút 150 bài từ 1.210 bài ngắn. Kết quả đúng cấp đạt 90,00%. Phép thử khác rút 150 tên trong 168 đơn vị rồi đặt vào câu mẫu. Khoảng tin cậy theo Wilson. Chưa đo sai số vị trí theo mét.</p>
+<h2>T-A2 · Học trọng số giúp ích gì?</h2>
+<p>So sánh trên cùng 200 bài gán nhãn, cùng ngưỡng 0,50. Ba yếu tố là nội dung, thời tiết và mức đồng thuận giữa các bài.</p>
+<table><tr><th>Phương pháp</th><th>Báo nhầm</th><th>Bỏ sót</th><th>F1</th></tr>
+<tr><td>Trọng số đặt tay 0,40 / 0,35 / 0,25</td><td>29</td><td>1</td><td>86,84%</td></tr>
+<tr class="em"><td>Logistic Regression · kiểm định chéo 5 phần</td><td>3</td><td>6</td><td>95,43%</td></tr></table>
+<p>F1 tăng 8,59 điểm phần trăm, giảm 26 lần báo nhầm và bỏ sót thêm 5 bài. Khi vận hành, hệ thống còn xét bằng chứng nội dung, ngưỡng 0,75 và đồng thuận. Trang sau đánh giá quyết định cuối cùng trên từng bài.</p>
+<aside class="warn"><b>Ví dụ về cách đọc ngữ cảnh</b><br>“Bánh mì ngập nhân” dùng nghĩa khác. “Có thể ngập sâu” là dự báo. “Người dân bì bõm lội nước, loay hoay chống ngập” mô tả việc đang xảy ra, dù bài có nhắc đến chống ngập.</aside>
+<footer><span>RadiNet　 ·　 Định vị và trọng số</span><span>geo150.json　 /　 veracity_logreg_200.json</span></footer></section>
+<section>
+<header><span>RADINET　/　NHÓM 09　/　ĐỢT A</span><span>28.12.2026　 ·　 02 / 02</span></header>
+<h1>Cảnh báo trên bài đăng mới</h1>
+<p>Rút 240 bài từ kho đã lọc, sau đó lấy thêm 80 bài theo cùng thứ tự ngẫu nhiên. Chấm được 251 bài. Giữ riêng 69 bài thiếu thông tin, chưa rõ địa điểm hoặc nghi trùng.</p>
+<h2>Đối chiếu trước khi dùng bài mới để tìm lỗi</h2>
+<table><tr><th>Cùng 189 bài đủ nhãn trong 240 bài</th><th>Báo nhầm</th><th>Bỏ sót</th><th>F1</th></tr>
+<tr><td>Trước vá</td><td>18</td><td>24</td><td>79,21%</td></tr>
+<tr class="em"><td>Sau lần sửa đầu</td><td>13</td><td>26</td><td>80,00%</td></tr></table>
+<p>F1 tăng 0,79 điểm phần trăm. Khoảng 95% của chênh lệch từ −2,43 đến +3,88 điểm, còn chứa 0. Bản sửa giảm cảnh báo nhầm nhưng bỏ sót thêm hai bài.</p>
+<h2>Kết quả sau lần rà cuối</h2>
+<table><tr><th>Bộ kiểm tra</th><th>Báo nhầm</th><th>Bỏ sót</th><th>F1</th></tr>
+<tr><td>200 bài phát triển qua Spark</td><td>0</td><td>3</td><td>98,48%</td></tr><tr><td>88 bài từng dùng để tìm lỗi</td><td>0</td><td>0</td><td>100,00%</td></tr><tr><td>189 bài sau khi sửa tiếp</td><td>13</td><td>25</td><td>80,61%</td></tr><tr><td>62 bài để riêng</td><td>4</td><td>9</td><td>79,37%</td></tr><tr class="em"><td>251 bài mới gộp chung</td><td>17</td><td>34</td><td>80,31%</td></tr></table>
+<div class="bar"><div><b>85,95%</b>Tỷ lệ cảnh báo đúng</div><div><b>75,36%</b>Tỷ lệ tìm được bài ngập</div><div><b>80,31%</b>F1 trên 251 bài</div></div>
+<p>Trong 121 cảnh báo, có 104 cảnh báo đúng theo nhãn tạm. Hệ thống tìm được 104/138 bài mô tả ngập, còn 17 lần báo nhầm và 34 lần bỏ sót.</p>
+<aside class="warn"><b>Giới hạn khi diễn giải</b><br>Nhóm 189 bài đã được dùng để phân tích lỗi sau lượt đầu. Nhóm 62 bài bổ sung được giữ riêng. Nhãn do trợ lý AI đọc văn bản, chưa có người thứ hai xác nhận. Nhiều bài có thể cùng nói về một đợt mưa. Không dùng kết quả trên bộ phát triển để dự báo hiệu quả ngoài thực tế.</aside>
+<h2>Kiểm tra từ Kafka đến bản đồ</h2>
+<p>Kafka nhận đủ 400 bài gốc. 355 bài có vị trí qua AI, Delta và thống kê theo giờ. Đã đối chiếu 193 nhóm cảnh báo và 10 nhóm chờ giữa Dashboard, Redis và tệp lưu.</p>
+<p class="note">Chỉ tính bài được xác nhận ngập. Bài thiếu vị trí vẫn tham gia phép chấm. Khoảng 95% của chênh lệch F1 tính bằng 10.000 lần lấy mẫu lại theo cặp mã bài. Các lượt chạy cuối dùng văn bản phát lại. Đã ghi riêng các yêu cầu AI quá hạn khi chạy đồng thời.</p>
+<footer><span>RadiNet　 ·　 Kiểm tra toàn luồng</span><span>results.json　 /　 regression.json</span></footer></section></html>

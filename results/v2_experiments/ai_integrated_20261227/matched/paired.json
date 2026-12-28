@@ -1,0 +1,737 @@
+{
+  "seed": 20261227,
+  "bootstrap": 10000,
+  "method": "percentile paired by ID; exploratory, no adjustment for correlation, training overlap, sampling bias or model selection",
+  "a2": {
+    "n": 200,
+    "before": {
+      "confirmed": {
+        "tp": 91,
+        "fp": 82,
+        "tn": 18,
+        "fn": 9,
+        "precision_pct": 52.6,
+        "recall_pct": 91.0,
+        "f1_pct": 66.67,
+        "accuracy": {
+          "n": 200,
+          "correct": 109,
+          "accuracy_pct": 54.5,
+          "ci95_low_pct": 47.58,
+          "ci95_high_pct": 61.25
+        }
+      },
+      "confirmed_or_suspect": {
+        "tp": 91,
+        "fp": 82,
+        "tn": 18,
+        "fn": 9,
+        "precision_pct": 52.6,
+        "recall_pct": 91.0,
+        "f1_pct": 66.67,
+        "accuracy": {
+          "n": 200,
+          "correct": 109,
+          "accuracy_pct": 54.5,
+          "ci95_low_pct": 47.58,
+          "ci95_high_pct": 61.25
+        }
+      },
+      "status_counts": {
+        "confirmed": 173,
+        "rejected": 25,
+        "unverified": 2
+      }
+    },
+    "after": {
+      "confirmed": {
+        "tp": 90,
+        "fp": 1,
+        "tn": 99,
+        "fn": 10,
+        "precision_pct": 98.9,
+        "recall_pct": 90.0,
+        "f1_pct": 94.24,
+        "accuracy": {
+          "n": 200,
+          "correct": 189,
+          "accuracy_pct": 94.5,
+          "ci95_low_pct": 90.42,
+          "ci95_high_pct": 96.9
+        }
+      },
+      "confirmed_or_suspect": {
+        "tp": 94,
+        "fp": 3,
+        "tn": 97,
+        "fn": 6,
+        "precision_pct": 96.91,
+        "recall_pct": 94.0,
+        "f1_pct": 95.43,
+        "accuracy": {
+          "n": 200,
+          "correct": 191,
+          "accuracy_pct": 95.5,
+          "ci95_low_pct": 91.67,
+          "ci95_high_pct": 97.61
+        }
+      },
+      "status_counts": {
+        "unverified": 5,
+        "rejected": 98,
+        "confirmed": 91,
+        "suspect": 6
+      }
+    },
+    "ci_after_f1_pct": [
+      90.5,
+      97.32
+    ],
+    "ci_delta_f1_pp": [
+      20.32,
+      35.15
+    ],
+    "fixed": [
+      "VER_002",
+      "VER_003",
+      "VER_004",
+      "VER_005",
+      "VER_006",
+      "VER_009",
+      "VER_011",
+      "VER_012",
+      "VER_013",
+      "VER_015",
+      "VER_016",
+      "VER_018",
+      "VER_021",
+      "VER_024",
+      "VER_025",
+      "VER_030",
+      "VER_032",
+      "VER_035",
+      "VER_036",
+      "VER_038",
+      "VER_039",
+      "VER_041",
+      "VER_044",
+      "VER_045",
+      "VER_047",
+      "VER_050",
+      "VER_051",
+      "VER_053",
+      "VER_054",
+      "VER_055",
+      "VER_056",
+      "VER_058",
+      "VER_061",
+      "VER_064",
+      "VER_065",
+      "VER_067",
+      "VER_070",
+      "VER_071",
+      "VER_072",
+      "VER_075",
+      "VER_076",
+      "VER_080",
+      "VER_082",
+      "VER_084",
+      "VER_085",
+      "VER_089",
+      "VER_093",
+      "VER_094",
+      "VER_095",
+      "VER_098",
+      "VER_099",
+      "VER_101",
+      "VER_104",
+      "VER_107",
+      "VER_108",
+      "VER_109",
+      "VER_112",
+      "VER_115",
+      "VER_116",
+      "VER_117",
+      "VER_118",
+      "VER_119",
+      "VER_126",
+      "VER_134",
+      "VER_136",
+      "VER_139",
+      "VER_140",
+      "VER_142",
+      "VER_147",
+      "VER_151",
+      "VER_152",
+      "VER_159",
+      "VER_160",
+      "VER_162",
+      "VER_166",
+      "VER_170",
+      "VER_171",
+      "VER_173",
+      "VER_177",
+      "VER_178",
+      "VER_179",
+      "VER_180",
+      "VER_185",
+      "VER_186",
+      "VER_189",
+      "VER_190",
+      "VER_191",
+      "VER_192",
+      "VER_197",
+      "VER_200"
+    ],
+    "regressed": [
+      "VER_001",
+      "VER_014",
+      "VER_020",
+      "VER_049",
+      "VER_074",
+      "VER_081",
+      "VER_114",
+      "VER_156",
+      "VER_158",
+      "VER_161"
+    ],
+    "remaining_fp": [
+      "VER_135"
+    ],
+    "remaining_fn": [
+      "VER_001",
+      "VER_014",
+      "VER_020",
+      "VER_049",
+      "VER_074",
+      "VER_081",
+      "VER_114",
+      "VER_156",
+      "VER_158",
+      "VER_161"
+    ],
+    "missing": []
+  },
+  "stream": {
+    "n": 200,
+    "before": {
+      "confirmed": {
+        "tp": 91,
+        "fp": 53,
+        "tn": 47,
+        "fn": 9,
+        "precision_pct": 63.19,
+        "recall_pct": 91.0,
+        "f1_pct": 74.59,
+        "accuracy": {
+          "n": 200,
+          "correct": 138,
+          "accuracy_pct": 69.0,
+          "ci95_low_pct": 62.28,
+          "ci95_high_pct": 75.0
+        }
+      },
+      "confirmed_or_suspect": {
+        "tp": 91,
+        "fp": 53,
+        "tn": 47,
+        "fn": 9,
+        "precision_pct": 63.19,
+        "recall_pct": 91.0,
+        "f1_pct": 74.59,
+        "accuracy": {
+          "n": 200,
+          "correct": 138,
+          "accuracy_pct": 69.0,
+          "ci95_low_pct": 62.28,
+          "ci95_high_pct": 75.0
+        }
+      },
+      "status_counts": {
+        "confirmed": 144,
+        "not_served": 33,
+        "rejected": 21,
+        "unverified": 2
+      }
+    },
+    "after": {
+      "confirmed": {
+        "tp": 90,
+        "fp": 1,
+        "tn": 99,
+        "fn": 10,
+        "precision_pct": 98.9,
+        "recall_pct": 90.0,
+        "f1_pct": 94.24,
+        "accuracy": {
+          "n": 200,
+          "correct": 189,
+          "accuracy_pct": 94.5,
+          "ci95_low_pct": 90.42,
+          "ci95_high_pct": 96.9
+        }
+      },
+      "confirmed_or_suspect": {
+        "tp": 94,
+        "fp": 1,
+        "tn": 99,
+        "fn": 6,
+        "precision_pct": 98.95,
+        "recall_pct": 94.0,
+        "f1_pct": 96.41,
+        "accuracy": {
+          "n": 200,
+          "correct": 193,
+          "accuracy_pct": 96.5,
+          "ci95_low_pct": 92.95,
+          "ci95_high_pct": 98.29
+        }
+      },
+      "status_counts": {
+        "unverified": 5,
+        "not_served": 33,
+        "rejected": 67,
+        "confirmed": 91,
+        "suspect": 4
+      }
+    },
+    "ci_after_f1_pct": [
+      90.5,
+      97.32
+    ],
+    "ci_delta_f1_pp": [
+      12.63,
+      26.94
+    ],
+    "fixed": [
+      "VER_004",
+      "VER_005",
+      "VER_006",
+      "VER_009",
+      "VER_012",
+      "VER_015",
+      "VER_016",
+      "VER_021",
+      "VER_025",
+      "VER_030",
+      "VER_032",
+      "VER_036",
+      "VER_039",
+      "VER_041",
+      "VER_045",
+      "VER_050",
+      "VER_051",
+      "VER_053",
+      "VER_055",
+      "VER_056",
+      "VER_058",
+      "VER_061",
+      "VER_064",
+      "VER_067",
+      "VER_070",
+      "VER_072",
+      "VER_075",
+      "VER_076",
+      "VER_080",
+      "VER_082",
+      "VER_090",
+      "VER_094",
+      "VER_095",
+      "VER_098",
+      "VER_099",
+      "VER_101",
+      "VER_104",
+      "VER_108",
+      "VER_109",
+      "VER_112",
+      "VER_115",
+      "VER_126",
+      "VER_134",
+      "VER_136",
+      "VER_140",
+      "VER_142",
+      "VER_152",
+      "VER_159",
+      "VER_160",
+      "VER_162",
+      "VER_170",
+      "VER_173",
+      "VER_178",
+      "VER_179",
+      "VER_185",
+      "VER_186",
+      "VER_190",
+      "VER_191",
+      "VER_192",
+      "VER_197",
+      "VER_200"
+    ],
+    "regressed": [
+      "VER_001",
+      "VER_014",
+      "VER_020",
+      "VER_049",
+      "VER_074",
+      "VER_081",
+      "VER_114",
+      "VER_156",
+      "VER_158",
+      "VER_161"
+    ],
+    "remaining_fp": [
+      "VER_135"
+    ],
+    "remaining_fn": [
+      "VER_001",
+      "VER_014",
+      "VER_020",
+      "VER_049",
+      "VER_074",
+      "VER_081",
+      "VER_114",
+      "VER_156",
+      "VER_158",
+      "VER_161"
+    ],
+    "missing": [
+      "VER_002",
+      "VER_003",
+      "VER_011",
+      "VER_013",
+      "VER_018",
+      "VER_024",
+      "VER_035",
+      "VER_038",
+      "VER_044",
+      "VER_047",
+      "VER_054",
+      "VER_065",
+      "VER_071",
+      "VER_084",
+      "VER_085",
+      "VER_088",
+      "VER_089",
+      "VER_093",
+      "VER_107",
+      "VER_110",
+      "VER_116",
+      "VER_117",
+      "VER_118",
+      "VER_119",
+      "VER_139",
+      "VER_147",
+      "VER_151",
+      "VER_166",
+      "VER_171",
+      "VER_174",
+      "VER_177",
+      "VER_180",
+      "VER_189"
+    ]
+  },
+  "visible_roots": [
+    {
+      "roots": 152,
+      "confirmed_false": 51,
+      "visible_negative": 65
+    },
+    {
+      "roots": 78,
+      "confirmed_false": 1,
+      "visible_negative": 1
+    }
+  ],
+  "rejected_all_roots": [
+    30,
+    0
+  ],
+  "all_member_alerts": {
+    "confirmed": {
+      "tp": 90,
+      "fp": 1,
+      "tn": 99,
+      "fn": 10,
+      "precision_pct": 98.9,
+      "recall_pct": 90.0,
+      "f1_pct": 94.24,
+      "accuracy": {
+        "n": 200,
+        "correct": 189,
+        "accuracy_pct": 94.5,
+        "ci95_low_pct": 90.42,
+        "ci95_high_pct": 96.9
+      }
+    },
+    "confirmed_or_suspect": {
+      "tp": 90,
+      "fp": 1,
+      "tn": 99,
+      "fn": 10,
+      "precision_pct": 98.9,
+      "recall_pct": 90.0,
+      "f1_pct": 94.24,
+      "accuracy": {
+        "n": 200,
+        "correct": 189,
+        "accuracy_pct": 94.5,
+        "ci95_low_pct": 90.42,
+        "ci95_high_pct": 96.9
+      }
+    },
+    "status_counts": {
+      "not_served": 109,
+      "confirmed": 91
+    }
+  },
+  "geo_errors": [
+    {
+      "id": "GEO_082",
+      "persisted": true,
+      "on_map": true,
+      "in_alert_cluster": true,
+      "review_root": false,
+      "level": "street",
+      "street": "Khu vực Ngã tư 550",
+      "ward": "Phường Thuận An",
+      "status": "confirmed",
+      "model": "calibrated_logistic_cv5_v2",
+      "ai": "friend_multimodal_ai",
+      "branch": "fast_path",
+      "fallback": null,
+      "weather": true,
+      "reference_level": "street",
+      "gold_level": "street",
+      "road_ok": false
+    },
+    {
+      "id": "GEO_153",
+      "persisted": true,
+      "on_map": false,
+      "in_alert_cluster": true,
+      "review_root": false,
+      "level": "street",
+      "street": "Đường Bình Quới",
+      "ward": "Phường Bình Quới",
+      "status": "confirmed",
+      "model": "calibrated_logistic_cv5_v2",
+      "ai": "friend_multimodal_ai",
+      "branch": "fast_path",
+      "fallback": null,
+      "weather": true,
+      "reference_level": "street",
+      "gold_level": "ward",
+      "ward_ok": true
+    },
+    {
+      "id": "GEO_164",
+      "persisted": false,
+      "on_map": false,
+      "in_alert_cluster": false,
+      "review_root": false,
+      "level": "unresolved",
+      "street": null,
+      "ward": null,
+      "status": "not_served",
+      "model": null,
+      "ai": null,
+      "branch": null,
+      "fallback": null,
+      "weather": false,
+      "reference_level": "unresolved",
+      "gold_level": "city"
+    },
+    {
+      "id": "GEO_169",
+      "persisted": true,
+      "on_map": false,
+      "in_alert_cluster": false,
+      "review_root": false,
+      "level": "street",
+      "street": "Bến Nghé",
+      "ward": "Phường Tân Thuận",
+      "status": "rejected",
+      "model": "calibrated_logistic_cv5_v2",
+      "ai": "friend_multimodal_ai",
+      "branch": "fast_path",
+      "fallback": null,
+      "weather": true,
+      "reference_level": "street",
+      "gold_level": "city"
+    },
+    {
+      "id": "GEO_183",
+      "persisted": false,
+      "on_map": false,
+      "in_alert_cluster": false,
+      "review_root": false,
+      "level": "unresolved",
+      "street": null,
+      "ward": null,
+      "status": "not_served",
+      "model": null,
+      "ai": null,
+      "branch": null,
+      "fallback": null,
+      "weather": false,
+      "reference_level": "unresolved",
+      "gold_level": "city"
+    },
+    {
+      "id": "GEO_191",
+      "persisted": true,
+      "on_map": false,
+      "in_alert_cluster": true,
+      "review_root": false,
+      "level": "street",
+      "street": "Đường Bình Quới",
+      "ward": "Phường Bình Quới",
+      "status": "confirmed",
+      "model": "calibrated_logistic_cv5_v2",
+      "ai": "friend_multimodal_ai",
+      "branch": "fast_path",
+      "fallback": null,
+      "weather": true,
+      "reference_level": "street",
+      "gold_level": "ward",
+      "ward_ok": true
+    },
+    {
+      "id": "GEO_200",
+      "persisted": true,
+      "on_map": true,
+      "in_alert_cluster": true,
+      "review_root": false,
+      "level": "city",
+      "street": "",
+      "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+      "status": "confirmed",
+      "model": "calibrated_logistic_cv5_v2",
+      "ai": "friend_multimodal_ai",
+      "branch": "fast_path",
+      "fallback": null,
+      "weather": true,
+      "reference_level": "city",
+      "gold_level": "unresolved"
+    }
+  ],
+  "exploratory": {
+    "n": 34,
+    "before": {
+      "confirmed": {
+        "tp": 14,
+        "fp": 15,
+        "tn": 4,
+        "fn": 1,
+        "precision_pct": 48.28,
+        "recall_pct": 93.33,
+        "f1_pct": 63.64,
+        "accuracy": {
+          "n": 34,
+          "correct": 18,
+          "accuracy_pct": 52.94,
+          "ci95_low_pct": 36.74,
+          "ci95_high_pct": 68.55
+        }
+      },
+      "confirmed_or_suspect": {
+        "tp": 14,
+        "fp": 15,
+        "tn": 4,
+        "fn": 1,
+        "precision_pct": 48.28,
+        "recall_pct": 93.33,
+        "f1_pct": 63.64,
+        "accuracy": {
+          "n": 34,
+          "correct": 18,
+          "accuracy_pct": 52.94,
+          "ci95_low_pct": 36.74,
+          "ci95_high_pct": 68.55
+        }
+      },
+      "status_counts": {
+        "rejected": 4,
+        "confirmed": 29,
+        "unverified": 1
+      }
+    },
+    "after": {
+      "confirmed": {
+        "tp": 13,
+        "fp": 9,
+        "tn": 10,
+        "fn": 2,
+        "precision_pct": 59.09,
+        "recall_pct": 86.67,
+        "f1_pct": 70.27,
+        "accuracy": {
+          "n": 34,
+          "correct": 23,
+          "accuracy_pct": 67.65,
+          "ci95_low_pct": 50.84,
+          "ci95_high_pct": 80.87
+        }
+      },
+      "confirmed_or_suspect": {
+        "tp": 13,
+        "fp": 9,
+        "tn": 10,
+        "fn": 2,
+        "precision_pct": 59.09,
+        "recall_pct": 86.67,
+        "f1_pct": 70.27,
+        "accuracy": {
+          "n": 34,
+          "correct": 23,
+          "accuracy_pct": 67.65,
+          "ci95_low_pct": 50.84,
+          "ci95_high_pct": 80.87
+        }
+      },
+      "status_counts": {
+        "rejected": 10,
+        "confirmed": 22,
+        "unverified": 2
+      }
+    },
+    "ci_after_f1_pct": [
+      50.0,
+      85.0
+    ],
+    "ci_delta_f1_pp": [
+      -8.23,
+      21.99
+    ],
+    "fixed": [
+      14,
+      19,
+      21,
+      22,
+      29,
+      30,
+      31,
+      38
+    ],
+    "regressed": [
+      11,
+      17,
+      24
+    ],
+    "remaining_fp": [
+      4,
+      7,
+      9,
+      17,
+      26,
+      32,
+      33,
+      36,
+      39
+    ],
+    "remaining_fn": [
+      11,
+      24
+    ],
+    "missing": []
+  }
+}

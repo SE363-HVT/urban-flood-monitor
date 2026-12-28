@@ -1,0 +1,366 @@
+{
+  "seed": 20261227,
+  "description": "40 records, excluding normalized prefixes from A1/A2. AI-assigned provisional text labels for observed local flood reports; null means uncertain. Not human verified.",
+  "rows": [
+    {
+      "id": 0,
+      "source": "data/raw/episodes/episode_03_2026-09-27_trieu-cuong-dinh-diem-cuoi-thang-9/tiktok_raw.json",
+      "index": 142,
+      "field": "text",
+      "label": null,
+      "timestamp": 1790763507,
+      "text_sha256": "abedb42c09c6e8c3740613596ac71e8a3f276b158aa88850258161353f881ced"
+    },
+    {
+      "id": 1,
+      "source": "data/raw/episodes/episode_03_2026-09-27_trieu-cuong-dinh-diem-cuoi-thang-9/facebook_raw.json",
+      "index": 44,
+      "field": "text",
+      "label": null,
+      "timestamp": 1790575341,
+      "text_sha256": "1db4d81801d9099e15a5c56d37483e7a067635483d1965f0d94e9ab688843f8b"
+    },
+    {
+      "id": 2,
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 160,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1712036140,
+      "text_sha256": "2a2e9f556720c595c18145881e0113b4bf41b4816e2678a2b3f4dcea3c5a7165"
+    },
+    {
+      "id": 3,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 334,
+      "field": "text",
+      "label": null,
+      "timestamp": 1747983600,
+      "text_sha256": "c108cc53a3220d7e79ffeaa566de80d3dd9a911f53936d67e251756367a09590"
+    },
+    {
+      "id": 4,
+      "source": "data/raw/episodes/episode_03_2026-09-27_trieu-cuong-dinh-diem-cuoi-thang-9/tiktok_raw.json",
+      "index": 113,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1790574477,
+      "text_sha256": "9860424a5636be8a2aeb6983fe98526ebfb639f22892196352ef32c61e92453f"
+    },
+    {
+      "id": 5,
+      "source": "data/raw/episodes/episode_05_2026-10-07_mua-giong-chieu-toi-cuc-bo/facebook_raw.json",
+      "index": 29,
+      "field": "text",
+      "label": 1,
+      "timestamp": 1791644576,
+      "text_sha256": "4288372eb6f5f4b61a70c411191c0547c2a1ebfc341406ac76f826c3d40f5373"
+    },
+    {
+      "id": 6,
+      "source": "data/raw/episodes/episode_05_2026-10-07_mua-giong-chieu-toi-cuc-bo/tiktok_raw.json",
+      "index": 24,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1791423831,
+      "text_sha256": "3c54498998d5b6443c6d040fe0ff6c315a147bcf604cf4c609ede29002b32b19"
+    },
+    {
+      "id": 7,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 525,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1621926000,
+      "text_sha256": "a4ee0f8204662a112ad75db10b87f3ba3d64fc0805b0a83acf03819182c7af32"
+    },
+    {
+      "id": 8,
+      "source": "data/raw/episodes/episode_05_2026-10-07_mua-giong-chieu-toi-cuc-bo/facebook_raw.json",
+      "index": 170,
+      "field": "text",
+      "label": 1,
+      "timestamp": 1791443873,
+      "text_sha256": "8e5fda1b37e08cd1a7a39f4549a929f05c00f4bd6656bd6b6a90c3b972769794"
+    },
+    {
+      "id": 9,
+      "source": "data/raw/episodes/episode_03_2026-09-27_trieu-cuong-dinh-diem-cuoi-thang-9/news_raw.json",
+      "index": 19,
+      "field": "title",
+      "label": 0,
+      "timestamp": 1790753097,
+      "text_sha256": "aeea9b928c22e6dae3b79564fd4b882c91ab751ca2e47158e6285623684fe6a3"
+    },
+    {
+      "id": 10,
+      "source": "data/raw/episodes/sporadic_flood_events/news_raw.json",
+      "index": 14,
+      "field": "title",
+      "label": 1,
+      "timestamp": 1777705200,
+      "text_sha256": "8a33beb10a3f7ce18f00b436913a0556b5f826e062128cda5fe5833054b2f01e"
+    },
+    {
+      "id": 11,
+      "source": "data/raw/episodes/episode_05_2026-10-07_mua-giong-chieu-toi-cuc-bo/facebook_raw.json",
+      "index": 90,
+      "field": "text",
+      "label": 1,
+      "timestamp": 1791531045,
+      "text_sha256": "ff40339238fd7ea0a38e933c0541d61eb0669c652fefe87f6d798bb9af15a95a"
+    },
+    {
+      "id": 12,
+      "source": "data/raw/episodes/sporadic_flood_events/facebook_raw.json",
+      "index": 273,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1792840636,
+      "text_sha256": "22bc17c017717c02a2ff60aeed1e456168bf720e7890dc456a83c9f7c187d942"
+    },
+    {
+      "id": 13,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 71,
+      "field": "text",
+      "label": 1,
+      "timestamp": 1729234800,
+      "text_sha256": "e72bb864c58e3966e7111d0d32833cc88739857e8795163bb1e2212eff2b1c78"
+    },
+    {
+      "id": 14,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 475,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1536908400,
+      "text_sha256": "88b21747c87994a07d328a9e0d78335cc9ab18c2bad6fbfc8d40a0f3659b47a8"
+    },
+    {
+      "id": 15,
+      "source": "data/raw/episodes/episode_05_2026-10-07_mua-giong-chieu-toi-cuc-bo/facebook_raw.json",
+      "index": 53,
+      "field": "text",
+      "label": 1,
+      "timestamp": 1791383988,
+      "text_sha256": "8faa22b779f4a14fe109aa3be0951f5a98ebf201fc7f7cefde5efcfe3bab282f"
+    },
+    {
+      "id": 16,
+      "source": "data/raw/episodes/sporadic_flood_events/facebook_raw.json",
+      "index": 95,
+      "field": "text",
+      "label": 1,
+      "timestamp": 1781766000,
+      "text_sha256": "df5c795e18f61f7c670507d1fcc3268d6af4c85cb97d54d0aaf9f23cbf2552ef"
+    },
+    {
+      "id": 17,
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 149,
+      "field": "title",
+      "label": 0,
+      "timestamp": 1757055600,
+      "text_sha256": "82dfb22ebbf54a8c9dfe30a8a22d2e897b106a2a8394bb5c468d581c5842ab24"
+    },
+    {
+      "id": 18,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 418,
+      "field": "text",
+      "label": null,
+      "timestamp": 1761116400,
+      "text_sha256": "062d076d4696e6356f32c973816392130369fb44803bc940277f076670cbdc1c"
+    },
+    {
+      "id": 19,
+      "source": "data/raw/episodes/episode_03_2026-09-27_trieu-cuong-dinh-diem-cuoi-thang-9/tiktok_raw.json",
+      "index": 67,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1790602216,
+      "text_sha256": "73cc388b83c679cc878611444bc86f3c57309911b4e7054859b0e1b281ce64a6"
+    },
+    {
+      "id": 20,
+      "source": "data/raw/episodes/episode_05_2026-10-07_mua-giong-chieu-toi-cuc-bo/facebook_raw.json",
+      "index": 212,
+      "field": "text",
+      "label": null,
+      "timestamp": 1791622738,
+      "text_sha256": "92c9d2f38e949eded21a07832512b3896274913bf857e23c5a417e87f7abe6de"
+    },
+    {
+      "id": 21,
+      "source": "data/raw/episodes/sporadic_flood_events/news_raw.json",
+      "index": 27,
+      "field": "title",
+      "label": 0,
+      "timestamp": 1792895700,
+      "text_sha256": "46829867f3f85ac77467dcefead787c7ee6b7dab1c11e3686b1f1cfa2e7ba6c2"
+    },
+    {
+      "id": 22,
+      "source": "data/raw/episodes/episode_04_2026-10-01_trieu-cuong-ram-thang-tam/tiktok_raw.json",
+      "index": 85,
+      "field": "text",
+      "label": 1,
+      "timestamp": 1790826939,
+      "text_sha256": "8f63d39b0ec23b0bdccb3ee40d95e847ca30a8cfa3c75da3e6038aecc2cc006f"
+    },
+    {
+      "id": 23,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 534,
+      "field": "text",
+      "label": 1,
+      "timestamp": 1622617200,
+      "text_sha256": "f8fe7f7f22ce7d1a9103cb02a6277ceb666bee6b6f5f985952a66f3306d4d82c"
+    },
+    {
+      "id": 24,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 180,
+      "field": "text",
+      "label": 1,
+      "timestamp": 1762243200,
+      "text_sha256": "6d0db52f80f841a696ced6cd0ccfa0dce73347142e464f34e7904387b31a1427"
+    },
+    {
+      "id": 25,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 708,
+      "field": "text",
+      "label": 1,
+      "timestamp": 1729321200,
+      "text_sha256": "ea3238393b59ce2a35ef5160ee12f5fdef7f4f1735f7db30c4b177805e1c1ead"
+    },
+    {
+      "id": 26,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 737,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1572159600,
+      "text_sha256": "bda21e0ebbcd40f04df2aa46b970fe099dc7fa048ac137ca7367fd577eded573"
+    },
+    {
+      "id": 27,
+      "source": "data/raw/episodes/episode_04_2026-10-01_trieu-cuong-ram-thang-tam/facebook_raw.json",
+      "index": 203,
+      "field": "text",
+      "label": 1,
+      "timestamp": 1790920802,
+      "text_sha256": "b9e98415f3e251dfa1b81f1d04eb7958362442f674fcdb2a60ac40c18c04c34c"
+    },
+    {
+      "id": 28,
+      "source": "data/raw/episodes/episode_03_2026-09-27_trieu-cuong-dinh-diem-cuoi-thang-9/facebook_raw.json",
+      "index": 26,
+      "field": "text",
+      "label": 1,
+      "timestamp": 1790779713,
+      "text_sha256": "cfa66120f108e50081c130d71fba417396a92bd598327a7f98242575c89d9593"
+    },
+    {
+      "id": 29,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 862,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1759129200,
+      "text_sha256": "469f39d6748616ff06be3988e3ce68eb9ce3465631a6dc66426e82e01c96f235"
+    },
+    {
+      "id": 30,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 977,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1765180800,
+      "text_sha256": "7598ca27604c60c79ac3ec5d5015fab407df4e9767e430b0004b9c762e00c642"
+    },
+    {
+      "id": 31,
+      "source": "data/raw/episodes/episode_03_2026-09-27_trieu-cuong-dinh-diem-cuoi-thang-9/news_raw.json",
+      "index": 38,
+      "field": "title",
+      "label": 0,
+      "timestamp": 1790546820,
+      "text_sha256": "a5b998a96f1065e596ebd94e3b0b01d7ca2fd86a644661e42f18ff7cc4edb483"
+    },
+    {
+      "id": 32,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 855,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1669190400,
+      "text_sha256": "9c228c6d3e196bc11e292e31ec88e9541864b2fbae8a3cf8d7548e9b97350896"
+    },
+    {
+      "id": 33,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 257,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1728284400,
+      "text_sha256": "e39ba43919041ce2c109359a958d48a232884732ecd2297284bcac89ee57a3b0"
+    },
+    {
+      "id": 34,
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 70,
+      "field": "title",
+      "label": 1,
+      "timestamp": 1592290800,
+      "text_sha256": "8a21eeb6a3aa049e5637ba84fa6e883bc43ccddcff8ed261f3addc57f4487323"
+    },
+    {
+      "id": 35,
+      "source": "data/raw/episodes/episode_01_2026-09-10_mua-giong-dau-thang-9/tiktok_raw.json",
+      "index": 29,
+      "field": "text",
+      "label": 1,
+      "timestamp": 1789043135,
+      "text_sha256": "81b6ed08f7077cf62052b3d8672434bd845951583fed20c635125f912b6aca1e"
+    },
+    {
+      "id": 36,
+      "source": "data/raw/episodes/episode_05_2026-10-07_mua-giong-chieu-toi-cuc-bo/facebook_raw.json",
+      "index": 110,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1791539593,
+      "text_sha256": "ef136528475d6fa1e7f74628f99bb1a9a51a578da9fd025cabc1c33d9fd2be72"
+    },
+    {
+      "id": 37,
+      "source": "data/raw/episodes/episode_05_2026-10-07_mua-giong-chieu-toi-cuc-bo/facebook_raw.json",
+      "index": 261,
+      "field": "text",
+      "label": null,
+      "timestamp": 1791788400,
+      "text_sha256": "74a986c5c744c50041fc58d81266cfa8b8f1e588c3de37cdcc43265025cfb2c2"
+    },
+    {
+      "id": 38,
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 53,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1763546400,
+      "text_sha256": "6fc4211a17b1a0c82a356f9c42dd653b51a70ad87ea6acb88365959c03f06d5e"
+    },
+    {
+      "id": 39,
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 553,
+      "field": "text",
+      "label": 0,
+      "timestamp": 1653807600,
+      "text_sha256": "252cc3bd22eb6826f85551635eaed80cce40019bc73fc80bb4591bcd3b5c4c20"
+    }
+  ]
+}

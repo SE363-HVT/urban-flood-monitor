@@ -1,0 +1,461 @@
+[
+  {
+    "id": "DEC_006",
+    "label": 1,
+    "status": "rejected",
+    "reason": "no_observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_012",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_020",
+    "label": 1,
+    "status": "rejected",
+    "reason": "no_observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_022",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "observation",
+    "persisted": true,
+    "level": "street",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_025",
+    "label": 1,
+    "status": "not_served",
+    "reason": null,
+    "persisted": false,
+    "level": "unresolved",
+    "source": null
+  },
+  {
+    "id": "DEC_028",
+    "label": 1,
+    "status": "suspect",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_036",
+    "label": 1,
+    "status": "rejected",
+    "reason": "non_flood_context",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_039",
+    "label": 1,
+    "status": "rejected",
+    "reason": "noise",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_048",
+    "label": 1,
+    "status": "not_served",
+    "reason": null,
+    "persisted": false,
+    "level": "unresolved",
+    "source": null
+  },
+  {
+    "id": "DEC_056",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "observation",
+    "persisted": true,
+    "level": "street",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_058",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "observation",
+    "persisted": true,
+    "level": "street",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_064",
+    "label": 1,
+    "status": "not_served",
+    "reason": null,
+    "persisted": false,
+    "level": "unresolved",
+    "source": null
+  },
+  {
+    "id": "DEC_080",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_081",
+    "label": 1,
+    "status": "rejected",
+    "reason": "no_observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_099",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_105",
+    "label": 1,
+    "status": "rejected",
+    "reason": "no_observation",
+    "persisted": true,
+    "level": "street",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_107",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "observation",
+    "persisted": true,
+    "level": "street",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_108",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_111",
+    "label": 1,
+    "status": "suspect",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_112",
+    "label": 1,
+    "status": "not_served",
+    "reason": null,
+    "persisted": false,
+    "level": "unresolved",
+    "source": null
+  },
+  {
+    "id": "DEC_123",
+    "label": 1,
+    "status": "not_served",
+    "reason": null,
+    "persisted": false,
+    "level": "unresolved",
+    "source": null
+  },
+  {
+    "id": "DEC_124",
+    "label": 1,
+    "status": "rejected",
+    "reason": "no_observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_128",
+    "label": 1,
+    "status": "rejected",
+    "reason": "no_observation",
+    "persisted": true,
+    "level": "street",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_134",
+    "label": 1,
+    "status": "not_served",
+    "reason": null,
+    "persisted": false,
+    "level": "unresolved",
+    "source": null
+  },
+  {
+    "id": "DEC_152",
+    "label": 1,
+    "status": "not_served",
+    "reason": null,
+    "persisted": false,
+    "level": "unresolved",
+    "source": null
+  },
+  {
+    "id": "DEC_153",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_156",
+    "label": 1,
+    "status": "not_served",
+    "reason": null,
+    "persisted": false,
+    "level": "unresolved",
+    "source": null
+  },
+  {
+    "id": "DEC_157",
+    "label": 1,
+    "status": "suspect",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_184",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "observation",
+    "persisted": true,
+    "level": "ward",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_188",
+    "label": 1,
+    "status": "suspect",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_202",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "strong_observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_205",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "strong_observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_211",
+    "label": 1,
+    "status": "suspect",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_216",
+    "label": 1,
+    "status": "suspect",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_222",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "observation",
+    "persisted": true,
+    "level": "street",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_232",
+    "label": 1,
+    "status": "rejected",
+    "reason": "non_flood_context",
+    "persisted": true,
+    "level": "street",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_237",
+    "label": 1,
+    "status": "rejected",
+    "reason": "no_observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "DEC_239",
+    "label": 1,
+    "status": "not_served",
+    "reason": null,
+    "persisted": false,
+    "level": "unresolved",
+    "source": null
+  },
+  {
+    "id": "EXT_002",
+    "label": 1,
+    "status": "suspect",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "EXT_013",
+    "label": 1,
+    "status": "not_served",
+    "reason": null,
+    "persisted": false,
+    "level": "unresolved",
+    "source": null
+  },
+  {
+    "id": "EXT_016",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "strong_observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "EXT_022",
+    "label": 1,
+    "status": "rejected",
+    "reason": "non_flood_context",
+    "persisted": true,
+    "level": "street",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "EXT_026",
+    "label": 1,
+    "status": "rejected",
+    "reason": "no_observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "EXT_027",
+    "label": 1,
+    "status": "rejected",
+    "reason": "no_observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "EXT_030",
+    "label": 1,
+    "status": "suspect",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "EXT_036",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "strong_observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "EXT_038",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "strong_observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "EXT_044",
+    "label": 1,
+    "status": "not_served",
+    "reason": null,
+    "persisted": false,
+    "level": "unresolved",
+    "source": null
+  },
+  {
+    "id": "EXT_065",
+    "label": 1,
+    "status": "suspect",
+    "reason": "observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "EXT_069",
+    "label": 0,
+    "status": "confirmed",
+    "reason": "strong_observation",
+    "persisted": true,
+    "level": "city",
+    "source": "friend_multimodal_ai"
+  },
+  {
+    "id": "EXT_079",
+    "label": 1,
+    "status": "not_served",
+    "reason": null,
+    "persisted": false,
+    "level": "unresolved",
+    "source": null
+  }
+]

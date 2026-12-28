@@ -15,6 +15,7 @@ NON_VEHICULAR_ROADS = {"footway", "path", "steps", "cycleway", "pedestrian", "pr
 SERVICE_ENVELOPES = ((10.27, 11.51, 105.97, 107.64), (8.34, 8.84, 106.37, 106.85))
 SERVICE_ADMIN_NAMES = {"ho chi minh", "thanh pho ho chi minh", "binh duong", "ba ria vung tau"}
 UNANCHORED_ROAD_GAP_M = 300
+MAX_ANCHOR_SNAP_M = 1500.0
 # OSM locality node 13163001708 in the former Hưng Long, retained in the new commune.
 WARD_LOCALITY_REFERENCES = {"xã hưng long": (10.6587154, 106.6388556)}
 
@@ -201,14 +202,22 @@ def _eligible_point(connection, point, ward):
     )
 
 
-def representative_local_road(index_path, name, ward="", anchor=None):
-    """Return a point on the named way inside the service area."""
+def representative_local_road(index_path, name, ward="", anchor=None, envelope=None):
+    """Return a point on the named way inside the service area (optionally bounded to a sub-region envelope)."""
     try:
         stat = os.stat(index_path)
+        env_key = tuple(envelope) if envelope else None
         return _indexed_road_point(str(Path(index_path).resolve()), (stat.st_ino, stat.st_size, stat.st_mtime_ns),
-                                   road_key(name), ward, anchor)
+                                   road_key(name), ward, anchor, env_key)
     except (sqlite3.Error, OSError, ValueError):
         return None
+
+
+def _in_envelope(point, envelope):
+    if not envelope:
+        return True
+    south, north, west, east = envelope
+    return south <= point[0] <= north and west <= point[1] <= east
 
 
 def _has_separate_road_areas(bounds):
@@ -232,12 +241,12 @@ def _has_separate_road_areas(bounds):
 
 
 @lru_cache(maxsize=4096)
-def _indexed_road_point(index_path, revision, key, ward, anchor):
+def _indexed_road_point(index_path, revision, key, ward, anchor, envelope=None):
     uri = Path(index_path).as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True, timeout=0.2)) as connection:
         if anchor:
             point = snap_local_road(index_path, key, anchor)
-            if point and _eligible_point(connection, point, ward):
+            if point and _eligible_point(connection, point, ward) and _in_envelope(point, envelope):
                 return point
         keys = (key, "cach mang thang 8" if key == "cach mang thang tam" else key)
         ways = connection.execute("SELECT south, north, west, east, coordinates FROM named_ways WHERE name IN (?, ?)", keys)
@@ -245,11 +254,27 @@ def _indexed_road_point(index_path, revision, key, ward, anchor):
         bounds = []
         for south, north, west, east, coordinates in ways:
             road = _road_segments({"type": "LineString", "coordinates": json.loads(coordinates)})
+            if envelope:
+                road = [seg for seg in road if _in_envelope(_midpoint(seg[0], seg[1]), envelope)]
+                if not road:
+                    continue
             if not anchor and not ward and any(
                 _eligible_point(connection, _midpoint(a, b), ward) for a, b, _ in road
             ):
                 bounds.append((south, north, west, east))
             segments.extend(road)
+        if anchor:
+            # Project onto the nearest eligible segment within MAX_ANCHOR_SNAP_M so a road
+            # anchor can NEVER jump 30-129 km to a namesake street in another city/district.
+            eligible_segments = [
+                seg for seg in segments if _eligible_point(connection, _midpoint(seg[0], seg[1]), ward)
+            ]
+            if not eligible_segments:
+                return None
+            nearest = _point_on_road(eligible_segments, anchor)
+            if distance_m(anchor, nearest) <= MAX_ANCHOR_SNAP_M and _eligible_point(connection, nearest, ward):
+                return nearest
+            return None
         if len(bounds) > 1 and _has_separate_road_areas(bounds):
             return None
         # A segment midpoint lies on the way and is a useful road-level pin.

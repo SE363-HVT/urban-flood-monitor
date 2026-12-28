@@ -50,7 +50,8 @@ from core.gazetteer import match_hotspot, mentions_outside_service_area
 from core.admin_resolver import RESOLVER
 from pipeline.veracity_checker import VeracityChecker
 from pipeline.event_processor import clean_stream_text, analyze_severity_heuristic, format_relative_time
-from pipeline.spatio_temporal_clusterer import SpatioTemporalClusterer
+from pipeline.spatio_temporal_clusterer import SpatioTemporalClusterer, veracity_bucket
+from bigdata.streaming.media_enrichment import MediaEnrichment
 from scripts.crawlers.organize_raw_episodes import determine_episode_id
 from bigdata.streaming.stream_storage import write_json_atomic
 
@@ -200,6 +201,7 @@ class SparkFloodProcessor:
         self._hot_retry_at = 0.0
         self.dlq_producer = self._init_dlq_producer()
         self._warm_up_cache()
+        self.media = MediaEnrichment(self.veracity_checker) if mode == "live" else None
         self.recent_reports = {}
         now = datetime.now(timezone.utc)
         for day in (now - timedelta(days=1), now):
@@ -208,6 +210,13 @@ class SparkFloodProcessor:
                 with path.open(encoding="utf-8") as stream:
                     event = json.load(stream)
                 if (event.get("create_time") or 0) >= now.timestamp() - 86400:
+                    if self.media:
+                        evidence = self._media_path(event)
+                        if evidence.is_file():
+                            try:
+                                event["media_enrichment"] = json.loads(evidence.read_bytes())
+                            except (OSError, ValueError):
+                                event["media_enrichment"] = {"state": "unavailable"}
                     self.recent_reports[event["canonical_id"]] = event
         if self.recent_reports:
             self._publish_verified_batch([], batch_id=0)
@@ -421,15 +430,7 @@ class SparkFloodProcessor:
             self._preserve_source_fields(event_payload, orig, spatial)
             payload_list.append(event_payload)
 
-        # Xử lý song song 8 luồng VeracityChecker để hoàn thành micro-batch trong < 0.3s
-        from concurrent.futures import ThreadPoolExecutor
-        def _verify_one(p):
-            ref_t = p.get("historical_timestamp") or p.get("timestamp")
-            return self.veracity_checker.verify_event(p, reference_time=ref_t)
-
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            verified_batch = list(pool.map(_verify_one, payload_list))
-
+        verified_batch = self.veracity_checker.verify_stream_batch(payload_list)
         self._publish_verified_batch(verified_batch, batch_id)
 
     @staticmethod
@@ -488,10 +489,17 @@ class SparkFloodProcessor:
         }
         for event in events:
             if (event.get("create_time") or 0) >= cutoff:
+                event = dict(event)
+                if getattr(self, "media", None):
+                    self.media.submit(event)
                 self.recent_reports[event["canonical_id"]] = event
-        clustered = self.clusterer.cluster_events(list(self.recent_reports.values()))
+        self._refresh_clusters(batch_id, len(events))
+
+    def _refresh_clusters(self, batch_id, count):
+        eligible = [e for e in self.recent_reports.values() if veracity_bucket(e) != "rejected"]
+        clustered = self.clusterer.cluster_events(eligible)
         self._update_hot_dashboard_state(clustered)
-        print(f"[PySpark Stream] Micro-batch #{batch_id}: {len(events)} báo cáo đã lưu, {len(clustered)} sự kiện đang phục vụ.")
+        print(f"[PySpark Stream] Micro-batch #{batch_id}: {count} báo cáo đã lưu, {len(clustered)} sự kiện đang phục vụ.")
 
     def _update_hot_dashboard_state(self, new_events: List[Dict[str, Any]]):
         """Cập nhật Hot Cache phục vụ Leaflet Dashboard tức thì (< 3ms) theo cơ chế cộng dồn (Cumulative Ingestion)."""
@@ -542,6 +550,7 @@ class SparkFloodProcessor:
                 combined_map[cid] = ev
 
         report_ids = {report_id for ev in new_events for report_id in ev.get("report_ids", [])}
+        report_ids.update(getattr(self, "recent_reports", {}))
         if report_ids:
             combined_map = {
                 cid: ev for cid, ev in combined_map.items()
@@ -560,7 +569,7 @@ class SparkFloodProcessor:
         seen_ids = set()
         seen_semantics = set()
 
-        all_candidate_events = list(combined_map.values())
+        all_candidate_events = [ev for ev in combined_map.values() if veracity_bucket(ev) != "rejected"]
 
         if self.mode == "live":
             # CHẾ ĐỘ LIVE: CHẶN 100% BẢN GHI SIMULATION!
@@ -586,7 +595,7 @@ class SparkFloodProcessor:
             street = str(loc.get("street") or "")
             opinion = str(ev.get("opinion") or "")
             txt = str(ev.get("text") or ev.get("title") or "")[:35].strip().lower()
-            sem_sig = (street.lower(), opinion.lower(), txt)
+            sem_sig = (veracity_bucket(ev), street.lower(), opinion.lower(), txt)
 
             if cid and cid in seen_ids:
                 continue
@@ -644,6 +653,9 @@ class SparkFloodProcessor:
             try:
                 pipe = self.redis_client.pipeline()
                 pipe.delete("flood:geo:index", "flood:timeline:zset")
+                active_ids = {ev.get("canonical_id") or ev.get("id") for ev in deduped}
+                for cid in set(getattr(self, "recent_reports", {})) - active_ids:
+                    pipe.delete(f"flood:event:{cid}")
                 for ev in deduped:
                     cid = ev.get("canonical_id") or ev.get("id")
                     if not cid:
@@ -653,7 +665,7 @@ class SparkFloodProcessor:
                     lon = loc.get("lon") or ev.get("lon")
                     ctime = ev.get("create_time") or ev.get("timestamp") or current_time
 
-                    if lat and lon:
+                    if lat and lon and veracity_bucket(ev) == "confirmed":
                         pipe.geoadd("flood:geo:index", (lon, lat, cid))
                     pipe.zadd("flood:timeline:zset", {cid: ctime})
                     pipe.set(f"flood:event:{cid}", json.dumps(ev, ensure_ascii=False), ex=86400)
@@ -673,7 +685,20 @@ class SparkFloodProcessor:
             self._hot_needs_retry = True
             print(f"[Spark Engine] Lỗi ghi file đệm: {e}")
 
+    def _media_path(self, event):
+        date = datetime.fromtimestamp(event["create_time"], timezone.utc).strftime("%Y-%m-%d")
+        return Path(LAKEHOUSE_DIR).parent / "media_evidence" / date / (event["report_version"] + ".json")
+
     def _recover_hot_snapshot(self):
+        if getattr(self, "media", None):
+            updates = list(self.media.drain(self.recent_reports))
+            for event in updates:
+                try:
+                    write_json_atomic(self._media_path(event), event["media_enrichment"], durable=True)
+                except OSError as exc:
+                    print(f"[Media] Không lưu được bằng chứng bổ sung: {exc}")
+            if updates:
+                self._refresh_clusters("media", 0)
         if not getattr(self, "_hot_needs_retry", False) or time.monotonic() < self._hot_retry_at:
             return
         self._hot_retry_at = time.monotonic() + 10
@@ -861,7 +886,10 @@ class SparkFloodProcessor:
     def _fallback_process_records(self, raw_records: List[Dict[str, Any]], batch_id: int):
         """Fallback an toàn xử lý trực tiếp bản ghi nếu Spark Session gặp lỗi môi trường."""
         verified_batch = []
-        for record in raw_records:
+        for record in sorted(raw_records, key=lambda r: (
+            r.get("create_time") or r.get("timestamp") or 0,
+            str(r.get("canonical_id") or r.get("id") or ""),
+        )):
             try:
                 raw_text = record.get("text") or record.get("title") or ""
                 cleaned_txt = clean_stream_text(raw_text) or raw_text.strip()
@@ -912,7 +940,7 @@ class SparkFloodProcessor:
                 }
                 self._preserve_source_fields(event_payload, record, spatial)
                 reference_time = event_payload.get("historical_timestamp") or ctime
-                verified_batch.append(self.veracity_checker.verify_event(event_payload, reference_time=reference_time))
+                verified_batch.append(self.veracity_checker.verify_event(event_payload, reference_time=reference_time, defer_media=True))
             except (ValueError, TypeError, AttributeError, OverflowError) as error:
                 self.send_dlq("RecordProcessingError", str(error), record)
 
@@ -926,6 +954,8 @@ class SparkFloodProcessor:
         self._process_ingress_batch(input_records, batch_id=1)
 
     def stop(self):
+        if getattr(self, "media", None):
+            self.media.close()
         if self.spark:
             self.spark.stop()
 

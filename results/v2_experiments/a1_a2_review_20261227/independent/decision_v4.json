@@ -1,0 +1,972 @@
+{
+  "metrics": {
+    "confirmed": {
+      "tp": 20,
+      "fp": 20,
+      "tn": 45,
+      "fn": 3,
+      "precision_pct": 50.0,
+      "recall_pct": 86.96,
+      "f1_pct": 63.49,
+      "accuracy": {
+        "n": 88,
+        "correct": 65,
+        "accuracy_pct": 73.86,
+        "ci95_low_pct": 63.82,
+        "ci95_high_pct": 81.91
+      }
+    },
+    "confirmed_or_suspect": {
+      "tp": 20,
+      "fp": 33,
+      "tn": 32,
+      "fn": 3,
+      "precision_pct": 37.74,
+      "recall_pct": 86.96,
+      "f1_pct": 52.63,
+      "accuracy": {
+        "n": 88,
+        "correct": 52,
+        "accuracy_pct": 59.09,
+        "ci95_low_pct": 48.65,
+        "ci95_high_pct": 68.77
+      }
+    },
+    "status_counts": {
+      "confirmed": 40,
+      "not_served": 17,
+      "suspect": 13,
+      "rejected": 18
+    }
+  },
+  "rows": [
+    {
+      "id": "ARC_001",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_002",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_003",
+      "is_real_flood": 0,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_004",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 1.0,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_005",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.8,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_006",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_007",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.45,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_008",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_009",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_010",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_011",
+      "is_real_flood": 0,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_012",
+      "is_real_flood": 0,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_013",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_014",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_015",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_016",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.8,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_017",
+      "is_real_flood": 0,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_018",
+      "is_real_flood": 1,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_019",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.8,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_020",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_021",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_022",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_023",
+      "is_real_flood": 0,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_024",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_025",
+      "is_real_flood": null,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_026",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_027",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_028",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_029",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_030",
+      "is_real_flood": 0,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_031",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.8,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_032",
+      "is_real_flood": null,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_033",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_034",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_035",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.8,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_036",
+      "is_real_flood": null,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_037",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_038",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_039",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_040",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_041",
+      "is_real_flood": null,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_042",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_043",
+      "is_real_flood": 0,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_044",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.8,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_045",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 1.0
+      }
+    },
+    {
+      "id": "ARC_046",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_047",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_048",
+      "is_real_flood": 0,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_049",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.8
+      }
+    },
+    {
+      "id": "ARC_050",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_051",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_052",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.8
+      }
+    },
+    {
+      "id": "ARC_053",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_054",
+      "is_real_flood": null,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 1.0,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_055",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_056",
+      "is_real_flood": null,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_057",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_058",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.8
+      }
+    },
+    {
+      "id": "ARC_059",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_060",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_061",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_062",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_063",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.8,
+        "weather_score": 1.0,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_064",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_065",
+      "is_real_flood": 1,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_066",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.8,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_067",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.8,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_068",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_069",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_070",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_071",
+      "is_real_flood": 0,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_072",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.35,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_073",
+      "is_real_flood": 0,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_074",
+      "is_real_flood": null,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_075",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_076",
+      "is_real_flood": null,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_077",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_078",
+      "is_real_flood": 0,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_079",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_080",
+      "is_real_flood": 0,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_081",
+      "is_real_flood": null,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.8
+      }
+    },
+    {
+      "id": "ARC_082",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_083",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_084",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_085",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_086",
+      "is_real_flood": 0,
+      "status": "not_served",
+      "components": null
+    },
+    {
+      "id": "ARC_087",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.8,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_088",
+      "is_real_flood": 1,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.35,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_089",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.5
+      }
+    },
+    {
+      "id": "ARC_090",
+      "is_real_flood": null,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_091",
+      "is_real_flood": 0,
+      "status": "suspect",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_092",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_093",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_094",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 1.0
+      }
+    },
+    {
+      "id": "ARC_095",
+      "is_real_flood": null,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_096",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_097",
+      "is_real_flood": null,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_098",
+      "is_real_flood": 0,
+      "status": "rejected",
+      "components": {
+        "content_score": 0.15,
+        "weather_score": 0.5,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_099",
+      "is_real_flood": 0,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.62,
+        "weather_score": 0.85,
+        "consensus_score": 0.4
+      }
+    },
+    {
+      "id": "ARC_100",
+      "is_real_flood": 1,
+      "status": "confirmed",
+      "components": {
+        "content_score": 0.8,
+        "weather_score": 1.0,
+        "consensus_score": 0.4
+      }
+    }
+  ]
+}
