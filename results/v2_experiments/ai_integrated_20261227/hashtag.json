@@ -1,0 +1,318 @@
+{
+  "cases": {
+    "#hunglongbinhchanh": {
+      "expected": "Xã Hưng Long",
+      "actual": {
+        "precision": "ward",
+        "ward": "Xã Hưng Long",
+        "street": "",
+        "resolution_reason": "joined_admin_hashtag"
+      }
+    },
+    "#HưngLongBìnhChánh": {
+      "expected": "Xã Hưng Long",
+      "actual": {
+        "precision": "ward",
+        "ward": "Xã Hưng Long",
+        "street": "",
+        "resolution_reason": "joined_admin_hashtag"
+      }
+    },
+    "#binhchanhhunglong": {
+      "expected": "Xã Hưng Long",
+      "actual": {
+        "precision": "ward",
+        "ward": "Xã Hưng Long",
+        "street": "",
+        "resolution_reason": "joined_admin_hashtag"
+      }
+    },
+    "#binhchieuthuduc": {
+      "expected": "Phường Tam Bình",
+      "actual": {
+        "precision": "ward",
+        "ward": "Phường Tam Bình",
+        "street": "",
+        "resolution_reason": "joined_admin_hashtag"
+      }
+    },
+    "#phuongtambinh": {
+      "expected": "Phường Tam Bình",
+      "actual": {
+        "precision": "ward",
+        "ward": "Phường Tam Bình",
+        "street": "",
+        "resolution_reason": "joined_admin_hashtag"
+      }
+    },
+    "#xathanhan": {
+      "expected": null,
+      "actual": {
+        "precision": null,
+        "ward": null,
+        "street": null,
+        "resolution_reason": null
+      }
+    },
+    "#cuchicuchi": {
+      "expected": null,
+      "actual": {
+        "precision": null,
+        "ward": null,
+        "street": null,
+        "resolution_reason": null
+      }
+    },
+    "#mualanhnhunglongnguoiamap": {
+      "expected": null,
+      "actual": {
+        "precision": null,
+        "ward": null,
+        "street": null,
+        "resolution_reason": null
+      }
+    },
+    "#hunglongbinhchanhx": {
+      "expected": null,
+      "actual": {
+        "precision": null,
+        "ward": null,
+        "street": null,
+        "resolution_reason": null
+      }
+    },
+    "#hunglong": {
+      "expected": null,
+      "actual": {
+        "precision": null,
+        "ward": null,
+        "street": null,
+        "resolution_reason": null
+      }
+    },
+    "#hunglongbinhchanh #binhchieuthuduc": {
+      "expected": null,
+      "actual": {
+        "precision": null,
+        "ward": null,
+        "street": null,
+        "resolution_reason": null
+      }
+    },
+    "Hà Nội #hunglongbinhchanh": {
+      "expected": null,
+      "actual": {
+        "precision": null,
+        "ward": null,
+        "street": null,
+        "resolution_reason": null
+      }
+    },
+    "#hunglongbinhchanh #hanoi": {
+      "expected": null,
+      "actual": {
+        "precision": null,
+        "ward": null,
+        "street": null,
+        "resolution_reason": null
+      }
+    },
+    "abc#hunglongbinhchanh": {
+      "expected": null,
+      "actual": {
+        "precision": null,
+        "ward": null,
+        "street": null,
+        "resolution_reason": null
+      }
+    },
+    "https://example.invalid/#hunglongbinhchanh": {
+      "expected": null,
+      "actual": {
+        "precision": null,
+        "ward": null,
+        "street": null,
+        "resolution_reason": null
+      }
+    },
+    "#tphcm": {
+      "original": {
+        "precision": "city",
+        "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+        "street": "",
+        "resolution_reason": "city_only"
+      },
+      "actual": {
+        "precision": "city",
+        "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+        "street": "",
+        "resolution_reason": "city_only"
+      }
+    },
+    "#saigon": {
+      "original": {
+        "precision": "city",
+        "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+        "street": "",
+        "resolution_reason": "city_only"
+      },
+      "actual": {
+        "precision": "city",
+        "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+        "street": "",
+        "resolution_reason": "city_only"
+      }
+    },
+    "#tongocvan": {
+      "original": {
+        "precision": "street",
+        "ward": "Phường Tam Bình",
+        "street": "Đường Tô Ngọc Vân",
+        "resolution_reason": "named_road"
+      },
+      "actual": {
+        "precision": "street",
+        "ward": "Phường Tam Bình",
+        "street": "Đường Tô Ngọc Vân",
+        "resolution_reason": "named_road"
+      }
+    },
+    "#lehongphong": {
+      "original": {
+        "precision": null,
+        "ward": null,
+        "street": null,
+        "resolution_reason": null
+      },
+      "actual": {
+        "precision": null,
+        "ward": null,
+        "street": null,
+        "resolution_reason": null
+      }
+    },
+    "Đường Trần Hưng Đạo, Vũng Tàu #hunglongbinhchanh": {
+      "original": {
+        "precision": "street",
+        "ward": "Phường Vũng Tàu",
+        "street": "Trần Hưng Đạo",
+        "resolution_reason": "named_road"
+      },
+      "actual": {
+        "precision": "street",
+        "ward": "Phường Vũng Tàu",
+        "street": "Trần Hưng Đạo",
+        "resolution_reason": "named_road"
+      }
+    },
+    "Đường Tô Ngọc Vân, Thủ Đức #hunglongbinhchanh": {
+      "original": {
+        "precision": "street",
+        "ward": "Phường Tam Bình",
+        "street": "Đường Tô Ngọc Vân",
+        "resolution_reason": "named_road"
+      },
+      "actual": {
+        "precision": "street",
+        "ward": "Phường Tam Bình",
+        "street": "Đường Tô Ngọc Vân",
+        "resolution_reason": "named_road"
+      }
+    },
+    "#hunglongbinhchanh #tphcm": {
+      "original": {
+        "precision": "city",
+        "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+        "street": "",
+        "resolution_reason": "city_only"
+      },
+      "actual": {
+        "precision": "city",
+        "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+        "street": "",
+        "resolution_reason": "city_only"
+      }
+    }
+  },
+  "keys": 654,
+  "collisions": {
+    "xathanhan": [
+      "Xã Thanh An",
+      "Xã Thạnh An"
+    ],
+    "cuchicuchi": [
+      "Xã Củ Chi",
+      "Xã Tân An Hội"
+    ]
+  },
+  "file_hashes": {
+    "data/raw/episodes/episode_01_2026-09-10_mua-giong-dau-thang-9/facebook_raw.json": "8ad029a3c9081154f287844c4b8c88774968cc31ee530235b34b456ffeeb307e",
+    "data/raw/episodes/episode_01_2026-09-10_mua-giong-dau-thang-9/news_raw.json": "cd763bce239ccfff194ede81ae37880f038f4ba6766854cf544d9293946bc15e",
+    "data/raw/episodes/episode_01_2026-09-10_mua-giong-dau-thang-9/tiktok_raw.json": "c62eca5dd2c6e6e4b5da6107d49a2f338f23d98ac670809388c0e425911e66c5",
+    "data/raw/episodes/episode_02_2026-09-17_anh-huong-bao-so-4/facebook_raw.json": "bbd977e1835a9f4a7af474c089749fb49bc301c7129b6549119f921556a5ab12",
+    "data/raw/episodes/episode_02_2026-09-17_anh-huong-bao-so-4/news_raw.json": "b74227e5b76cd6d1156ed2fe8a6f1701a324a0ac3226d16457665388e1529493",
+    "data/raw/episodes/episode_02_2026-09-17_anh-huong-bao-so-4/tiktok_raw.json": "92d1ec80385c2e9a56a2f475794e656b23deeb6299a725fb69ff6f3d4dddedcb",
+    "data/raw/episodes/episode_02_2026-09-17_anh-huong-bao-so-4/youtube_raw.json": "72f18224a2e772d9ce2f1f9feacd17784de5fd17e512581cea671e459c5c4d4d",
+    "data/raw/episodes/episode_03_2026-09-27_trieu-cuong-dinh-diem-cuoi-thang-9/facebook_raw.json": "89abb44b92bcbd45cc0338d1d93ea302b0cb3b8521cc2674b21406a939f363fc",
+    "data/raw/episodes/episode_03_2026-09-27_trieu-cuong-dinh-diem-cuoi-thang-9/news_raw.json": "2289b4d36f7f9efac1fcab41894f1cbac58e1147149ca5f99e5b1e6efb0fd471",
+    "data/raw/episodes/episode_03_2026-09-27_trieu-cuong-dinh-diem-cuoi-thang-9/tiktok_raw.json": "76049affed3906970483f624e53028a06a2bd92321c7f944e85e2c8f148ee4a9",
+    "data/raw/episodes/episode_03_2026-09-27_trieu-cuong-dinh-diem-cuoi-thang-9/youtube_raw.json": "c4289307ef6035fa0391c6ea8abcbcf99432be980ca52ad9884ff6f40747dd7a",
+    "data/raw/episodes/episode_04_2026-10-01_trieu-cuong-ram-thang-tam/facebook_raw.json": "a36c3e74b80952ad3518a7e1d8ab09b7aad08c26e7ea3d81adcd8cfc27275da9",
+    "data/raw/episodes/episode_04_2026-10-01_trieu-cuong-ram-thang-tam/news_raw.json": "e83bfffeec2abe4489595bf0b7d0a38ccf2a6929552b90eceebdf9f89af3b0d5",
+    "data/raw/episodes/episode_04_2026-10-01_trieu-cuong-ram-thang-tam/tiktok_raw.json": "b8c7e485d2c347efe38287577c8b088774d304a1c3a5c6f1b7c15524d9267bd9",
+    "data/raw/episodes/episode_04_2026-10-01_trieu-cuong-ram-thang-tam/youtube_raw.json": "86c4ec0ace22a778422968829f2091e3a9a05144178069e3597573e744e083ad",
+    "data/raw/episodes/episode_05_2026-10-07_mua-giong-chieu-toi-cuc-bo/facebook_raw.json": "1bfca9c980c211e227adb41304d0e5c7de4cea3787e8d2af50ffcc5277259e0a",
+    "data/raw/episodes/episode_05_2026-10-07_mua-giong-chieu-toi-cuc-bo/news_raw.json": "b20dbbb58d39a3c0001b9c524366bcaa664a714ae2a4c047edbf484a40d3cb78",
+    "data/raw/episodes/episode_05_2026-10-07_mua-giong-chieu-toi-cuc-bo/tiktok_raw.json": "ed38032809bee9ed8fe021f5e491813c270cd1352d71723ceef0661d9ef239cb",
+    "data/raw/episodes/episode_05_2026-10-07_mua-giong-chieu-toi-cuc-bo/youtube_raw.json": "18087c095332e65e65544579a4e68d69ec5278ba58782d491c8e4e99e5146a50",
+    "data/raw/episodes/historical_archive/facebook_raw.json": "4f2e20e98ad7d1d35f75586d98b754338adc09aaeb0cd6eeee2221acc7f3b9fd",
+    "data/raw/episodes/historical_archive/news_raw.json": "54be493c1732b444d3ba36fbc508d593cac157da4dab30fce168a8cf2bc1a1ba",
+    "data/raw/episodes/historical_archive/tiktok_raw.json": "5ecf01b8428c781ef7e3fb5e076ab246cf1cb286f69a7d85bd79faa9aac56d84",
+    "data/raw/episodes/historical_archive/youtube_raw.json": "144a100943700576328341d00ae9b325e2adb3e3ce7cecee4bb1f7fc8d5a255d",
+    "data/raw/episodes/sporadic_flood_events/facebook_raw.json": "8929efd0cf68cf841dce7c44bf0025cc4256eb54742a70878150a35ea5c4c042",
+    "data/raw/episodes/sporadic_flood_events/news_raw.json": "3d33ed29060b4c73128a064d5b9f3c82a6f059272ba743b69a6d9a34ccd3542c",
+    "data/raw/episodes/sporadic_flood_events/tiktok_raw.json": "0b91757e92972c60a7d1400837987979211da31e1e1c3b5a334e0f91ad87b593",
+    "data/raw/episodes/sporadic_flood_events/youtube_raw.json": "b4e8e0d8e9c941afe874855325d4448c17b29ac297023d2e05f743ea81a9492b"
+  },
+  "occurrences": 4405,
+  "matches": [
+    {
+      "file": "data/raw/episodes/episode_02_2026-09-17_anh-huong-bao-so-4/tiktok_raw.json",
+      "index": 25,
+      "tags": [
+        "hunglongbinhchanh"
+      ],
+      "original": {
+        "precision": null,
+        "ward": null,
+        "street": null,
+        "resolution_reason": null
+      },
+      "actual": {
+        "precision": "ward",
+        "ward": "Xã Hưng Long",
+        "street": "",
+        "resolution_reason": "joined_admin_hashtag"
+      }
+    },
+    {
+      "file": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 16,
+      "tags": [
+        "binhchieuthuduc"
+      ],
+      "original": {
+        "precision": "city",
+        "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+        "street": "",
+        "resolution_reason": "city_only"
+      },
+      "actual": {
+        "precision": "city",
+        "ward": "Toàn thành phố (Chưa rõ phường/xã)",
+        "street": "",
+        "resolution_reason": "city_only"
+      }
+    }
+  ]
+}

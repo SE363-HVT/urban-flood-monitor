@@ -1,0 +1,100 @@
+--- a/pipeline/incident_score.py
++++ b/pipeline/incident_score.py
+@@ -57,40 +57,7 @@
+ )
+ 
+ 
+-_GENERAL = re.compile(
+-    r"\b(?:mỗi khi|mỗi lần|thường xuyên ngập|thường (?:bị )?ngập|hay bị ngập|"
+-    r"ngập (?:sâu )?khi (?:mưa|triều)|(?:không|ko|khỏi) (?:còn )?(?:phải )?lo ngập|"
+-    r"từng (?:là|bị) [^.]{0,60}ngập|những (?:tuyến )?đường dễ ngập)\b"
+-)
+-_PRESENT = re.compile(
+-    r"\b(?:(?:hiện|đang|vẫn|vừa|đã|bị) ngập(?: nước| sâu| nặng| úng)?|"
+-    r"gây ngập nước (?:nhà|đường)|nước chảy xiết|ngập nước (?:lênh|láng) láng)\b"
+-)
+-# A completed observation can coexist with an outlook for later in the day.
+-# The observation itself must describe flooding, not just predict it.
+-_REPORT = re.compile(
+-    r"\b(?:(?:mưa|triều cường)[^.!?;]{0,70}khiến [^.!?;]{0,65}(?:bị )?ngập|"
+-    r"(?:nhiều (?:tuyến )?đường|đường [^,;.!?]{2,45}) [^,;.!?]{0,24}ngập (?:sau mưa|gần lút|lút bánh)|"
+-    r"(?:hiện|đang|vẫn) ngập (?:sâu|nặng|nước))\b"
+-)
+-_MODAL = re.compile(
+-    r"\b(?:sắp|sẽ|nếu|dự báo|có thể|nguy cơ|dự kiến|đề phòng|có khả năng|"
+-    r"không|chưa xảy ra|từng|có nguy cơ|không còn|giả sử)\b"
+-)
+-_DRY = re.compile(r"\b(?:khô ráo|không (?:bị )?ngập|hết ngập|nước đã rút)\b")
+-
+-
+-def _has_current_report(text):
+-    text = re.sub(r"\btp\.\s*", "tp ", text)
+-    for clause in re.split(r"[!?;\n]+|(?<!\btp)\.(?=\s)", text):
+-        if _MODAL.search(clause) or _GENERAL.search(clause):
+-            continue
+-        if _REPORT.search(clause):
+-            return True
+-    return False
+-
+-
+-def incident_score(text: str, *, published_at=None, precision=None) -> tuple[float, str]:
++def incident_score(text: str, *, published_at=None) -> tuple[float, str]:
+     """Use the calibrated text fallback scale. A URL alone is not evidence of flooding."""
+     text = unicodedata.normalize("NFC", str(text or ""))
+     lower = " ".join(text.lower().split())
+@@ -100,23 +67,8 @@
+         return 0.15, "outside"
+     if _stale_clip(lower, published_at):
+         return 0.15, "stale_clip"
+-    prose = re.sub(r"#\w+", " ", lower)
+-    if _GENERAL.search(prose) and not _OBSERVED.search(prose):
+-        return 0.35, "recurring_or_historical"
+-    if not re.search(r"\b(?:ngập\w*|lụt|lội|bì bõm|tràn|chết máy|nước dâng|lút|thất thủ|"
+-                     r"nước lên|thành sông|biển nước|chảy xiết|dắt bộ|tắt máy|hóa sông|hoá sông)\b", prose):
+-        return 0.25, "no_observation"
+     if _NON_EVENT.search(lower) and not _OBSERVED.search(lower):
+         return 0.25, "generic_or_figurative"
+-    # Keep a forecast or a dry area from masking a separate observed event.
+-    # Mixed-location reports need additional checks before showing a street pin.
+-    if _has_current_report(prose):
+-        if not _DRY.search(prose):
+-            return 0.80, "observed_report"
+-        if precision == "city" and re.search(
+-            r"\bnhiều (?:tuyến )?đường\b.{0,45}\bngập\b.{0,60}\bkhu (?:nam|đông|tây|bắc) (?:vẫn )?khô ráo\b", prose
+-        ):
+-            return 0.80, "mixed_city_report"
+     if _FORECAST.search(lower) and not _OBSERVED.search(lower):
+         return 0.35, "forecast"
+     if is_policy_or_forecast_non_incident(text):
+@@ -126,11 +78,7 @@
+         return 0.25, "no_observation"
+     if severity.get("polarity") in ("NEU", "POS"):
+         return 0.45, "neutral_or_recovery"
+-    if (_PRESENT.search(prose) and not _MODAL.search(prose) and not _DRY.search(prose)
+-            and not re.search(r"\b(?:tránh|chống|giảm|khi|hay|thường|do đâu|vì sao|liệu|từng)\b|\?", prose)):
+-        return 0.80, "explicit_inundation"
+-    if (_IMPACT.search(prose) and not _MODAL.search(prose)
+-            and any(cue in prose for cue in ("ngập", "triều cường", "nước dâng"))):
++    if _IMPACT.search(lower) and any(cue in lower for cue in ("ngập", "triều cường", "nước dâng")):
+         return 0.80, "observed_impact"
+     if any(cue in lower for cue in _STRONG_CUES):
+         return 0.80, "strong_observation"
+--- a/pipeline/veracity_checker.py
++++ b/pipeline/veracity_checker.py
+@@ -140,7 +140,6 @@
+         content_score, reason = incident_score(
+             event.get("text") or event.get("title") or "",
+             published_at=event.get("historical_timestamp") or event.get("create_time") or event.get("timestamp"),
+-            precision=(event.get("location") or {}).get("precision") if isinstance(event.get("location"), dict) else None,
+         )
+         media_val = event.get("media")
+         raw_url = str(event.get("url") or "")
+@@ -588,7 +587,7 @@
+                 "confidence_score": total_confidence,
+                 "linear_baseline_score": linear_baseline_score,
+                 "scoring_model": "calibrated_logistic_cv5_v2",
+-                "decision_policy": "semantic_text_v5",
++                "decision_policy": "semantic_text_v4",
+                 "component_scores": {
+                     "content_score": round(content_score, 4),
+                     "weather_score": round(weather_score, 4),

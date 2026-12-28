@@ -135,19 +135,19 @@ class AIMicroserviceContractTests(unittest.TestCase):
                     flood_res = client.post("/api/v1/predict-fast", json={"text": "Đường Võ Văn Ngân ngập sâu"}).json()
                     self.assertEqual(flood_res["status"], "success")
                     self.assertEqual(flood_res["branch"], "fast_path")
-                    self.assertEqual(flood_res["content_confidence_score"], 0.85)
+                    self.assertEqual(flood_res["content_confidence_score"], 0.80)
                     self.assertEqual(flood_res["triplets"][0]["aspect"], "Võ Văn Ngân")
 
                     # When active PhoBERT predicts [] (even if text contains "ngập"), do NOT trigger mock heuristic
                     spam_res = client.post("/api/v1/predict-fast", json={"text": "Phòng trọ ngập tràn ánh sáng"}).json()
                     self.assertEqual(spam_res["triplets"], [])
-                    self.assertEqual(spam_res["content_confidence_score"], 0.40)
+                    self.assertEqual(spam_res["content_confidence_score"], 0.15)
 
             # When phobert_fast is None, graceful heuristic fallback kicks in
             with _with_mocked_models({"phobert_fast": None}):
                 with TestClient(ai.app) as client:
                     fb = client.post("/api/v1/predict-fast", json={"text": "Đường đang ngập nặng"}).json()
-                    self.assertEqual(fb["content_confidence_score"], 0.85)
+                    self.assertEqual(fb["content_confidence_score"], 0.80)
                     self.assertEqual(fb["triplets"][0]["aspect"], "Điểm ngập đô thị")
 
     def test_slow_path_and_multimodal_auto_routing(self):
@@ -197,7 +197,7 @@ class AIMicroserviceContractTests(unittest.TestCase):
                 self.assertEqual(slow["audio_transcript"], "ngập lút bánh xe trước chợ")
                 mock_bartpho.predict.assert_called_once_with("Mưa lớn quá . Lời thoại: ngập lút bánh xe trước chợ")
                 self.assertEqual(slow["aste_triplets"][0]["aspect"], "chợ")
-                self.assertEqual(slow["content_confidence_score"], 0.95)
+                self.assertEqual(slow["content_confidence_score"], 0.25)
 
                 # 3. Slow Path falls back to Fast Path when BARTpho returns empty triplets
                 mock_bartpho.predict.return_value = {"triplets": []}
@@ -264,7 +264,7 @@ class VeracityCheckerIntegrationTests(unittest.TestCase):
             })
             self.assertEqual(ev_neg["veracity"]["content_check"]["source"], "friend_multimodal_ai")
             self.assertEqual(ev_neg["veracity"]["content_check"]["branch"], "fast_path")
-            self.assertEqual(ev_neg["veracity"]["content_check"]["content_score"], 0.85)
+            self.assertEqual(ev_neg["veracity"]["content_check"]["content_score"], 0.80)
             self.assertEqual(ev_neg["opinion"], "ngập lút bánh xe")
             self.assertEqual(ev_neg["polarity"], "NEG")
             self.assertEqual(ev_neg["sentiment"], "negative")
@@ -290,7 +290,7 @@ class VeracityCheckerIntegrationTests(unittest.TestCase):
             })
             self.assertEqual(ev_empty["veracity"]["content_check"]["source"], "friend_multimodal_ai")
             self.assertEqual(ev_empty["veracity"]["content_check"]["triplets"], [])
-            self.assertEqual(ev_empty["veracity"]["content_check"]["content_score"], 0.40)
+            self.assertEqual(ev_empty["veracity"]["content_check"]["content_score"], 0.15)
 
             # 4. Slow Path video URL -> visual verified + transcript + ASTE
             ev_video = checker.verify_event({

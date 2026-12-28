@@ -1,0 +1,79 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Nhóm 09 · Báo cáo kiểm định Đợt A1 và A2 · RadiNet</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#e2e8f0;font:10.5pt/1.42 "Segoe UI",sans-serif;color:#0f172a;-webkit-print-color-adjust:exact}
+section{width:210mm;min-height:296mm;padding:13mm 15mm 10mm;margin:auto;display:flex;flex-direction:column;break-after:page;background:white}section:last-child{break-after:auto}
+header{letter-spacing:1px;color:#162d4c;font-weight:600;font-size:9pt;border-bottom:2.5px solid #162d4c;padding-bottom:7px}
+h1{color:#162d4c;font-size:17.5pt;line-height:1.23;margin:12px 0 10px}h2{border-left:4px solid #162d4c;color:#162d4c;padding-left:9px;margin:17px 0 6px;font-size:13pt;line-height:1.28}
+p{margin:5px 0}strong,b{font-weight:700}footer{color:#475569;border-top:1px solid #94a3b8;padding-top:7px;margin-top:auto;font-size:9pt;display:flex;justify-content:space-between}
+.cards,.meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:10px 0 0}
+.meta{grid-template-columns:1.2fr 1fr;font-size:9.4pt;gap:3px}.cards div,aside{background:#f1f5f9;border:1px solid #cbd5e1;padding:9px 10px}
+.cards div{font-size:9pt;line-height:1.32}.cards b{display:block;font-size:17pt;color:#162d4c;margin:3px 0}.cards label{font-size:8.4pt;font-weight:600;letter-spacing:.5px;color:#475569}
+table{border-collapse:collapse;width:100%;font-size:9.7pt;margin:7px 0}td,th{border:1px solid #cbd5e1;padding:6px 7px;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#162d4c;color:white;font-weight:600}tr:nth-child(odd){background:#f8fafc}.sum{background:#e2e8f0!important;font-weight:bold}
+aside{margin:8px 0;font-size:10pt}small,figcaption{display:block;color:#475569;font-size:9.2pt;line-height:1.4;margin:4px 0}figcaption{font-style:italic}figure{margin:7px 0 4px}svg{width:100%;display:block}code{font:9pt Consolas} .notes td{text-align:left}
+@media screen{section{margin:20px auto;box-shadow:0 3px 12px #0002}}
+</style>
+<section>
+<header>MÔN HỌC SE363 · NHÓM 09 · ĐỀ TÀI RADINET (GIÁM SÁT NGẬP ĐÔ THỊ TP.HCM)</header>
+<h1>Báo cáo kiểm định định vị và xác nhận thông tin ngập đô thị</h1>
+<div class="meta"><span><b>Kính gửi</b> Thầy Nguyễn Ngọc Quí · GVHD môn SE363</span><span><b>Ngày lập báo cáo</b>　28/12/2026</span><span><b>Người thực hiện Đợt A1 và A2</b>　Thuận · Nhóm 09</span><span><b>Phạm vi</b>　Góp ý 3.4 và 3.5</span></div>
+<div class="cards"><div><label>T-A1 · ĐÚNG CẤP ĐỊA DANH</label><b>90,00%</b>135/150 bài ngẫu nhiên<br>Khoảng 95% từ 84,16 đến 93,85%</div><div><label>T-A2 · HỌC TRỌNG SỐ</label><b>95,43%</b>F1 kiểm định chéo 5 phần<br>200 bài, ngưỡng 0,50</div><div><label>CẢNH BÁO TRÊN BÀI MỚI</label><b>80,31%</b>F1 trên 251 bài đủ nhãn<br>Khoảng 95% từ 74,71 đến 85,36%</div></div>
+<h2>1. Mục tiêu và thiết kế kiểm định</h2>
+<p>Thầy đề nghị mở rộng phép thử định vị từ 16 mẫu và kiểm chứng ba trọng số đặt bằng tay. Đợt A đánh giá riêng khả năng nhận diện địa danh, cách tính điểm tin cậy và quyết định phát cảnh báo khi bật AI.</p>
+<table class="notes"><tr><th>Góp ý</th><th>Thiết kế</th><th>Tiêu chí đánh giá</th></tr>
+<tr><td><b>3.4 · Định vị</b></td><td>200 bài phân tầng gồm 60 bài báo và 140 bài mạng xã hội, loại 16 mẫu cũ. Rút thêm 150 bài từ 1.210 bài ngắn.</td><td>Đúng cấp địa danh, đúng tên khi có căn cứ. Báo khoảng tin cậy Wilson 95%.</td></tr>
+<tr><td><b>3.5 · Trọng số</b></td><td>200 bài gồm 100 bài mô tả ngập và 100 bài đối chứng. Giữ cùng nhãn khi so sánh.</td><td>Số lần báo nhầm, số bài bỏ sót và F1 ở cùng ngưỡng.</td></tr>
+<tr><td><b>Toàn luồng</b></td><td>Phát lại văn bản qua Kafka và Spark. Kiểm tra thêm 320 bài khác bộ gốc.</td><td>Chấm từng bài trước khi gộp lên bản đồ. Kiểm tra lưu trữ và hiển thị.</td></tr></table>
+<h2>2. T-A1 · Hệ thống hiểu vị trí đến mức nào?</h2>
+<p>Bài chỉ nêu một khu vực thì hệ thống cần dừng ở mức khu vực. Nếu bài nêu tên đường, có thể kiểm tra thêm hệ thống đã chọn đúng tuyến đường hay chưa.</p>
+<table><tr><th>Phép đo</th><th>Trước vá 28/12</th><th>Sau vá</th><th>Đúng</th><th>Khoảng 95%</th></tr>
+<tr><td>Đúng cấp · 200 bài phát triển</td><td>194/200</td><td>194/200</td><td>97,00%</td><td>93,61–98,62%</td></tr>
+<tr class="sum"><td>Đúng cấp · 150 bài ngẫu nhiên</td><td>133/150</td><td>135/150</td><td>90,00%</td><td>84,16–93,85%</td></tr>
+<tr><td>Đúng tên đường trong 150 bài</td><td>20/23</td><td>20/23</td><td>86,96%</td><td>67,87–95,46%</td></tr>
+<tr><td>Tên hành chính viết đầy đủ</td><td>150/150</td><td>150/150</td><td>100%</td><td>97,50–100%</td></tr></table>
+<small>150 bài ngẫu nhiên gồm 120 bài chỉ xác định khu vực rộng, 7 bài cấp phường/xã hoặc tương đương và 23 bài có tên đường. Hàng cuối dùng câu mẫu chứa 150 tên rút từ danh mục 168 đơn vị mà hệ thống tra cứu.</small>
+<aside><b>Ví dụ.</b> “Khu Thảo Điền bị ngập” cho phép quy về phường An Khánh theo danh mục dự án. Khi bài ghi rõ “đường Thảo Điền”, hệ thống mới có căn cứ chọn tuyến đường. Chưa có tọa độ thực địa để ước tính điểm ghim lệch bao nhiêu mét.</aside>
+<footer><span>SE363 · Nhóm 09 · Báo cáo kiểm định RadiNet · Đợt A1 và A2</span><span>Trang 1 / 3</span></footer></section>
+<section><header>SE363 · NHÓM 09 · RADINET　/　ĐỢT A　/　KIỂM ĐỊNH ĐIỂM TIN CẬY</header>
+<h2>3. T-A2 · So sánh trọng số đặt tay và trọng số học từ dữ liệu</h2>
+<p>Ba đầu vào gồm nội dung, thời tiết và mức đồng thuận giữa các bài. Logistic Regression được kiểm định chéo 5 phần có phân tầng. Mỗi lượt chỉ chuẩn hóa bằng dữ liệu huấn luyện của lượt đó. Cả hai phương pháp dùng ngưỡng 0,50.</p>
+<table><tr><th>Phương pháp trên 200 bài</th><th>Báo nhầm</th><th>Bỏ sót</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+<tr><td>Đặt tay 0,40 / 0,35 / 0,25</td><td>29</td><td>1</td><td>77,34%</td><td>99,00%</td><td>86,84%</td></tr>
+<tr class="sum"><td>Logistic Regression</td><td>3</td><td>6</td><td>96,91%</td><td>94,00%</td><td>95,43%</td></tr></table>
+<p>Học trọng số giảm 26 lần báo nhầm nhưng bỏ sót thêm 5 bài. F1 tăng <b>8,59 điểm phần trăm</b>. Khi vận hành, điểm nội dung phải trên 0,45. Sau đó hệ thống xét điểm từ 0,75 hoặc ít nhất 3 báo cáo tính cả bài hiện tại.</p>
+<h2>4. Thay đổi sau khi bật AI và kiểm tra theo từng bài</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 158" style="font-family:Segoe UI;font-size:13px;fill:#162d4c"><rect width="680" height="158" fill="#f8fafc"/><rect x="209" y="10" width="13" height="11" fill="#162d4c"/><text x="229" y="20">Báo nhầm</text><rect x="345" y="10" width="13" height="11" fill="#64748b"/><text x="365" y="20">Bỏ sót</text><g transform="translate(0 31)"><text x="16" y="17" font-weight="600">Bật AI lần đầu</text><rect x="155" y="0" width="477" height="12" fill="#162d4c"/><rect x="155" y="15" width="81" height="12" fill="#64748b"/><text x="639" y="11">53</text><text x="243" y="26">9</text></g><g transform="translate(0 73)"><text x="16" y="17" font-weight="600">Sau tích hợp</text><rect x="155" y="0" width="9" height="12" fill="#162d4c"/><rect x="155" y="15" width="90" height="12" fill="#64748b"/><text x="171" y="11">1</text><text x="252" y="26">10</text></g><g transform="translate(0 115)"><text x="16" y="17" font-weight="600">Bản cuối</text><rect x="155" y="0" width="0" height="12" fill="#162d4c"/><rect x="155" y="15" width="27" height="12" fill="#64748b"/><text x="162" y="11">0</text><text x="189" y="26">3</text></g></svg><figcaption>Hình 1. Số lỗi trong 200 bài phát triển qua Kafka và Spark. Bộ này đã được dùng để tìm lỗi và xây dựng hệ số. Ba mốc trên đo quyết định cảnh báo của hệ thống.</figcaption></figure>
+<table class="notes"><tr><th>Vấn đề</th><th>Ví dụ và cách xử lý</th></tr>
+<tr><td>Nhầm từ khóa với sự kiện</td><td>“Bánh mì ngập nhân” dùng nghĩa khác. Hệ thống tách việc trích xuất thông tin khỏi quyết định có ngập nước.</td></tr>
+<tr><td>Thời điểm và dự báo</td><td>“Đợi nước rút” cho thấy người dân còn mắc kẹt. “Nước đã rút” mô tả tình trạng khác. Clip cũ đăng lại được kiểm tra ngày khi có thông tin rõ.</td></tr>
+<tr><td>Nhiều ý trong một bài</td><td>Một bài có thể vừa tả cảnh người dân lội nước vừa bàn giải pháp chống ngập. Hệ thống giữ bằng chứng quan sát trong trường hợp này.</td></tr></table>
+<h2>5. Kiểm tra trên những bài đã dùng để rà lỗi</h2>
+<table><tr><th>Tập chấm</th><th>F1 trước vá 28/12</th><th>F1 sau vá</th><th>Báo nhầm / Bỏ sót sau vá</th></tr>
+<tr><td>200 bài phát triển</td><td>98,48%</td><td>98,48%</td><td>0 / 3</td></tr>
+<tr><td>34/40 bài thăm dò</td><td>100%</td><td>100%</td><td>0 / 0</td></tr>
+<tr><td>75/83 bài đăng muộn hơn</td><td>92,31%</td><td>92,31%</td><td>0 / 2</td></tr>
+<tr><td>88/100 bài lưu trữ</td><td>65,57%</td><td>100%</td><td>0 / 0</td></tr></table>
+<small>Đã sửa đúng 18 lần báo nhầm và 3 lần bỏ sót trên 88 bài lưu trữ. Vì đã xem các lỗi này để sửa quy tắc, cần đánh giá riêng trên bài mới. Mốc 75 bài trước vá dùng kết quả tính lại quyết định trên đầu vào Spark đã lưu.</small>
+<footer><span>SE363 · Nhóm 09 · Báo cáo kiểm định RadiNet · Đợt A1 và A2</span><span>Trang 2 / 3</span></footer></section>
+<section><header>SE363 · NHÓM 09 · RADINET　/　ĐỢT A　/　BÀI ĐĂNG BỔ SUNG VÀ KẾT LUẬN</header>
+<h2>6. Kiểm định mở rộng trên 320 bài đăng</h2>
+<p>Từ 404 bài đủ điều kiện sau lọc, rút ngẫu nhiên 240 bài rồi lấy tiếp 80 bài. Trợ lý AI đọc nội dung và hashtag trước khi chạy từng nhóm. Trong 320 bài, 251 bài đủ căn cứ chấm. Giữ riêng 69 bài chưa rõ hoặc nghi trùng, gồm 8 bài hệ thống xác nhận. Nhãn bổ sung chưa được người thứ hai chấm độc lập.</p>
+<table><tr><th>Phạm vi</th><th>Xác nhận đúng</th><th>Báo nhầm</th><th>Bỏ sót</th><th>F1</th></tr>
+<tr><td>189 bài đầu · trước vá</td><td>80</td><td>18</td><td>24</td><td>79,21%</td></tr>
+<tr><td>Cùng 189 bài · lần sửa đầu</td><td>78</td><td>13</td><td>26</td><td>80,00%</td></tr>
+<tr><td>Cùng 189 bài · sau khi rà tiếp</td><td>79</td><td>13</td><td>25</td><td>80,61%</td></tr>
+<tr><td>62 bài giữ riêng trong 80 bài bổ sung</td><td>25</td><td>4</td><td>9</td><td>79,37%</td></tr>
+<tr class="sum"><td>Gộp 251 bài ở lần cuối</td><td>104</td><td>17</td><td>34</td><td>80,31%</td></tr></table>
+<small>Ở lần sửa đầu, chênh lệch F1 trên 189 bài là +0,79 điểm phần trăm, khoảng 95% từ −2,43 đến +3,88. Lấy mẫu lại 10.000 lần theo cặp mã bài. Khoảng còn chứa 0. Nhóm này sau đó được dùng để sửa tiếp. Nhiều bài có thể cùng mô tả một sự kiện.</small>
+<aside><b>Cách đọc kết quả.</b> Trong 121 cảnh báo có 104 cảnh báo đúng theo nhãn tạm (Precision 85,95%). Hệ thống tìm được 104 trong 138 bài mô tả ngập (Recall 75,36%). F1 cân bằng hai tỷ lệ này. Bài thiếu vị trí vẫn tính vào số bỏ sót nếu nội dung có báo ngập.</aside>
+<h2>7. Nguồn nào còn nhiều lỗi?</h2>
+<table><tr><th>Nguồn</th><th>Đủ nhãn / Tổng</th><th>Báo nhầm</th><th>Bỏ sót</th><th>Trong đó thiếu vị trí</th><th>F1</th></tr>
+<tr><td>Báo điện tử</td><td>80/90</td><td>6</td><td>4</td><td>0</td><td>90,74%</td></tr>
+<tr><td>Facebook</td><td>82/92</td><td>7</td><td>8</td><td>1</td><td>80,52%</td></tr>
+<tr class="sum"><td>TikTok</td><td>84/132</td><td>3</td><td>21</td><td>11</td><td>65,71%</td></tr>
+<tr><td>YouTube</td><td>5/6</td><td>1</td><td>1</td><td>0</td><td>50,00%</td></tr></table>
+<p>Trong 34 bài bỏ sót, 12 bài không định vị được, 13 bài bị bác bỏ và 9 bài còn nghi vấn. TikTok chiếm 11/12 bài thiếu vị trí và có 48 bài chưa đủ nhãn. YouTube chỉ có 5 bài được chấm. Cần thận trọng khi so sánh các nguồn.</p>
+<h2>8. Đối chiếu toàn luồng và kết luận</h2>
+<p>Kafka nhận 400 bài gốc. Có 355 bài đủ vị trí đi qua AI, Delta và thống kê giờ. Đã đối chiếu 193 nhóm cảnh báo và 10 nhóm chờ giữa Dashboard, Redis và tệp lưu. Khi chạy đồng thời có yêu cầu AI quá hạn. Các lượt chốt đã nhận đủ phản hồi AI ở những bài được chuyển tới dịch vụ.</p>
+<aside><b>Kết luận.</b> Đã hoàn thành hai phép kiểm định theo góp ý 3.4 và 3.5. Ưu tiên kiểm tra địa danh trong hashtag viết liền trên bài TikTok mới và nhờ người chấm độc lập. Chưa đủ căn cứ để khẳng định mức tăng F1 ổn định khi vận hành trực tiếp.</aside>
+<small>Minh chứng trong <code>results/v2_experiments/</code> gồm <code>veracity_logreg_200.json</code>, <code>a_final_20261228/results.json</code> và <code>phan_tich_nguon_dot_A_20261228.json</code>. Dữ liệu phát lại là văn bản. Chưa đo độ chính xác nhận diện ngập qua video.</small>
+<footer><span>SE363 · Nhóm 09 · Báo cáo kiểm định RadiNet · Đợt A1 và A2</span><span>Trang 3 / 3</span></footer></section></html>

@@ -5,10 +5,9 @@ Module Xác Thực Dữ Liệu & Phòng Chống Báo Cáo Sai Lệch / Tin Giả
 
 Cơ chế hoạt động (Multi-tier Defense):
 1. Tầng 1: Đánh giá độ tin cậy nội dung & hình ảnh (Content/Visual Verification).
-   - Kết nối Multimodal AI Microservice (Port 8001) qua HTTP REST API với Dynamic Adaptive Timeout:
-     * has_media == False (Văn bản thuần): timeout = 0.5s (Fast Path PhoBERT <= 35ms)
-     * has_media == True (Video/ảnh): timeout = 3.5s (Slow Path CLIP + PhoWhisper + BARTpho)
-   - Graceful fallback: Dùng luật heuristic kiểm tra link media và từ khóa nếu microservice offline.
+   - Chấm bằng chứng sự cố từ văn bản, tách riêng bộ ba ASTE và kết quả nghe/nhìn.
+   - Streaming gọi nhánh văn bản (3 giây), bổ sung tư liệu qua hàng đợi (25 giây mỗi yêu cầu).
+   - Khi AI không khả dụng, giữ nguyên thang điểm nội dung.
 2. Tầng 2: Đối soát Khí tượng thực tế (Weather Cross-Check).
    - Live Mode: Truy vấn lượng mưa Open-Meteo Forecast API theo đúng tọa độ điểm ngập VÀ KHUNG GIỜ ĐĂNG BÀI (Asia/Bangkok).
    - Simulation / Historical Mode: Tự động đối soát lượng mưa lịch sử vào đúng thời điểm đăng tải bài viết tại tọa độ điểm ngập.
@@ -28,6 +27,7 @@ from collections import OrderedDict
 from concurrent.futures import Future
 from threading import BoundedSemaphore, Lock
 
+from pipeline.incident_score import incident_score
 from pipeline.event_processor import analyze_severity_heuristic, report_url
 import time
 import json
@@ -43,6 +43,27 @@ EARTH_RADIUS_METERS = 6371000.0
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 CSGT_FILE = os.path.join(DATA_DIR, "csgt_122_flood_hotspots.json")
 AI_MICROSERVICE_URL = os.environ.get("AI_MICROSERVICE_URL", "http://localhost:8001/api/v1/predict-multimodal")
+
+# Tham số Logistic Regression chuẩn hóa (kiểm định 5-fold Stratified CV trên N=200 tin thật/giả,
+# scripts/eval/evaluate_veracity_logreg.py: OOF ROC-AUC=0.9826, F1=95.43%, Brier=0.0347)
+CALIBRATED_LOGREG_WEIGHTS = {
+    "content_score": 10.6235,
+    "weather_score": 2.4999,
+    "consensus_score": 2.1210,
+    "intercept": -8.2233,
+}
+
+
+def compute_calibrated_veracity_probability(content_score: float, weather_score: float, consensus_score: float) -> float:
+    """Tính xác suất xác thực đã hiệu chuẩn từ mô hình Logistic Regression 5-fold CV."""
+    logit = (
+        CALIBRATED_LOGREG_WEIGHTS["content_score"] * content_score
+        + CALIBRATED_LOGREG_WEIGHTS["weather_score"] * weather_score
+        + CALIBRATED_LOGREG_WEIGHTS["consensus_score"] * consensus_score
+        + CALIBRATED_LOGREG_WEIGHTS["intercept"]
+    )
+    logit = max(-35.0, min(35.0, logit))
+    return 1.0 / (1.0 + math.exp(-logit))
 
 def load_tidal_hotspots() -> List[Dict[str, Any]]:
     if os.path.exists(CSGT_FILE):
@@ -114,15 +135,13 @@ class VeracityChecker:
     # =========================================================================
     # ĐIỂM CẮM TÍCH HỢP (EXTENSION POINT) CHO MÔ HÌNH AI VỚI DYNAMIC TIMEOUT
     # =========================================================================
-    def evaluate_content_ai(self, event: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Đánh giá độ tin cậy từ nội dung đa phương thái (Chữ, Âm thanh, Hình ảnh).
-        Ưu tiên gọi Multimodal AI Microservice (Port 8001).
-        Áp dụng Dynamic Timeout:
-          - has_media == False (Văn bản): timeout = 0.5s (Fast Path)
-          - has_media == True (Video/Ảnh): timeout = 3.5s (Slow Path)
-        Nếu microservice offline hoặc timeout -> Fallback an toàn sang Heuristic Baseline.
-        """
+    def evaluate_content_ai(self, event: Dict[str, Any], *, text_only=False) -> Dict[str, Any]:
+        """Extract ASTE independently of the evidence used by Logistic Regression."""
+        content_score, reason = incident_score(
+            event.get("text") or event.get("title") or "",
+            published_at=event.get("historical_timestamp") or event.get("create_time") or event.get("timestamp"),
+            precision=(event.get("location") or {}).get("precision") if isinstance(event.get("location"), dict) else None,
+        )
         media_val = event.get("media")
         raw_url = str(event.get("url") or "")
         media_urls = list(event.get("media_urls") or [])
@@ -137,7 +156,7 @@ class VeracityChecker:
         )
         # Trong chế độ Simulation (phát lại kho sự kiện lịch sử), tránh gọi yt_dlp tải lại link TikTok/FB cũ
         # gây nghẽn CPU -> luôn chạy trực tiếp nhánh Fast Path (PhoBERT-base-v2 thật ~35-50ms) trên nội dung chữ.
-        has_media = False if is_simulation else bool(
+        has_media = False if text_only or is_simulation else bool(
             media_urls or
             video_url or
             is_video_link or
@@ -146,8 +165,8 @@ class VeracityChecker:
             (isinstance(media_val, list) and len(media_val) > 0)
         )
 
-        # Dynamic Adaptive Timeout theo Đề xuất Chiến lược 1 (3.0s cho Fast Path trên CPU khi chạy song song 8 luồng)
-        ai_timeout = 3.5 if has_media else 3.0
+        # Streaming calls the text endpoint first and runs media in a bounded worker.
+        ai_timeout = 25.0 if has_media else 3.0
 
         def _invoke_ai(payload_dict: Dict[str, Any], timeout_s: float) -> Optional[Dict[str, Any]]:
             req_data = json.dumps(payload_dict, ensure_ascii=False).encode("utf-8")
@@ -186,8 +205,10 @@ class VeracityChecker:
                 return {
                     "source": "friend_multimodal_ai",
                     "branch": branch,
+                    "visual_checked": bool(has_media and v_pred.get("checked")),
                     "visual_verified": v_pred.get("is_flood", False) if has_media else False,
-                    "content_score": round(float(ai_resp.get("content_confidence_score", 0.85)), 2),
+                    "content_score": content_score,
+                    "content_reason": reason,
                     "triplets": triplets,
                     "audio_transcript": ai_resp.get("audio_transcript", ""),
                     "timeout_used": ai_timeout,
@@ -197,6 +218,8 @@ class VeracityChecker:
             fallback_reason = "media_capacity"
         except TimeoutError:
             fallback_reason = "timeout"
+        except urllib.error.HTTPError as error:
+            fallback_reason = "media_capacity" if has_media and error.code == 503 else "ai_unreachable"
         except urllib.error.URLError as error:
             fallback_reason = "timeout" if isinstance(error.reason, TimeoutError) else "ai_unreachable"
         except (ValueError, TypeError, AttributeError, OSError):
@@ -222,7 +245,8 @@ class VeracityChecker:
                         "source": "friend_multimodal_ai",
                         "branch": "fast_path",
                         "visual_verified": False,
-                        "content_score": round(float(fast_resp.get("content_confidence_score", 0.85)), 2),
+                        "content_score": content_score,
+                        "content_reason": reason,
                         "triplets": triplets,
                         "audio_transcript": "",
                         "timeout_used": 3.0,
@@ -232,19 +256,7 @@ class VeracityChecker:
             except Exception:
                 pass
 
-        # 2. CƠ CHẾ DỰ PHÒNG (HEURISTIC BASELINE):
-        text = str(event.get("text", "")).lower()
-
-        if has_media:
-            visual_verified = False
-            content_score = 0.75
-        else:
-            visual_verified = False
-            content_score = 0.55
-
-        if any(k in text for k in ["chết máy", "lút bánh", "dắt bộ", "bì bõm", "ngập sâu", "thất thủ", "ngập lụt", "biển nước"]):
-            content_score = min(1.0, content_score + 0.20)
-
+        # AI unavailable. Keep the same text score and decision policy.
         # Trích xuất ASTE triplets động theo ngữ cảnh bài đăng (Đề xuất 3)
         triplets = event.get("aste_triplets", []) or event.get("triplets", [])
         if not triplets:
@@ -273,7 +285,8 @@ class VeracityChecker:
         return {
             "source": "heuristic_baseline",
             "branch": "heuristic",
-            "visual_verified": visual_verified,
+            "visual_verified": False,
+            "content_reason": reason,
             "content_score": round(content_score, 2),
             "triplets": triplets,
             "fallback_reason": fallback_reason,
@@ -401,9 +414,9 @@ class VeracityChecker:
                 continue
 
             dist = haversine_distance_meters(lat, lon, p_lat, p_lon)
-            time_diff = abs(event_time - p_time)
+            time_diff = event_time - p_time
 
-            if dist <= self.radius_meters and time_diff <= self.window_seconds:
+            if dist <= self.radius_meters and 0 <= time_diff <= self.window_seconds:
                 previous_id, previous_url = past.get("id"), past.get("url")
                 if not previous_id or previous_id in seen_ids or (previous_url and previous_url in seen_urls):
                     continue
@@ -425,17 +438,14 @@ class VeracityChecker:
     # =========================================================================
     # TẦNG 4: TỔNG HỢP XÁC THỰC TOÀN TRÌNH (TÍCH HỢP 4 TẦNG PHÒNG THỦ)
     # =========================================================================
-    def verify_event(self, event: Dict[str, Any], reference_time: Optional[int] = None) -> Dict[str, Any]:
-        """
-        Xác thực độ tin cậy của sự kiện, gắn thêm trường 'veracity' mà không sửa đổi dữ liệu gốc.
-        Hỗ trợ cả Live Mode (reference_time = None) và Simulation Mode (truyền mốc thời gian ảo).
-        """
+    def _prepare_evidence(self, event, reference_time, defer_media):
+        """AI and weather can run in parallel before consensus updates."""
         try:
             post_time = (
-                event.get("create_time") or 
-                event.get("timestamp") or 
-                event.get("published_time") or 
-                event.get("publish_time") or 
+                event.get("create_time") or
+                event.get("timestamp") or
+                event.get("published_time") or
+                event.get("publish_time") or
                 event.get("historical_timestamp")
             )
             event_time = post_time or reference_time or int(time.time())
@@ -446,8 +456,8 @@ class VeracityChecker:
             lon = event.get("lon") or loc_dict.get("lon")
 
             # 1. Đánh giá nội dung / thị giác
-            content_eval = self.evaluate_content_ai(event)
-            content_score = content_eval["content_score"]
+            content_eval = (self.evaluate_content_ai(event, text_only=True) if defer_media
+                            else self.evaluate_content_ai(event))
 
             # Xác định xem sự kiện có thuộc nhóm ngập do triều cường hay không
             is_tidal = is_tidal_flood_event(event, lat, lon)
@@ -456,10 +466,43 @@ class VeracityChecker:
             weather_eval = self.check_weather_plausibility(lat, lon, weather_time, is_tidal=is_tidal) if (lat and lon) else {
                 "checked": False, "score": 0.60, "plausible": True, "reason": "No coordinates for weather"
             }
+            return event_time, lat, lon, loc_dict, content_eval, weather_eval, is_tidal
+        except Exception as exc:
+            return exc
+
+    def verify_stream_batch(self, events):
+        """Preserve event order even when later requests complete first."""
+        from concurrent.futures import ThreadPoolExecutor
+
+        ordered = sorted(events, key=lambda e: (
+            e.get("create_time") or e.get("timestamp") or 0,
+            str(e.get("canonical_id") or e.get("id") or ""),
+        ))
+
+        def prepare(event):
+            return self._prepare_evidence(event, event.get("historical_timestamp"), True)
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            return [self.verify_event(event, defer_media=True, _prepared=result)
+                    for event, result in zip(ordered, pool.map(prepare, ordered))]
+
+    def verify_event(self, event: Dict[str, Any], reference_time: Optional[int] = None, *, defer_media=False, _prepared=None) -> Dict[str, Any]:
+        """
+        Xác thực độ tin cậy của sự kiện, gắn thêm trường 'veracity' mà không sửa đổi dữ liệu gốc.
+        Hỗ trợ cả Live Mode (reference_time = None) và Simulation Mode (truyền mốc thời gian ảo).
+        """
+        try:
+            prepared = _prepared if _prepared is not None else self._prepare_evidence(event, reference_time, defer_media)
+            if isinstance(prepared, Exception):
+                raise prepared
+            event_time, lat, lon, loc_dict, content_eval, weather_eval, is_tidal = prepared
+            content_score = content_eval["content_score"]
             weather_score = weather_eval["score"]
 
             # 3. Tính điểm đồng thuận không gian - thời gian (60 phút / 500m)
-            if lat and lon and loc_dict.get("precision") not in ("ward", "city"):
+            # Only observed incidents can corroborate a later report.
+            can_vote = content_score > 0.45
+            if can_vote and lat and lon and loc_dict.get("precision") not in ("ward", "city"):
                 raw_identity = event.get("canonical_id") or event.get("id")
                 identity = str(raw_identity) if raw_identity else None
                 url = report_url(event.get("url"))
@@ -476,16 +519,25 @@ class VeracityChecker:
                 evidence_count = 1
                 evidence_ids = []
 
-            # 4. Công thức tính điểm tin cậy tổng thể
-            total_confidence = (
-                0.40 * content_score +
-                0.35 * weather_score +
-                0.25 * consensus_score
+            # 4. Công thức tính điểm tin cậy tổng thể:
+            #    - linear_baseline_score: công thức tuyến tính đặt tay cũ (0.40/0.35/0.25) lưu để đối chiếu
+            #    - total_confidence: xác suất hiệu chuẩn Logistic Regression (giữ hệ số v2, ngữ nghĩa văn bản v3)
+            linear_baseline_score = round(
+                min(1.0, max(0.0, 0.40 * content_score + 0.35 * weather_score + 0.25 * consensus_score)), 4
             )
-            total_confidence = round(min(1.0, max(0.0, total_confidence)), 2)
+            calibrated_prob = compute_calibrated_veracity_probability(
+                content_score, weather_score, consensus_score
+            )
+            total_confidence = round(min(1.0, max(0.0, calibrated_prob)), 2)
 
-            # 5. Phân loại trạng thái
-            if total_confidence >= 0.75 or evidence_count >= 3:
+            # 5. Phân loại trạng thái chuẩn trên xác suất hiệu chuẩn (>=0.75 Confirmed, 0.50-0.74 Suspect, 0.35-0.49 Unverified, <0.35 Rejected)
+            if content_score <= 0.20:
+                status = "rejected"
+                label = "Cảnh báo tin không xác thực"
+            elif content_score <= 0.35:
+                status = "rejected"
+                label = "Không có bằng chứng sự cố ngập hiện tại"
+            elif can_vote and (total_confidence >= 0.75 or evidence_count >= 3):
                 status = "confirmed"
                 label = "Đã xác thực"
             elif total_confidence >= 0.50:
@@ -534,6 +586,14 @@ class VeracityChecker:
 
             event_copy["veracity"] = {
                 "confidence_score": total_confidence,
+                "linear_baseline_score": linear_baseline_score,
+                "scoring_model": "calibrated_logistic_cv5_v2",
+                "decision_policy": "semantic_text_v8",
+                "component_scores": {
+                    "content_score": round(content_score, 4),
+                    "weather_score": round(weather_score, 4),
+                    "consensus_score": round(consensus_score, 4),
+                },
                 "status": status,
                 "status_label": label,
                 "evidence_count": evidence_count,

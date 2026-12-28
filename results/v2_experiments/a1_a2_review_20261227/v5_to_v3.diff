@@ -1,0 +1,223 @@
+--- a/core/gazetteer.py
++++ b/core/gazetteer.py
+@@ -2158,17 +2158,8 @@
+     return False
+ 
+ 
+-# A publisher name in a copyright credit is not an incident location.
+-_PUBLISHER_CREDIT = re.compile(
+-    r"(?:©\s*)?bản quyền (?:của )?(?:video|clip|hình ảnh)(?: này)? thuộc về "
+-    r"(?:đài )?(?:phát thanh (?:và )?)?truyền hình [^.!?\n#–—-]{1,35}(?=\s*[-–—.!?\n]|$)"
+-)
+-
+-
+ def _contains_outside_place(text):
+-    masked = _PUBLISHER_CREDIT.sub(" ", _SIMILE_OUTSIDE_RE.sub(" ", text))
+-    if "đại lộ thăng long" in masked and "vành đai 3" in masked:
+-        return True
++    masked = _SIMILE_OUTSIDE_RE.sub(" ", text)
+     return any(_location_keyword_pattern(place).search(masked) for place in OUT_OF_SCOPE_LOCATIONS)
+ 
+ 
+--- a/pipeline/event_processor.py
++++ b/pipeline/event_processor.py
+@@ -635,14 +635,6 @@
+     return text
+ 
+ 
+-# Waiting for flood water to recede is different from observing a cleared road.
+-_WAIT_FOR_WATER = re.compile(r"\b(?:chờ|đợi)(?:\s+cho)?\s+nước\s+rút\b")
+-_OBSERVED_TIDE = re.compile(
+-    r"\b(?:bì bõm|tràn (?:qua )?vào nhà|lội nước|ngập (?:sâu|nặng|lênh láng))\b"
+-)
+-_FUTURE_TIDE = re.compile(r"\b(?:sẽ|dự báo|có thể|nguy cơ|dự kiến|đề phòng|khả năng)\b")
+-
+-
+ def analyze_severity_heuristic(text: str) -> Optional[Dict[str, Any]]:
+     """
+     Phân tích mức độ nghiêm trọng và trích xuất thực thể biểu hiện ngập lụt.
+@@ -677,8 +669,7 @@
+         "nước đã rút", "nước rút", "đã rút hết", "khô ráo", "thông thoáng",
+         "hết ngập", "xe cộ lưu thông bình thường", "nước rút dần", "không còn ngập"
+     ]
+-    recovery_text = _WAIT_FOR_WATER.sub(" ", lower_raw)
+-    if any(pk in recovery_text for pk in pos_keywords):
++    if any(pk in lower_raw for pk in pos_keywords):
+         return {
+             "opinion": "nước đã rút / thông thoáng",
+             "sentiment": "positive",
+@@ -692,12 +683,6 @@
+         "dự báo triều cường", "cảnh báo triều cường", "dự báo ngập",
+         "cảnh báo ngập", "có thể gây ngập", "triều cường đạt đỉnh", "khả năng ngập"
+     ]
+-    if ("triều cường đạt đỉnh" in lower_raw and _OBSERVED_TIDE.search(lower_raw)
+-            and not _FUTURE_TIDE.search(lower_raw)):
+-        return {
+-            "opinion": "ngập do triều cường", "sentiment": "negative",
+-            "polarity": "NEG", "severity_level": "high", "weight": 3.0,
+-        }
+     if any(nk in lower_raw for nk in neu_keywords) and not any(hk in clean_text for hk in HIGH_SEVERITY_KEYWORDS):
+         return {
+             "opinion": "dự báo triều cường",
+--- a/pipeline/incident_score.py
++++ b/pipeline/incident_score.py
+@@ -1,8 +1,4 @@
+ """Text evidence shared across the API and verifier, independent of ASTE extraction."""
+-
+-import re
+-import unicodedata
+-from datetime import date, datetime, timedelta, timezone
+ 
+ from core.gazetteer import mentions_outside_service_area
+ from pipeline.event_processor import (
+@@ -15,110 +11,13 @@
+ )
+ 
+ 
+-# Only compare explicit recording/update dates with a known publication date.
+-# A year in a project description or a date in an unrelated clause is not enough.
+-_CLIP_DATE = re.compile(
+-    r"\b(?:video|clip|hình ảnh)\s+(?:(?:được )?(?:quay|ghi lại|cập nhật)\s+)?"
+-    r"(?:(?:vào )?lúc\s+\d{1,2}[:h]\d{0,2}p?\s+)?(?:ngày\s+)?"
+-    r"(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b"
+-)
+-_LOCAL_TIME = timezone(timedelta(hours=7))
+-
+-
+-def _stale_clip(text, published_at):
+-    matches = _CLIP_DATE.findall(text)
+-    if not matches or not published_at:
+-        return False
+-    try:
+-        posted = datetime.fromtimestamp(float(published_at), _LOCAL_TIME).date()
+-        latest = max(date(int(y), int(m), int(d)) for d, m, y in matches)
+-    except (OSError, OverflowError, TypeError, ValueError):
+-        return False
+-    # Tolerate an overnight post. Do not infer recency from the clock during replay.
+-    return (posted - latest).days > 1
+-
+-
+-_NON_EVENT = re.compile(
+-    r"\b(?:danh sách (?:các )?(?:tuyến|đoạn) đường|tuyến đường (?:hay|thường) ngập|"
+-    r"giải pháp (?:xử lý|chống|giảm) [^\n.]{0,30}ngập|ngập tràn (?:âm thanh|niềm vui|hạnh phúc)|"
+-    r"buffet ngập|ngập (?:hải sản|quà tặng))\b"
+-)
+-_FORECAST = re.compile(
+-    r"\b(?:đề phòng ngập|nguy cơ ngập|có thể (?:gây )?(?:mưa|ngập)|"
+-    r"(?:hai|ba|[1-9]) ngày (?:tới|cuối tuần này)|sẽ (?:đạt đỉnh|gây ngập|ngập)|"
+-    r"có khả năng (?:đạt|vượt)|dự báo [^\n.]{0,50}ngập|"
+-    r"(?:có thể|dự kiến|nguy cơ|sẽ) [^\n.]{0,45}(?:ngập|phải lội nước))\b"
+-)
+-_OBSERVED = re.compile(r"\b(?:hiện đang ngập|đã xảy ra ngập|vẫn ngập|đang ngập|ghi nhận ngập)\b")
+-_IMPACT = re.compile(
+-    r"\b(?:ngập lênh láng|lênh láng nước|bì bõm|tràn (?:qua )?vào nhà|"
+-    r"(?:phải|đang) lội nước|lội nước (?:về nhà|đi làm|giao hàng)|"
+-    r"(?:xe|phương tiện) (?:bị )?tắt máy|tắt máy (?:phải )?dẫn bộ)\b"
+-)
+-
+-
+-_GENERAL = re.compile(
+-    r"\b(?:mỗi khi|mỗi lần|thường xuyên ngập|thường (?:bị )?ngập|hay bị ngập|"
+-    r"ngập (?:sâu )?khi (?:mưa|triều)|(?:không|ko|khỏi) (?:còn )?(?:phải )?lo ngập|"
+-    r"từng (?:là|bị) [^.]{0,60}ngập|những (?:tuyến )?đường dễ ngập)\b"
+-)
+-_PRESENT = re.compile(
+-    r"\b(?:(?:hiện|đang|vẫn|vừa|đã|bị) ngập(?: nước| sâu| nặng| úng)?|"
+-    r"gây ngập nước (?:nhà|đường)|nước chảy xiết|ngập nước (?:lênh|láng) láng)\b"
+-)
+-# A completed observation can coexist with an outlook for later in the day.
+-# The observation itself must describe flooding, not just predict it.
+-_REPORT = re.compile(
+-    r"\b(?:(?:mưa|triều cường)[^.!?;]{0,70}khiến [^.!?;]{0,65}(?:bị )?ngập|"
+-    r"(?:nhiều (?:tuyến )?đường|đường [^,;.!?]{2,45}) [^,;.!?]{0,24}ngập (?:sau mưa|gần lút|lút bánh)|"
+-    r"(?:hiện|đang|vẫn) ngập (?:sâu|nặng|nước))\b"
+-)
+-_MODAL = re.compile(
+-    r"\b(?:sắp|sẽ|nếu|dự báo|có thể|nguy cơ|dự kiến|đề phòng|có khả năng|"
+-    r"không|chưa xảy ra|từng|có nguy cơ|không còn|giả sử)\b"
+-)
+-_DRY = re.compile(r"\b(?:khô ráo|không (?:bị )?ngập|hết ngập|nước đã rút)\b")
+-
+-
+-def _has_current_report(text):
+-    text = re.sub(r"\btp\.\s*", "tp ", text)
+-    for clause in re.split(r"[!?;\n]+|(?<!\btp)\.(?=\s)", text):
+-        if _MODAL.search(clause) or _GENERAL.search(clause):
+-            continue
+-        if _REPORT.search(clause):
+-            return True
+-    return False
+-
+-
+-def incident_score(text: str, *, published_at=None, precision=None) -> tuple[float, str]:
++def incident_score(text: str) -> tuple[float, str]:
+     """Use the calibrated text fallback scale. A URL alone is not evidence of flooding."""
+-    text = unicodedata.normalize("NFC", str(text or ""))
+-    lower = " ".join(text.lower().split())
++    text = str(text or "")
+     if contains_spam_or_noise(text):
+         return 0.15, "noise"
+     if mentions_outside_service_area(text):
+         return 0.15, "outside"
+-    if _stale_clip(lower, published_at):
+-        return 0.15, "stale_clip"
+-    prose = re.sub(r"#\w+", " ", lower)
+-    if _GENERAL.search(prose) and not _OBSERVED.search(prose):
+-        return 0.35, "recurring_or_historical"
+-    if not re.search(r"\b(?:ngập\w*|lụt|lội|bì bõm|tràn|chết máy|nước dâng|lút|thất thủ|"
+-                     r"nước lên|thành sông|biển nước|chảy xiết|dắt bộ|tắt máy|hóa sông|hoá sông)\b", prose):
+-        return 0.25, "no_observation"
+-    if _NON_EVENT.search(lower) and not _OBSERVED.search(lower):
+-        return 0.25, "generic_or_figurative"
+-    # Keep a forecast or a dry area from masking a separate observed event.
+-    # Mixed-location reports need additional checks before showing a street pin.
+-    if _has_current_report(prose):
+-        if not _DRY.search(prose):
+-            return 0.80, "observed_report"
+-        if precision == "city" and re.search(
+-            r"\bnhiều (?:tuyến )?đường\b.{0,45}\bngập\b.{0,60}\bkhu (?:nam|đông|tây|bắc) (?:vẫn )?khô ráo\b", prose
+-        ):
+-            return 0.80, "mixed_city_report"
+-    if _FORECAST.search(lower) and not _OBSERVED.search(lower):
+-        return 0.35, "forecast"
+     if is_policy_or_forecast_non_incident(text):
+         return 0.35, "policy_or_forecast"
+     severity = analyze_severity_heuristic(text)
+@@ -126,12 +25,7 @@
+         return 0.25, "no_observation"
+     if severity.get("polarity") in ("NEU", "POS"):
+         return 0.45, "neutral_or_recovery"
+-    if (_PRESENT.search(prose) and not _MODAL.search(prose) and not _DRY.search(prose)
+-            and not re.search(r"\b(?:tránh|chống|giảm|khi|hay|thường|do đâu|vì sao|liệu|từng)\b|\?", prose)):
+-        return 0.80, "explicit_inundation"
+-    if (_IMPACT.search(prose) and not _MODAL.search(prose)
+-            and any(cue in prose for cue in ("ngập", "triều cường", "nước dâng"))):
+-        return 0.80, "observed_impact"
++    lower = text.lower()
+     if any(cue in lower for cue in _STRONG_CUES):
+         return 0.80, "strong_observation"
+     return 0.62, "observation"
+--- a/pipeline/veracity_checker.py
++++ b/pipeline/veracity_checker.py
+@@ -137,11 +137,7 @@
+     # =========================================================================
+     def evaluate_content_ai(self, event: Dict[str, Any], *, text_only=False) -> Dict[str, Any]:
+         """Extract ASTE independently of the evidence used by Logistic Regression."""
+-        content_score, reason = incident_score(
+-            event.get("text") or event.get("title") or "",
+-            published_at=event.get("historical_timestamp") or event.get("create_time") or event.get("timestamp"),
+-            precision=(event.get("location") or {}).get("precision") if isinstance(event.get("location"), dict) else None,
+-        )
++        content_score, reason = incident_score(event.get("text") or event.get("title") or "")
+         media_val = event.get("media")
+         raw_url = str(event.get("url") or "")
+         media_urls = list(event.get("media_urls") or [])
+@@ -588,7 +584,7 @@
+                 "confidence_score": total_confidence,
+                 "linear_baseline_score": linear_baseline_score,
+                 "scoring_model": "calibrated_logistic_cv5_v2",
+-                "decision_policy": "semantic_text_v5",
++                "decision_policy": "semantic_text_v3",
+                 "component_scores": {
+                     "content_score": round(content_score, 4),
+                     "weather_score": round(weather_score, 4),

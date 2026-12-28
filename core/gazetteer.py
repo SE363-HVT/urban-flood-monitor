@@ -1,4 +1,4 @@
-from core.admin_resolver import RESOLVER
+from core.admin_resolver import DISTRICT_OLD_TO_NEW, RESOLVER
 """
 core/gazetteer.py - Cơ sở tri thức địa lý ngập lụt Đại đô thị TP. Hồ Chí Minh
 Hệ thống tự động phát hiện địa danh mới (Dynamic Location Discovery) & Tự động Geocoding từ OpenStreetMap:
@@ -1129,7 +1129,7 @@ HOTSPOTS: List[Dict[str, Any]] = [
         "type": "ngập úng nút giao Bốn Xã - Hương Lộ 2"
     },
     {
-        "keywords": ["tên lửa", "ten lua", "đường số 7 bình tân"],
+        "keywords": ["đường số 7 bình tân", "duong so 7 binh tan"],
         "display_name": "Đường Số 7",
         "ward": "Phường An Lạc",
         "district": "Quận Bình Tân",
@@ -1484,7 +1484,7 @@ HOTSPOTS: List[Dict[str, Any]] = [
     },
     {
         "keywords": [
-            "tp. hồ chí minh", "tp hồ chí minh", "thành phố hồ chí minh", "tp.hcm", "tphcm", "tp hcm",
+            "tp. hồ chí minh", "tp.hồ chí minh", "tp hồ chí minh", "thành phố hồ chí minh", "tp.hcm", "tp. hcm", "tphcm", "tp hcm",
             "sài gòn", "sai gon", "saigon", "sông sài gòn", "sg", "hcm",
             "bình dương", "binh duong", "binhduong",
             "vũng tàu", "vung tau", "vungtau", "bà rịa", "ba ria", "baria", "bà rịa vũng tàu", "ba ria vung tau"
@@ -1675,142 +1675,111 @@ STREET_HOTSPOTS: List[Dict[str, Any]] = [
         "priority": 3,
         "type": "ngập sâu trục đường Nguyễn Ảnh Thủ (giao Song Hành QL22)"
     },
-]
-CITYWIDE_HOTSPOTS: List[Dict[str, Any]] = [
+    # --- CÁC TUYẾN ĐƯỜNG & ĐIỂM NÓNG LANDMARK TRỌNG ĐIỂM TP.HCM (CURATED ARTERIAL / POI) ---
     {
-        "keywords": ["nguyễn thị tuôi", "nguyen thi tuoi", "nguyenthituoi"],
-        "display_name": "Đường Nguyễn Thị Tuôi",
-        "street": "Đường Nguyễn Thị Tuôi",
-        "ward": "Xã Vĩnh Lộc",
+        "keywords": ["lê văn thọ", "le van tho", "levantho"],
+        "display_name": "Đường Lê Văn Thọ",
+        "street": "Đường Lê Văn Thọ",
+        "ward": "Phường Thông Tây Hội",
         "district": "TP.HCM",
         "region": "TPHCM",
-        "lat": 10.8232, "lon": 106.5836,
-        "heat_points": [[10.8211, 106.5846], [10.8232, 106.5836], [10.8253, 106.5826]],
+        "lat": 10.8442, "lon": 106.6525,
+        "heat_points": [[10.8442, 106.6525]],
         "priority": 3,
-        "type": "ngập sâu trục đường Nguyễn Thị Tuôi (Xã Vĩnh Lộc)"
+        "type": "ngập sâu trục đường Lê Văn Thọ (Gò Vấp)"
     },
     {
-        "keywords": ["phan văn hớn", "phan van hon", "phanvanhon"],
-        "display_name": "Đường Phan Văn Hớn",
-        "street": "Đường Phan Văn Hớn",
-        "ward": "Phường Đông Hưng Thuận",
+        "keywords": ["đào sư tích", "dao su tich", "daosutich"],
+        "display_name": "Đường Đào Sư Tích",
+        "street": "Đường Đào Sư Tích",
+        "ward": "Xã Nhà Bè",
         "district": "TP.HCM",
         "region": "TPHCM",
-        "lat": 10.8486, "lon": 106.5892,
-        "heat_points": [[10.8447, 106.6110], [10.8486, 106.5892], [10.8623, 106.5721]],
+        "lat": 10.7072, "lon": 106.7018,
+        "heat_points": [[10.7072, 106.7018]],
         "priority": 3,
-        "type": "ngập sâu trục đường Phan Văn Hớn"
+        "type": "ngập triều cường trục đường Đào Sư Tích (Nhà Bè)"
     },
-    # --- CÁC TUYẾN ĐƯỜNG BỔ SUNG ĐỘC LẬP (KHÔNG GỘP CHÙM) ---
     {
-        "keywords": ["lã xuân oai", "la xuan oai", "laxuanoai"],
-        "display_name": "Đường Lã Xuân Oai",
-        "street": "Đường Lã Xuân Oai",
-        "ward": "Phường Tăng Nhơn Phú",
+        "keywords": ["tỉnh lộ 43", "tinh lo 43", "tl43", "tl 43"],
+        "display_name": "Tỉnh lộ 43",
+        "street": "Tỉnh lộ 43",
+        "ward": "Phường Tam Bình",
         "district": "TP.HCM",
         "region": "TPHCM",
-        "lat": 10.8415, "lon": 106.7930,
-        "heat_points": [[10.8415, 106.7930], [10.8480, 106.7860]],
+        "lat": 10.8780, "lon": 106.7375,
+        "heat_points": [[10.8780, 106.7375]],
         "priority": 3,
-        "type": "ngập sâu trục đường Lã Xuân Oai"
+        "allow_curated_fallback": True,
+        "type": "điểm ngập sâu trọng điểm Tỉnh lộ 43 (Thủ Đức)"
     },
     {
-        "keywords": ["nguyễn duy trinh", "nguyen duy trinh", "nguyenduytrinh"],
-        "display_name": "Đường Nguyễn Duy Trinh",
-        "street": "Đường Nguyễn Duy Trinh",
-        "ward": "Phường Long Trường",
+        "keywords": ["phú mỹ hưng", "phu my hung", "phumyhung"],
+        "display_name": "Khu đô thị Phú Mỹ Hưng",
+        "street": "Khu đô thị Phú Mỹ Hưng",
+        "ward": "Phường Tân Mỹ",
         "district": "TP.HCM",
         "region": "TPHCM",
-        "lat": 10.7908, "lon": 106.7860,
-        "heat_points": [[10.7908, 106.7860], [10.7930, 106.7920]],
+        "lat": 10.7290, "lon": 106.7215,
+        "heat_points": [[10.7290, 106.7215]],
         "priority": 3,
-        "type": "ngập sâu trục đường Nguyễn Duy Trinh"
+        "is_poi": True,
+        "type": "khu đô thị Phú Mỹ Hưng (Nam TP.HCM)"
     },
     {
-        "keywords": ["đồng đen", "dong den", "dongden"],
-        "display_name": "Đường Đồng Đen",
-        "street": "Đường Đồng Đen",
-        "ward": "Phường Bảy Hiền",
+        "keywords": ["công viên lê thị riêng", "cong vien le thi rieng", "cv lê thị riêng"],
+        "display_name": "Công viên Lê Thị Riêng",
+        "street": "Công viên Lê Thị Riêng",
+        "ward": "Phường Hòa Hưng",
         "district": "TP.HCM",
         "region": "TPHCM",
-        "lat": 10.7925, "lon": 106.6475,
-        "heat_points": [[10.7925, 106.6475]],
+        "lat": 10.7867, "lon": 106.6642,
+        "heat_points": [[10.7867, 106.6642]],
         "priority": 3,
-        "type": "ngập sâu trục đường Đồng Đen"
+        "is_poi": True,
+        "type": "điểm ngập khu vực Công viên Lê Thị Riêng"
     },
     {
-        "keywords": ["bàu cát", "bau cat", "baucat"],
-        "display_name": "Đường Bàu Cát",
-        "street": "Đường Bàu Cát",
-        "ward": "Phường Bảy Hiền",
+        "keywords": ["bệnh viện 175", "bệnh viện quân y 175", "bv 175", "bv175"],
+        "display_name": "Bệnh viện Quân y 175",
+        "street": "Bệnh viện Quân y 175",
+        "ward": "Phường Hạnh Thông",
         "district": "TP.HCM",
         "region": "TPHCM",
-        "lat": 10.7910, "lon": 106.6450,
-        "heat_points": [[10.7910, 106.6450]],
+        "lat": 10.8226, "lon": 106.6787,
+        "heat_points": [[10.8226, 106.6787]],
         "priority": 3,
-        "type": "ngập sâu trục đường Bàu Cát"
+        "is_poi": True,
+        "type": "điểm ngập khu vực cổng Bệnh viện Quân y 175"
     },
     {
-        "keywords": ["lũy bán bích", "luy ban bich", "luybanbich"],
-        "display_name": "Đường Lũy Bán Bích",
-        "street": "Đường Lũy Bán Bích",
-        "ward": "Phường Phú Thạnh",
+        "keywords": ["takashimaya", "saigon centre"],
+        "display_name": "Takashimaya (Saigon Centre)",
+        "street": "Takashimaya (Saigon Centre)",
+        "ward": "Phường Sài Gòn",
         "district": "TP.HCM",
         "region": "TPHCM",
-        "lat": 10.7780, "lon": 106.6320,
-        "heat_points": [[10.7780, 106.6320]],
+        "lat": 10.7731, "lon": 106.7007,
+        "heat_points": [[10.7731, 106.7007]],
         "priority": 3,
-        "type": "ngập sâu trục đường Lũy Bán Bích"
+        "is_poi": True,
+        "type": "khu vực trung tâm Takashimaya - Lê Lợi"
     },
     {
-        "keywords": ["âu cơ", "au co", "auco"],
-        "display_name": "Đường Âu Cơ",
-        "street": "Đường Âu Cơ",
-        "ward": "Phường Phú Thạnh",
-        "district": "TP.HCM",
-        "region": "TPHCM",
-        "lat": 10.7830, "lon": 106.6450,
-        "heat_points": [[10.7830, 106.6450]],
-        "priority": 3,
-        "type": "ngập sâu trục đường Âu Cơ"
-    },
-    {
-        "keywords": ["nguyễn văn hưởng", "nguyen van huong", "nguyenvanhuong"],
-        "display_name": "Đường Nguyễn Văn Hưởng",
-        "street": "Đường Nguyễn Văn Hưởng",
+        "keywords": ["hầm chui an phú", "ham chui an phu", "nút giao an phú"],
+        "display_name": "Hầm chui Nút giao An Phú",
+        "street": "Hầm chui Nút giao An Phú",
         "ward": "Phường An Khánh",
         "district": "TP.HCM",
         "region": "TPHCM",
-        "lat": 10.8090, "lon": 106.7310,
-        "heat_points": [[10.8090, 106.7310]],
+        "lat": 10.7910, "lon": 106.7514,
+        "heat_points": [[10.7910, 106.7514]],
         "priority": 3,
-        "type": "triều cường sông Sài Gòn tràn đường Nguyễn Văn Hưởng"
-    },
-    {
-        "keywords": ["nguyễn bình", "nguyen binh", "nguyenbinh"],
-        "display_name": "Đường Nguyễn Bình",
-        "street": "Đường Nguyễn Bình",
-        "ward": "Xã Hiệp Phước",
-        "district": "TP.HCM",
-        "region": "TPHCM",
-        "lat": 10.6650, "lon": 106.7220,
-        "heat_points": [[10.6650, 106.7220]],
-        "priority": 3,
-        "type": "ngập triều dâng đường Nguyễn Bình"
-    },
-    {
-        "keywords": ["nguyễn ảnh thủ", "nguyen anh thu", "nguyenanhthu"],
-        "display_name": "Đường Nguyễn Ảnh Thủ",
-        "street": "Đường Nguyễn Ảnh Thủ",
-        "ward": "Xã Bà Điểm",
-        "district": "TP.HCM",
-        "region": "TPHCM",
-        "lat": 10.8614, "lon": 106.6112,
-        "heat_points": [[10.8614, 106.6112], [10.8570, 106.6080], [10.8660, 106.6150]],
-        "priority": 3,
-        "type": "ngập sâu trục đường Nguyễn Ảnh Thủ (giao Song Hành QL22)"
+        "is_poi": True,
+        "type": "hầm chui nút giao An Phú"
     },
 ]
+CITYWIDE_HOTSPOTS: List[Dict[str, Any]] = []
 
 if CSGT_HOTSPOTS:
     for s in CSGT_HOTSPOTS:
@@ -1886,7 +1855,7 @@ OUT_OF_SCOPE_LOCATIONS = [
     "sóc trăng", "soc trang", "soctrang",
     "bạc liêu", "bac lieu", "baclieu",
     "cà mau", "ca mau", "camau", "năm căn", "u minh",
-    "miền tây", "mien tay", "mientay", "đbscl", "dbscl", "sông tiền", "nam bộ",
+    "miền tây", "mien tay", "mientay", "đbscl", "dbscl", "sông tiền",
 
     # Quốc tế
     "bangkok", "thái lan", "thailand", "trung quốc", "china", "indonesia", "manila", "philippines", "nhật bản", "nhat ban", "japan", "tokyo", "hàn quốc", "han quoc", "korea", "singapore", "malaysia"
@@ -1907,6 +1876,7 @@ STOP_WORDS_SUFFIX = [
 
 STOP_CANDIDATE_WORDS = [
     "tp hcm", "tphcm", "tp.hcm", "sài gòn", "sai gon", "saigon", "ngập xá", "ngap xa", "ngập sâu", "ngap sau",
+    "ở", "o", "trong", "ngoài", "ngoai", "trên", "tren", "dưới", "duoi", "giữa", "giua", "gần", "gan", "của", "cua", "cho", "về", "ve", "từ", "tu", "đến", "den", "tới", "toi", "các", "cac", "những", "nhung", "nhiều", "nhieu", "một", "mot", "chính", "chinh", "lớn", "lon", "nhỏ", "nho", "đang", "dang", "bị", "bi",
     "này", "kia", "đó", "xe", "nhà", "tại", "tai", "khu", "chỗ", "vào", "ra", "lên", "xuống", "sau", "trước",
     "lội", "loi", "thuộc", "trũng", "phố", "đường", "nào", "mới", "cũ", "qua", "lại", "đi", "na3", "mưa",
     "khu vực", "khu vuc", "trung tâm", "trung tam", "khu vực trung tâm", "khu vuc trung tam",
@@ -2033,8 +2003,9 @@ def normalize_text(text: str) -> str:
     if not text:
         return ""
     text = text.replace('–', '-').replace('—', '-').replace('–', '-').replace('—', '-')
-    text_nfc = unicodedata.normalize('NFC', text)
-    return text_nfc.lower()
+    text_nfc = unicodedata.normalize('NFC', text).lower()
+    text_nfc = re.sub(r"\btp\.(?=[a-zà-ỹ])", "tp. ", text_nfc)
+    return text_nfc
 
 BOGUS_ROAD_PHRASES = set([
     "đoạn đường",
@@ -2105,13 +2076,229 @@ def _without_ward_mentions(text, mentions):
     return text
 
 
+# Tự động phát hiện các từ khóa phường/xã trùng tên cách nhau > 3 km trên toàn bộ 168 ĐVHC
+# (chặn triệt để hiện tượng map nhầm địa danh đồng âm sang Bình Dương / BR-VT / Củ Chi xa 20-108 km!)
+def _compute_ambiguous_admin_keywords() -> set:
+    by_kw = {}
+    for u in ADMIN_HOTSPOTS:
+        lat, lon = u.get("lat"), u.get("lon")
+        wname = u.get("ward", "")
+        if lat is None or lon is None:
+            continue
+        for kw in u.get("keywords", []):
+            if re.match(r"^(?:phường|phuong|xã|xa|p\.|x\.|đặc\s+khu|dac\s+khu)\b", kw.strip().lower()):
+                continue
+            nk = name_key(kw)
+            if nk:
+                by_kw.setdefault(nk, {})[wname] = (lat, lon)
+    ambiguous = set()
+    for nk, units_map in by_kw.items():
+        if len(units_map) < 2:
+            continue
+        pts = list(units_map.values())
+        if any(distance_m(a, b) > 3000.0 for a in pts for b in pts):
+            ambiguous.add(nk)
+    return ambiguous
+
+
+AMBIGUOUS_ADMIN_KEYWORDS = _compute_ambiguous_admin_keywords()
+
+# Tên trần của các Quận/Huyện/TP cũ hoặc địa danh đô thị/tuyến đường dễ đụng xã ngoại thành:
+# CHỈ được khớp cấp Phường/Xã khi có tiền tố hành chính tường minh ("phường ...", "xã ...", "p. ...", "x. ...").
+LEGACY_DISTRICT_OR_CITY_BARE_NAMES = {
+    "thu duc", "go vap", "binh thanh", "binh tan", "tan binh", "tan phu", "phu nhuan",
+    "nha be", "binh chanh", "cu chi", "hoc mon", "can gio",
+    "thu dau mot", "di an", "thuan an", "ben cat", "tan uyen", "bau bang", "dau tieng", "phu giao",
+    "vung tau", "ba ria", "phu my", "long dien", "dat do", "xuyen moc", "chau duc", "con dao",
+    "cho lon", "gia dinh", "sai gon",
+    "phu my hung", "an binh", "bach dang", "ben nghe",
+}
+
+_EXPLICIT_WARD_KW_RE = re.compile(r"^(?:phường|phuong|xã|xa|p\.|x\.|đặc\s+khu|dac\s+khu)\b", re.IGNORECASE)
+_NON_WARD_BEFORE_RE = re.compile(
+    r"(?:\b(?:quận|quan|huyện|huyen|thành\s+phố|thanh\s+pho|chợ|cho|cầu|cau|hồ|ho|sông|song|đường|duong|trạm|tram|cống|cong|rạch|rach|kênh|kenh|bến|ben|khu\s+đô\s+thị|kđt)|(?:\bq|\bh|\btp)\.?)\s*$",
+    re.IGNORECASE,
+)
+_SIMILE_OUTSIDE_RE = re.compile(
+    r"\b(?:như|giống|ngỡ\s+lạc\s+về|cứ\s+ngỡ)\s+(?:miền\s+tây|mien\s+tay|bangkok|venice)\b",
+    re.IGNORECASE,
+)
+_POI_NAME_RE = re.compile(
+    r"(?:^|\b)(?:chợ|hầm\s+chui|cầu|công\s+viên|bệnh\s+viện|khu\s+đô\s+thị|khu\s+vực|ngã\s+tư|ngã\s+ba|vòng\s+xoay|nút\s+giao|cổng\s+kcn|bờ\s+kè|takashimaya|phú\s+mỹ\s+hưng)\b",
+    re.IGNORECASE,
+)
+_STOP_ROAD_KEYS = {
+    name_key(w) for w in STOP_CANDIDATE_WORDS
+} | {"vung tau", "binh duong", "ba ria", "ho chi minh", "sai gon", "tp hcm", "tphcm", "o", "a", "b", "c", "d", "e"}
+
+
+def _is_curated_poi(name: str, spot: Dict[str, Any]) -> bool:
+    return bool(spot.get("is_poi") or spot.get("allow_curated_fallback") or _POI_NAME_RE.search(name or ""))
+
+
+def _base_road_name(name: str) -> str:
+    base = re.sub(r"\s*\([^)]*\)", "", name or "").strip()
+    if " - " in base:
+        base = base.split(" - ", 1)[0].strip()
+    return base
+
+
+def _safe_admin_keyword_match(kw: str, clean_text: str) -> bool:
+    is_explicit = bool(_EXPLICIT_WARD_KW_RE.match(kw.strip()))
+    nk = name_key(kw)
+    if not is_explicit:
+        if nk in AMBIGUOUS_ADMIN_KEYWORDS or nk in LEGACY_DISTRICT_OR_CITY_BARE_NAMES:
+            return False
+    pat = _location_keyword_pattern(kw)
+    for hit in pat.finditer(clean_text):
+        prefix = clean_text[:hit.start()]
+        if not is_explicit and _NON_WARD_BEFORE_RE.search(prefix):
+            continue
+        return True
+    return False
+
+
+# A publisher name in a copyright credit is not an incident location.
+_PUBLISHER_CREDIT = re.compile(
+    r"(?:©\s*)?bản quyền (?:của )?(?:video|clip|hình ảnh)(?: này)? thuộc về "
+    r"(?:đài )?(?:phát thanh (?:và )?)?truyền hình [^.!?\n#–—-]{1,35}(?=\s*[-–—.!?\n]|$)"
+)
+
+
 def _contains_outside_place(text):
-    return any(_location_keyword_pattern(place).search(text) for place in OUT_OF_SCOPE_LOCATIONS)
+    masked = _PUBLISHER_CREDIT.sub(" ", _SIMILE_OUTSIDE_RE.sub(" ", text))
+    if re.search(r"#(?:haiphong|hảiphòng|cantho|cầnthơ|vinhlong|vĩnhlong)(?:news|tv|24h)\b", masked):
+        return True
+    if "đại lộ thăng long" in masked and "vành đai 3" in masked:
+        return True
+    return any(_location_keyword_pattern(place).search(masked) for place in OUT_OF_SCOPE_LOCATIONS)
 
 
 def mentions_outside_service_area(text):
     clean = normalize_text(text)
     return _contains_outside_place(_without_ward_mentions(clean, _official_ward_mentions(clean)))
+
+
+_EXTRA_FORMER_CITY_WARDS = {
+    "ba ria": ["Phường Bà Rịa", "Phường Long Hương", "Phường Tam Long"],
+    "thu dau mot": ["Phường Thủ Dầu Một", "Phường Phú Lợi", "Phường Chánh Hiệp", "Phường Bình Dương"],
+    "thuan an": ["Phường Thuận An", "Phường Lái Thiêu", "Phường An Phú", "Phường Bình Hòa", "Phường Thuận Giao"],
+    "tan uyen": ["Phường Tân Uyên", "Phường Tân Hiệp", "Phường Tân Khánh", "Phường Vĩnh Tân", "Phường Bình Cơ"],
+    "phu my": ["Phường Phú Mỹ", "Phường Tân Hải", "Phường Tân Phước", "Phường Tân Thành", "Xã Châu Pha"],
+}
+
+
+def _soft_road_ward_hints(clean_text: str) -> List[str]:
+    """Soft ward/former-city hints used ONLY to disambiguate multi-city roads (e.g., CMT8 in Thuận An vs Q.3, Lê Hồng Phong Q.10 vs Vũng Tàu)."""
+    ascii_text = name_key(clean_text)
+    hints = []
+    # 1. Legacy district / former city -> official NQ 1685 wards from SSOT DISTRICT_OLD_TO_NEW
+    #    Match against accent-stripped ascii_text because DISTRICT_OLD_TO_NEW keys are ASCII unaccented.
+    for dist_key, ward_map in DISTRICT_OLD_TO_NEW.items():
+        patterns = [dist_key]
+        if dist_key.startswith("quan "):
+            num = dist_key.split(" ", 1)[1]
+            patterns.extend([f"q {num}", f"q{num}"])
+        if any(_location_keyword_pattern(p).search(ascii_text) for p in patterns):
+            for w in dict.fromkeys(ward_map.values()):
+                hints.append((len(dist_key) + 10, w))
+    # 1b. Former Bình Dương / BR-VT cities not individually expanded in DISTRICT_OLD_TO_NEW
+    for city_key, wards in _EXTRA_FORMER_CITY_WARDS.items():
+        if city_key == "phu my" and "phu my hung" in ascii_text:
+            continue
+        if _location_keyword_pattern(city_key).search(ascii_text):
+            for w in wards:
+                hints.append((len(city_key) + 10, w))
+    # 2. Direct admin unit keyword hints
+    for unit in ADMIN_HOTSPOTS:
+        w = unit["ward"]
+        for kw in unit.get("keywords", []):
+            nkw = name_key(kw)
+            if nkw == "phu my" and "phu my hung" in ascii_text:
+                continue
+            if _location_keyword_pattern(kw).search(clean_text) or (nkw and _location_keyword_pattern(nkw).search(ascii_text)):
+                hints.append((len(kw), w))
+                break
+    hints.sort(key=lambda x: (-x[0], x[1]))
+    seen = set()
+    ordered = []
+    for _, w in hints:
+        if w not in seen:
+            seen.add(w)
+            ordered.append(w)
+    return ordered
+
+
+# Phân vùng nội bộ 3 cụm địa lý của Đại đô thị TP.HCM sau sáp nhập (NQ 1685):
+# Tuyệt đối KHÔNG chặn Bình Dương cũ hay Bà Rịa - Vũng Tàu cũ; chỉ dùng để phân giải đường trùng tên
+# giữa 3 vùng (vd: Trần Hưng Đạo Q.1 vs Vũng Tàu; Lê Hồng Phong Q.10 vs Vũng Tàu; CMT8 Q.3 vs Thuận An).
+_WARD_TO_CLUSTER = {
+    name_key(u["ward"]): u.get("district", "TP.HCM cũ")
+    for u in ADMIN_HOTSPOTS
+    if u.get("district") in ("TP.HCM cũ", "Bình Dương cũ", "Bà Rịa - Vũng Tàu cũ")
+}
+
+_CLUSTER_ENVELOPES = {
+    "TP.HCM cũ": (10.35, 11.16, 106.35, 107.02),
+    "Bình Dương cũ": (10.86, 11.50, 106.35, 106.98),
+    "Bà Rịa - Vũng Tàu cũ": (10.27, 10.75, 106.96, 107.64),
+}
+
+_CLUSTER_KEYWORDS = {
+    "Bình Dương cũ": [
+        "bình dương", "binh duong", "binhduong", "thủ dầu một", "thu dau mot", "thuận an", "thuan an",
+        "dĩ an", "di an", "bến cát", "ben cat", "tân uyên", "tan uyen", "bàu bàng", "bau bang",
+        "dầu tiếng", "dau tieng", "phú giáo", "phu giao", "lái thiêu", "lai thieu",
+    ],
+    "Bà Rịa - Vũng Tàu cũ": [
+        "vũng tàu", "vung tau", "vungtau", "bà rịa", "ba ria", "baria",
+        "thị xã phú mỹ", "phường phú mỹ", "tx phú mỹ",
+        "long điền", "long dien", "đất đỏ", "dat do", "xuyên mộc", "xuyen moc", "châu đức", "chau duc",
+        "côn đảo", "con dao", "phước thái", "phuoc thai",
+    ],
+    "TP.HCM cũ": [
+        "sài gòn", "sai gon", "saigon", "thủ đức", "thu duc", "gò vấp", "go vap",
+        "bình thạnh", "binh thanh", "bình tân", "binh tan", "tân bình", "tan binh",
+        "tân phú", "tan phu", "phú nhuận", "phu nhuan", "nhà bè", "nha be",
+        "bình chánh", "binh chanh", "củ chi", "cu chi", "hóc môn", "hoc mon", "cần giờ", "can gio",
+    ],
+}
+_HCMC_CORE_DISTRICT_RE = re.compile(r"\b(?:quận|quan|q\.?)\s*(?:[1-9]|1[0-2])\b", re.IGNORECASE)
+
+
+def _spot_region_cluster(spot: Dict[str, Any]) -> Optional[str]:
+    w = spot.get("ward", "")
+    off = RESOLVER.resolve_to_official_ward(w, spot.get("district", "")) or w
+    if name_key(off) in _WARD_TO_CLUSTER:
+        return _WARD_TO_CLUSTER[name_key(off)]
+    reg = str(spot.get("region", ""))
+    if reg in _CLUSTER_ENVELOPES:
+        return reg
+    lat, lon = spot.get("lat"), spot.get("lon")
+    if lat is not None and lon is not None:
+        if lon >= 107.00 and lat <= 10.75:
+            return "Bà Rịa - Vũng Tàu cũ"
+        if lat >= 10.90:
+            return "Bình Dương cũ"
+        return "TP.HCM cũ"
+    return None
+
+
+def _detect_region_cluster(clean_text: str, mentions) -> Optional[str]:
+    if mentions:
+        clusters = {_WARD_TO_CLUSTER.get(name_key(u["ward"])) for _, _, u in mentions}
+        clusters.discard(None)
+        if len(clusters) == 1:
+            return next(iter(clusters))
+    found = set()
+    for cluster, kws in _CLUSTER_KEYWORDS.items():
+        if any(_location_keyword_pattern(kw).search(clean_text) for kw in kws):
+            found.add(cluster)
+    if _HCMC_CORE_DISTRICT_RE.search(clean_text):
+        found.add("TP.HCM cũ")
+    if len(found) == 1:
+        return next(iter(found))
+    return None
 
 
 def _ward_context(clean_text):
@@ -2120,13 +2307,16 @@ def _ward_context(clean_text):
     matches = []
     for unit in ADMIN_HOTSPOTS:
         for keyword in unit.get("keywords", []):
-            if _location_keyword_pattern(keyword).search(clean_text):
+            if _safe_admin_keyword_match(keyword, clean_text):
                 matches.append((len(keyword), unit["ward"], unit))
     return max(matches, key=lambda match: match[:2])[2] if matches else None
 
 
 def _match_streets(clean_text, max_spots, mentions):
+    explicit_ward = mentions[0][2]["ward"] if mentions else ""
     context = mentions[0][2] if mentions else _ward_context(clean_text)
+    soft_hints = _soft_road_ward_hints(clean_text)
+    text_cluster = _detect_region_cluster(clean_text, mentions)
     clean_text = _without_ward_mentions(clean_text, mentions)
     ward = context["ward"] if context else ""
     index_path = configure_local_osm_index()
@@ -2146,7 +2336,15 @@ def _match_streets(clean_text, max_spots, mentions):
             groups.setdefault(key, []).append((spot, max(keywords, key=len), name))
 
     resolved = []
-    ranked = sorted(groups.values(), key=lambda group: max(len(kw) for _, kw, _ in group), reverse=True)
+    # Prioritize verified named arterial roads over POI landmarks when both appear in the same report
+    ranked = sorted(
+        groups.values(),
+        key=lambda group: (
+            0 if all(_is_curated_poi(n, s) for s, _, n in group) else 1,
+            max(len(kw) for _, kw, _ in group),
+        ),
+        reverse=True,
+    )
     for group in ranked:
         spot, keyword, name = max(
             group, key=lambda entry: (bool(ward and name_key(entry[0].get("ward", "")) == name_key(ward)), len(entry[1]))
@@ -2157,33 +2355,63 @@ def _match_streets(clean_text, max_spots, mentions):
             if name_key(ward) not in {name_key(reference_ward), name_key(official_ward or "")}:
                 continue
         if has_index:
-            # Use the same reference for all aliases of a road in the same context.
-            spot = max(references[road_key(name)], key=lambda entry: bool(
-                ward and name_key(entry.get("ward", "")) == name_key(ward)
-            ))
+            # Prefer a curated reference inside the text's sub-region / ward when multiple exist
+            spot = max(
+                references[road_key(name)],
+                key=lambda entry: (
+                    bool(ward and name_key(entry.get("ward", "")) == name_key(ward)),
+                    bool(text_cluster and _spot_region_cluster(entry) == text_cluster),
+                ),
+            )
+        spot_cluster = _spot_region_cluster(spot)
+        cross_region_conflict = bool(text_cluster and spot_cluster and text_cluster != spot_cluster)
         anchor = (spot["lat"], spot["lon"])
-        projected = representative_local_road(index_path, name, ward=ward, anchor=anchor) if has_index else None
-        if projected and not ward and spot.get("ward") and distance_m(anchor, projected) > 1000:
-            # A curated ward prevents a city-wide match from jumping to a same-named
-            # road when the original reference cannot be snapped.
-            reference_ward = RESOLVER.resolve_to_official_ward(spot["ward"], spot.get("district", "")) or spot["ward"]
-            projected = representative_local_road(index_path, name, ward=reference_ward, anchor=anchor)
-        if has_index and not projected:
+        projected = None
+        matched_ward = explicit_ward or spot.get("ward", "") or ward
+        if has_index:
+            if cross_region_conflict:
+                # Text explicitly targets a DIFFERENT sub-region of Greater HCMC than the curated anchor
+                # (e.g., "Trần Hưng Đạo, Vũng Tàu" or "Lê Hồng Phong, Quận 10") -> resolve via OSM in text_cluster!
+                env = _CLUSTER_ENVELOPES.get(text_cluster)
+                cluster_hints = [h for h in ([explicit_ward] + soft_hints) if h and _WARD_TO_CLUSTER.get(name_key(h)) == text_cluster]
+                for hint_w in cluster_hints:
+                    projected = representative_local_road(index_path, name, ward=hint_w, anchor=None, envelope=env)
+                    if projected:
+                        matched_ward = hint_w
+                        break
+                if not projected:
+                    projected = representative_local_road(index_path, name, ward="", anchor=None, envelope=env)
+                    if projected:
+                        matched_ward = explicit_ward or (cluster_hints[0] if cluster_hints else "")
+            else:
+                # Prefer explicit official ward polygon if present, else rely on anchor-bounded (<=1.5km) OSM snap
+                projected = representative_local_road(index_path, name, ward=explicit_ward, anchor=anchor)
+                if not projected and explicit_ward:
+                    projected = representative_local_road(index_path, name, ward="", anchor=anchor)
+                if not projected:
+                    base_name = _base_road_name(name)
+                    if base_name and road_key(base_name) != road_key(name):
+                        projected = representative_local_road(index_path, base_name, ward=explicit_ward, anchor=anchor)
+                        if not projected:
+                            projected = representative_local_road(index_path, base_name, ward="", anchor=anchor)
+
+        curated_poi_fallback = bool(has_index and not projected and not cross_region_conflict and _is_curated_poi(name, spot))
+        if has_index and not projected and not curated_poi_fallback:
             continue
         result = {
             **spot,
             "matched_keyword": keyword,
             "street": name,
             "display_name": spot.get("display_name") or name,
-            "ward": ward or spot.get("ward", ""),
-            "administrative_unit": ward or spot.get("ward", ""),
+            "ward": matched_ward,
+            "administrative_unit": matched_ward,
             "district": spot.get("district", "TP.HCM"),
             "region": spot.get("region", "TPHCM"),
             "heat_points": spot.get("heat_points", [list(anchor)]),
             "priority": 3,
             "precision": "street",
-            "resolution_reason": "named_road",
-            "coordinate_kind": "gazetteer_reference",
+            "resolution_reason": "verified_landmark_poi" if curated_poi_fallback else "named_road",
+            "coordinate_kind": "verified_landmark_poi" if curated_poi_fallback else "gazetteer_reference",
             "type": spot.get("type", f"Điểm cảnh báo tuyến đường {name}"),
             "cause": spot.get("cause", "rain"),
             "cause_label": spot.get("cause_label", "Mưa lớn, nước không thoát kịp"),
@@ -2199,7 +2427,7 @@ def _match_streets(clean_text, max_spots, mentions):
 
     queried = set(groups)
     dynamic_pattern = re.compile(
-        rf"\b((?:đường|duong|đại lộ|dai lo|phố|pho|quốc lộ|quoc lo|tỉnh lộ|tinh lo)\s+[^,.;:\n()]+?){ROAD_STOP_LOOKAHEAD}",
+        rf"\b((?:đường|duong|đại lộ|dai lo|phố|pho|quốc lộ|quoc lo|tỉnh lộ|tinh lo)\s+(?!(?:ở|o|tại|tai|trong|ngoài|ngoai|ngập|ngap|nước|nuoc|lớn|lon|nhỏ|nho|phố|pho|xá|xa|bộ|bo|sắt|sat|thủy|thuy|khu|vào|vao|ra|đi|di|về|ve|qua|lên|len|xuống|xuong|chính|chinh|trục|truc|hẻm|hem|huyết|huyet|này|nay|đó|do|nào|nao|cũ|cu|mới|moi|bị|bi|đang|dang)(?:\b|$))[^,.;:\n()]+?){ROAD_STOP_LOOKAHEAD}",
         re.IGNORECASE,
     )
     explicit = dynamic_pattern.findall(clean_text)
@@ -2218,9 +2446,7 @@ def _match_streets(clean_text, max_spots, mentions):
             road_key(candidate) == "30 thang 4" or re.fullmatch(r"(?:số|so)\s+\d+\w*", candidate.strip())
         ) else clean_road_candidate(candidate)
         key = road_key(name)
-        if not key or key in queried or name in STOP_CANDIDATE_WORDS or len(name.split()) > 5:
-            continue
-        if key in {"vung tau", "binh duong", "ba ria", "ho chi minh", "sai gon", "tp hcm", "tphcm"}:
+        if not key or len(key) < 2 or key in queried or key in _STOP_ROAD_KEYS or name in STOP_CANDIDATE_WORDS or len(name.split()) > 5:
             continue
         road_mentioned = road_mentioned or is_explicit
         if re.match(r"^(?:so )?\d", key) and key != "30 thang 4" and not ward:
@@ -2229,11 +2455,32 @@ def _match_streets(clean_text, max_spots, mentions):
         if has_index:
             known = references.get(key, [])
             anchor = None
+            matched_ward = ward
+            env = _CLUSTER_ENVELOPES.get(text_cluster) if text_cluster else None
             if known:
-                spot = max(known, key=lambda entry: bool(ward and name_key(entry.get("ward", "")) == name_key(ward)))
-                anchor = (spot["lat"], spot["lon"])
-            place = ward or (spot.get("ward", "") if known else "")
-            point = representative_local_road(index_path, name, ward=place, anchor=anchor)
+                spot = max(
+                    known,
+                    key=lambda entry: (
+                        bool(ward and name_key(entry.get("ward", "")) == name_key(ward)),
+                        bool(text_cluster and _spot_region_cluster(entry) == text_cluster),
+                    ),
+                )
+                if not text_cluster or _spot_region_cluster(spot) == text_cluster:
+                    anchor = (spot["lat"], spot["lon"])
+            place = explicit_ward or ward or (spot.get("ward", "") if (known and anchor) else "")
+            point = representative_local_road(index_path, name, ward=place, anchor=anchor, envelope=env)
+            if not point and soft_hints:
+                ordered_hints = (
+                    [h for h in soft_hints if _WARD_TO_CLUSTER.get(name_key(h)) == text_cluster] + soft_hints
+                    if text_cluster else soft_hints
+                )
+                for hint_w in ordered_hints:
+                    point = representative_local_road(index_path, name, ward=hint_w, anchor=None, envelope=env)
+                    if point:
+                        matched_ward = hint_w
+                        break
+            if not point and env:
+                point = representative_local_road(index_path, name, ward="", anchor=None, envelope=env)
             match = None
             if point:
                 lat, lon = point
@@ -2247,7 +2494,7 @@ def _match_streets(clean_text, max_spots, mentions):
                 else:
                     title = f"Đường {name.title()}"
                 match = {
-                    "street": title, "display_name": title, "ward": ward, "district": "TP.HCM",
+                    "street": title, "display_name": title, "ward": matched_ward, "district": "TP.HCM",
                     "lat": lat, "lon": lon, "heat_points": [[lat, lon]], "priority": 3, "precision": "street",
                     "coordinate_kind": "osm_road_centerline", "source": "OpenStreetMap", "type": "Điểm đại diện trên đường",
                 }
@@ -2265,8 +2512,8 @@ def match_hotspot(text: str) -> Optional[Dict[str, Any]]:
     matches = match_all_hotspots(text, max_spots=1)
     return matches[0] if matches else None
 
-def _administrative_fallback(clean_text, road_mentioned, mentions) -> Optional[Dict[str, Any]]:
 
+def _administrative_fallback(clean_text, road_mentioned, mentions) -> Optional[Dict[str, Any]]:
     # =========================================================================
     # TẦNG 2: NẾU KHÔNG CÓ TÊN ĐƯỜNG -> SO KHỚP ĐƠN VỊ HÀNH CHÍNH (PHƯỜNG / XÃ)
     # =========================================================================
@@ -2276,31 +2523,39 @@ def _administrative_fallback(clean_text, road_mentioned, mentions) -> Optional[D
     use_aliases = not official and not any(
         _location_keyword_pattern(name).search(clean_text) for name in RESOLVER.ambiguous_names
     )
+    # Clause 78 of the local administrative dataset includes all of former
+    # Thảo Điền. Only use this alias after explicit street/ward resolution.
+    former = re.search(r"\b(?:thảo điền|thao dien)\b", clean_text) if not official else None
+    if former:
+        official = {u["ward"]: u for u in ADMIN_HOTSPOTS if u["ward"] == "Phường An Khánh"}
     for u in official.values() if official else (ADMIN_HOTSPOTS if use_aliases else []):
-        keywords = [normalize_text(u["ward"]), name_key(u["ward"])] if len(official) == 1 else (
-            [] if official else u.get("keywords", [])
-        )
+        if len(official) == 1:
+            keywords = [former.group()] if former else [normalize_text(u["ward"]), name_key(u["ward"])]
+        elif official:
+            keywords = []
+        else:
+            keywords = u.get("keywords", [])
         for kw in keywords:
-            if _location_keyword_pattern(kw).search(clean_text):
-                if len(kw) > best_ward_len:
-                    best_ward_len = len(kw)
-                    best_ward = {
-                        "matched_keyword": kw,
-                        "street": "", # KHÔNG CÓ TÊN ĐƯỜNG
-                        "display_name": u.get("display_name") or u["ward"],
-                        "ward": u["ward"],
-                        "administrative_unit": u["ward"],
-                        "district": u.get("district", "TP.HCM"),
-                        "region": "TPHCM",
-                        "lat": u["lat"],
-                        "lon": u["lon"],
-                        "heat_points": [[u["lat"], u["lon"]]],
-                        "priority": 2,
-                        "type": u.get("type", f"Khu vực {u['ward']}"),
-                        "cause": "rain",
-                        "cause_label": "Khu vực địa giới hành chính",
-                        "source": "admin_units_168"
-                    }
+            matched = bool(_location_keyword_pattern(kw).search(clean_text)) if len(official) == 1 else _safe_admin_keyword_match(kw, clean_text)
+            if matched and len(kw) > best_ward_len:
+                best_ward_len = len(kw)
+                best_ward = {
+                    "matched_keyword": kw,
+                    "street": "",  # KHÔNG CÓ TÊN ĐƯỜNG
+                    "display_name": u.get("display_name") or u["ward"],
+                    "ward": u["ward"],
+                    "administrative_unit": u["ward"],
+                    "district": u.get("district", "TP.HCM"),
+                    "region": "TPHCM",
+                    "lat": u["lat"],
+                    "lon": u["lon"],
+                    "heat_points": [[u["lat"], u["lon"]]],
+                    "priority": 2,
+                    "type": u.get("type", f"Khu vực {u['ward']}"),
+                    "cause": "rain",
+                    "cause_label": "Khu vực địa giới hành chính",
+                    "source": "admin_units_168",
+                }
 
     if best_ward:
         best_ward["coordinate_kind"] = "administrative_center"
@@ -2329,6 +2584,59 @@ def _administrative_fallback(clean_text, road_mentioned, mentions) -> Optional[D
                 }
 
     return None
+
+@lru_cache(maxsize=1)
+def _joined_admin_index():
+    """Keep all possible labels for a compact spelling to detect collisions."""
+    index = {}
+    units = {unit["ward"]: unit for unit in ADMIN_HOTSPOTS}
+
+    def add(key, label):
+        if label in units:
+            index.setdefault(key, set()).add(label)
+
+    for label in units:
+        key = name_key(label)
+        if key.startswith(("phuong ", "xa ")):
+            add(key.replace(" ", ""), label)
+    areas = list(DISTRICT_OLD_TO_NEW.items())
+    areas.extend((area, dict.fromkeys(labels)) for area, labels in _EXTRA_FORMER_CITY_WARDS.items())
+    for area, aliases in areas:
+        district = name_key(area).replace(" ", "")
+        for old, new in aliases.items():
+            label = new or old
+            for alias in (old, label):
+                ward = re.sub(r"^(phuong|xa|thi tran) ", "", name_key(alias)).replace(" ", "")
+                if len(ward) >= 4 and ward.isalpha():
+                    add(ward + district, label)
+                    add(district + ward, label)
+    outside = {name_key(place).replace(" ", "") for place in OUT_OF_SCOPE_LOCATIONS}
+    return index, units, outside
+
+
+def _joined_admin_match(text):
+    tags = re.findall(r"(?<![\w/])#(\w+)", text)
+    if not tags:
+        return None
+    index, units, outside = _joined_admin_index()
+    matches = {}
+    for tag in tags:
+        if "_" in tag or not tag.isalnum():
+            continue
+        key = name_key(tag)
+        if key in outside:
+            return None
+        for label in index.get(key, ()):
+            matches[label] = tag
+    if len(matches) != 1:
+        return None
+    label, tag = next(iter(matches.items()))
+    clean = normalize_text(label)
+    match = _administrative_fallback(clean, False, [(0, len(clean), units[label])])
+    if match:
+        match.update(resolution_reason="joined_admin_hashtag", matched_keyword="#" + tag)
+    return match
+
 
 def match_all_hotspots(text: str, max_spots: int = 5) -> List[Dict[str, Any]]:
     """
@@ -2368,6 +2676,8 @@ def match_all_hotspots(text: str, max_spots: int = 5) -> List[Dict[str, Any]]:
             return []
 
     found_spots, road_mentioned = ([], False) if multiple_wards else _match_streets(clean_text, max_spots, mentions)
+    if not re.search(r"\b(?:đường|duong|đ\.|d\.)\s+(?:thảo điền|thao dien)\b", clean_text):
+        found_spots = [m for m in found_spots if road_key(m.get("street") or "") != "thao dien"]
     if found_spots:
         return found_spots
 
@@ -2375,4 +2685,19 @@ def match_all_hotspots(text: str, max_spots: int = 5) -> List[Dict[str, Any]]:
     single = _administrative_fallback(clean_text, road_mentioned, mentions)
     if single:
         return [single]
+    if not mentions and '#' in clean_text:
+        joined = _joined_admin_match(clean_text)
+        if joined:
+            return [joined]
+        # A weather hashtag can establish city-level context, never a street.
+        # Restrict both parts to whole words from a closed vocabulary.
+        tags = {name_key(t).replace("_", "") for t in re.findall(r"#(\w+)", clean_text)}
+        city = r"(?:saigon|tphcm|hochiminhcity)"
+        weather = r"(?:mua|muamua|muangap|mualon|ngap|ngapnuoc|trieucuong)"
+        if (not outside and not any(t in _joined_admin_index()[2] for t in tags)
+                and any(re.fullmatch(rf"(?:{city}(?:{weather})?|{weather}{city})", t) for t in tags)):
+            city_match = _administrative_fallback("thành phố hồ chí minh", False, [])
+            if city_match and city_match.get("precision") == "city":
+                city_match.update(resolution_reason="city_weather_hashtag")
+                return [city_match]
     return []

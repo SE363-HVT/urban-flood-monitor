@@ -1,0 +1,222 @@
+{
+  "sha256": {
+    "scripts\\eval\\error_analysis_aste.py": "e0ab68e3265ff3daa06f52c4d162c01bfce0da50e186594722339127bd122185",
+    "results\\v2_experiments\\heuristic_v2_real_only_test_pred.txt": "cb4af8932d6ee1ba8f456c8c0ea84f56750209c02ade10bced37764d00379b8d",
+    "data\\processed\\aste_frozen_v2_real_only\\test_triplets.txt": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+    "results\\v2_experiments\\error_analysis_heuristic_baseline_v2.json": "a5724500ed6b82a07a1a9859881e03687eca53b48f3b0e431a74034efcc5ac66"
+  },
+  "unittest": "8/8",
+  "equal": {
+    "overall": true,
+    "bootstrap_95ci": true,
+    "error_taxonomy_e1_e6": true,
+    "opinion_length_curve": true,
+    "comma_analysis": true,
+    "provenance_slices": true,
+    "polarity_confusion_matrix_3x3": true,
+    "qualitative_case_studies_top12": true
+  },
+  "paired_self": {
+    "n_resamples": 10000,
+    "seed": 42,
+    "metrics": {
+      "triplet_strict_f1": {
+        "model_a_f1": 20.81,
+        "model_b_f1": 20.81,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      },
+      "triplet_iou50_f1": {
+        "model_a_f1": 33.84,
+        "model_b_f1": 33.84,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      },
+      "aspect_strict_f1": {
+        "model_a_f1": 58.19,
+        "model_b_f1": 58.19,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      },
+      "opinion_strict_f1": {
+        "model_a_f1": 34.08,
+        "model_b_f1": 34.08,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      },
+      "NEG_f1": {
+        "model_a_f1": 20.93,
+        "model_b_f1": 20.93,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      },
+      "NEU_f1": {
+        "model_a_f1": 24.1,
+        "model_b_f1": 24.1,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      },
+      "POS_f1": {
+        "model_a_f1": 14.46,
+        "model_b_f1": 14.46,
+        "delta_f1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_two_sided": 1.0,
+        "significant_0_05": false,
+        "significant_0_01": false
+      }
+    }
+  },
+  "outputs": [
+    "report.json",
+    "report.md"
+  ],
+  "headings": [
+    "# ASTE Error Analysis Report — `heuristic_v2_real_only_test_pred.txt`",
+    "## 1. Overall Metrics (with 95% Bootstrap CI, 10,000 resamples)",
+    "## 2. Error Taxonomy `E1–E6` (Total Error Events = `1400`, `FN=713`, `FP=1159`)",
+    "## 3. F1 by Opinion Length (Data for Figure 2)",
+    "## 4. Diagnostic Slices (Comma, News vs. Social, Prefix DOC_FALLBACK)",
+    "## 5. Polarity Confusion Matrix (`3×3` on Matched / Near-Matched Spans)",
+    "## 6. Paired Bootstrap Significance (`heuristic_v2_real_only_test_pred.txt` vs. `heuristic_v2_real_only_test_pred.txt`, `B = 10000`)",
+    "## 7. Qualitative Case Studies (Up to 2 distinct sentences per `E1–E6`)",
+    "### `E1` — Aspect Boundary / Missing / Spurious",
+    "### `E2` — Opinion Boundary Drift (Near-Miss IoU>=0.5)",
+    "### `E3` — Multi-Clause / Comma Truncation (IoU<0.5)",
+    "### `E4` — Multi-Triplet Pairing Mismatch",
+    "### `E5` — Polarity Confusion (NEG/NEU/POS)",
+    "### `E6` — Empty-Sentence Hallucination / Missed"
+  ],
+  "strict": {
+    "gold": 959,
+    "pred": 1405,
+    "tp": 246,
+    "precision": 17.51,
+    "recall": 25.65,
+    "f1": 20.81
+  },
+  "iou": {
+    "gold": 959,
+    "pred": 1405,
+    "tp": 400,
+    "precision": 28.47,
+    "recall": 41.71,
+    "f1": 33.84
+  },
+  "ci": {
+    "n_resamples": 10000,
+    "seed": 42,
+    "triplet_strict_f1": {
+      "f1": 20.81,
+      "ci95_low": 18.3,
+      "ci95_high": 23.48
+    },
+    "triplet_iou50_f1": {
+      "f1": 33.84,
+      "ci95_low": 30.9,
+      "ci95_high": 36.91
+    },
+    "aspect_strict_f1": {
+      "f1": 58.19,
+      "ci95_low": 55.5,
+      "ci95_high": 60.87
+    },
+    "opinion_strict_f1": {
+      "f1": 34.08,
+      "ci95_low": 30.92,
+      "ci95_high": 37.28
+    },
+    "NEG_f1": {
+      "f1": 20.93,
+      "ci95_low": 18.13,
+      "ci95_high": 23.9
+    },
+    "NEU_f1": {
+      "f1": 24.1,
+      "ci95_low": 16.6,
+      "ci95_high": 31.58
+    },
+    "POS_f1": {
+      "f1": 14.46,
+      "ci95_low": 6.58,
+      "ci95_high": 22.54
+    }
+  },
+  "sums": {
+    "fn_count": 713,
+    "fp_count": 1159,
+    "error_events": 1400,
+    "share_pct": 100.0
+  },
+  "swap_pred": [
+    2,
+    "h at line 0: gold=['Chiều', '12', '/', '9', ',', 'ghi', 'nhận', 'của'] vs pred=['Tại', 'TP.', 'Hồ', 'Chí', 'Minh', ',', 'Có', 'thời']\r\n"
+  ],
+  "swap_compare": [
+    0,
+    ""
+  ],
+  "short_pred": [
+    2,
+    "                              [--markdown-out MARKDOWN_OUT]\r\nerror_analysis_aste.py: error: Line count mismatch: gold=688 vs pred=687\r\n"
+  ],
+  "short_compare": [
+    2,
+    "                           [--markdown-out MARKDOWN_OUT]\r\nerror_analysis_aste.py: error: Line count mismatch: gold=688 vs compare=687\r\n"
+  ],
+  "index_pred": [
+    0,
+    ""
+  ],
+  "index_compare": [
+    0,
+    ""
+  ],
+  "label_pred": [
+    0,
+    ""
+  ],
+  "label_compare": [
+    0,
+    ""
+  ]
+}

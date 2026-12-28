@@ -1,0 +1,907 @@
+{
+  "seed": 27122026,
+  "eligible": 371,
+  "pool": 111,
+  "rows": [
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 233,
+      "field": "text",
+      "timestamp": 1756364400,
+      "sha": "6096d7bdfc5e19c76c18ff36190ec4d66caf87f7a9617944c27a59d9620499f6",
+      "platform": "facebook",
+      "id": "ARC_001"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 204,
+      "field": "text",
+      "timestamp": 1735286400,
+      "sha": "c2688fc8975ef0e1754a8849619263b4fb6c4994fd3ed23978e95ff6cfe15083",
+      "platform": "tiktok",
+      "id": "ARC_002"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 864,
+      "field": "text",
+      "timestamp": 1713078000,
+      "sha": "5d341786fa756fb2f608f4956f34b9d83527c9ba8c49662e01cb47515c678829",
+      "platform": "facebook",
+      "id": "ARC_003"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 710,
+      "field": "text",
+      "timestamp": 1533366000,
+      "sha": "4c362673b477cf1cbbc0e9c003b9063eb7b8e3dab3e59af3d7135b6cc2afbfc0",
+      "platform": "facebook",
+      "id": "ARC_004"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 72,
+      "field": "title",
+      "timestamp": 1506754800,
+      "sha": "0382bccb7a8e53b7aee281aa90e92cf9754377dd7ed5cd58b154df0e5fb046a6",
+      "platform": "news",
+      "id": "ARC_005"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 681,
+      "field": "text",
+      "timestamp": 1736928000,
+      "sha": "468dc4a24d653ae4641f41a95b9533a0592a0b92655497fc46313923e472d2e3",
+      "platform": "facebook",
+      "id": "ARC_006"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 870,
+      "field": "text",
+      "timestamp": 1703491200,
+      "sha": "dd46efc28b0c26edaabf2ebf16b1744ff966067bd75e99a2a1abb351d140b570",
+      "platform": "facebook",
+      "id": "ARC_007"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 176,
+      "field": "text",
+      "timestamp": 1717138800,
+      "sha": "95b8bf4f8efdc9c4faf7f68bca522119bb5a5e437ec3ec07654ae420abfa8bf9",
+      "platform": "tiktok",
+      "id": "ARC_008"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 536,
+      "field": "text",
+      "timestamp": 1750575600,
+      "sha": "17161b83a2056262380bf7b35c373abd1f866af55435a5ada3919ae8facfcf4f",
+      "platform": "facebook",
+      "id": "ARC_009"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 116,
+      "field": "title",
+      "timestamp": 1759474800,
+      "sha": "0a9648f0fa57570e730d611ee4c4aa9631928e2eb56c18ca51dad6908be5886d",
+      "platform": "news",
+      "id": "ARC_010"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 314,
+      "field": "text",
+      "timestamp": 1737360000,
+      "sha": "992aba2e53efcc47c3f028d540301a8b17b0302117c74865302b4813e25b2ff6",
+      "platform": "facebook",
+      "id": "ARC_011"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 850,
+      "field": "text",
+      "timestamp": 1641024000,
+      "sha": "83818e64b0065f8e8a1771bbf4a34c14c6347287425a87e999eab549deb62133",
+      "platform": "facebook",
+      "id": "ARC_012"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 451,
+      "field": "text",
+      "timestamp": 1760770800,
+      "sha": "bdafcc69aa0335f5960d2b8aebf691d458874a2034977ce556dd71064efcedef",
+      "platform": "facebook",
+      "id": "ARC_013"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 859,
+      "field": "text",
+      "timestamp": 1650870000,
+      "sha": "4f33c76a3a7756aad2ace1e44ab9788420f97f3559832fd3898a38a358fb63e1",
+      "platform": "facebook",
+      "id": "ARC_014"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 341,
+      "field": "text",
+      "timestamp": 1530774000,
+      "sha": "766375a3e44b2847f90a8ad5afd7edbceac95c358633fc215a7959c7d7a617f4",
+      "platform": "facebook",
+      "id": "ARC_015"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 49,
+      "field": "title",
+      "timestamp": 1759474800,
+      "sha": "f4847fef6de72616a856565a392bfb7b56086af99d9976fa9dedb1011498c25f",
+      "platform": "news",
+      "id": "ARC_016"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 814,
+      "field": "text",
+      "timestamp": 1638432000,
+      "sha": "96d6c3107b91682b5b0ae35804585381d40ddbd93c3dcea766a8112673024575",
+      "platform": "facebook",
+      "id": "ARC_017"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 71,
+      "field": "title",
+      "timestamp": 1588921200,
+      "sha": "24eb7e91e63c0a758450afbabfbf7adac2a77653ea2246c4325ec60bb3e09e2b",
+      "platform": "news",
+      "id": "ARC_018"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 57,
+      "field": "title",
+      "timestamp": 1505372400,
+      "sha": "1b298cfe5b793fb9b0b4f365433ea7faa3ee16379e71e182b065716de7df5322",
+      "platform": "news",
+      "id": "ARC_019"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 60,
+      "field": "title",
+      "timestamp": 1600066800,
+      "sha": "835c175ac561418aa7991024dd15558e9009862f188fd6019a21abd1e272c981",
+      "platform": "news",
+      "id": "ARC_020"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 110,
+      "field": "title",
+      "timestamp": 1696921200,
+      "sha": "28b551d3aa7760eace564bb3eb6fb70edc9f80514bd8b4c2ca79b4db4b43370a",
+      "platform": "news",
+      "id": "ARC_021"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 175,
+      "field": "text",
+      "timestamp": 1766304000,
+      "sha": "76e67331c11e6ec95034d9cbdbd996fc4e5099c731abf868ee0ffbfabe47a695",
+      "platform": "tiktok",
+      "id": "ARC_022"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 933,
+      "field": "text",
+      "timestamp": 1712646000,
+      "sha": "ba3569ff611778e481eb4a028f2c0ce5c43139c3e80093fa5af2cceb113767e0",
+      "platform": "facebook",
+      "id": "ARC_023"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 597,
+      "field": "text",
+      "timestamp": 1607414400,
+      "sha": "444cee2719888acee621b65c43fcc0f5c9df8dc7d1b61991c31ea844a9391f17",
+      "platform": "facebook",
+      "id": "ARC_024"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 932,
+      "field": "text",
+      "timestamp": 1732089600,
+      "sha": "be4334d164e0260c653e35002ad51a41327cbadfa26bd97fb7bd50d0f591512a",
+      "platform": "facebook",
+      "id": "ARC_025"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 147,
+      "field": "title",
+      "timestamp": 1755154800,
+      "sha": "a1fb133471418b61559c2ea60c7b0515d0f26ee4c9e7affcff00ccb71258903a",
+      "platform": "news",
+      "id": "ARC_026"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 194,
+      "field": "text",
+      "timestamp": 1760684400,
+      "sha": "55e919f50a2b7e259ac4193718dbba549932f7516e5275fb354dac8659530e94",
+      "platform": "tiktok",
+      "id": "ARC_027"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 46,
+      "field": "text",
+      "timestamp": 1765463554,
+      "sha": "1155157e52e01a49ab52c27d0dfff3e4b618fc462caa769b59fdd16b986ec31c",
+      "platform": "tiktok",
+      "id": "ARC_028"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 59,
+      "field": "title",
+      "timestamp": 1539414000,
+      "sha": "e9ba577f026ba3c3ac469f28b9c78690083cacdde86cbec1362821d1ed7a8303",
+      "platform": "news",
+      "id": "ARC_029"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 213,
+      "field": "text",
+      "timestamp": 1741590000,
+      "sha": "2789c76b99c31decb4d1cee235ec5e523edc709fec94648eb67c10e9ff9be517",
+      "platform": "tiktok",
+      "id": "ARC_030"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 880,
+      "field": "text",
+      "timestamp": 1696143600,
+      "sha": "eb87d3695a7aaec6d8c27bc8e70d2e97a720b7e5ab9d5a51e6fb32550490e7f4",
+      "platform": "facebook",
+      "id": "ARC_031"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 909,
+      "field": "text",
+      "timestamp": 1702540800,
+      "sha": "cad7dc2201d6c9e1e5b582601958a89263c898f6601b9a2a27d7b71d10d45bf2",
+      "platform": "facebook",
+      "id": "ARC_032"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 118,
+      "field": "title",
+      "timestamp": 1667545200,
+      "sha": "00fac7c9a846571d01a6d8ca37e7e46881548014b4f5dc02fc1ccdac0a08ec9a",
+      "platform": "news",
+      "id": "ARC_033"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 179,
+      "field": "text",
+      "timestamp": 1699603200,
+      "sha": "b3073abee8361d0da1f1e4e6e287e58af96071f8f7d604e162fb6b94aa3ff23a",
+      "platform": "tiktok",
+      "id": "ARC_034"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 148,
+      "field": "title",
+      "timestamp": 1749020400,
+      "sha": "8b450bfdba792d5fb0831d57cd35356af1abb14304e8b8884af22f3f49d99423",
+      "platform": "news",
+      "id": "ARC_035"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 441,
+      "field": "text",
+      "timestamp": 1603090800,
+      "sha": "fc290e6075c8a18b76b67b910b8842426afe72869711a6d3bb316bf5a81bfc00",
+      "platform": "facebook",
+      "id": "ARC_036"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 513,
+      "field": "text",
+      "timestamp": 1662447600,
+      "sha": "9a0e0d7fc4f344778626accbc57da22567308ed6c3b925f87ad5208a395ac7a1",
+      "platform": "facebook",
+      "id": "ARC_037"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 630,
+      "field": "text",
+      "timestamp": 1484899200,
+      "sha": "cfcd7d7c065725bf326a1ee49c36f87e0eb90d1de506ab1e6d2e5acda5bb49d2",
+      "platform": "facebook",
+      "id": "ARC_038"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 768,
+      "field": "text",
+      "timestamp": 1585897200,
+      "sha": "678e18f8eefc576abfb7854c542691c10a98ed02abfe1ec726720659d1c8466f",
+      "platform": "facebook",
+      "id": "ARC_039"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 81,
+      "field": "title",
+      "timestamp": 1442300400,
+      "sha": "307d6b7ffd68cb3f30d86f5fc70fdb641902a1d111a4b8cff0fee591e5ffd2f8",
+      "platform": "news",
+      "id": "ARC_040"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 583,
+      "field": "text",
+      "timestamp": 1603868400,
+      "sha": "273f95ada985ab82e9c2093a180fefc55adc91593fecabec88bff61056559a45",
+      "platform": "facebook",
+      "id": "ARC_041"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 747,
+      "field": "text",
+      "timestamp": 1666162800,
+      "sha": "e9c03e259401f79c871d7d0a485c9d65f808f49d8e09132df59bf9415b1e9aaf",
+      "platform": "facebook",
+      "id": "ARC_042"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 214,
+      "field": "text",
+      "timestamp": 1745132400,
+      "sha": "ee3272be87bdc22d222d6d0c821f71b5fa380505e1f78df35531a736b0414dc3",
+      "platform": "tiktok",
+      "id": "ARC_043"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 54,
+      "field": "title",
+      "timestamp": 1626332400,
+      "sha": "6d513fa72caf485c4b313160cdb0f8e86d70acc1031837bbb35865a3ac6ed75f",
+      "platform": "news",
+      "id": "ARC_044"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 434,
+      "field": "text",
+      "timestamp": 1731916800,
+      "sha": "a5709f0b93958e6528b574e4f86cb56b6eb3a782576394fa64acd1bb803a8396",
+      "platform": "facebook",
+      "id": "ARC_045"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 947,
+      "field": "text",
+      "timestamp": 1476255600,
+      "sha": "59298959f4182d14cd150a8bbd1a2710a274b121089f11aa5a90f33f989d3d2f",
+      "platform": "facebook",
+      "id": "ARC_046"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 858,
+      "field": "text",
+      "timestamp": 1646640000,
+      "sha": "915d86f5f5384e5cf5119fed50b7680a2fd28d1091ca1d770bb6883727dc028a",
+      "platform": "facebook",
+      "id": "ARC_047"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 275,
+      "field": "text",
+      "timestamp": 1737619200,
+      "sha": "b88c902f1897ec890d341cc157bb471164f51135cc86983d7bebee53606c1703",
+      "platform": "facebook",
+      "id": "ARC_048"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 761,
+      "field": "text",
+      "timestamp": 1713423600,
+      "sha": "37d00d45287ce16467e63eaa3686f537bb0dc18ab771c465cde08df55f08fdaa",
+      "platform": "facebook",
+      "id": "ARC_049"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 928,
+      "field": "text",
+      "timestamp": 1684911600,
+      "sha": "9864630dc66890897fc62ca48e30546412d1a0ca095218ac705ef0928554d050",
+      "platform": "facebook",
+      "id": "ARC_050"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 766,
+      "field": "text",
+      "timestamp": 1611043200,
+      "sha": "2e9f44f60f570b4dbaf1d0ecb3cfe4323aed3e846eaf00f304c2ad5d537fa6d5",
+      "platform": "facebook",
+      "id": "ARC_051"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 566,
+      "field": "text",
+      "timestamp": 1749020400,
+      "sha": "f63b70f3d4bb3c2c7d83fd6a0fedda3a6567ed2557ad5fc771ba92504f83fd9a",
+      "platform": "facebook",
+      "id": "ARC_052"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 84,
+      "field": "text",
+      "timestamp": 1695991009,
+      "sha": "6c2875e26e613cf627acdc9ec33955c088d765320efd8625c2eedec6fae60054",
+      "platform": "tiktok",
+      "id": "ARC_053"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 904,
+      "field": "text",
+      "timestamp": 1690095600,
+      "sha": "36cc417a7a9e60057acae4df52735782275b9772712ff3a3f3cc409f52baac37",
+      "platform": "facebook",
+      "id": "ARC_054"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 881,
+      "field": "text",
+      "timestamp": 1667718000,
+      "sha": "81800aeebfbef6e56b3dccc85a11cf6f3effabbe1bcecb724e2ae897b9c1b6d8",
+      "platform": "facebook",
+      "id": "ARC_055"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 433,
+      "field": "text",
+      "timestamp": 1602831600,
+      "sha": "10f7a2b1bb8cc5bd3f5251e06570f6fb5ef6126bc84bf0baad7080e091021efd",
+      "platform": "facebook",
+      "id": "ARC_056"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 906,
+      "field": "text",
+      "timestamp": 1680418800,
+      "sha": "387bc0a471361ff0d7a627894d840a1d4acf9e05d9bb22d0460afcd9c4452215",
+      "platform": "facebook",
+      "id": "ARC_057"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 902,
+      "field": "text",
+      "timestamp": 1691218800,
+      "sha": "773dc99012c9fadbc42b55e5d97cf596014c1186c1f950bfe5b71be39fba5dd5",
+      "platform": "facebook",
+      "id": "ARC_058"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 284,
+      "field": "text",
+      "timestamp": 1529650800,
+      "sha": "3c00c3654b468bc0ec9d1c87bfbd45ceec11cb058910cf90ab365a65c1a2de93",
+      "platform": "facebook",
+      "id": "ARC_059"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 125,
+      "field": "text",
+      "timestamp": 1460703600,
+      "sha": "f9f5ca93a65e2ac74a919073dfa414600c0cc72968c7472b566379e054f437fc",
+      "platform": "facebook",
+      "id": "ARC_060"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 956,
+      "field": "text",
+      "timestamp": 1734854400,
+      "sha": "abb9613b88a7120665f8be629dec3e392aa02c369f54b4aaa36f98119844e727",
+      "platform": "facebook",
+      "id": "ARC_061"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 982,
+      "field": "text",
+      "timestamp": 1741849200,
+      "sha": "a4d63c8fd33951afa7839566995fe8106c2c96933034609d2320878c83beae00",
+      "platform": "facebook",
+      "id": "ARC_062"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 83,
+      "field": "title",
+      "timestamp": 1694934000,
+      "sha": "7a67953a059a64fd23f58d5596d465db450c476da3d12d107f37175391af4cc2",
+      "platform": "news",
+      "id": "ARC_063"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 719,
+      "field": "text",
+      "timestamp": 1758697200,
+      "sha": "70f598f991510244304aaf456514a136a7441f6721e9aff073ab52eb88b30610",
+      "platform": "facebook",
+      "id": "ARC_064"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 163,
+      "field": "title",
+      "timestamp": 1659682800,
+      "sha": "8532134e8940298cabd297b76716de69d0410a483b513956b68c6253d34ab978",
+      "platform": "news",
+      "id": "ARC_065"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 86,
+      "field": "title",
+      "timestamp": 1694934000,
+      "sha": "c9149dc0a4233a49c638ceab0d84728c49ab00f785012ee64c372728bbe28ec8",
+      "platform": "news",
+      "id": "ARC_066"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 78,
+      "field": "title",
+      "timestamp": 1507791600,
+      "sha": "48b532907da32f4b854d68b6b41b2e4f995d9703501ce838afd04d7888d230ff",
+      "platform": "news",
+      "id": "ARC_067"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 885,
+      "field": "text",
+      "timestamp": 1693119600,
+      "sha": "655cd4a0ac997f23cef87f461203659fdad805389bce177e4af21ff275dd70ae",
+      "platform": "facebook",
+      "id": "ARC_068"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 755,
+      "field": "text",
+      "timestamp": 1553324400,
+      "sha": "39665b7e2b5f0d940cd63d3ca3ac5c71efc61f41a283e2fddb69268f9aa394e1",
+      "platform": "facebook",
+      "id": "ARC_069"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 258,
+      "field": "text",
+      "timestamp": 1766476800,
+      "sha": "8e9002ace131e5553751071d4017b125564eba2e85041c03fe6908d959c28866",
+      "platform": "facebook",
+      "id": "ARC_070"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 568,
+      "field": "text",
+      "timestamp": 1704787200,
+      "sha": "0a084870589cedeec073debd08c29271a2792f4099d24737990e514199d51028",
+      "platform": "facebook",
+      "id": "ARC_071"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 746,
+      "field": "text",
+      "timestamp": 1571036400,
+      "sha": "6a840877dd38c944994c37d6d7f6b47d3b159d989d8082f5280cd1e2fa237e4d",
+      "platform": "facebook",
+      "id": "ARC_072"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 571,
+      "field": "text",
+      "timestamp": 1703664000,
+      "sha": "ae3781c22c8d749dd407620164552df53335fdf63682e5cf9f5a740fc153238b",
+      "platform": "facebook",
+      "id": "ARC_073"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 948,
+      "field": "text",
+      "timestamp": 1474873200,
+      "sha": "1cb1ef2ab7ef23338d200752d00d46d0cfab7d4d62f02c608f6f68d2b945e97f",
+      "platform": "facebook",
+      "id": "ARC_074"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 802,
+      "field": "text",
+      "timestamp": 1589785200,
+      "sha": "860421574b1186edd136a813007c4e416445d5db8c6d55d34e6f60a700bda3c5",
+      "platform": "facebook",
+      "id": "ARC_075"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 753,
+      "field": "text",
+      "timestamp": 1474873200,
+      "sha": "d2d29867e12e1bb6fbf4d10c5be3e109e22e9c9786ec15dd74ebe091d6405f96",
+      "platform": "facebook",
+      "id": "ARC_076"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 608,
+      "field": "text",
+      "timestamp": 1669968000,
+      "sha": "6bba7206f518975adac22fa0b0d01e805b2c325fdf919adbc087847d13323060",
+      "platform": "facebook",
+      "id": "ARC_077"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 826,
+      "field": "text",
+      "timestamp": 1629010800,
+      "sha": "36b3a533a7c30e0827b6e15540a598acd5af71f88508b18436740ea48311ce48",
+      "platform": "facebook",
+      "id": "ARC_078"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 903,
+      "field": "text",
+      "timestamp": 1512115200,
+      "sha": "8c536f4997639e7316eb1dc04b48f951c6f9ae82f8e93b231770e38bb0606c11",
+      "platform": "facebook",
+      "id": "ARC_079"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 893,
+      "field": "text",
+      "timestamp": 1708243200,
+      "sha": "976a0b5c0320e8ec72ca6677ff37d5c5ac1e4180ea0350fcc26ce93ae6b0e4b9",
+      "platform": "facebook",
+      "id": "ARC_080"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 659,
+      "field": "text",
+      "timestamp": 1602831600,
+      "sha": "c8bf214475a156f7bb702be7d71978f259f6aa6c62645bf714e9d7937449855b",
+      "platform": "facebook",
+      "id": "ARC_081"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 782,
+      "field": "text",
+      "timestamp": 1592636400,
+      "sha": "1305a35dfd9e89a6137fad83f2150c3023508ea5df9f2a7e627f54e1a5cb57a6",
+      "platform": "facebook",
+      "id": "ARC_082"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 945,
+      "field": "text",
+      "timestamp": 1475305200,
+      "sha": "e7c55ff7850eddb874cf552f48c9ed3b60f0f77e1c9cfdeb915cf300b562f891",
+      "platform": "facebook",
+      "id": "ARC_083"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 219,
+      "field": "text",
+      "timestamp": 1751439600,
+      "sha": "a5089e583f73397ba3791e03146193180818aeb1227fa5c094cd2ebb3aef1d00",
+      "platform": "tiktok",
+      "id": "ARC_084"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 754,
+      "field": "text",
+      "timestamp": 1556607600,
+      "sha": "91bd9a34f879da9f38568bec6183cc695d4c8b8f16a03f119a56531913051d3c",
+      "platform": "facebook",
+      "id": "ARC_085"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 742,
+      "field": "text",
+      "timestamp": 1570863600,
+      "sha": "74721bfdff3eb1373fdf9127cebcbcafa85220d35db88f19bda7e2c80688255d",
+      "platform": "facebook",
+      "id": "ARC_086"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 79,
+      "field": "title",
+      "timestamp": 1494831600,
+      "sha": "626f3fdf88810b095294768ca8ff208988a3e963ba0aa6d93ed850984e76836b",
+      "platform": "news",
+      "id": "ARC_087"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 85,
+      "field": "title",
+      "timestamp": 1475478000,
+      "sha": "0a6f714087dccf7936229cbc783a19d14ab2d75f426b742057e529106749eee8",
+      "platform": "news",
+      "id": "ARC_088"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 208,
+      "field": "text",
+      "timestamp": 1733644800,
+      "sha": "d32f8eedd83c4b9bd7aeaba3687f116ac7c66f070259e4f6b715c8678603c2fa",
+      "platform": "tiktok",
+      "id": "ARC_089"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 931,
+      "field": "text",
+      "timestamp": 1731830400,
+      "sha": "9bce7974f97159070093746e64cc981a52a44f06a503f4fd883942f9b5d9dc0e",
+      "platform": "facebook",
+      "id": "ARC_090"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 365,
+      "field": "text",
+      "timestamp": 1735027200,
+      "sha": "084c5dadd80a653596c9d1c0be3ed166fd9e4a2d566278b522dc8ffc33becf29",
+      "platform": "facebook",
+      "id": "ARC_091"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 776,
+      "field": "text",
+      "timestamp": 1600585200,
+      "sha": "ad92d2c386b8cecf4be8a135bcd2effb73a6fa469d813b46c6e4505bae7ae7b6",
+      "platform": "facebook",
+      "id": "ARC_092"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 670,
+      "field": "text",
+      "timestamp": 1708502400,
+      "sha": "0c682fd98a49205c9bdf8da2acce60969749920017919e3fd7f89d94b1a9ea07",
+      "platform": "facebook",
+      "id": "ARC_093"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 143,
+      "field": "title",
+      "timestamp": 1733126400,
+      "sha": "953a527c9b31cf7694ad690ded00ce97124245567613dcae822657a5184b8dd7",
+      "platform": "news",
+      "id": "ARC_094"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 82,
+      "field": "text",
+      "timestamp": 1763031652,
+      "sha": "7fdec5a14c1d203533ad69aee41bb5070a53e8398db6e3b4aeb0c1664eab5a34",
+      "platform": "tiktok",
+      "id": "ARC_095"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 950,
+      "field": "text",
+      "timestamp": 1711004400,
+      "sha": "ed0f2903d610a93161b3b84e398c7a458078a08c5dafb9a5890143652a949e2e",
+      "platform": "facebook",
+      "id": "ARC_096"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 65,
+      "field": "title",
+      "timestamp": 1538982000,
+      "sha": "d3cf90ed1db4dd1c21b1face41dba1fc59790153e9c6eae1b1077bcb3b7d9810",
+      "platform": "news",
+      "id": "ARC_097"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/facebook_raw.json",
+      "index": 926,
+      "field": "text",
+      "timestamp": 1709798400,
+      "sha": "1568fcfb0a700a4c7485ac77fb15e7e5a8505cab91e08029af5d5ff65ba55820",
+      "platform": "facebook",
+      "id": "ARC_098"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/tiktok_raw.json",
+      "index": 218,
+      "field": "text",
+      "timestamp": 1719644400,
+      "sha": "a007ac0959cea4514c4295f39e09a1cada1a420a794f69e4d4e3d9d84b77841d",
+      "platform": "tiktok",
+      "id": "ARC_099"
+    },
+    {
+      "source": "data/raw/episodes/historical_archive/news_raw.json",
+      "index": 80,
+      "field": "title",
+      "timestamp": 1507878000,
+      "sha": "2e23078700c34376576bb310b2906250bddced5ee71eca9033526286b97953a3",
+      "platform": "news",
+      "id": "ARC_100"
+    }
+  ]
+}

@@ -56,25 +56,21 @@ Chia làm **3 Đợt rõ ràng** — hoàn thành dứt điểm **Đợt A** là
 
 ---
 
-### Luồng của THUẬN (Chạy song song — KHÔNG phải chờ Hưng train xong!)
+### Luồng của THUẬN (Chạy song song — ĐÃ HOÀN TẤT `3/3` TASK ĐỢT A! ✅)
 
-- [ ] **Task T-A1 — Mở rộng kiểm tra Định vị lên `150–200` bài đăng thật + 95% Wilson CI (Ưu tiên #5 Thầy):**
-  - Trích ngẫu nhiên **`180–200` bài đăng ngập thật** (phân tầng `News` / `Social`, không lấy lại `16` mẫu cũ bị Thầy nhận xét quá nhỏ), gán nhãn tọa độ/địa chỉ chuẩn theo đúng schema [`data/processed/geolocation_review_sample.jsonl`](../../data/processed/geolocation_review_sample.jsonl).
-  - Chạy [`scripts/evaluate_geolocation.py`](../../scripts/evaluate_geolocation.py) (bổ sung tính **khoảng tin cậy 95% Wilson CI** + phân rã sai số theo `Street / Ward / District / Landmark`).
-  - **Đầu ra:** `data/audit/geolocation_eval_200.jsonl` & `results/v2_experiments/geolocation_200_ci.json`.
+- [x] **Task T-A1 — Mở rộng kiểm tra Định vị lên `200` bài đăng thật + 95% Wilson CI & Vá lỗi gốc hệ thống (Ưu tiên #5 Thầy):** *(HOÀN THÀNH + ĐÃ TÍCH HỢP HỆ THỐNG `v1 → v2`)*
+  - Tập chuẩn mù **`200` bài ngập thật** (`60 News + 140 Social`, `seed=42`, loại trừ `16` mẫu cũ) → [`data/audit/geolocation_eval_200.jsonl`](../../data/audit/geolocation_eval_200.jsonl); nâng cấp [`scripts/evaluate_geolocation.py`](../../scripts/evaluate_geolocation.py).
+  - **Đã vá tận gốc & tích hợp trực tiếp** trong [`core/road_geometry.py`](../../core/road_geometry.py) & [`core/gazetteer.py`](../../core/gazetteer.py) (chiếu tim đường OSM `≤ 1,5 km` quanh điểm neo, phân vùng nội bộ đủ 3 cụm Đại đô thị TP.HCM `TP.HCM cũ / Bình Dương cũ / BR-VT cũ` **không chặn Bình Dương hay BR-VT** mà phân giải đúng vùng cho đường trùng tên, chặn triệt để `28 → 0` ca nhảy xa `2–129 km`, tự động khóa `54` từ khóa phường/xã trùng tên cách nhau `> 3 km`, tách quận cũ khỏi phường mới, diệt `"Đường Ở"`, bảo toàn điểm nóng POI & chuẩn hóa `TP.` / `Nam Bộ`).
+  - **Kết quả đối chứng `v1 → v2`** ([`v1_before_fix.json`](../../results/v2_experiments/geolocation_200_ci_v1_before_fix.json) → [`geolocation_200_ci.json`](../../results/v2_experiments/geolocation_200_ci.json)): **Level Accuracy `78.00% → 96.50%` (`[92.95, 98.29]`, vượt Baseline `93.00%`)**, **Road Accuracy `80.00% → 97.50%` (`[87.12, 99.56]`, vượt Baseline `+15.00%`)**, **On-Centerline `100.00%` (`43/43`)**, **`0` ca nhảy xa `> 1.5 km` toàn DB** (`67/67` unit tests toàn hệ thống + E2E 3 cụm PASS).
 
-- [ ] **Task T-A2 — Kiểm định trọng số Veracity bằng Logistic Regression trên `200` tin thật/giả (Mục 3.5 Thầy):**
-  - Lấy mẫu **`200` tin** (cân bằng tin ngập thật vs. tin giả/nhiễu/ngoài TP.HCM/cũ đăng lại), gán nhãn `is_real_flood ∈ {0, 1}`.
-  - Trích 3 đặc trưng `(content_score, weather_score, consensus_score)` từ [`pipeline/veracity_checker.py`](../../pipeline/veracity_checker.py), viết script `scripts/eval/evaluate_veracity_logreg.py` huấn luyện **Logistic Regression (5-fold Stratified CV)** → so trực tiếp `Precision / Recall / F1 / ROC-AUC` với bộ trọng số đặt tay **`0.40 / 0.35 / 0.25`**.
-  - **Đầu ra:** `data/audit/veracity_eval_200.jsonl` & `results/v2_experiments/veracity_logreg_200.json`.
+- [x] **Task T-A2 — Kiểm định trọng số Veracity bằng Logistic Regression `5-fold Stratified CV` (`200` tin) & Hiệu chuẩn hệ thống (Mục 3.5 Thầy):** *(HOÀN THÀNH + ĐÃ TÍCH HỢP HỆ THỐNG `v1 → v2`)*
+  - Tập cân bằng **`200` tin thật/giả từ `data/raw/episodes/`** → [`data/audit/veracity_eval_200.jsonl`](../../data/audit/veracity_eval_200.jsonl); script [`scripts/eval/evaluate_veracity_logreg.py`](../../scripts/eval/evaluate_veracity_logreg.py) (đối soát Open-Meteo Archive thật + đồng thuận 60 phút không rò rỉ tương lai + Paired Bootstrap `10,000` lần).
+  - **Đã nâng cấp & tích hợp trực tiếp** [`pipeline/event_processor.py`](../../pipeline/event_processor.py) & [`pipeline/veracity_checker.py`](../../pipeline/veracity_checker.py) (chặn 1975/lễ hội/BĐS/ngoại tỉnh, tách tin chính sách/dự báo `122/159 điểm` & `10.000 tỷ`, hiệu chuẩn `content_score` ngữ nghĩa & **tích hợp trực tiếp mô hình xác suất Logistic Regression `calibrated_logistic_cv5_v2` vào `VeracityChecker.verify_event()`** + chặn cứng `rejected` khi `content_score ≤ 0.20`).
+  - **Kết quả đối chứng `v1 → v2`** ([`v1_before_fix.json`](../../results/v2_experiments/veracity_logreg_200_v1_before_fix.json) → [`veracity_logreg_200.json`](../../results/v2_experiments/veracity_logreg_200.json)): **LogReg 3 đặc trưng (5-fold CV) nhảy từ `F1 72.30% / AUC 0.7329 / Brier 0.2078` → `F1 95.43% (96.59% CV-tuned) / AUC 0.9826 / Brier 0.0347`** (`Acc 95.50% [91.67, 97.61]`), vượt ngưỡng cứng cũ `≥ 0.75` tới **`+41.81%` F1 (`p < 0.0001`)**; ngưỡng Handcrafted hiệu chuẩn `≥ 0.65` tăng từ `45.07% → 87.78%` F1 (`P = 98.75%`).
 
-- [ ] **Task T-A3 — Chuẩn bị sẵn bộ công cụ Phân tích lỗi `E1–E6` & Paired Bootstrap (sẵn sàng chạy ngay khi Hưng nộp `test_pred.txt`!):**
-  - Viết script `scripts/eval/error_analysis_aste.py` nhận vào `aste_frozen_v2_real_only/test_triplets.txt` (`688` câu) + bất kỳ `*_test_pred.txt` nào của Hưng → tự xuất:
-    - Phân rã 6 nhóm lỗi `E1–E6` (`%`, xem bảng định nghĩa tường minh ở **Mục 5.1**)
-    - Đường cong F1 theo độ dài Opinion (`1–2`, `3–4`, `5–7`, `8+` tok) & Có/Không dấu phẩy
-    - Lát cắt `News` vs. `Social` & `Prefix DOC_FALLBACK` vs. `Non-Prefix`
-    - Confusion Matrix 3 cực tính (`NEG / NEU / POS`) + Top 12 Case Studies + **Paired Bootstrap (`10,000` lần, Koehn 2004)** tính `p-value` kiểm định ý nghĩa thống kê!
-  - **Đầu ra:** `scripts/eval/error_analysis_aste.py` → `results/v2_experiments/error_analysis_before_aug.json` & **Hình 2 + Bảng 7/8**.
+- [x] **Task T-A3 — Chuẩn bị sẵn bộ công cụ Phân tích lỗi `E1–E6` & Paired Bootstrap (sẵn sàng chạy ngay khi Hưng nộp `test_pred.txt`!):** *(HOÀN THÀNH)*
+  - Viết hoàn chỉnh [`scripts/eval/error_analysis_aste.py`](../../scripts/eval/error_analysis_aste.py) + bộ kiểm thử đơn vị [`tests/test_error_analysis_aste.py`](../../tests/test_error_analysis_aste.py) (**`8/8` test PASS** trong `0.03s`, bảo đảm `sum(E1..E6) = 100.0%` và mọi bin độ dài nằm chặt trong `[0, 100%]`).
+  - Đã chạy kiểm chứng toàn trình trên `test_triplets.txt` (`688` câu thật) bằng mô hình nền Heuristic `v2.0 Clean` ([`scripts/benchmarks/export_heuristic_v2_pred.py`](../../scripts/benchmarks/export_heuristic_v2_pred.py)) → xuất [`results/v2_experiments/heuristic_v2_real_only_test_pred.txt`](../../results/v2_experiments/heuristic_v2_real_only_test_pred.txt) (`Strict F1 = 20.81% [18.30, 23.48]`, `IoU≥0.5 F1 = 33.84%`) và báo cáo mẫu [`error_analysis_heuristic_baseline_v2.json`](../../results/v2_experiments/error_analysis_heuristic_baseline_v2.json) + [`.md`](../../results/v2_experiments/error_analysis_heuristic_baseline_v2.md). Khi Hưng nộp bất kỳ `*_test_pred.txt` nào, chỉ cần chạy 1 lệnh là xuất ngay Bảng 7, Bảng 8, Hình 2 & Paired Bootstrap `p-value` trong ~3 giây!
 
 ---
 
@@ -169,3 +165,223 @@ Cơ sở từ kho `train_5504`: nhóm gán tay `Phase 1 (500) ∪ Phase 2 (2,000
 >   *3. **H-A3:** Chạy **Bảng Ablation đủ 6 thư mục `aste_frozen_v2_*`** (nhớ log đầy đủ **F1 riêng từng lớp `POS / NEU / NEG`**).*  
 >   *⚠️ **Lưu ý siêu quan trọng:** Mỗi lần chạy xong 1 model, Hưng nhớ lưu lại file dự đoán trên tập test (`<run_id>_test_pred.txt`, 688 dòng SemEval-V2) kèm `metrics.json` vào `results/v2_experiments/` rồi push lên để mình lấy ghép Ensemble, chạy Bootstrap và chạy Phân tích lỗi `E1–E6` mà không cần chạy lại GPU nha!*  
 > *- **Phần của mình chạy song song:** Gán `150–200` mẫu kiểm định **Định vị (95% CI)**, gán `200` tin thật/giả chạy **Logistic Regression Veracity**, và viết sẵn script **Phân tích lỗi `E1–E6`** chờ lấy file `test_pred.txt` của Hưng về chạy liền! Xong Đợt A tụi mình qua Đợt B (6 PP làm giàu `M0–M6` + Ablation bỏ 2k mẫu gán tay vs LLM) là đủ toàn bộ bảng cho Paper luôn!"*
+
+---
+
+## 7. ĐỢT A — CHECKLIST SAU KHI BẬT AI (`T-A1`, `T-A2` • 27/12/2026)
+
+> **📌 Đợt A trả lời hai góp ý của thầy** • Mục **3.4** kiểm tra hệ thống nhận ra địa điểm ngập đến mức nào. Mục **3.5** kiểm tra việc học trọng số từ 200 tin có giúp giảm cảnh báo nhầm hay không.
+>
+> [**Xem kết quả mới nhất và 4 bước đã làm**](#ket-qua-a1-a2) · [Bản trình bày 2 trang](../../results/v2_experiments/a1_a2_review_20261227/Tom_Tat_TA1_TA2.pdf)
+
+### 📚 Mốc trước khi rà lỗi • 5 việc đã hoàn thành
+
+| Công việc | Kết quả đã kiểm tra |
+| :--- | :--- |
+| ✅ Tách ASTE khỏi điểm nội dung | F1 trực tiếp **66,67% → 94,24%**. |
+| ✅ Tách cảnh báo khỏi tin chờ và tin bị bác bỏ | Cụm `rejected` trên bản đồ **30 → 0**. |
+| ✅ Giải hashtag viết liền | Đúng cấp **193/200 → 194/200**. Chỉ `GEO_019` đổi vị trí. Đúng đường **39/40 → 39/40**, đúng phường/xã **11/12 → 12/12**. |
+| ✅ Xử lý đa phương tiện ở luồng nền | Mẫu cục bộ có bản ghi đầu sau **0,115 giây**, bổ sung ở **5,793 giây**. Chưa đo độ chính xác video. |
+| ✅ Kiểm định toàn luồng Kafka và Spark | Trên 200 bài T-A2, F1 **74,59% → 94,24%**. Báo nhầm **53 → 1**, bỏ sót **9 → 10**. |
+
+> **Ghi chú ở lần đo trước** • Chỉ `confirmed` được tính là cảnh báo. Precision **98,90%**, recall **90,00%**. T-A2 từng được dùng để xây dựng hệ số. Giữ riêng kết quả 5-fold cũ và chờ kiểm định độc lập.
+
+> 🔒 **Quy tắc ghi số của Thuận** • Mỗi lần đo mới chỉ ghi nối tiếp vào **cả hai file** lộ trình và kế hoạch, kèm điều kiện đo và minh chứng. Giữ cả kết quả bất lợi. Muốn sửa hoặc xóa số đã khóa phải hỏi và được Thuận đồng ý trước.
+
+<details>
+<summary><strong>① Nhật ký lần đầu • Bật AI trước khi tích hợp 5 thay đổi</strong></summary>
+
+| Phép đo | Kết quả lúc đó |
+| :--- | :--- |
+| T-A1 | Cấp địa danh 193/200, tên đường 39/40, phường/xã 11/12. Spark và GIS độc lập khớp cấp ở cả 200 bài. |
+| T-A2 trực tiếp | F1 xác nhận 66,67%, 82 lần báo nhầm. Đối chứng văn bản theo luật đạt F1 94,24%, 1 lần báo nhầm. |
+| T-A2 qua Kafka và Spark | F1 xác nhận 74,59%, 53 lần báo nhầm. Có 167/200 tin qua AI, tính 33 tin thiếu vị trí là không xác nhận. |
+| Đa phương tiện | Gọi trực tiếp 8,34 giây trên CPU. Qua bộ xác thực quá hạn 3,5 giây nên chuyển sang văn bản. Chỉ thử kết nối với mẫu cục bộ. |
+| Hashtag | Lúc thử riêng, giải đúng `GEO_019` và giữ nguyên 199 bài còn lại. Khi đó chưa tích hợp. |
+
+**Đề xuất tại lần đầu** • Tạm hoãn chốt báo cáo. Tách ASTE khỏi xác nhận ngập, kiểm tra địa danh đồng âm, mâu thuẫn và ngoại tỉnh, bổ sung kiểm định độc lập. [Dữ liệu và mã kiểm tra lần đầu](../../results/v2_experiments/ai_check_20261227/)
+
+</details>
+
+<details>
+<summary><strong>② Nhật ký sau tích hợp • Đối chứng thời tiết và kiểm tra độ ổn định</strong></summary>
+
+- **Điều kiện** • Hai tập 200 bài, bốn mô hình trên CPU, giữ hệ số và ngưỡng. T-A2 qua Spark có 61 bài từ sai thành đúng, 10 bài từ đúng thành sai. Tính cả 33 tin thiếu vị trí vào mẫu số 200. Còn 1 clip cũ bị xác nhận.
+- **Hashtag** • Kiểm tra 22 tình huống và quét 4.405 lượt trong 27 tệp.
+- **Toàn luồng** • Nhận 400 bản ghi, 354 qua AI, Delta và tổng hợp giờ. Lượt trung gian có 33/97 liên kết dùng tin đăng sau. Đã sửa thứ tự tính đồng thuận.
+
+| Đối chứng | Có thời tiết | Cụm cảnh báo | Cụm chờ | Dùng tin đăng sau |
+| :--- | :---: | :---: | :---: | :---: |
+| [Gọi thời tiết thực](../../results/v2_experiments/ai_integrated_20261227/final/stream.json) | 341/354 | 200 | 28 | 0/96 |
+| [Cố định thời tiết](../../results/v2_experiments/ai_integrated_20261227/matched/stream.json) | 354/354 | 201 | 29 | 0/96 |
+
+- **Đối chiếu** • Cả 96 liên kết sau sửa đều đúng thứ tự. Chỉ `GEO_054`, `GEO_094` và `GEO_180` đổi trạng thái. Quyết định T-A2 giữ nguyên ở cả hai lượt.
+- **Kiểm thử** • [92 kiểm thử tự động và 1 kiểm thử tích hợp Spark theo giờ](../../results/v2_experiments/ai_integrated_20261227/final/regression.json) đều qua. Đã kiểm tra cú pháp JavaScript và mô phỏng thao tác mở danh sách chờ bằng Node.
+- **Thăm dò** • 34/40 bài đủ nhãn tạm, F1 63,64% → 70,27%, bỏ sót 1 → 2. Nhóm chưa xác nhận nhãn.
+
+</details>
+
+[Nhật ký chi tiết và khoảng tin cậy](HUONG_DAN_LO_TRINH_GAN_NHAN_VA_SUA_DO_AN_THEO_GOP_Y_THAY.md) · [Đối chiếu từng mã bài](../../results/v2_experiments/ai_integrated_20261227/matched/paired.json)
+
+---
+
+<a id="ket-qua-a1-a2"></a>
+
+### ✅ Đợt A • Đã rà đủ 4 bước, đối chiếu ngày 28/12/2026
+
+| Bước | Kết quả |
+| :---: | :--- |
+| 1 | [Rà đủ 11 lỗi](../../results/v2_experiments/a1_a2_review_20261227/review11.json). Sửa được 9, còn 2 và phát sinh thêm 1 ca bỏ sót. |
+| 2 | [Đọc lại 40 bài](../../results/v2_experiments/a1_a2_review_20261227/review40.json). Giữ 34 nhãn tạm, để riêng 6 bài chưa rõ. |
+| 3 | Chọn 83 bài đăng muộn hơn và 100 bài lưu trữ. Chỉ dùng nhóm 83 bài để sửa tiếp. |
+| 4 | So 3 phiên bản trên cùng dữ liệu từng nhóm. Bật AI và kiểm tra từ Kafka đến Dashboard. |
+
+**T-A1 • Góp ý 3.4 của thầy**
+
+| Phép đo | Kết quả | Khoảng tin cậy 95% |
+| :--- | :---: | :---: |
+| Đúng cấp địa danh trên bộ phát triển | 194/200 • 97,00% | 93,61–98,62% |
+| Đúng cấp trên 150 bài rút ngẫu nhiên từ 1.210 bài ngắn | **133/150 • 88,67%** | 82,60–92,80% |
+| Đúng tên đường trong mẫu rút ngẫu nhiên | 20/23 • 86,96% | 67,87–95,46% |
+| Nhận đúng tên và cấp của 150 địa danh viết đầy đủ trong câu mẫu | 150/150 • 100% | 97,50–100% |
+
+**T-A2 • Góp ý 3.5 của thầy** • Trên 200 bài ở cùng ngưỡng 0,50, trọng số đặt tay đạt F1 **86,84%**, Logistic Regression kiểm định chéo 5 phần đạt **95,43%**. Báo nhầm giảm 29 → 3, bỏ sót tăng 1 → 6.
+
+**Khi chạy hệ thống** • Chỉ tính bài được xác nhận ngập. Ba phiên bản giữ nguyên ngưỡng vận hành và hệ số đã học.
+
+| Tập chấm | F1 trước | F1 lần 1 | F1 cuối | Báo nhầm / Bỏ sót ở bản cuối |
+| :--- | ---: | ---: | ---: | :---: |
+| 200 bài phát triển • trực tiếp và qua Spark | 94,24% | 98,99% | 98,48% | 0 / 3 |
+| 34/40 bài thăm dò | 70,27% | 100% | 100% | 0 / 0 |
+| 75/83 bài dùng sửa tiếp | 32,00% | 41,67% | 92,31% | 0 / 2 |
+| **88/100 bài để riêng** | 63,49% | 63,49% | **65,57%** | 18 / 3 |
+
+> **Khi báo cáo thầy** • Trên 88 bài, hệ thống xác nhận đúng 20/38 cảnh báo (52,63%) và tìm được 20/23 bài ngập (86,96%). Khoảng 95% của mức tăng F1 là 0,00–5,40 điểm phần trăm. Chưa đủ bằng chứng về mức cải thiện ổn định. Nhãn mới do trợ lý AI đọc, chưa có người thứ hai xác nhận.
+
+**Điều kiện đo** • Phát lại văn bản, bật AI trên CPU. 400 bài vào Kafka, 354 qua AI và Delta, 197 nhóm cảnh báo và 11 nhóm chờ. Tập 83 bài chạy qua Spark ở lần 1, tập 100 bài ở bản cuối. So lại khâu quyết định với cùng vị trí, thời gian và thời tiết cho từng tập.
+
+[Nhật ký, giới hạn và ví dụ](HUONG_DAN_LO_TRINH_GAN_NHAN_VA_SUA_DO_AN_THEO_GOP_Y_THAY.md#ket-qua-a1-a2) · [Chỉ số từng phiên bản](../../results/v2_experiments/a1_a2_review_20261227/results.json) · [Các lỗi còn lại](../../results/v2_experiments/a1_a2_review_20261227/error_review.json) · [Kiểm thử](../../results/v2_experiments/a1_a2_review_20261227/regression.json)
+
+---
+
+<a id="doi-chieu-docker-2812"></a>
+
+### ✅ Đợt A • Chạy lại với Docker và AI ngày 28/12/2026
+
+**T-A1 • Định vị** — Kiểm tra trên cùng mẫu bài, chấm đúng mức chi tiết mà người đăng cung cấp.
+
+| Phép đo | Trước vá | Sau vá | Khoảng Wilson 95% sau vá |
+| :--- | :---: | :---: | :---: |
+| Đúng cấp trên 200 bài phát triển | 194/200 | 194/200 | 93,61–98,62% |
+| Đúng cấp trên 150 bài ngẫu nhiên | 133/150 | **135/150 (90,00%)** | 84,16–93,85% |
+| Đúng tên đường trong 150 bài trên | 20/23 | 20/23 | 67,87–95,46% |
+| Nhận tên và cấp trên câu mẫu ghi rõ địa danh | 150/150 | 150/150 | 97,50–100% |
+
+**T-A2 • Ba nhóm lỗi đã sửa**
+
+| Trường hợp | Hệ thống xử lý thế nào? |
+| :--- | :--- |
+| Nghĩa bóng | “Bánh mì ngập nhân” và “ngập trong show diễn” không phải bằng chứng đường bị ngập. |
+| Địa danh | “Khu Thảo Điền” được quy về phường An Khánh theo khoản 78 trong danh mục dự án. Nếu bài nói rõ “đường Thảo Điền”, hệ thống vẫn tìm theo tên đường. |
+| Dự báo | “Có thể ngập sâu” là cảnh báo trước. “Sài Gòn lại ngập” kèm nhận xét mưa đến chậm so với dự báo vẫn mô tả sự việc đã xảy ra. |
+
+**Chỉ tính cảnh báo khi hệ thống xác nhận ngập.** Bài thiếu vị trí vẫn được chấm. Nhãn bổ sung do trợ lý AI đọc, chưa có người thứ hai kiểm tra độc lập hoặc xác nhận tại hiện trường.
+
+| Tập chấm | F1 trước → sau | Báo nhầm trước → sau | Bỏ sót trước → sau |
+| :--- | :---: | :---: | :---: |
+| 200 bài phát triển qua Spark | 98,48% → 98,48% | 0 → 0 | 3 → 3 |
+| 200 bài gọi trực tiếp | 98,48% → 98,48% | 0 → 0 | 3 → 3 |
+| 34/40 bài thăm dò | 100,00% → 100,00% | 0 → 0 | 0 → 0 |
+| 75/83 bài đăng muộn hơn | 92,31% → 92,31% | 0 → 0 | 2 → 2 |
+| 88/100 bài dùng rà lỗi | 65,57% → 100,00% | 18 → 0 | 3 → 0 |
+| 189/240 bài mới, trước khi xem lỗi | 79,21% → 80,00% | 18 → 13 | 24 → 26 |
+| Cùng 189 bài sau khi sửa tiếp | 79,21% → 80,61% | 18 → 13 | 24 → 25 |
+| 62/80 bài bổ sung, chỉ đo sau vá | **79,37%** | 4 | 9 |
+| Tổng 251/320 bài mới, chỉ đo sau vá | **80,31%** | 17 | 34 |
+
+> **Kết quả trên bài mới** • Trong 320 bài, 251 bài đủ căn cứ và 69 bài được giữ riêng vì thiếu thông tin, chưa rõ địa điểm hoặc nghi trùng. Hệ thống xác nhận đúng 104/121 cảnh báo (85,95%), tìm được 104/138 bài ngập (75,36%). F1 gộp là **80,31%**. Nhóm 189 bài đã dùng sửa tiếp. Nhóm 62 bài để riêng đạt **79,37%**. Kết quả gộp có khoảng 95% từ 74,71% đến 85,36%. Trong 34 bài bị bỏ sót có 12 bài thiếu vị trí.
+>
+> **So sánh công bằng** • Trên cùng 189 bài, F1 tăng 0,79 điểm phần trăm. Khoảng 95% của chênh lệch từ −2,43 đến +3,88 điểm, còn chứa 0. Ở lần đầu, sửa đúng 7 bài nhưng phát sinh 4 lỗi. Hai bài dùng “thất thủ” kèm hashtag mưa ngập bị bỏ qua. Một bài vừa mô tả ngập vừa bàn về chống ngập bị loại và một bài giới thiệu quán ăn ở Thảo Điền bị xác nhận nhầm. Lần sửa tiếp đã khôi phục bài vừa báo ngập vừa bàn giải pháp, còn 3 trường hợp thay đổi theo hướng bất lợi. Sau lần sửa tiếp, F1 tăng 1,40 điểm so với trước vá, khoảng 95% của chênh lệch từ −1,55 đến +4,36 điểm.
+
+**Kiểm tra toàn luồng** • Docker bigdata chạy Kafka, Redis và Kafka UI. Dùng topic và Redis thử nghiệm riêng. Kafka nhận đủ 400 bài gốc. 355 bài có vị trí đi qua AI, Delta và thống kê giờ. Đối chiếu 193 nhóm cảnh báo và 10 nhóm chờ trên Dashboard với Redis và tệp lưu. Có 102 kiểm thử đạt, gồm 1 kiểm thử Spark theo giờ. Lượt chạy đồng thời có yêu cầu AI quá hạn, được lưu riêng. Các lượt cuối đã kiểm tra đủ nguồn AI. Đối chiếu 81 liên kết đồng thuận, không có liên kết dùng bài đăng sau. Thử đa phương tiện cục bộ có bản ghi đầu sau 0,082 giây và cập nhật sau 4,538 giây, chỉ đo luồng xử lý.
+
+[Phiếu trình bày cập nhật](../../results/v2_experiments/a_final_20261228/Phieu_kiem_dinh_A.pdf) · [Kết quả theo mã bài](../../results/v2_experiments/a_final_20261228/results.json) · [Kiểm tra và điều kiện đo](../../results/v2_experiments/a_final_20261228/README.md) · [Minh chứng đã khóa](../../results/v2_experiments/a_final_20261228/manifest.json)
+
+
+---
+
+### Đợt A · Phân tích bổ sung theo nguồn ngày 28/12/2026
+
+Đọc lại 320 bài đã phát qua Spark ở bản cuối, không đổi dự đoán, nhãn hay ngưỡng. Chấm 251 bài có nhãn tạm do AI đọc. Trong 69 bài chưa đủ căn cứ, hệ thống đã xác nhận 8 bài, chưa tính vào chỉ số.
+
+| Nguồn | Đủ nhãn / Tổng | Báo nhầm | Bỏ sót | Trong đó thiếu vị trí | F1 |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Báo điện tử | 80/90 | 6 | 4 | 0 | 90,74% |
+| Facebook | 82/92 | 7 | 8 | 1 | 80,52% |
+| TikTok | 84/132 | 3 | 21 | 11 | 65,71% |
+| YouTube | 5/6 | 1 | 1 | 0 | 50,00% |
+| **Tổng** | **251/320** | **17** | **34** | **12** | **80,31%** |
+
+Trong 34 bài bỏ sót, 12 bài không có vị trí, 13 bị bác bỏ và 9 còn nghi vấn. Khi chạy lại bước làm sạch và định vị trên 12 bài, cả 12 vẫn thiếu vị trí. TikTok có 48 bài chưa chấm, YouTube chỉ có 5 bài được chấm nên chưa thể xếp hạng các nguồn. F1 tổng tính từ số đếm gộp.
+
+[Nhật ký bàn giao](NHAT_KY_BAN_GIAO_RADINET.md) · [Báo cáo 3 trang](BaoCao_KiemDinh_DinhVi_Va_XacNhanNgap_RadiNet_A1_A2.pdf) · [Chỉ số và số đếm](../../results/v2_experiments/phan_tich_nguon_dot_A_20261228.json) · [Mã đối chiếu](../../scripts/eval/audit_radinet_round_a.py)
+
+
+---
+
+### 28/12/2026 · Chốt Đợt A1 và A2 sau khi chạy lại benchmark v8
+
+- Đã sửa cách nhận diện câu hỏi, dự báo, đề án, quan sát ngập gây gián đoạn và hashtag thành phố đi kèm từ chỉ thời tiết. Hashtag địa danh cấp thành phố không tự tạo điểm cấp đường. Giữ ngưỡng và hệ số. Đạt 103 kiểm thử tự động. Không chạy tập lệnh thu thập trực tiếp hoặc bộ tích hợp giờ riêng trong lượt này.
+- T-A1 đúng cấp 194/200 trên bộ gốc và 135/150 trên mẫu ngẫu nhiên. Đúng 20/23 tên đường và 150/150 tên trong câu mẫu. Chạy lại hồi quy logistic 5 phần trên đặc trưng đã khóa, F1 95,43% so với 86,84% đặt tay. Cùng ngưỡng 0,50.
+- T-A2 tính theo từng bài, chỉ tính cảnh báo khi confirmed. Trên 189 bài, bản trước ngày 28/12 có 80 đúng ngập, 67 đúng không ngập, 18 báo nhầm và 24 bỏ sót, F1 79,21%. Bản liền trước có 79, 72, 13, 25 tương ứng, F1 80,61%. Bản chốt đạt 91,75%. Chênh lệch với mốc 79,21% là 12,54 điểm phần trăm, khoảng 95% từ +7,56 đến +18,10 theo 10.000 lần lấy mẫu cặp. Hai lượt đầu có dùng rà lỗi. Lượt 3 dùng 84 bài cuối trong 404 ứng viên, nhãn tự động khóa trước khi đo. 69 bài đủ chấm của lượt 3 khác với 69 bài không chấm trong hai lượt đầu.
+
+| Bộ dữ liệu | Báo đúng | Không báo đúng | Báo nhầm | Bỏ sót | Đã chấm | Chưa chấm | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bộ gốc | 97 | 100 | 0 | 3 | 200 | 0 | 98,48% |
+| Kiểm tra lại 100 bài | 23 | 65 | 0 | 0 | 88 | 12 | 100,00% |
+| Kiểm tra lại 83 bài | 12 | 61 | 0 | 2 | 75 | 8 | 92,31% |
+| Lượt 1 • 240 bài | 89 | 84 | 1 | 15 | 189 | 51 | 91,75% |
+| Lượt 2 • 80 bài | 27 | 28 | 0 | 7 | 62 | 18 | 88,52% |
+| Gộp lượt 1 và 2 | 116 | 112 | 1 | 22 | 251 | 69 | 90,98% |
+| Lượt 3 • 84 bài khác | 30 | 30 | 5 | 4 | 69 | 15 | 86,96% |
+| ↳ facebook trong lượt 1 và 2 | 34 | 42 | 1 | 5 | 82 | 10 | 91,89% |
+| ↳ news trong lượt 1 và 2 | 51 | 27 | 0 | 2 | 80 | 10 | 98,08% |
+| ↳ tiktok trong lượt 1 và 2 | 30 | 40 | 0 | 14 | 84 | 48 | 81,08% |
+| ↳ youtube trong lượt 1 và 2 | 1 | 3 | 0 | 1 | 5 | 1 | 66,67% |
+
+- Tệp kết quả ghi cả lượt 83 bài chuyển dự phòng 4/75 yêu cầu khi chạy song song. Dùng lượt chạy lại đủ 75 phản hồi AI cho bảng. Các nhóm đã khớp Kafka, Delta, thống kê giờ, Redis và Dashboard. Luồng gốc nhận 400, 45 thiếu vị trí, 355 qua AI, 193 nhóm cảnh báo và 9 nhóm chờ. 0/80 liên kết dùng bài tương lai.
+- [Báo cáo 4 trang](BaoCao_RadiNet_Dot_A1_A2_CHOT_28122026.pdf) · [Kết quả](../../results/v2_experiments/a_chot_20261228/verified.json) · [Đối chiếu số đếm](../../results/v2_experiments/a_chot_20261228/audit.py) · [Bảng kiểm](../../results/v2_experiments/a_chot_20261228/manifest.json). Chạy từ gốc bằng `.\.venv\Scripts\python.exe -B results/v2_experiments/a_chot_20261228/audit.py`.
+
+
+### 28/12/2026 17:28 giờ Việt Nam · Codex · T-A3 · Kiểm tra bản Antigravity
+
+- Chạy lại `python -B -m unittest tests.test_error_analysis_aste` trong .venv (8/8 đạt). Dùng `scripts/eval/error_analysis_aste.py` với cả `--pred` và `--compare` trỏ tới `results/v2_experiments/heuristic_v2_real_only_test_pred.txt`, nhãn test cố định aste_frozen_v2_real_only, đủ 688 câu. Không huấn luyện hay tạo lại dự đoán.
+- Khớp cả 8 phần JSON cũ. Trong 959 bộ ba chuẩn và 1.405 bộ dự đoán, khớp chính xác 246 (F1 20,81%, khoảng tin cậy 95% từ 18,30% đến 23,48%), khớp IoU ≥ 0,5 được 400 (F1 33,84%). E1–E6 gồm 1.400 sự kiện (100%), bao quát 713 bộ bỏ sót và 1.159 bộ dự đoán sai. Một sự kiện có thể gồm cả hai. So cùng tệp qua 10.000 lần lấy mẫu, seed 42, cả 7 chỉ số có chênh lệch 0 và p = 1.
+- Thử dữ liệu lỗi với 10 lần lấy mẫu. Chặn thiếu dòng ở cả hai tệp và đảo hai câu đầu ở tệp chính. Vẫn nhận tệp đối chứng đảo câu, chỉ số từ 9999 và nhãn BAD ở cả hai đầu vào. Mục 1 Markdown vẫn ghi cố định 10.000 lần.
+- Thử câu a b c, đối tượng a, cụm chuẩn b c mang nhãn NEG, dự đoán b (IoU 0,5). Hàm classify_sentence_errors trả về cặp NEG→POS khi sai nhãn nhưng bỏ NEG→NEG khi đúng. Ma trận thiếu 115 trường hợp E2 theo phạm vi gần khớp đã ghi. Markdown chỉ có bảng dữ liệu Hình 2, chưa xuất hình.
+- [Minh chứng chạy lại](../../results/v2_experiments/kiem_tra_T_A3_20261228.json). Chưa chốt T-A3. Chỉ kiểm tra, giữ nguyên mã và kết quả khóa. Đối chứng mô hình Hưng thuộc Đợt B.
+
+
+### 28/12/2026 18:01 giờ Việt Nam · Codex · T-A3 · Chốt bộ công cụ Đợt A của Thuận
+
+Đã tích hợp cả 5 hạng mục vào [công cụ ASTE](../../scripts/eval/error_analysis_aste.py) và [bộ kiểm thử](../../tests/test_error_analysis_aste.py). Đã khai báo Pillow trong requirements.txt. Dùng Arial hoặc DejaVu Sans để vẽ hình.
+
+| Kiểm tra | Kết quả sau vá |
+|---|---|
+| Đối chiếu câu và định dạng hai tệp | Chặn đủ 8/8 lượt thử đảo câu, thiếu dòng, chỉ số 9999 và nhãn BAD ở từng tệp. Trước vá chỉ chặn 3/8. Chỉ nhận dãy chỉ số nguyên liên tiếp, bắt đầu từ 0 theo quy ước đánh số từ trong câu, và nhãn NEG, NEU, POS. |
+| Ma trận cảm xúc | Từ 272 lên 387 cặp. Đã bổ sung 115 cặp đúng nhãn E2 gồm 104 NEG, 7 NEU và 4 POS. Tổng mới gồm 246 khớp chính xác, 115 gần khớp đúng nhãn và 26 sai nhãn E5. |
+| Bảng 7 | E1 đến E6 lần lượt có 919, 115, 238, 18, 26 và 84 sự kiện. Tổng 1.400 (100%), bao quát 713 bộ bỏ sót và 1.159 bộ dự đoán sai. Một sự kiện có thể chứa cả hai. |
+| Bảng 8 và Hình 2 | Phân nhóm theo nguồn, tiền tố, dấu phẩy, ma trận và 12 ví dụ. Đã xem hình PNG 2.400 × 1.360, 300 dpi. Khi có đối chứng, xuất thêm bảng chênh lệch và báo cáo kèm hình riêng cho B. |
+| Kiểm thử | Lượt đầu 7/8 vì kiểm thử cũ chỉ tính 15 cặp đúng hoàn toàn. Kiểm tra lại câu “Đường A đang ngập sâu” xác nhận thêm 1 cặp đúng nhãn với IoU 2/3. Sửa kỳ vọng thành 16 và mở rộng bộ thử. Lượt cuối đạt 14/14. |
+
+**Đo lại** trên đủ 688 câu test aste_frozen_v2_real_only, nhãn cố định và dự đoán Heuristic v2 đã lưu. Với 959 bộ chuẩn và 1.405 bộ dự đoán, Strict F1 đạt 20,81% (246 khớp, khoảng tin cậy 95% từ 18,30% đến 23,48%). IoU ≥ 0,5 đạt F1 33,84% (400 khớp, từ 30,90% đến 36,91%). Cả 7 phần kết quả ngoài ma trận khớp bản cũ.
+
+**Paired Bootstrap** dùng 10.000 lần lấy mẫu theo câu, seed 42. So cùng tệp trên 688 câu cho cả 7 chỉ số chênh lệch 0, khoảng [0, 0] và p = 1. Thử dữ liệu giả lập với chênh lệch Strict F1 đã biết cho đúng 0, +100 và −100 điểm phần trăm. Đây là kiểm thử công cụ. So sánh mô hình thật trước và sau làm giàu thuộc Đợt B.
+
+[Bảng 7 và 8](../../results/v2_experiments/T_A3_chot_20261228.md) · [Hình 2](../../results/v2_experiments/T_A3_chot_20261228.fig2.png) · [Kết quả](../../results/v2_experiments/T_A3_chot_20261228.json) · [Kiểm thử và SHA-256](../../results/v2_experiments/T_A3_chot_20261228.checks.json)
+
+### 28/12/2026 18:19 giờ Việt Nam · Codex · Đối chiếu H-A1, H-A2, H-A3
+
+- Đọc trực tiếp origin/main tại ebbd30a sau git fetch. Trong .venv dùng bộ chấm T-A3 trên dự đoán đã nộp, không huấn luyện lại. Cả 6 bộ dữ liệu có cùng 688 câu test và 959 bộ ba chuẩn. 34/34 tệp test đúng thứ tự và khớp JSON về số đếm, Precision, Recall, F1 cho Strict, IoU ≥ 0,5 và từng nhãn. 24 tệp dev khớp thứ tự câu. Đối chiếu được 30 dòng kết quả trong báo cáo. [Minh chứng](../../results/v2_experiments/doi_chieu_H_A_ebbd30a.json) ghi các cột Strict F1, P, R, IoU F1, Aspect F1, Opinion F1, Macro, NEG, POS, NEU. diff rỗng nghĩa là không phát hiện sai lệch.
+- H-A1 đủ bảng chính, PhoBERT Real-only 45,87% và AllSyn 49,67%. H-A2 đủ BiLSTM-CRF 42,66% và 44,04%, Ensemble 46,21% và 49,47% theo cùng thứ tự. Cả hai chọn Union theo dev. H-A3 đủ 12 cấu hình, PhoBERT Expert 49,95%, BARTpho AllSyn 42,80% cao nhất từng mô hình. Đạt phạm vi đầu ra Đợt A dù ô H-A3 trên GitHub chưa đánh dấu. Không quy toàn bộ chênh lệch v1 và v2 cho riêng chuẩn hóa biên.
+- Đã chốt luồng Thuận. Chưa pull, merge hoặc push. Cần giữ cả cập nhật của Hưng và nhật ký Thuận khi tích hợp tệp kế hoạch. Đợt B dùng dự đoán trước làm giàu cho bước 2.1.

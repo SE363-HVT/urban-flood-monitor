@@ -1,0 +1,1672 @@
+{
+  "metrics": {
+    "level_accuracy": {
+      "n": 150,
+      "correct": 150,
+      "accuracy_pct": 100.0,
+      "ci95_low_pct": 97.5,
+      "ci95_high_pct": 100.0
+    },
+    "road_accuracy": null,
+    "ward_accuracy": {
+      "n": 150,
+      "correct": 150,
+      "accuracy_pct": 100.0,
+      "ci95_low_pct": 97.5,
+      "ci95_high_pct": 100.0
+    },
+    "on_centerline_rate": null
+  },
+  "predictions": [
+    {
+      "id": "HCM_U_106",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Long H\u01b0\u01a1ng",
+      "pin": [
+        10.48043955,
+        107.14608173718818
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_097",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng V\u0129nh T\u00e2n",
+      "pin": [
+        11.17416155,
+        106.70265557300422
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_133",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 B\u00e0 \u0110i\u1ec3m",
+      "pin": [
+        10.851502750000002,
+        106.569689100231
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_159",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 H\u1ed3 Tr\u00e0m",
+      "pin": [
+        10.490813675,
+        107.4155948031694
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_024",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng B\u00ecnh \u0110\u00f4ng",
+      "pin": [
+        10.731,
+        106.643
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_126",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 An Nh\u01a1n T\u00e2y",
+      "pin": [
+        11.1018804,
+        106.48134788526603
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_129",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 B\u00ecnh M\u1ef9",
+      "pin": [
+        10.9800542,
+        106.61023775972737
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_124",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 T\u00e2n An H\u1ed9i",
+      "pin": [
+        10.970291549999999,
+        106.46513869678328
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_107",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng B\u00e0 R\u1ecba",
+      "pin": [
+        10.4948633,
+        107.18499449005095
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_036",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng An Ph\u00fa \u0110\u00f4ng",
+      "pin": [
+        10.867169950000001,
+        106.69067418490616
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_038",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng B\u00ecnh T\u00e2n",
+      "pin": [
+        10.811431425,
+        106.59286551484104
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_064",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ph\u00fa Th\u1ecd H\u00f2a",
+      "pin": [
+        10.79220585,
+        106.62672954501892
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_058",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n H\u00f2a",
+      "pin": [
+        10.77956135,
+        106.6538410676115
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_109",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n H\u1ea3i",
+      "pin": [
+        10.495080125,
+        107.09116241825132
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_056",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n S\u01a1n H\u00f2a",
+      "pin": [
+        10.8123299,
+        106.6669638386864
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_012",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng An \u0110\u00f4ng",
+      "pin": [
+        10.751835400000001,
+        106.67204700865025
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_008",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng X\u00f3m Chi\u1ebfu",
+      "pin": [
+        10.756765,
+        106.71552710124013
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_069",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Tam B\u00ecnh",
+      "pin": [
+        10.87077075,
+        106.73578574193431
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_095",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng B\u1ebfn C\u00e1t",
+      "pin": [
+        11.204322300000001,
+        106.61546623691709
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_062",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2y Th\u1ea1nh",
+      "pin": [
+        10.81396385,
+        106.6205900427156
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_140",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Ph\u01b0\u1edbc Th\u00e0nh",
+      "pin": [
+        11.3850996,
+        106.75157073976473
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_033",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Trung M\u1ef9 T\u00e2y",
+      "pin": [
+        10.85991645,
+        106.62095019727062
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_152",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 \u0110\u1ea5t \u0110\u1ecf",
+      "pin": [
+        10.518258150000001,
+        107.30711333971033
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_147",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Minh Th\u1ea1nh",
+      "pin": [
+        11.4439081,
+        106.46560863823352
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_055",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ph\u00fa Nhu\u1eadn",
+      "pin": [
+        10.790982525,
+        106.6725912708726
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_061",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n S\u01a1n",
+      "pin": [
+        10.8217617,
+        106.6519498727526
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_043",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng B\u00ecnh Th\u1ea1nh",
+      "pin": [
+        10.8117913,
+        106.70495480440442
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_086",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Thu\u1eadn Giao",
+      "pin": [
+        10.974,
+        106.71
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_007",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Nhi\u00eau L\u1ed9c",
+      "pin": [
+        10.784602549999999,
+        106.67645066816563
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_113",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 V\u0129nh L\u1ed9c",
+      "pin": [
+        10.8378286,
+        106.54700593464324
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_040",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng B\u00ecnh Tr\u1ecb \u0110\u00f4ng",
+      "pin": [
+        10.7684181,
+        106.60687381474831
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_020",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n M\u1ef9",
+      "pin": [
+        10.728286275,
+        106.7249272540434
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_138",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Ph\u00fa Gi\u00e1o",
+      "pin": [
+        11.3071308,
+        106.86078955826684
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_010",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng V\u0129nh H\u1ed9i",
+      "pin": [
+        10.754165675,
+        106.69672334938926
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_034",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n Th\u1edbi Hi\u1ec7p",
+      "pin": [
+        10.883994675,
+        106.63721793080008
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_158",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Xu\u00e2n S\u01a1n",
+      "pin": [
+        10.58671865,
+        107.32893032300248
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_025",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Di\u00ean H\u1ed3ng",
+      "pin": [
+        10.76401505,
+        106.66396917312213
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_144",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Long H\u00f2a",
+      "pin": [
+        11.277031449999999,
+        106.52570459990861
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_045",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Th\u1ea1nh M\u1ef9 T\u00e2y",
+      "pin": [
+        10.7925936,
+        106.71666417562608
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_071",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u0103ng Nh\u01a1n Ph\u00fa",
+      "pin": [
+        10.843295399999999,
+        106.7926386994988
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_153",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Ngh\u0129a Th\u00e0nh",
+      "pin": [
+        10.583213950000001,
+        107.26369355247306
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_165",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Long S\u01a1n",
+      "pin": [
+        10.448,
+        107.092
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_101",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n Kh\u00e1nh",
+      "pin": [
+        10.986,
+        106.755
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_156",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Ch\u00e2u \u0110\u1ee9c",
+      "pin": [
+        10.72782815,
+        107.21341765280302
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_141",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 An Long",
+      "pin": [
+        11.32598615,
+        106.68963388756205
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_127",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Nhu\u1eadn \u0110\u1ee9c",
+      "pin": [
+        11.0304906,
+        106.49859643964038
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_021",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n H\u01b0ng",
+      "pin": [
+        10.727347875,
+        106.70386852775215
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_167",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 B\u00ecnh Ch\u00e2u",
+      "pin": [
+        10.54,
+        107.535
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_117",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 B\u00ecnh Ch\u00e1nh",
+      "pin": [
+        10.660797975,
+        106.57884588781647
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_094",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Long Nguy\u00ean",
+      "pin": [
+        11.215397575,
+        106.54989397559207
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_103",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Tam Th\u1eafng",
+      "pin": [
+        10.36869765,
+        107.10082625749848
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_004",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng C\u1ea7u \u00d4ng L\u00e3nh",
+      "pin": [
+        10.76094125,
+        106.6899305114357
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_134",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Nh\u00e0 B\u00e8",
+      "pin": [
+        10.69541185,
+        106.71482950890694
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_125",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Th\u00e1i M\u1ef9",
+      "pin": [
+        10.999678424999999,
+        106.41501144191568
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_123",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 C\u1ee7 Chi",
+      "pin": [
+        10.938757299999999,
+        106.53663047030173
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_060",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n B\u00ecnh",
+      "pin": [
+        10.806857075,
+        106.64266064069179
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_092",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ph\u00fa An",
+      "pin": [
+        11.030062449999999,
+        106.61934349819262
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_026",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng V\u01b0\u1eddn L\u00e0i",
+      "pin": [
+        10.764347575,
+        106.67382461826111
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_029",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng B\u00ecnh Th\u1edbi",
+      "pin": [
+        10.76075625,
+        106.64318516984544
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_089",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ch\u00e1nh Hi\u1ec7p",
+      "pin": [
+        10.9985075,
+        106.63343437486327
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_019",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ph\u00fa Thu\u1eadn",
+      "pin": [
+        10.7339079,
+        106.7463995166382
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_037",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng An L\u1ea1c",
+      "pin": [
+        10.74642455,
+        106.61303320956998
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_044",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng B\u00ecnh L\u1ee3i Trung",
+      "pin": [
+        10.82220685,
+        106.70298125043168
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_164",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Th\u1edbi H\u00f2a",
+      "pin": [
+        11.10360535,
+        106.62730528902325
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_075",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng C\u00e1t L\u00e1i",
+      "pin": [
+        10.77308255,
+        106.77831698563683
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_163",
+      "level": "ward",
+      "street": "",
+      "ward": "\u0110\u1eb7c khu C\u00f4n \u0110\u1ea3o",
+      "pin": [
+        8.683,
+        106.608
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_116",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 T\u00e2n Nh\u1ef1t",
+      "pin": [
+        10.7079852,
+        106.56754574208722
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_131",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 H\u00f3c M\u00f4n",
+      "pin": [
+        10.912947125,
+        106.59231454596542
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_032",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng \u0110\u00f4ng H\u01b0ng Thu\u1eadn",
+      "pin": [
+        10.8280991,
+        106.61701565652194
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_132",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Xu\u00e2n Th\u1edbi S\u01a1n",
+      "pin": [
+        10.871847175,
+        106.56532276231107
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_115",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 B\u00ecnh L\u1ee3i",
+      "pin": [
+        10.7523092,
+        106.51541278702751
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_050",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng An H\u1ed9i \u0110\u00f4ng",
+      "pin": [
+        10.849644099999999,
+        106.66631348372786
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_108",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Tam Long",
+      "pin": [
+        10.52896175,
+        107.21473666347521
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_053",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng \u0110\u1ee9c Nhu\u1eadn",
+      "pin": [
+        10.80291255,
+        106.67653721843953
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_068",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Th\u1ee7 \u0110\u1ee9c",
+      "pin": [
+        10.836984399999999,
+        106.75312212941787
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_070",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Linh Xu\u00e2n",
+      "pin": [
+        10.860013375000001,
+        106.77653325772786
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_100",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n Hi\u1ec7p",
+      "pin": [
+        11.037350175,
+        106.74693337813673
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_122",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 C\u1ea7n Gi\u1edd",
+      "pin": [
+        10.40171025,
+        106.92613933326083
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_042",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Gia \u0110\u1ecbnh",
+      "pin": [
+        10.801419,
+        106.70174930703126
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_048",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng An Nh\u01a1n",
+      "pin": [
+        10.8440522,
+        106.68325278672697
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_111",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ph\u00fa M\u1ef9",
+      "pin": [
+        10.630016175,
+        107.0393462407093
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_003",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng B\u1ebfn Th\u00e0nh",
+      "pin": [
+        10.77150435,
+        106.69420168837158
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_160",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Xuy\u00ean M\u1ed9c",
+      "pin": [
+        10.5495324,
+        107.45989289095459
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_121",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 An Th\u1edbi \u0110\u00f4ng",
+      "pin": [
+        10.50319645,
+        106.80931049585611
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_030",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng H\u00f2a B\u00ecnh",
+      "pin": [
+        10.77028595,
+        106.64505156575869
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_006",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Xu\u00e2n H\u00f2a",
+      "pin": [
+        10.78306435,
+        106.69091391384426
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_054",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng C\u1ea7u Ki\u1ec7u",
+      "pin": [
+        10.7982449,
+        106.68471531159577
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_168",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Th\u1ea1nh An",
+      "pin": [
+        10.505,
+        106.975
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_099",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n Uy\u00ean",
+      "pin": [
+        11.0914018,
+        106.79907112907645
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_079",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng \u0110\u00f4ng H\u00f2a",
+      "pin": [
+        10.89399515,
+        106.79773975869229
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_136",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Th\u01b0\u1eddng T\u00e2n",
+      "pin": [
+        11.10485025,
+        106.91943537128338
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_023",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ph\u00fa \u0110\u1ecbnh",
+      "pin": [
+        10.728234350000001,
+        106.63020447400686
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_139",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Ph\u01b0\u1edbc H\u00f2a",
+      "pin": [
+        11.22094785,
+        106.76945126381725
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_112",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n Th\u00e0nh",
+      "pin": [
+        10.64026345,
+        107.11844413717216
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_151",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Ph\u01b0\u1edbc H\u1ea3i",
+      "pin": [
+        10.467911275,
+        107.31994561565399
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_120",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 B\u00ecnh Kh\u00e1nh",
+      "pin": [
+        10.595364700000001,
+        106.87911105893467
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_161",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 H\u00f2a H\u1ed9i",
+      "pin": [
+        10.6269129,
+        107.42595949327091
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_077",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ph\u01b0\u1edbc Long",
+      "pin": [
+        10.8177624,
+        106.77316044889892
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_082",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng An Ph\u00fa",
+      "pin": [
+        10.975807425,
+        106.73349331761324
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_041",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng B\u00ecnh H\u01b0ng H\u00f2a",
+      "pin": [
+        10.788759825,
+        106.6062218217181
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_118",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 H\u01b0ng Long",
+      "pin": [
+        10.6587154,
+        106.6388556
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_104",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng R\u1ea1ch D\u1eeba",
+      "pin": [
+        10.39091425,
+        107.10897876368934
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_078",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng An Kh\u00e1nh",
+      "pin": [
+        10.804606750000001,
+        106.73830277016401
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_119",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 B\u00ecnh H\u01b0ng",
+      "pin": [
+        10.723334375,
+        106.66474129571233
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_155",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Kim Long",
+      "pin": [
+        10.673850999999999,
+        107.21447561951493
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_028",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Minh Ph\u1ee5ng",
+      "pin": [
+        10.756013724999999,
+        106.64395226046705
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_047",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng H\u1ea1nh Th\u00f4ng",
+      "pin": [
+        10.816098625,
+        106.68348609926122
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_065",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n Ph\u00fa",
+      "pin": [
+        10.7774383,
+        106.64033989505324
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_142",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Tr\u1eeb V\u0103n Th\u1ed1",
+      "pin": [
+        11.3400043,
+        106.5929472989002
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_157",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 B\u00ecnh Gi\u00e3",
+      "pin": [
+        10.714765875,
+        107.2776989466907
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_073",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Long Ph\u01b0\u1edbc",
+      "pin": [
+        10.822571074999999,
+        106.84154248065695
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_148",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Ch\u00e2u Pha",
+      "pin": [
+        10.605027374999999,
+        107.12033549397567
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_074",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Long Tr\u01b0\u1eddng",
+      "pin": [
+        10.793259899999999,
+        106.8094717069335
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_084",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng L\u00e1i Thi\u00eau",
+      "pin": [
+        10.922913825,
+        106.69781498054522
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_013",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ch\u1ee3 L\u1edbn",
+      "pin": [
+        10.752688899999999,
+        106.65869358845949
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_017",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ph\u00fa L\u00e2m",
+      "pin": [
+        10.7493489,
+        106.63189589597607
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_102",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng V\u0169ng T\u00e0u",
+      "pin": [
+        10.370595125,
+        107.07124999504796
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_002",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n \u0110\u1ecbnh",
+      "pin": [
+        10.792,
+        106.69
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_137",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 B\u1eafc T\u00e2n Uy\u00ean",
+      "pin": [
+        11.171160650000001,
+        106.86349630434094
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_154",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Ng\u00e3i Giao",
+      "pin": [
+        10.602387525,
+        107.20674737532313
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_052",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng An H\u1ed9i T\u00e2y",
+      "pin": [
+        10.836347375,
+        106.63900873251518
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_009",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Kh\u00e1nh H\u1ed9i",
+      "pin": [
+        10.7588844,
+        106.70507725601547
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_080",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng D\u0129 An",
+      "pin": [
+        10.9003612,
+        106.75473544980096
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_096",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ch\u00e1nh Ph\u00fa H\u00f2a",
+      "pin": [
+        11.1527908,
+        106.65954257696671
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_143",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 B\u00e0u B\u00e0ng",
+      "pin": [
+        11.303493725,
+        106.63504511328836
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_105",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ph\u01b0\u1edbc Th\u1eafng",
+      "pin": [
+        10.400456975,
+        107.1467385008603
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_072",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Long B\u00ecnh",
+      "pin": [
+        10.84416585,
+        106.83495519631876
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_162",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 B\u00e0u L\u00e2m",
+      "pin": [
+        10.703318275,
+        107.39959205041269
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_135",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Hi\u1ec7p Ph\u01b0\u1edbc",
+      "pin": [
+        10.664852075,
+        106.70865088727587
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_035",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Th\u1edbi An",
+      "pin": [
+        10.87847015,
+        106.66352171303278
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_091",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng H\u00f2a L\u1ee3i",
+      "pin": [
+        11.05860925,
+        106.64020271640744
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_051",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Th\u00f4ng T\u00e2y H\u1ed9i",
+      "pin": [
+        10.84105525,
+        106.65492769957612
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_066",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ph\u00fa Th\u1ea1nh",
+      "pin": [
+        10.778134399999999,
+        106.62797654654909
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_049",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng G\u00f2 V\u1ea5p",
+      "pin": [
+        10.832656475,
+        106.67245023179929
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_150",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Long \u0110i\u1ec1n",
+      "pin": [
+        10.46858355,
+        107.21425445197669
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_130",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 \u0110\u00f4ng Th\u1ea1nh",
+      "pin": [
+        10.911998125,
+        106.65183904736335
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_018",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n Thu\u1eadn",
+      "pin": [
+        10.747568399999999,
+        106.72998058328537
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_128",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Ph\u00fa H\u00f2a \u0110\u00f4ng",
+      "pin": [
+        10.955840625,
+        106.5975689475128
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_088",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ph\u00fa L\u1ee3i",
+      "pin": [
+        10.99968215,
+        106.66346605289479
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_149",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 Long H\u1ea3i",
+      "pin": [
+        10.40836325,
+        107.21247179710463
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_005",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng B\u00e0n C\u1edd",
+      "pin": [
+        10.771067649999999,
+        106.68211875092265
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_022",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ch\u00e1nh H\u01b0ng",
+      "pin": [
+        10.744,
+        106.678
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_087",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Th\u1ee7 D\u1ea7u M\u1ed9t",
+      "pin": [
+        10.982856,
+        106.64825643027059
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_166",
+      "level": "ward",
+      "street": "",
+      "ward": "X\u00e3 H\u00f2a Hi\u1ec7p",
+      "pin": [
+        10.70799845,
+        107.49549753784656
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_046",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng B\u00ecnh Qu\u1edbi",
+      "pin": [
+        10.824,
+        106.73
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_057",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n S\u01a1n Nh\u1ea5t",
+      "pin": [
+        10.809171925000001,
+        106.6590087638217
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_090",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng B\u00ecnh D\u01b0\u01a1ng",
+      "pin": [
+        11.022,
+        106.68
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_081",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n \u0110\u00f4ng Hi\u1ec7p",
+      "pin": [
+        10.925087475,
+        106.77754929838717
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_110",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng T\u00e2n Ph\u01b0\u1edbc",
+      "pin": [
+        10.559038325,
+        107.07272342514656
+      ],
+      "reason": "ward_only"
+    },
+    {
+      "id": "HCM_U_011",
+      "level": "ward",
+      "street": "",
+      "ward": "Ph\u01b0\u1eddng Ch\u1ee3 Qu\u00e1n",
+      "pin": [
+        10.754679549999999,
+        106.68158728364496
+      ],
+      "reason": "ward_only"
+    }
+  ]
+}

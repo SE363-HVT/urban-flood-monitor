@@ -371,81 +371,21 @@ def build_progress_slides(prs: Presentation):
     ])
 
     # --------------------------------------------------------------------------
-    # SLIDE 3: PHẦN HỆ THỐNG ĐÃ HOÀN THIỆN & KIỂM CHỨNG
+    # SLIDE 3: TRỌNG TÂM ĐANG HOÀN THIỆN — CHUẨN HÓA DATASET CHUẨN PAPER
     # --------------------------------------------------------------------------
     s3 = add_blank_slide(
         prs,
-        notes="Đây là tóm tắt các kết quả kỹ thuật mà hệ thống RadiNet đã hoàn tất và kiểm chứng thực tế trên cụm Docker: kiến trúc 5 tầng thông suốt, 4 mô hình AI đều hoạt động thật nội bộ, bản đồ ngoại tuyến sai số 0 mét và chịu tải 0 bản ghi trùng."
+        notes="Trước tiên nhóm xin báo cáo trọng tâm đang hoàn thiện là chuẩn hóa bộ dữ liệu AI theo chuẩn bài báo quốc tế: áp dụng luật Anti-Greedy v2.1, đối sánh 4 bài báo quốc tế (UIT-ViSD4SA, Vi-AbSQA, Polish-ASTE, EmoGRACE), gán nhãn mù 2 người qua 4 vòng cỡ mẫu đều N=100 câu và đo đồng thuận Pairwise Span-F1, Cohen's kappa."
     )
-    y = add_header(s3, "Phần Hệ thống Đã Hoàn thiện & Kiểm chứng (100%)", section_tag="ĐÃ HOÀN THÀNH",
-                   subtitle="Đường ống Big Data 5 tầng, dịch vụ AI 4 mô hình và giao diện điều hành đã chạy ổn định trên Docker")
-
-    cards = [
-        ("1. Đường ống Big Data Bền vững", C_NAVY, [
-            ("Thu thập & Hàng đợi: ", "5 nguồn miễn phí (16 luồng) + Mô phỏng 3.818 tin đổ qua Kafka KRaft."),
-            ("Chống mất & chống trùng: ", "PySpark Checkpoint + Delta Lake đạt 0 bản ghi trùng qua test tải 1.530 sự kiện."),
-            ("Đọc nhanh & Dự phòng: ", "Redis đọc bản đồ 2,8 ms; mất Redis tự chuyển tệp dự phòng trong 98,7 ms."),
-        ]),
-        ("2. Bản đồ Ngoại tuyến & AI Đa phương thức", C_NAVY_MID, [
-            ("Định vị ngoại tuyến (47,4 MB): ", "Phủ 88.012 đường, 168 phường/xã mới (NQ 1685) & 122 điểm CSGT, sai số 0 m."),
-            ("AI 2 nhánh hoạt động 4/4: ", "PhoBERT (~35 ms) cho chữ; CLIP + PhoWhisper + BARTpho cho ảnh/video."),
-            ("Chống tin giả 3 tầng: ", "40% AI + 35% mưa thực tế / 39 điểm triều cường + 25% đồng thuận cộng đồng."),
-        ]),
-    ]
-    w2, g2 = 6.00, 0.26
-    for idx, (ttl, col, buls) in enumerate(cards):
-        cx = 0.54 + idx * (w2 + g2)
-        tx, ty, tw, th = add_flat_card(s3, cx, y + 0.08, w2, 3.74, title=ttl,
-                                       fill_rgb=C_BG_CARD if idx == 0 else C_WHITE,
-                                       border_rgb=C_BORDER, header_fill=col, title_size=15.0)
-        add_bullets(s3, tx, ty + 0.08, tw, th, buls, font_size=13.5, bullet_color=col, space_after=11.0)
-
-    add_bottom_strip(s3, y + 4.02, [
-        ("4 / 4 Mô hình AI", "Nạp nội bộ ~5s, chạy thật"),
-        ("0 Bản ghi trùng", "Tải cao & phục hồi 100%"),
-        ("70 / 70 Kiểm thử", "Toàn bộ test tự động đạt"),
-    ])
-
-    # --------------------------------------------------------------------------
-    # SLIDE 4: MINH CHỨNG GIAO DIỆN VẬN HÀNH THỰC TẾ
-    # --------------------------------------------------------------------------
-    s4 = add_blank_slide(
-        prs,
-        notes="Đây là ảnh chụp mới nhất của giao diện RadiNet đang chạy thật: toàn bộ icon đã chuẩn hóa sang vector chuyên nghiệp, dòng tin hiển thị trực tiếp bộ ba AI PhoBERT trích từ văn bản và bản đồ phân biệt rõ 4 lớp màu đỏ, tím, xanh dương và vàng cam."
-    )
-    y = add_header(s4, "Minh chứng Hệ thống Đang Vận hành Thực tế", section_tag="DEMO HIỆN TẠI",
-                   subtitle="Giao diện điều hành 7 phân hệ (bản chuẩn hóa icon Lucide, 4 lớp màu bản đồ & AI PhoBERT chạy thật)")
-
-    add_picture_fitted(s4, FIG_DIR / "fig_se363_06_dashboard_ui.png", 0.54, y + 0.04, 8.58, 4.62, border=True)
-
-    callouts = [
-        ("1. Đã Chạy Thông suốt", "Kafka KRaft, PySpark, Redis và 4/4 mô hình AI đều đã kết nối xanh ONLINE."),
-        ("2. Bộ ba AI Trích trực tiếp", "PhoBERT bóc đúng cụm địa điểm & mức ngập ngay trên thẻ tin và popup bản đồ."),
-        ("3. Rõ ràng 4 Lớp màu", "Tách bạch điểm tuyến đường (đỏ), phường/xã (tím), Cổng 1022 (xanh) & 122 CSGT (vàng)."),
-    ]
-    for i, (ct, cd) in enumerate(callouts):
-        cy = y + 0.08 + i * 1.54
-        accent = C_NAVY if i % 2 == 0 else C_NAVY_MID
-        tx, ty, tw, th = add_flat_card(s4, 9.30, cy, 3.50, 1.38, title=ct, fill_rgb=C_BG_CARD,
-                                       border_rgb=C_BORDER, left_accent=accent, title_size=13.5)
-        add_textbox(s4, tx, ty - 0.02, tw, 0.72, cd, font_size=12.0, color=C_SLATE, align=PP_ALIGN.LEFT)
-
-    # --------------------------------------------------------------------------
-    # SLIDE 5: TRỌNG TÂM ĐANG HOÀN THIỆN — CHUẨN HÓA DATASET CHUẨN PAPER
-    # --------------------------------------------------------------------------
-    s5 = add_blank_slide(
-        prs,
-        notes="Lý do nhóm tiếp tục hoàn thiện thêm quy trình bộ dữ liệu: vì nhóm định hướng phát triển đồ án thành bài báo khoa học chất lượng cao. Do đó, nhóm đang chuẩn hóa lại quy trình gán nhãn theo đúng phương pháp đối sánh với 4 bài báo quốc tế, sử dụng cỡ mẫu chuẩn N=100 mỗi vòng và đo độ đồng thuận mù giữa 2 người gán nhãn."
-    )
-    y = add_header(s5, "Trọng tâm Đang Hoàn thiện: Chuẩn hóa Bộ Dữ liệu AI", section_tag="ĐANG TRIỂN KHAI",
+    y = add_header(s3, "Trọng tâm Đang Hoàn thiện: Chuẩn hóa Bộ Dữ liệu AI", section_tag="PHẦN 1 • DATASET",
                    subtitle="Nâng chuẩn quy trình gán nhãn dữ liệu ngập tiếng Việt đáp ứng tiêu chuẩn công bố bài báo quốc tế")
 
     tx, ty, tw, th = add_flat_card(
-        s5, 0.54, y + 0.08, 6.00, 3.74,
+        s3, 0.54, y + 0.08, 6.00, 3.74,
         title="Vì sao Cần Chuẩn hóa lại Quy trình Dataset?",
         fill_rgb=C_BG_CARD, border_rgb=C_BORDER, header_fill=C_NAVY, title_size=15.0
     )
-    add_bullets(s5, tx, ty + 0.08, tw, th, [
+    add_bullets(s3, tx, ty + 0.08, tw, th, [
         ("Định hướng bài báo khoa học: ", "Cần bằng chứng khoa học rõ ràng về quy trình gán nhãn và độ đồng thuận người gán (IAA)."),
         ("Chuẩn hóa ranh giới cụm từ: ", "Khắc phục tình trạng cắt cụm quá dài bằng bộ quy tắc Anti-Greedy v2.1 neo chặt địa điểm."),
         ("Tách sạch tin nhiễu thực tế: ", "Quy định rõ các câu hỏi chung chung / không ngập trả nhãn rỗng để giảm báo động giả."),
@@ -453,31 +393,31 @@ def build_progress_slides(prs: Presentation):
     ], font_size=13.2, space_after=9.0)
 
     tx2, ty2, tw2, th2 = add_flat_card(
-        s5, 6.80, y + 0.08, 6.00, 3.74,
+        s3, 6.80, y + 0.08, 6.00, 3.74,
         title="Quy trình Gán nhãn Mù 4 Vòng (Đang Thực hiện)",
         fill_rgb=C_WHITE, border_rgb=C_BORDER, header_fill=C_OCHRE, title_size=15.0
     )
-    add_bullets(s5, tx2, ty2 + 0.08, tw2, th2, [
+    add_bullets(s3, tx2, ty2 + 0.08, tw2, th2, [
         ("Gán nhãn mù song song 2 người: ", "2 thành viên gán độc lập cùng tập mẫu, hoàn toàn không thấy nhãn của nhau."),
         ("Cỡ mẫu chuẩn hóa đều nhau: ", "Mỗi vòng kiểm định chọn đồng nhất N = 100 câu theo góp ý của giảng viên hướng dẫn."),
         ("Đo đồng thuận khách quan: ", "Tính đồng thuận chặt theo cụm từ (Pairwise Span-F1) và hệ số thống kê (Cohen's κ)."),
         ("Cổng dừng & Hậu kiểm: ", "Đạt ngưỡng IAA ở vòng R4 và hậu kiểm chéo chuyên gia 200 câu (< 5% sửa lỗi)."),
     ], font_size=13.2, bullet_color=C_OCHRE, space_after=9.0)
 
-    add_bottom_strip(s5, y + 4.02, [
+    add_bottom_strip(s3, y + 4.02, [
         ("Anti-Greedy v2.1", "Quy tắc gán nhãn chuẩn hóa"),
         ("N = 100 / vòng", "Cỡ mẫu cân bằng 4 vòng"),
         ("4 Bài báo gốc", "Đối chiếu trực tiếp chuẩn quốc tế"),
     ])
 
     # --------------------------------------------------------------------------
-    # SLIDE 6: HẠ TẦNG & CÔNG CỤ HỖ TRỢ CHUẨN HÓA DATASET ĐÃ SẴN SÀNG
+    # SLIDE 4: CÔNG CỤ CHUẨN HÓA & KIỂM TOÁN DATASET ĐÃ SẴN SÀNG
     # --------------------------------------------------------------------------
-    s6 = add_blank_slide(
+    s4 = add_blank_slide(
         prs,
-        notes="Để đẩy nhanh quá trình gán nhãn trong 2 tuần tới mà vẫn đảm bảo chặt chẽ, nhóm đã viết sẵn toàn bộ công cụ tự động: chia hàng đợi gán nhãn mù riêng cho 2 người, công cụ tính tự động độ đồng thuận IAA sau từng vòng và bộ kiểm toán chống rò rỉ dữ liệu."
+        notes="Để hoàn tất chuẩn hóa nhanh mà vẫn chặt chẽ, nhóm đã viết sẵn 3 công cụ tự động: chia hàng đợi mù 2 người trên 1.432 mẫu ưu tiên, tự tính điểm đồng thuận IAA & tách câu bất đồng sau mỗi vòng, và bộ kiểm toán chống rò rỉ đảm bảo tập kiểm tra 100% câu thật."
     )
-    y = add_header(s6, "Công cụ Chuẩn hóa & Kiểm toán Dataset Đã Sẵn sàng", section_tag="HẠ TẦNG DỮ LIỆU",
+    y = add_header(s4, "Công cụ Chuẩn hóa & Kiểm toán Dataset Đã Sẵn sàng", section_tag="PHẦN 1 • DATASET",
                    subtitle="Tự động hóa khâu phân chia mẫu, đo đồng thuận và kiểm tra chất lượng để đảm bảo tiến độ 2 tuần")
 
     cols = [
@@ -500,27 +440,27 @@ def build_progress_slides(prs: Presentation):
     w3, g3 = 3.94, 0.22
     for idx, (ttl, sub, col, buls) in enumerate(cols):
         cx = 0.54 + idx * (w3 + g3)
-        tx, ty, tw, th = add_flat_card(s6, cx, y + 0.08, w3, 3.74, title=ttl,
+        tx, ty, tw, th = add_flat_card(s4, cx, y + 0.08, w3, 3.74, title=ttl,
                                        fill_rgb=C_WHITE if idx == 1 else C_BG_CARD,
                                        border_rgb=C_BORDER, header_fill=col, title_size=14.8)
-        add_textbox(s6, tx, ty - 0.04, tw, 0.28, sub, font_size=11.5, bold=True, color=C_MUTED, align=PP_ALIGN.LEFT)
-        add_bullets(s6, tx, ty + 0.28, tw, th - 0.28, buls, font_size=12.8, bullet_color=col, space_after=9.0)
+        add_textbox(s4, tx, ty - 0.04, tw, 0.28, sub, font_size=11.5, bold=True, color=C_MUTED, align=PP_ALIGN.LEFT)
+        add_bullets(s4, tx, ty + 0.28, tw, th - 0.28, buls, font_size=12.8, bullet_color=col, space_after=9.0)
 
-    add_bottom_strip(s6, y + 4.02, [
+    add_bottom_strip(s4, y + 4.02, [
         ("1.432 Mẫu ưu tiên", "Sẵn hàng đợi chuẩn hóa"),
         ("Tự động đo IAA", "Tính điểm & tách bất đồng"),
         ("Cắm nóng AI", "Không cần sửa pipeline"),
     ])
 
     # --------------------------------------------------------------------------
-    # SLIDE 7: KẾ HOẠCH HOÀN THIỆN TRONG 2 TUẦN TỚI
+    # SLIDE 5: KẾ HOẠCH HOÀN THIỆN DATASET & AI TRONG 2 TUẦN TỚI
     # --------------------------------------------------------------------------
-    s7 = add_blank_slide(
+    s5 = add_blank_slide(
         prs,
-        notes="Nhóm đã lên lộ trình rõ ràng cho 2 tuần tiếp theo gồm 4 mốc chính: chốt bộ dữ liệu chuẩn trong tuần 1, huấn luyện và đánh giá lại mô hình AI đầu tuần 2, nạp trực tiếp trọng số mới vào hệ thống RadiNet mà không cần sửa pipeline, và hoàn thiện báo cáo cùng bài báo nghiên cứu."
+        notes="Lộ trình 2 tuần chốt phần Dataset và AI gồm 4 mốc: tuần 1 xong gán nhãn mù chốt Gold Dataset; đầu tuần 2 huấn luyện lại PhoBERT & BARTpho; cuối tuần 2 cắm nóng trọng số mới vào cổng AI 8001 mà không phải sửa code hệ thống, rồi hoàn thiện báo cáo."
     )
-    y = add_header(s7, "Kế hoạch Hoàn thiện Trong 2 Tuần Tới", section_tag="LỘ TRÌNH",
-                   subtitle="4 mốc triển khai rõ ràng để hoàn tất chuẩn hóa Dataset, nâng cấp mô hình AI và nghiệm thu cuối kỳ")
+    y = add_header(s5, "Kế hoạch Hoàn thiện Trong 2 Tuần Tới", section_tag="PHẦN 1 • LỘ TRÌNH",
+                   subtitle="4 mốc triển khai rõ ràng để chốt bộ Dataset chuẩn, huấn luyện lại AI và cắm nóng vào hệ thống")
 
     steps = [
         ("MỐC 1 • NGÀY 1 – 5", "Hoàn tất Gán nhãn Mù\n& Chốt Bộ Gold", C_NAVY,
@@ -539,21 +479,166 @@ def build_progress_slides(prs: Presentation):
     cw4, g4 = 2.91, 0.21
     for i, (tag, ttl, col, body) in enumerate(steps):
         cx = 0.54 + i * (cw4 + g4)
-        add_flat_card(s7, cx, y + 0.14, cw4, 3.84, fill_rgb=C_WHITE if i % 2 == 1 else C_BG_CARD, border_rgb=C_BORDER)
-        hdr = s7.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(cx), Inches(y + 0.14), Inches(cw4), Inches(0.42))
+        add_flat_card(s5, cx, y + 0.14, cw4, 3.84, fill_rgb=C_WHITE if i % 2 == 1 else C_BG_CARD, border_rgb=C_BORDER)
+        hdr = s5.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(cx), Inches(y + 0.14), Inches(cw4), Inches(0.42))
         disable_shadow(hdr)
         hdr.fill.solid()
         hdr.fill.fore_color.rgb = col
         hdr.line.fill.background()
-        add_textbox(s7, cx, y + 0.14, cw4, 0.42, tag, font_size=11.0, bold=True, color=C_WHITE)
+        add_textbox(s5, cx, y + 0.14, cw4, 0.42, tag, font_size=11.0, bold=True, color=C_WHITE)
 
-        add_textbox(s7, cx + 0.14, y + 0.68, cw4 - 0.28, 0.80, ttl, font_size=14.5, bold=True, color=C_NAVY, align=PP_ALIGN.LEFT)
-        add_textbox(s7, cx + 0.14, y + 1.56, cw4 - 0.28, 2.28, body, font_size=12.4, bold=False, color=C_SLATE, align=PP_ALIGN.LEFT)
+        add_textbox(s5, cx + 0.14, y + 0.68, cw4 - 0.28, 0.80, ttl, font_size=14.5, bold=True, color=C_NAVY, align=PP_ALIGN.LEFT)
+        add_textbox(s5, cx + 0.14, y + 1.56, cw4 - 0.28, 2.28, body, font_size=12.4, bold=False, color=C_SLATE, align=PP_ALIGN.LEFT)
 
-    add_bottom_strip(s7, y + 4.14, [
+    add_bottom_strip(s5, y + 4.14, [
         ("Rủi ro thấp", "Hệ thống Big Data & Demo đã chạy ổn định 100%"),
         ("Mục tiêu chính", "Nâng độ chính xác AI nhờ Dataset chuẩn hóa khoa học"),
     ])
+
+    # --------------------------------------------------------------------------
+    # SLIDE 6: KIẾN TRÚC HỆ THỐNG 5 TẦNG ĐÃ HOÀN THIỆN (100%)
+    # --------------------------------------------------------------------------
+    s6 = add_blank_slide(
+        prs,
+        notes="Tiếp theo là phần hệ thống kỹ thuật đã hoàn thiện 100%: dữ liệu đi khép kín qua 5 tầng Thu thập → Kafka → PySpark & Định vị OSM → Redis/Dự phòng → Bản đồ 7 phân hệ, kết nối trực tiếp Dịch vụ AI 2 nhánh 4 mô hình và Kho Delta Lake chống trùng."
+    )
+    y = add_header(s6, "Kiến trúc Hệ thống 5 Tầng Đã Hoàn thiện (100%)", section_tag="PHẦN 2 • HỆ THỐNG",
+                   subtitle="Luồng dữ liệu khép kín từ thu thập đa nguồn đến bản đồ thời gian thực — đã kiểm chứng vận hành ổn định")
+
+    stages = [
+        ("TẦNG 1: THU THẬP", C_NAVY, [
+            "5 nguồn miễn phí (16 luồng)",
+            "1022, VOV, Báo chí, YouTube",
+            "Hoặc Mô phỏng 3.818 tin",
+        ]),
+        ("TẦNG 2: HÀNG ĐỢI", C_NAVY_MID, [
+            "Apache Kafka KRaft",
+            "Gánh tải cao, không mất tin",
+            "Tách tin lỗi & lưu tạm khi đứt mạng",
+        ]),
+        ("TẦNG 3: XỬ LÝ LUỒNG", C_NAVY, [
+            "PySpark Streaming",
+            "Định vị OSM (88.012 đường)",
+            "Gom cụm 400m & Xác thực 3 tầng",
+        ]),
+        ("TẦNG 4: KHO NÓNG", C_NAVY_MID, [
+            "Bộ nhớ đệm Redis (2,8 ms)",
+            "Cập nhật bản đồ tức thì",
+            "Mất Redis → Tệp dự phòng (98,7 ms)",
+        ]),
+        ("TẦNG 5: GIAO DIỆN", C_SAGE, [
+            "Bản đồ nhiệt 7 phân hệ",
+            "4 lớp màu + 122 điểm CSGT",
+            "Hiển thị bộ ba AI trực tiếp",
+        ]),
+    ]
+
+    w_st = 2.18
+    gap_st = 0.34
+    y_st = y + 0.06
+    h_st = 1.92
+
+    for i, (st_title, st_col, st_lines) in enumerate(stages):
+        sx = 0.54 + i * (w_st + gap_st)
+        card = s6.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(sx), Inches(y_st), Inches(w_st), Inches(h_st))
+        disable_shadow(card)
+        card.fill.solid()
+        card.fill.fore_color.rgb = C_WHITE if i == 2 else C_BG_CARD
+        card.line.color.rgb = st_col if i == 2 else C_BORDER_DK
+        card.line.width = Pt(1.8 if i == 2 else 1.0)
+
+        hdr = s6.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(sx), Inches(y_st), Inches(w_st), Inches(0.42))
+        disable_shadow(hdr)
+        hdr.fill.solid()
+        hdr.fill.fore_color.rgb = st_col
+        hdr.line.fill.background()
+        add_textbox(s6, sx + 0.04, y_st + 0.01, w_st - 0.08, 0.40, st_title,
+                    font_size=11.0, bold=True, color=C_WHITE, align=PP_ALIGN.CENTER)
+
+        add_bullets(s6, sx + 0.10, y_st + 0.48, w_st - 0.18, h_st - 0.52,
+                    [("", line) for line in st_lines],
+                    font_size=10.8, bullet_color=st_col, space_after=5.5)
+
+        if i < len(stages) - 1:
+            ax = sx + w_st + 0.05
+            ay = y_st + h_st / 2.0 - 0.13
+            arr = s6.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(ax), Inches(ay), Inches(0.24), Inches(0.26))
+            disable_shadow(arr)
+            arr.fill.solid()
+            arr.fill.fore_color.rgb = C_NAVY
+            arr.line.fill.background()
+
+    y_conn_top = y_st + h_st
+    y_split = y_conn_top + 0.15
+    y_bot_card = y_conn_top + 0.36
+    line_t = 0.03
+
+    trunk = s6.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(6.67 - line_t / 2), Inches(y_conn_top), Inches(line_t), Inches(0.16))
+    disable_shadow(trunk)
+    trunk.fill.solid()
+    trunk.fill.fore_color.rgb = C_NAVY
+    trunk.line.fill.background()
+
+    hbar = s6.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(3.54), Inches(y_split), Inches(9.80 - 3.54), Inches(line_t))
+    disable_shadow(hbar)
+    hbar.fill.solid()
+    hbar.fill.fore_color.rgb = C_NAVY
+    hbar.line.fill.background()
+
+    for bx_mid, b_col in [(3.54, C_OCHRE), (9.80, C_NAVY_MID)]:
+        darr = s6.shapes.add_shape(MSO_SHAPE.DOWN_ARROW, Inches(bx_mid - 0.12), Inches(y_split + 0.02), Inches(0.24), Inches(0.18))
+        disable_shadow(darr)
+        darr.fill.solid()
+        darr.fill.fore_color.rgb = b_col
+        darr.line.fill.background()
+
+    support_cards = [
+        ("Dịch vụ AI Đa phương thức 2 Nhánh (Cổng 8001 • 4/4 Hoạt động)", C_OCHRE, [
+            ("Nhánh nhanh (~35 ms): ", "PhoBERT trích trực tiếp địa điểm & mức ngập từ bài viết/báo chí."),
+            ("Nhánh sâu (Ảnh/Video): ", "CLIP nhìn ảnh + PhoWhisper bóc giọng nói + BARTpho tổng hợp ngữ cảnh."),
+        ]),
+        ("Kho Lưu trữ Lịch sử & Kết quả Kiểm chứng Hệ thống", C_NAVY_MID, [
+            ("Delta Lake chống trùng: ", "Lưu trữ lâu dài, đạt 0 bản ghi trùng qua kiểm thử tải 1.530 sự kiện."),
+            ("Định vị & kiểm thử: ", "Bản đồ OSM ngoại tuyến sai số 0 m (168 phường NQ 1685) • 70/70 test đạt."),
+        ]),
+    ]
+    w2, g2, h2 = 6.00, 0.26, 1.72
+    for idx, (ttl, col, buls) in enumerate(support_cards):
+        cx = 0.54 + idx * (w2 + g2)
+        tx, ty, tw, th = add_flat_card(s6, cx, y_bot_card, w2, h2, title=ttl,
+                                       fill_rgb=C_BG_CARD if idx == 0 else C_WHITE,
+                                       border_rgb=C_BORDER_DK, header_fill=col, title_size=12.8)
+        add_bullets(s6, tx, ty + 0.06, tw, th, buls, font_size=12.0, bullet_color=col, space_after=8.0)
+
+    add_bottom_strip(s6, y_bot_card + h2 + 0.14, [
+        ("5 Tầng khép kín", "Chạy thực tế trên Docker"),
+        ("4 / 4 Mô hình AI", "Nạp nội bộ ~5s, chạy thật"),
+        ("0 Bản ghi trùng", "Sẵn sàng demo trực tiếp"),
+    ])
+
+    # --------------------------------------------------------------------------
+    # SLIDE 7: MINH CHỨNG GIAO DIỆN VẬN HÀNH THỰC TẾ (DẪN SANG DEMO)
+    # --------------------------------------------------------------------------
+    s7 = add_blank_slide(
+        prs,
+        notes="Và đây là giao diện thực tế RadiNet đang vận hành với 4/4 mô hình AI kết nối xanh, bộ ba PhoBERT hiển thị trực tiếp và bản đồ 4 lớp màu rõ ràng. Ngay sau slide kết thúc, nhóm xin phép bật trình duyệt demo trực tiếp cho thầy xem!"
+    )
+    y = add_header(s7, "Minh chứng Hệ thống Đang Vận hành Thực tế", section_tag="PHẦN 2 • DEMO",
+                   subtitle="Giao diện điều hành 7 phân hệ (bản chuẩn hóa icon Lucide, 4 lớp màu bản đồ & AI PhoBERT chạy thật)")
+
+    add_picture_fitted(s7, FIG_DIR / "fig_se363_06_dashboard_ui.png", 0.54, y + 0.04, 8.58, 4.62, border=True)
+
+    callouts = [
+        ("1. Đã Chạy Thông suốt", "Kafka KRaft, PySpark, Redis và 4/4 mô hình AI đều đã kết nối xanh ONLINE."),
+        ("2. Bộ ba AI Trích trực tiếp", "PhoBERT bóc đúng cụm địa điểm & mức ngập ngay trên thẻ tin và popup bản đồ."),
+        ("3. Rõ ràng 4 Lớp màu", "Tách bạch điểm tuyến đường (đỏ), phường/xã (tím), Cổng 1022 (xanh) & 122 CSGT (vàng)."),
+    ]
+    for i, (ct, cd) in enumerate(callouts):
+        cy = y + 0.08 + i * 1.54
+        accent = C_NAVY if i % 2 == 0 else C_NAVY_MID
+        tx, ty, tw, th = add_flat_card(s7, 9.30, cy, 3.50, 1.38, title=ct, fill_rgb=C_BG_CARD,
+                                       border_rgb=C_BORDER, left_accent=accent, title_size=13.5)
+        add_textbox(s7, tx, ty - 0.02, tw, 0.72, cd, font_size=12.0, color=C_SLATE, align=PP_ALIGN.LEFT)
 
     # --------------------------------------------------------------------------
     # SLIDE 8: CẢM ƠN & HỎI ĐÁP
@@ -601,8 +686,13 @@ def main():
     prs = Presentation(str(TEMPLATE_PPTX))
     clear_existing_slides(prs)
     build_progress_slides(prs)
-    prs.save(str(OUT_PPTX))
-    print(f"[OK] SAVED_PROGRESS_PPTX={OUT_PPTX} ({OUT_PPTX.stat().st_size:,} bytes)")
+    target = OUT_PPTX
+    try:
+        prs.save(str(target))
+    except PermissionError:
+        target = OUT_DIR / "SE363.R11_Nhom9_Slide_BaoCaoTienDo_RadiNet_v2.pptx"
+        prs.save(str(target))
+    print(f"[OK] SAVED_PROGRESS_PPTX={target} ({target.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":

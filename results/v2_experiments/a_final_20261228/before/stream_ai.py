@@ -1,0 +1,147 @@
+"""Replay both archives through isolated Kafka/Redis. Set RN_WORK, RN_OUT and PYTHONPATH.
+Run in a fresh workspace with dedicated empty servers only. No crawler or live social media.
+"""
+import os, time, threading, sys, tempfile, urllib.request, json
+from collections import Counter
+from pathlib import Path
+from http.server import ThreadingHTTPServer
+from replay_ai import files, audit, geo, ev, health, save, read, out, source, summarize
+from kafka.admin import KafkaAdminClient, NewTopic
+from bigdata.streaming.structured_flood_stream import StructuredFloodStream, processing, HourlyReportCounts
+from bigdata.producers import social_producer as social
+from dashboard import server as dash
+import redis
+from uuid import uuid4
+
+def main():
+    h=health()
+    import hashlib
+    snap=files()
+    for name in ['bigdata/streaming/media_enrichment.py','bigdata/streaming/spark_flood_processor.py','bigdata/streaming/structured_flood_stream.py','pipeline/multimodal_streamer.py','pipeline/spatio_temporal_clusterer.py','dashboard/server.py','dashboard/index.html']:
+        snap[name]=hashlib.sha256(Path(name).read_bytes()).hexdigest()
+    if (out/'stream_inputs.json').is_file():
+        assert snap==read(out/'stream_inputs.json')
+    else:
+        save('stream_inputs.json',snap)
+    broker=os.environ['KAFKA_BOOTSTRAP_SERVERS']
+    assert broker=='127.0.0.1:9092' and processing.REDIS_PORT==dash.REDIS_PORT==16401
+    cache=redis.Redis(host='127.0.0.1',port=16401,decode_responses=True)
+    if cache.dbsize(): raise RuntimeError('Use fresh Redis')
+    topic='rn-'+uuid4().hex
+    with KafkaAdminClient(bootstrap_servers=broker) as admin:
+        from kafka.errors import CoordinatorNotAvailableError
+        for attempt in range(12):
+            try:
+                admin.list_group_offsets(topic)
+                break
+            except CoordinatorNotAvailableError:
+                if attempt == 11:raise
+                time.sleep(1)
+        admin.create_topics([NewTopic(topic,3,1)])
+    root=Path(tempfile.mkdtemp(dir=os.environ['RN_WORK']))
+    print('workspace',root,'topic',topic,flush=True)
+    data=root/'data'
+    data.mkdir()
+    processing.DATA_DIR=str(data)
+    processing.LAKEHOUSE_DIR=str(data/'lakehouse/flood_events')
+    processing.STREAM_STATE_FILE=str(data/'live_stream_state.json')
+    processing.DLQ_FILE=str(data/'dlq.jsonl')
+    processing.CHECKPOINT_DIR=str(data/'lakehouse/_checkpoints/native_stream')
+    social.ROOT_DIR=dash.ROOT_DIR=str(root)
+    dash.GLOBAL_STATE['mode']='simulation'
+    sys.path.insert(0,str(out.parent))
+    import sample
+    labels={x['id']:x['label'] for x in read(out.parent/'draw_labels.json')['rows']}
+    rows=[dict(x,is_real_flood=labels[x['id']]) for x in read(out.parent/'draw.json')]
+    events=[dict(id=x['id'],canonical_id='sim_'+x['id'],text=sample.get(x),platform=x['platform'],
+                 historical_timestamp=x['timestamp'],crawler_source='simulation_replayer',media_type='text') for x in rows]
+    assert len(rows)==len(labels)==240
+    os.chdir(root)
+    stream=StructuredFloodStream('simulation')
+    stream.spark.sparkContext.setLogLevel("ERROR")
+    server=ThreadingHTTPServer(('127.0.0.1',8051),dash.HeatmapRequestHandler)
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    try:
+        assert stream.redis_client is not None
+        roll=HourlyReportCounts(stream.spark,stream.delta_path,root/'hourly',root/'hourly-checkpoint')
+        roll.prepare()
+        producer=social.SocialKafkaProducer(broker)
+        assert producer.producer is not None
+        # Avoid using an existing crawler's state for fallback or consuming an unrelated topic.
+        t0=time.time()
+        ordered=sorted(events,key=lambda e:e['historical_timestamp'] or 0)
+        for i,e in enumerate(ordered):
+            e['create_time']=int(t0)-(len(events)-i)*60
+            assert producer.publish_event(topic,e)
+        producer.producer.flush()
+        assert not producer.buffered_count
+        producer.producer.close()
+        print('Published',len(events),flush=True)
+        query=stream.start_query(broker,[topic],topic,available_now=True)
+        if not query.awaitTermination(1000): raise TimeoutError('Spark did not finish')
+        progress=[dict(batch=int(b['batchId']),input=int(b['numInputRows']),duration_ms=int(b['durationMs']['triggerExecution'])) for b in query.recentProgress if b['numInputRows']]
+        print('progress',progress,flush=True)
+        frame=stream.spark.read.format('delta').load(stream.delta_path.as_uri())
+        records=[json.loads(x.report_json) for x in frame.select('report_json').collect()]
+        db={e['id']:e for e in records}
+        assert len(db)==len(records)
+        print('delta',len(db),flush=True)
+        hourly=roll.start(available_now=True)
+        if hourly is None or not hourly.awaitTermination(180):raise RuntimeError('No hourly query')
+        with urllib.request.urlopen('http://127.0.0.1:8051/api/realtime-heatmap',timeout=20) as res:
+            api=json.load(res)
+        snapshot=read(data/'live_stream_state.json')
+        ids=lambda events:{x['canonical_id'] for x in events}
+        api_ids=ids(api['events'])
+        with urllib.request.urlopen('http://127.0.0.1:8051/api/review-events',timeout=20) as res:
+            review=json.load(res)
+        pending=ids(review['events'])
+        hot=api_ids|pending
+        assert not api_ids & pending and len(pending)==api['review_count']
+        assert api['served_from']==review['served_from']=='redis'
+        assert hot==ids(snapshot['events'])==set(cache.zrange('flood:timeline:zset',0,-1))
+        assert api_ids==set(cache.zrange('flood:geo:index',0,-1))
+        for group,allowed in [(api,{'confirmed'}),(review,{'suspect','unverified'})]:
+            for e in group['events']:
+                assert e['veracity']['status']==db[e['id']]['veracity']['status'] in allowed
+                for cid in e['report_ids']:
+                    assert db[cid.removeprefix('sim_')]['veracity']['status'] in allowed
+        members={cid for e in api['events'] for cid in e['report_ids']}
+        from consensus import audit
+        save('consensus.json',audit(root,final=True))
+        details=[]
+        for row in rows:
+            uid=row['id']
+            e=db.get(uid,{})
+            loc=e.get('location',{})
+            ver=e.get('veracity',{})
+            content=ver.get('content_check',{})
+            line=dict(id=uid,persisted=bool(e),on_map='sim_'+uid in api_ids,in_alert_cluster='sim_'+uid in members,review_root='sim_'+uid in pending,level=loc.get('precision','unresolved'),
+                      street=loc.get('street'),ward=loc.get('ward'),status=ver.get('status','not_served'),
+                      model=ver.get('scoring_model'),ai=content.get('source'),branch=content.get('branch'),
+                      fallback=content.get('fallback_reason'),weather=(ver.get('weather_check') or {}).get('checked',False))
+            line.update(is_real_flood=row['is_real_flood'],scores=ver.get('component_scores'),reason=content.get('content_reason'),
+                        confidence=ver.get('confidence_score'),evidence=ver.get('evidence_count'))
+            details.append(line)
+        v=[x for x in details if x['is_real_flood'] is not None]
+        count=lambda key:dict(Counter(str(x[key]) for x in details if x['persisted']))
+        result=dict(health=h,scope='simulation, text, synthetic 60s interarrival, historical weather when timestamp available. Missing location not served; no live crawl',
+                    kafka_input=len(events),progress=progress,raw_files=len(list((data/'lakehouse/raw_reports').rglob('*.jsonl'))),
+                    normalized_files=len(list((data/'lakehouse/flood_events').rglob('report-*.jsonl'))),delta_rows=len(db),
+                    hourly_input=sum(int(b['numInputRows']) for b in hourly.recentProgress),redis_dashboard_events=len(api_ids),
+                    dashboard_from=api['served_from'],dashboard_file_redis_ids_equal=True,review_count=len(pending),hot_count=len(hot),elapsed_s=round(time.time()-t0,2),
+                    ai=count('ai'),branches=count('branch'),models=count('model'),fallback=count('fallback'),weather=count('weather'),
+                    a2=dict(persisted=sum(x['persisted'] for x in v),all_inputs=summarize(v),only_persisted=summarize([x for x in v if x['persisted']])))
+        assert result['raw_files']==result['kafka_input']==sum(x['input'] for x in progress)==240
+        assert result['hourly_input']==len(db)==result['normalized_files']
+        assert len(v)==sum(x is not None for x in labels.values())
+        print(result,flush=True)
+        save('stream.json',dict(summary=result,rows=details))
+    finally:
+        server.shutdown()
+        server.server_close()
+        stream.stop()
+        with KafkaAdminClient(bootstrap_servers=broker) as admin:
+            admin.delete_topics([topic])
+if __name__=='__main__':
+    main()

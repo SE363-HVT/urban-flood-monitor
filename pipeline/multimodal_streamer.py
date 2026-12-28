@@ -55,8 +55,8 @@ def stream_audio_in_memory(video_url: str, target_sample_rate: int = 16000) -> O
         "-f", "bestaudio/best",        # Chỉ lấy luồng âm thanh
         "--no-playlist",
         "--quiet",
-        "--no-warnings",
-        video_url
+        "--no-warnings", "--socket-timeout", "4", "--retries", "0",
+        "--fragment-retries", "0", "--", video_url
     ]
 
     # Lệnh FFmpeg nhận pipe:0 và giải mã trực tiếp thành WAV PCM 16kHz mono ra pipe:1
@@ -64,6 +64,7 @@ def stream_audio_in_memory(video_url: str, target_sample_rate: int = 16000) -> O
         ffmpeg_bin,
         "-v", "error",
         "-i", "pipe:0",
+        "-t", "30",
         "-ar", str(target_sample_rate),
         "-ac", "1",
         "-c:a", "pcm_s16le",
@@ -78,7 +79,7 @@ def stream_audio_in_memory(video_url: str, target_sample_rate: int = 16000) -> O
         p_yt = subprocess.Popen(
             yt_command,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE
+            stderr=subprocess.DEVNULL
         )
 
         # Kết nối trực tiếp pipe giữa yt-dlp stdout -> FFmpeg stdin -> RAM stdout
@@ -93,8 +94,7 @@ def stream_audio_in_memory(video_url: str, target_sample_rate: int = 16000) -> O
         if p_yt.stdout:
             p_yt.stdout.close()
 
-        wav_bytes, _ = p_ffmpeg.communicate(timeout=60)
-        p_yt.wait(timeout=10)
+        wav_bytes, _ = p_ffmpeg.communicate(timeout=12)
 
         if p_ffmpeg.returncode == 0 and wav_bytes and len(wav_bytes) > 1024:
             return wav_bytes
@@ -105,22 +105,12 @@ def stream_audio_in_memory(video_url: str, target_sample_rate: int = 16000) -> O
             if p and p.poll() is None:
                 try:
                     p.kill()
+                    p.wait(timeout=1)
                 except Exception:
                     pass
 
-    # Cơ chế dự phòng (Fallback): Chỉ chạy yt-dlp thuần nếu pipeline pipe có trục trặc
-    try:
-        p_fallback = subprocess.Popen(
-            yt_command,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE
-        )
-        audio_data, _ = p_fallback.communicate(timeout=45)
-        if p_fallback.returncode == 0 and audio_data:
-            return audio_data
-    except Exception:
-        pass
-
+    # wave.open requires decoded WAV. Returning raw video bytes would trigger a
+    # second download and still fail decoding.
     return None
 
 
@@ -133,7 +123,8 @@ def stream_thumbnail_in_memory(video_url: str) -> Optional[bytes]:
         return None
 
     ydl_opts = {
-        'skip_download': True,
+        'skip_download': True, 'noplaylist': True,
+        'socket_timeout': 4, 'retries': 0, 'extractor_retries': 0,
         'quiet': True,
         'no_warnings': True,
     }
@@ -148,8 +139,9 @@ def stream_thumbnail_in_memory(video_url: str) -> Optional[bytes]:
                     thumb_url,
                     headers={'User-Agent': 'Mozilla/5.0'}
                 )
-                with urllib.request.urlopen(req, timeout=15) as resp:
-                    return resp.read()
+                with urllib.request.urlopen(req, timeout=4) as resp:
+                    data = resp.read(5 * 1024 * 1024 + 1)
+                    return data if len(data) <= 5 * 1024 * 1024 else None
     except Exception:
         pass
 

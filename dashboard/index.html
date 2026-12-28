@@ -1889,6 +1889,11 @@
                     </div>
 
                     <div id="tab-content-feed" class="tab-content">
+                        <details id="review-panel" style="margin: 0 0 14px; font-size: 13px;">
+                            <summary style="cursor:pointer">Chờ kiểm chứng (<span id="review-count">0</span>)</summary>
+                            <p>Những tin này chưa được đưa lên bản đồ cảnh báo.</p>
+                            <ul id="review-list" style="padding-left:18px;max-height:260px;overflow:auto"></ul>
+                        </details>
                         <div id="feed-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
                     </div>
                 </div>
@@ -2280,11 +2285,37 @@
         }
 
         // Tải sự kiện thời gian thực
+        const reviewPanel = document.getElementById('review-panel');
+        let reviewLoading = false;
+        async function refreshReview() {
+            if (!reviewPanel.open || reviewLoading) return;
+            reviewLoading = true;
+            const list = document.getElementById('review-list');
+            try {
+                const response = await fetch('/api/review-events');
+                if (!response.ok) throw new Error(response.status);
+                const { events } = await response.json();
+                list.replaceChildren(...events.map(event => {
+                    const item = document.createElement('li');
+                    item.textContent = [event.veracity?.status_label || 'Chưa kiểm chứng',
+                        event.location?.display_name, event.text || event.title].filter(Boolean).join(' · ');
+                    return item;
+                }));
+            } catch {
+                list.textContent = 'Không tải được danh sách chờ kiểm chứng.';
+            } finally {
+                reviewLoading = false;
+            }
+        }
+        reviewPanel.addEventListener('toggle', refreshReview);
+
         async function fetchRealtimeEvents() {
             try {
                 const response = await fetch('/api/realtime-heatmap');
                 const data = await response.json();
                 
+                document.getElementById('review-count').textContent = data.review_count || 0;
+                refreshReview();
                 currentEvents = data.events || [];
                 serverCurrentMode = (data.mode || 'simulation').toLowerCase();
                 
@@ -2302,7 +2333,7 @@
 
                 // CHỐNG LAG: Tạo chữ ký băm kiểm tra sự thay đổi của tập dữ liệu
                 const newSignature = `${serverCurrentMode}_${currentEvents.length}_` + 
-                    currentEvents.map(e => `${e.canonical_id || e.id || ''}_${e.create_time || e.timestamp || ''}_${e.report_count || 1}_${e.incident_status || ''}_${e.incident_updated_at || ''}_${e.report_version || ''}`).join('|');
+                    currentEvents.map(e => `${e.canonical_id || e.id || ''}_${e.create_time || e.timestamp || ''}_${e.report_count || 1}_${e.incident_status || ''}_${e.incident_updated_at || ''}_${e.report_version || ''}_${e.media_enrichment?.state || ''}`).join('|');
 
                 // CHỈ VẼ LẠI MAP VÀ DOM KHI DỮ LIỆU THỰC SỰ THAY ĐỔI
                 if (newSignature !== lastEventsSignature) {
@@ -2744,9 +2775,14 @@
                 } else if (contentCheck.source === 'heuristic_baseline') {
                     modelSource = 'Heuristic Fallback';
                 }
-                const tripletConf = primaryTriplet.confidence !== undefined 
-                    ? Math.round(primaryTriplet.confidence * 100) 
-                    : (vScore || 99);
+                const tripletConf = Number.isFinite(primaryTriplet.confidence)
+                    ? ' · ASTE ' + Math.round(primaryTriplet.confidence * 100) + '%' : '';
+                const mediaStatus = {
+                    pending: 'Đang xử lý tư liệu', completed: 'Đã phân tích tư liệu',
+                    unavailable: 'Tư liệu không khả dụng', failed: 'Lỗi xử lý tư liệu',
+                    queue_full: 'Hàng đợi tư liệu đầy', expired: 'Quá thời gian chờ',
+                    no_evidence: 'Không đọc được ảnh hoặc âm thanh'
+                }[ev.media_enrichment?.state];
 
                 let polarityLabel = '<span class="sdot red"></span> Cực kỳ tiêu cực';
                 let polBadgeBg = 'rgba(239, 68, 68, 0.2)';
@@ -2813,7 +2849,7 @@
                                     ${IC.tag(12, '#38bdf8')} <span>NHẬN DIỆN AI (ASTE TRIPLET)</span>
                                 </span>
                                 <span style="background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); padding: 1px 6px; border-radius: 4px; font-size: 9.5px; font-weight: 700; white-space: nowrap;">
-                                    ${modelSource} - ${tripletConf}%
+                                    ${modelSource}${tripletConf}${mediaStatus ? ' · ' + mediaStatus : ''}
                                 </span>
                             </div>
                             <div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 11px;">

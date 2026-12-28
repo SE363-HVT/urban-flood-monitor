@@ -1,0 +1,120 @@
+--- a/core/gazetteer.py
++++ b/core/gazetteer.py
+@@ -2167,6 +2167,8 @@
+ 
+ def _contains_outside_place(text):
+     masked = _PUBLISHER_CREDIT.sub(" ", _SIMILE_OUTSIDE_RE.sub(" ", text))
++    if re.search(r"#(?:haiphong|hảiphòng|cantho|cầnthơ|vinhlong|vĩnhlong)(?:news|tv|24h)\b", masked):
++        return True
+     if "đại lộ thăng long" in masked and "vành đai 3" in masked:
+         return True
+     return any(_location_keyword_pattern(place).search(masked) for place in OUT_OF_SCOPE_LOCATIONS)
+@@ -2521,9 +2523,14 @@
+     use_aliases = not official and not any(
+         _location_keyword_pattern(name).search(clean_text) for name in RESOLVER.ambiguous_names
+     )
++    # Clause 78 of the local administrative dataset includes all of former
++    # Thảo Điền. Only use this alias after explicit street/ward resolution.
++    former = re.search(r"\b(?:thảo điền|thao dien)\b", clean_text) if not official else None
++    if former:
++        official = {u["ward"]: u for u in ADMIN_HOTSPOTS if u["ward"] == "Phường An Khánh"}
+     for u in official.values() if official else (ADMIN_HOTSPOTS if use_aliases else []):
+         if len(official) == 1:
+-            keywords = [normalize_text(u["ward"]), name_key(u["ward"])]
++            keywords = [former.group()] if former else [normalize_text(u["ward"]), name_key(u["ward"])]
+         elif official:
+             keywords = []
+         else:
+@@ -2669,6 +2676,8 @@
+             return []
+ 
+     found_spots, road_mentioned = ([], False) if multiple_wards else _match_streets(clean_text, max_spots, mentions)
++    if not re.search(r"\b(?:đường|duong|đ\.|d\.)\s+(?:thảo điền|thao dien)\b", clean_text):
++        found_spots = [m for m in found_spots if road_key(m.get("street") or "") != "thao dien"]
+     if found_spots:
+         return found_spots
+ 
+--- a/pipeline/incident_score.py
++++ b/pipeline/incident_score.py
+@@ -80,6 +80,37 @@
+ _DRY = re.compile(r"\b(?:khô ráo|không (?:bị )?ngập|hết ngập|nước đã rút)\b")
+ 
+ 
++
++# Weak words such as "tràn" and "thất thủ" also occur in unrelated posts.
++# Keep a genuine observation elsewhere in the same post.
++_WATER_CONTEXT = re.compile(
++    r"\b(?:mưa|triều cường|nước (?:dâng|lên|ngập|tràn|rút)|lũ|lụt|"
++    r"ngập (?:sâu|nặng|nước|úng|đường|nhà)|lội nước|lút bánh|biển nước)\b"
++)
++_FIGURATIVE = re.compile(
++    r"\b(?:ngập (?:tràn|ngụa|nhân|răng|kệ|quà|sắc|ánh sáng|trong (?:show|việc|hoa|niềm))|"
++    r"tràn ngập|ngập (?:cảm xúc|hạnh phúc|niềm vui|nỗi nhớ)|ngập [^.!?]{0,16}nước mắt)\b"
++)
++_NON_REPORT = re.compile(
++    r"\b(?:chống ngập|dự án [^.!?]{0,45}ngập|cứ mưa là ngập|"
++    r"nguy cơ [^.!?]{0,65}(?:lụt|ngập)|có (?:bị )?ngập (?:không|ko|k|kg)|"
++    r"(?:bao giờ|khi nào) [^.!?]{0,35}hết ngập)\b"
++)
++_FORECAST_COMMENT = re.compile(
++    r"\b(?:lại|đã|đang|vẫn) ngập\b[^.!?]{0,100}\b(?:so với|khác với) dự báo\b"
++)
++
++
++def _non_flood_context(prose):
++    if _WATER_CONTEXT.search(prose):
++        return False
++    if _FIGURATIVE.search(prose):
++        return True
++    if re.search(r"\b(?:ngập|lội|lút|thành sông|hóa sông|hoá sông)\b", prose):
++        # A capitalized person's name can be the subject of a verb.
++        return bool(re.search(r"\bngập (?:vô cùng|rất|đã) (?:thán phục|vui|cảm động|nói|chia sẻ|cho biết)\b", prose))
++    return bool(re.search(r"\b(?:thất thủ|tràn)\b", prose))
++
+ def _has_current_report(text):
+     text = re.sub(r"\btp\.\s*", "tp ", text)
+     for clause in re.split(r"[!?;\n]+|(?<!\btp)\.(?=\s)", text):
+@@ -101,11 +132,32 @@
+     if _stale_clip(lower, published_at):
+         return 0.15, "stale_clip"
+     prose = re.sub(r"#\w+", " ", lower)
++    if _non_flood_context(prose):
++        return 0.25, "non_flood_context"
++    # A report of disruption may also discuss prevention. A proposed
++    # project alone is insufficient, and a projected impact is not observed.
++    present_impact = (
++        not _MODAL.search(prose) and not _DRY.search(prose)
++        and not _GENERAL.search(prose) and not _FORECAST.search(prose)
++        and bool(_IMPACT.search(prose) or re.search(
++            r"\b(?:mưa lớn|triều cường)\b.{0,70}\bngập (?:sâu|nặng)\b", prose
++        ))
++    )
++    if _NON_REPORT.search(prose) and not (present_impact or _OBSERVED.search(prose) or _has_current_report(prose)):
++        return 0.35, "non_event_or_outlook"
++    if (_FORECAST_COMMENT.search(prose) and not _DRY.search(prose)
++            and not _FORECAST.search(prose) and not _GENERAL.search(prose)
++            and not re.search(r"\b(?:sẽ|nguy cơ|nếu|có thể|chưa|không|dự báo .*ngập)\b", prose)):
++        return 0.80, "reported_before_forecast_comment"
+     if _GENERAL.search(prose) and not _OBSERVED.search(prose):
+         return 0.35, "recurring_or_historical"
+     if not re.search(r"\b(?:ngập\w*|lụt|lội|bì bõm|tràn|chết máy|nước dâng|lút|thất thủ|"
+                      r"nước lên|thành sông|biển nước|chảy xiết|dắt bộ|tắt máy|hóa sông|hoá sông)\b", prose):
+         return 0.25, "no_observation"
++    # A separate prevention proposal must not erase a reported impact.
++    if (present_impact and _NON_REPORT.search(prose)
++            and re.search(r"\b(?:ngập sâu|ngập nặng|lội nước)\b[^.!?]*[.!?]+\s+[^.!?]*\bchống ngập\b", prose)):
++        return 0.80, "observed_before_prevention"
+     if _NON_EVENT.search(lower) and not _OBSERVED.search(lower):
+         return 0.25, "generic_or_figurative"
+     # Keep a forecast or a dry area from masking a separate observed event.
+--- a/pipeline/veracity_checker.py
++++ b/pipeline/veracity_checker.py
+@@ -588,7 +588,7 @@
+                 "confidence_score": total_confidence,
+                 "linear_baseline_score": linear_baseline_score,
+                 "scoring_model": "calibrated_logistic_cv5_v2",
+-                "decision_policy": "semantic_text_v5",
++                "decision_policy": "semantic_text_v7",
+                 "component_scores": {
+                     "content_score": round(content_score, 4),
+                     "weather_score": round(weather_score, 4),

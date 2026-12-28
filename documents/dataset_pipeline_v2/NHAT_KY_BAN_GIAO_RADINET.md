@@ -1,0 +1,169 @@
+# Nhật ký bàn giao RadiNet · Thuận, Codex và Antigravity
+
+Đọc từ mục mới nhất ở cuối file khi tiếp tục công việc. Phần đầu ghi lại lịch sử Đợt A dựa trên nhật ký, mã nguồn và tệp đo đã lưu. Các mục sau chỉ ghi nối tiếp. Kết quả cũ thể hiện đúng thời điểm đo, kể cả khi có bản mới.
+
+[Báo cáo Đợt A1 và A2](BaoCao_KiemDinh_DinhVi_Va_XacNhanNgap_RadiNet_A1_A2.pdf) · [Lộ trình](HUONG_DAN_LO_TRINH_GAN_NHAN_VA_SUA_DO_AN_THEO_GOP_Y_THAY.md) · [Kế hoạch và số đo](KE_HOACH_THUC_HIEN_GIAI_DOAN_8_10_THUC_NGHIEM_VA_CHAY_MODEL.md)
+
+## Quy ước phối hợp
+
+- Mỗi lần nâng cấp, tích hợp, kiểm thử hoặc đo chỉ số, thêm một mục cuối file này. Mỗi lần đo mới cũng ghi nối tiếp vào cả hai nhật ký liên kết ở trên. Không xóa số bất lợi. Muốn sửa hoặc xóa dữ liệu đã khóa phải có sự đồng ý của Thuận. Nếu phát hiện sai, ghi bổ sung lý do, dẫn đến mục cũ và kết quả kiểm tra lại.
+- Tách kết quả dùng để tìm lỗi khỏi kết quả đo trên bài chưa xem. Nêu ai gán nhãn, cỡ mẫu trước và sau loại, dữ liệu trùng, điều kiện chạy, ngưỡng, kết quả trước/sau và giới hạn. Chỉ ghi đã chạy khi có minh chứng. Giữ phân công nhóm trong tài liệu riêng.
+- Mẫu mục mới có thể sao chép từ khung sau.
+
+```markdown
+### Ngày giờ Việt Nam · Người thực hiện · Task · Phiên bản
+- Mục tiêu và lỗi đã thấy
+- Thay đổi, file liên quan và trạng thái tích hợp
+- Cách kiểm tra, mẫu, nguồn nhãn, môi trường và ngưỡng
+- Kết quả trước → sau, số đếm, lỗi mới và lượt không đạt
+- File minh chứng, lệnh kiểm tra, nơi đã đồng bộ số liệu
+- Kết luận và việc còn mở
+```
+
+## Bốn thư mục trong results/v2_experiments
+
+| Thư mục cần giữ | Mở khi cần biết | Tệp bắt đầu |
+| --- | --- | --- |
+| [ai_check_20261227](../../results/v2_experiments/ai_check_20261227/) | Vì sao bật AI ban đầu lại báo nhầm nhiều? | [Luồng đầu](../../results/v2_experiments/ai_check_20261227/stream.json) |
+| [ai_integrated_20261227](../../results/v2_experiments/ai_integrated_20261227/) | Năm cải tiến đầu thay đổi kết quả thế nào? | [So từng bài](../../results/v2_experiments/ai_integrated_20261227/matched/paired.json) |
+| [a1_a2_review_20261227](../../results/v2_experiments/a1_a2_review_20261227/) | 11 lỗi gốc, 40 bài thăm dò, các mẫu 83, 100 và 150 được chọn ra sao? | [Hướng dẫn](../../results/v2_experiments/a1_a2_review_20261227/README.md) |
+| [a_final_20261228](../../results/v2_experiments/a_final_20261228/) | Chạy Docker, so sánh trước/sau và kiểm tra 320 bài bổ sung | [Hướng dẫn](../../results/v2_experiments/a_final_20261228/README.md) · [Kết quả](../../results/v2_experiments/a_final_20261228/results.json) |
+
+Tại ngày 28/12, bốn thư mục chiếm khoảng 6,4 MiB. Có 283 tệp được liệt kê trong bốn bảng kiểm SHA-256 và 4 tệp manifest. Không đổi tên, di chuyển hoặc gộp các thư mục vì công cụ đối chiếu dùng đường dẫn tương đối.
+
+## Lịch sử thực hiện
+
+### 26–27/12/2026 · Mốc kế thừa từ Antigravity và yêu cầu của Thuận
+
+- [Báo cáo chốt dataset](BaoCao_QuyTrinh_ChuanHoa_Dataset_RadiNet_v2.pdf) ngày 26/12 là tài liệu gốc. Thuận yêu cầu giữ nguyên phần Antigravity, chỉ tham khảo hình thức báo cáo. Đợt A bám góp ý 3.4 và 3.5 trong [nhận xét của thầy](../../Nhóm%2009%20-%20RadiNet%20–%20giám%20sát%20ngập%20đô%20thị%20TP.HCM%20bằng%20dữ%20liệu%20đa%20nguồn.docx).
+- T-A1 mở rộng 16 mẫu lên 200 bài (60 bài báo, 140 bài mạng xã hội). [Bản định vị trước vá](../../results/v2_experiments/geolocation_200_ci_v1_before_fix.json) đúng cấp 78,00% khi dùng OSM. [Sau vá gốc](../../results/v2_experiments/geolocation_200_ci.json) đạt 193/200, tức 96,50%. Kiểm tra hình học đường, địa danh đồng âm và địa giới sau sáp nhập.
+- T-A2 dùng 100 bài ngập và 100 bài đối chứng. [Kết quả đã khóa](../../results/v2_experiments/veracity_logreg_200.json) ở cùng ngưỡng 0,50 cho thấy F1 đặt tay 86,84%, Logistic Regression kiểm định chéo 5 phần 95,43%. Báo nhầm 29 → 3, bỏ sót 1 → 6. Khi chạy hệ thống, điểm nội dung phải trên 0,45, sau đó xét ngưỡng 0,75 hoặc ít nhất 3 báo cáo tính cả bài hiện tại.
+- Phạm vi tiếp quản là phần Thuận làm T-A1 và T-A2. Không thay script huấn luyện của Hưng. T-A3 và thí nghiệm mô hình mới cần kết quả huấn luyện riêng. Không dùng các số ở đây thay cho F1 trích xuất bộ ba ASTE.
+
+### 27/12/2026 · Thuận và Codex · Đo khi bật AI lần đầu
+
+- Thuận yêu cầu kiểm tra cả hệ thống, cho phép tích hợp cải tiến có kiểm chứng. Chạy CPU với PhoBERT, BARTpho, CLIP và PhoWhisper. Các lượt phát lại bài chữ dùng nhánh xử lý văn bản. Video chỉ thử riêng.
+- T-A1 đúng cấp 193/200, đúng đường 39/40 và phường/xã 11/12. T-A2 gọi trực tiếp F1 66,67%, báo nhầm 82 bài. Qua Kafka và Spark F1 74,59%, báo nhầm 53, bỏ sót 9. 167/200 bài được chuyển tới AI. Bài thiếu vị trí vẫn có trong mẫu chấm.
+- Phát hiện việc có bộ ba ASTE làm tăng điểm nội dung quá mức. 173 bài có bộ ba đều được xác nhận khi gọi trực tiếp. Trong phép đối chứng chỉ đổi cách chấm văn bản, F1 trực tiếp đạt 94,24%. [Dữ liệu gốc](../../results/v2_experiments/ai_check_20261227/a2.json).
+
+### 27/12/2026 · Codex · Tích hợp năm cải tiến và đo lại
+
+1. Tách điểm bằng chứng ngập khỏi kết quả ASTE trong [dịch vụ AI](../../bigdata/ai_service/ai_microservice.py), [chấm nội dung](../../pipeline/incident_score.py) và [xác minh](../../pipeline/veracity_checker.py). Giữ hệ số học và ngưỡng.
+2. Tách cảnh báo đã xác nhận khỏi danh sách chờ và bài bị bác bỏ trong [gom nhóm](../../pipeline/spatio_temporal_clusterer.py), [API](../../dashboard/server.py) và [giao diện](../../dashboard/index.html). Trước đó có 65 bài không báo ngập được chọn để mô tả một điểm, trong đó 51 bài được xác nhận nhầm. Sau vá còn 1 và 1. Số nhóm bị bác bỏ vẫn hiện trên bản đồ giảm 30 → 0.
+3. [Định vị](../../core/gazetteer.py) dùng hashtag viết liền có căn cứ địa giới. #hunglongbinhchanh sửa GEO_019 thành Xã Hưng Long. Đúng cấp 194/200, đường 39/40, phường/xã 12/12. Không tự tách mọi chuỗi hoặc suy ra vị trí khi tên còn mơ hồ.
+4. Chuyển xử lý đa phương tiện sang [luồng nền](../../bigdata/streaming/media_enrichment.py), giữ quyết định ban đầu. Lượt thử cục bộ có bản ghi đầu sau 0,115 giây và bổ sung ở 5,793 giây. Không suy ra độ chính xác video từ mẫu này.
+5. [Luồng Spark](../../bigdata/streaming/spark_flood_processor.py) từng dùng 33/97 liên kết với tin đăng sau. Đã sửa thứ tự đồng thuận và kiểm tra lại với thời tiết đối chứng. Kafka nhận 400, 354 bài đi qua AI và Delta. F1 trực tiếp và qua Spark đều 94,24%, báo nhầm 1, bỏ sót 10. Đạt 92 kiểm thử tự động cùng 1 kiểm thử Spark theo giờ. [Đối soát](../../results/v2_experiments/ai_integrated_20261227/matched/integrity.json).
+
+### 27–28/12/2026 · Codex · Rà lỗi và so sánh v3, v4, v5
+
+- [Rà đủ 11 bài](../../results/v2_experiments/a1_a2_review_20261227/review11.json). Phân biệt đợi nước rút với đã rút, dự báo với quan sát, tác động đến đi lại, nguồn ghi bản quyền với địa danh ngoài vùng và ngày clip với ngày đăng. Giữ nhãn VER_156 dù “ngập rác” chưa đủ căn cứ. Sửa đúng 9 lỗi cũ, còn VER_156 và VER_158, thêm VER_039. Giữ nguyên kết quả cả ba lần.
+- [Đọc lại 40 bài](../../results/v2_experiments/a1_a2_review_20261227/review40.json) bằng cùng trợ lý, 34 nhãn tạm đủ chấm, 6 chưa rõ. Không gọi là hai người chấm độc lập. Lượt thăm dò trước tích hợp đạt 63,64%.
+
+| Tập chấm | v3 | v4 | v5 | Cách hiểu |
+| --- | ---: | ---: | ---: | --- |
+| 200 bài gốc | 94,24% | 98,99% | 98,48% | F1 trực tiếp và qua Spark trùng nhau |
+| 34/40 | 70,27% | 100% | 100% | Đã dùng tìm lỗi |
+| 75/83 | 32,00% | 41,67% | 92,31% | Phát lại khâu quyết định cùng thời tiết, dùng sửa v5 |
+| 88/100 | 63,49% | 63,49% | 65,57% | Tách đến lúc khóa v5, sau đó dùng sửa v6 |
+
+- Lượt phát lại đầu trên 100 bài dừng do thiếu nguồn AI. Lượt sau đạt kiểm tra. V5 còn 18 lần báo nhầm và 3 ca bỏ sót trong 88 bài. Trên luồng gốc 400 bài, đối chiếu 197 nhóm cảnh báo và 11 nhóm chờ, 0/96 liên kết dùng bài đăng sau. Chạy lại 97 kiểm thử cùng 1 kiểm thử Spark. [Tổng hợp](../../results/v2_experiments/a1_a2_review_20261227/results.json).
+- Bổ sung 150 bài ngẫu nhiên trong 1.210 bài, đúng cấp 133/150, đường 20/23. Thử riêng 150 tên rút từ 168 đơn vị hành chính trong câu mẫu, đúng 150/150. Phân biệt phép đo này với độ chính xác trên văn bản tự nhiên. Thuận yêu cầu bỏ hai đoạn phân công và giải thích cách chọn bài hiển thị trên bản đồ. Chỉ điều chỉnh phần Codex được cho phép. [Phiếu cũ](../../results/v2_experiments/a1_a2_review_20261227/Tom_Tat_TA1_TA2.pdf).
+
+### 28/12/2026 · Codex · Chạy lại Docker bigdata, sửa ba nhóm lỗi, chốt v7
+
+- Sau lượt đối chiếu ngoại tuyến lúc Docker tắt, đã khởi động Kafka, Kafka UI và Redis. Dùng topic kiểm thử và Redis riêng cho từng lần đo. Spark, Delta, Dashboard và AI trên Windows. Không tác động dữ liệu đang phục vụ. Sau đo đã dừng dịch vụ thử tạm, giữ ba dịch vụ Docker của dự án.
+- [Thay đổi mã](../../results/v2_experiments/a_final_20261228/changes.diff) xử lý nghĩa bóng, địa danh và dự báo. Ví dụ “ngập nhân” trong bài món ăn, phân biệt khu Thảo Điền và đường Thảo Điền, nhận ra bài vừa kể đang ngập vừa bình luận về dự báo. [Đã xử lý 21/21 lỗi cũ](../../results/v2_experiments/a_final_20261228/review21.json). F1 88 bài tăng lên 100% sau khi dùng để sửa. Hai nhóm 34 và 75 bài giữ 100% và 92,31%.
+- Lần đầu rút 240 bài từ 404 ứng viên. 189 bài đủ nhãn. F1 v5 → v6 → v7 là 79,21% → 80,00% → 80,61%. Báo nhầm 18 → 13 → 13, bỏ sót 24 → 26 → 25. V7 khôi phục bằng chứng đang ngập trong bài bàn giải pháp. Sau lần sửa cuối còn ba trường hợp bất lợi DEC_036, DEC_184, DEC_232. Khoảng chênh F1 v7 so v5 từ −1,55 đến +4,36 điểm phần trăm, chưa đủ chứng minh tăng ổn định.
+- Lấy thêm 80 bài, giữ riêng 62 bài đủ nhãn, F1 79,37%. Gộp 251/320 bài đạt 104 xác nhận đúng, 96 loại đúng, 17 báo nhầm, 34 bỏ sót. Precision 85,95%, Recall 75,36%, F1 80,31%, khoảng 95% từ 74,71 đến 85,36%. Nhãn tạm do AI đọc. Có thể nhiều bài cùng sự kiện. [51 trường hợp sai](../../results/v2_experiments/a_final_20261228/new_errors.json).
+- T-A1 bộ gốc 194/200, ngẫu nhiên tăng 133 → 135/150, đường vẫn 20/23. T-A2 200 bài trực tiếp và qua Spark đều 98,48%, báo nhầm 0, bỏ sót 3. Luồng gốc nhận 400 bài, 355 qua AI, 193 nhóm cảnh báo và 10 nhóm chờ. Không dùng bài đăng sau trong 81 liên kết. Mẫu đa phương tiện có bản ghi sau 0,082 giây, cập nhật ở 4,538 giây.
+- Một lượt chuẩn bị sai cấu trúc danh sách dừng trước khi gửi. Khi chạy đồng thời có 1/200 yêu cầu trực tiếp và 33/75 yêu cầu trong nhóm 83 bài quá hạn. Lượt thăm dò bị dừng vì thiếu nguồn AI. Đã chạy lại và kiểm tra nguồn phản hồi. Chưa kết luận khả năng chịu tải cao.
+- [Kiểm thử bổ sung](../../tests/test_flood_language.py) phát hiện câu bàn giải pháp có thể che mất quan sát ở câu trước. Đã sửa, 101 kiểm thử cuối đạt và 1 kiểm thử Spark theo giờ đạt ở lượt riêng. Luồng 400 và 240 bài đã chạy trước ngoại lệ hai câu. Đối chiếu 943 đầu vào sau sửa không đổi điểm nội dung. [Điều kiện đo và giới hạn](../../results/v2_experiments/a_final_20261228/README.md) · [Phiếu 2 trang](../../results/v2_experiments/a_final_20261228/Phieu_kiem_dinh_A.pdf).
+
+### 28/12/2026 · Codex · Bàn giao, kiểm tra theo nguồn và báo cáo 3 trang
+
+- Bổ sung [công cụ đối chiếu](../../scripts/eval/audit_radinet_round_a.py) và [kết quả theo nguồn](../../results/v2_experiments/phan_tich_nguon_dot_A_20261228.json). Đọc lại kết quả đã lưu, không thay mô hình, ngưỡng hoặc nhãn. Đã đối chiếu 283 tệp với mã SHA-256. Chạy từ thư mục gốc bằng `.\.venv\Scripts\python.exe -B scripts/eval/audit_radinet_round_a.py`.
+- Trong 34 bài bỏ sót, 12 bài không có vị trí, 13 bị bác bỏ và 9 còn nghi vấn. Đã gọi lại bộ định vị trên 12 bài sau làm sạch, không bài nào trả về địa điểm. TikTok chiếm 11/12 bài thiếu vị trí. Trong 69 bài chưa chấm, hệ thống xác nhận 8 bài. Không tự coi 8 bài này là đúng hay sai.
+- Đã đồng bộ số mới vào cuối cả hai file lộ trình và kế hoạch. Tạo [báo cáo 3 trang](BaoCao_KiemDinh_DinhVi_Va_XacNhanNgap_RadiNet_A1_A2.pdf) và [bản HTML để in](BaoCao_KiemDinh_DinhVi_Va_XacNhanNgap_RadiNet_A1_A2.html) theo bố cục báo cáo chốt dataset. Giữ nguyên PDF gốc và các phiếu cũ.
+- **T-A1 và T-A2 hoàn tất theo góp ý 3.4 và 3.5.** Không dùng 98,48% để mô tả hiệu quả trên dữ liệu mới. Nếu mở đợt tiếp theo, ưu tiên để người chấm độc lập rà 69 bài chưa rõ và thử địa danh trong hashtag TikTok trên một đợt mưa chưa dùng. Không dùng lại 251 bài làm tập đánh giá độc lập sau khi xem lỗi.
+
+
+---
+
+### 28/12/2026 · Chốt Đợt A1 và A2 sau khi chạy lại benchmark v8
+
+- Đã sửa cách nhận diện câu hỏi, dự báo, đề án, quan sát ngập gây gián đoạn và hashtag thành phố đi kèm từ chỉ thời tiết. Hashtag địa danh cấp thành phố không tự tạo điểm cấp đường. Giữ ngưỡng và hệ số. Đạt 103 kiểm thử tự động. Không chạy tập lệnh thu thập trực tiếp hoặc bộ tích hợp giờ riêng trong lượt này.
+- T-A1 đúng cấp 194/200 trên bộ gốc và 135/150 trên mẫu ngẫu nhiên. Đúng 20/23 tên đường và 150/150 tên trong câu mẫu. Chạy lại hồi quy logistic 5 phần trên đặc trưng đã khóa, F1 95,43% so với 86,84% đặt tay. Cùng ngưỡng 0,50.
+- T-A2 tính theo từng bài, chỉ tính cảnh báo khi confirmed. Trên 189 bài, bản trước ngày 28/12 có 80 đúng ngập, 67 đúng không ngập, 18 báo nhầm và 24 bỏ sót, F1 79,21%. Bản liền trước có 79, 72, 13, 25 tương ứng, F1 80,61%. Bản chốt đạt 91,75%. Chênh lệch với mốc 79,21% là 12,54 điểm phần trăm, khoảng 95% từ +7,56 đến +18,10 theo 10.000 lần lấy mẫu cặp. Hai lượt đầu có dùng rà lỗi. Lượt 3 dùng 84 bài cuối trong 404 ứng viên, nhãn tự động khóa trước khi đo. 69 bài đủ chấm của lượt 3 khác với 69 bài không chấm trong hai lượt đầu.
+
+| Bộ dữ liệu | Báo đúng | Không báo đúng | Báo nhầm | Bỏ sót | Đã chấm | Chưa chấm | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bộ gốc | 97 | 100 | 0 | 3 | 200 | 0 | 98,48% |
+| Kiểm tra lại 100 bài | 23 | 65 | 0 | 0 | 88 | 12 | 100,00% |
+| Kiểm tra lại 83 bài | 12 | 61 | 0 | 2 | 75 | 8 | 92,31% |
+| Lượt 1 • 240 bài | 89 | 84 | 1 | 15 | 189 | 51 | 91,75% |
+| Lượt 2 • 80 bài | 27 | 28 | 0 | 7 | 62 | 18 | 88,52% |
+| Gộp lượt 1 và 2 | 116 | 112 | 1 | 22 | 251 | 69 | 90,98% |
+| Lượt 3 • 84 bài khác | 30 | 30 | 5 | 4 | 69 | 15 | 86,96% |
+| ↳ facebook trong lượt 1 và 2 | 34 | 42 | 1 | 5 | 82 | 10 | 91,89% |
+| ↳ news trong lượt 1 và 2 | 51 | 27 | 0 | 2 | 80 | 10 | 98,08% |
+| ↳ tiktok trong lượt 1 và 2 | 30 | 40 | 0 | 14 | 84 | 48 | 81,08% |
+| ↳ youtube trong lượt 1 và 2 | 1 | 3 | 0 | 1 | 5 | 1 | 66,67% |
+
+- Tệp kết quả ghi cả lượt 83 bài chuyển dự phòng 4/75 yêu cầu khi chạy song song. Dùng lượt chạy lại đủ 75 phản hồi AI cho bảng. Các nhóm đã khớp Kafka, Delta, thống kê giờ, Redis và Dashboard. Luồng gốc nhận 400, 45 thiếu vị trí, 355 qua AI, 193 nhóm cảnh báo và 9 nhóm chờ. 0/80 liên kết dùng bài tương lai.
+- [Báo cáo 4 trang](BaoCao_RadiNet_Dot_A1_A2_CHOT_28122026.pdf) · [Kết quả](../../results/v2_experiments/a_chot_20261228/verified.json) · [Đối chiếu số đếm](../../results/v2_experiments/a_chot_20261228/audit.py) · [Bảng kiểm](../../results/v2_experiments/a_chot_20261228/manifest.json). Chạy từ gốc bằng `.\.venv\Scripts\python.exe -B results/v2_experiments/a_chot_20261228/audit.py`.
+
+### 28/12/2026 · Thuận và Codex · Làm rõ báo cáo Đợt A
+
+- [PDF giải thích cách đọc bảng](BaoCao_RadiNet_Dot_A1_A2_CHOT_28122026_v2.pdf) được tạo riêng. Đã đối chiếu nhãn trong veracity_eval_200.jsonl và cách đếm đầu vào trong hourly_report_counts.py cùng core400/stream_ai.py. Giải thích 97 bài không cần cảnh báo và 355 bản ghi thống kê theo giờ. Hai lượt dàn trang đầu thừa trang chân, bản cuối đã kiểm tra đủ 4 trang. Không đổi chỉ số hoặc tài liệu khóa.
+
+
+### 28/12/2026 · Thuận và Codex · Xác nhận bản gửi thầy và đối chiếu nhật ký
+
+- **Đã chốt T-A1 và T-A2.** Thuận chọn [báo cáo v2, 4 trang](BaoCao_RadiNet_Dot_A1_A2_CHOT_28122026_v2.pdf) để tự gửi thầy. [Bản HTML cùng phiên bản](BaoCao_RadiNet_Dot_A1_A2_CHOT_28122026_v2.html) dùng khi cần xem bố cục. Chưa xác nhận đã gửi. V2 là lần viết rõ hơn từ kết quả benchmark v8, không phải lần đo mới. SHA-256 của PDF là `f0a5804061083c32974d6991f802a7c9cdeb42bd33740f57510aed7f5217defc`.
+- **Cách làm việc đã thống nhất** được lưu trong [AGENTS.md](../../AGENTS.md). Chủ động hoàn thành và kiểm tra trọn nhiệm vụ trước khi bàn giao, tránh tách thành các đề xuất nhỏ. Dùng bản v2 làm mẫu diễn đạt. Giải thích thuật ngữ, mẫu số, cách cộng và ý nghĩa thực tế của từng bảng. Nêu đúng kết quả, không chọn riêng điểm cao nhất.
+- **Đã kiểm tra đồng bộ.** Mục “Chốt Đợt A1 và A2 sau khi chạy lại benchmark v8” có cùng nội dung trong nhật ký này, [lộ trình](HUONG_DAN_LO_TRINH_GAN_NHAN_VA_SUA_DO_AN_THEO_GOP_Y_THAY.md) và [kế hoạch](KE_HOACH_THUC_HIEN_GIAI_DOAN_8_10_THUC_NGHIEM_VA_CHAY_MODEL.md). Đối chiếu đủ 11 hàng số đếm và F1 trong từng file với [verified.json](../../results/v2_experiments/a_chot_20261228/verified.json), các mốc định vị, kiểm định chéo, toàn luồng và bản PDF. Đã chạy lại công cụ đối chiếu ngoại tuyến, kiểm tra SHA-256 của 76 tệp v8 và phần nội dung có trước khi ghi v8. Không phát hiện chênh lệch.
+- Không chạy benchmark mới, không thay mã vận hành, không ghi lặp số đo vào hai file chỉ số. Giữ nguyên các bản cũ và số đã khóa. Khi tiếp quản, đọc mục này và mục benchmark v8 ở trên để biết phiên bản đang sử dụng.
+
+- Theo yêu cầu của Thuận, đã sửa riêng liên kết báo cáo 4 trang cuối file lộ trình sang [bản chốt v2](BaoCao_RadiNet_Dot_A1_A2_CHOT_28122026_v2.pdf). Đã kiểm tra số trang và SHA-256. Giữ nguyên toàn bộ chỉ số và hai bản PDF.
+
+
+### 28/12/2026 17:28 giờ Việt Nam · Codex · T-A3 · Kiểm tra bản Antigravity
+
+- Chạy lại `python -B -m unittest tests.test_error_analysis_aste` trong .venv (8/8 đạt). Dùng `scripts/eval/error_analysis_aste.py` với cả `--pred` và `--compare` trỏ tới `results/v2_experiments/heuristic_v2_real_only_test_pred.txt`, nhãn test cố định aste_frozen_v2_real_only, đủ 688 câu. Không huấn luyện hay tạo lại dự đoán.
+- Khớp cả 8 phần JSON cũ. Trong 959 bộ ba chuẩn và 1.405 bộ dự đoán, khớp chính xác 246 (F1 20,81%, khoảng tin cậy 95% từ 18,30% đến 23,48%), khớp IoU ≥ 0,5 được 400 (F1 33,84%). E1–E6 gồm 1.400 sự kiện (100%), bao quát 713 bộ bỏ sót và 1.159 bộ dự đoán sai. Một sự kiện có thể gồm cả hai. So cùng tệp qua 10.000 lần lấy mẫu, seed 42, cả 7 chỉ số có chênh lệch 0 và p = 1.
+- Thử dữ liệu lỗi với 10 lần lấy mẫu. Chặn thiếu dòng ở cả hai tệp và đảo hai câu đầu ở tệp chính. Vẫn nhận tệp đối chứng đảo câu, chỉ số từ 9999 và nhãn BAD ở cả hai đầu vào. Mục 1 Markdown vẫn ghi cố định 10.000 lần.
+- Thử câu a b c, đối tượng a, cụm chuẩn b c mang nhãn NEG, dự đoán b (IoU 0,5). Hàm classify_sentence_errors trả về cặp NEG→POS khi sai nhãn nhưng bỏ NEG→NEG khi đúng. Ma trận thiếu 115 trường hợp E2 theo phạm vi gần khớp đã ghi. Markdown chỉ có bảng dữ liệu Hình 2, chưa xuất hình.
+- [Minh chứng chạy lại](../../results/v2_experiments/kiem_tra_T_A3_20261228.json). Chưa chốt T-A3. Chỉ kiểm tra, giữ nguyên mã và kết quả khóa. Đối chứng mô hình Hưng thuộc Đợt B.
+- Đã ghi nối tiếp vào cả lộ trình và kế hoạch giai đoạn 8–10.
+
+
+### 28/12/2026 18:01 giờ Việt Nam · Codex · T-A3 · Chốt bộ công cụ Đợt A của Thuận
+
+Đã tích hợp cả 5 hạng mục vào [công cụ ASTE](../../scripts/eval/error_analysis_aste.py) và [bộ kiểm thử](../../tests/test_error_analysis_aste.py). Đã khai báo Pillow trong requirements.txt. Dùng Arial hoặc DejaVu Sans để vẽ hình.
+
+| Kiểm tra | Kết quả sau vá |
+|---|---|
+| Đối chiếu câu và định dạng hai tệp | Chặn đủ 8/8 lượt thử đảo câu, thiếu dòng, chỉ số 9999 và nhãn BAD ở từng tệp. Trước vá chỉ chặn 3/8. Chỉ nhận dãy chỉ số nguyên liên tiếp, bắt đầu từ 0 theo quy ước đánh số từ trong câu, và nhãn NEG, NEU, POS. |
+| Ma trận cảm xúc | Từ 272 lên 387 cặp. Đã bổ sung 115 cặp đúng nhãn E2 gồm 104 NEG, 7 NEU và 4 POS. Tổng mới gồm 246 khớp chính xác, 115 gần khớp đúng nhãn và 26 sai nhãn E5. |
+| Bảng 7 | E1 đến E6 lần lượt có 919, 115, 238, 18, 26 và 84 sự kiện. Tổng 1.400 (100%), bao quát 713 bộ bỏ sót và 1.159 bộ dự đoán sai. Một sự kiện có thể chứa cả hai. |
+| Bảng 8 và Hình 2 | Phân nhóm theo nguồn, tiền tố, dấu phẩy, ma trận và 12 ví dụ. Đã xem hình PNG 2.400 × 1.360, 300 dpi. Khi có đối chứng, xuất thêm bảng chênh lệch và báo cáo kèm hình riêng cho B. |
+| Kiểm thử | Lượt đầu 7/8 vì kiểm thử cũ chỉ tính 15 cặp đúng hoàn toàn. Kiểm tra lại câu “Đường A đang ngập sâu” xác nhận thêm 1 cặp đúng nhãn với IoU 2/3. Sửa kỳ vọng thành 16 và mở rộng bộ thử. Lượt cuối đạt 14/14. |
+
+**Đo lại** trên đủ 688 câu test aste_frozen_v2_real_only, nhãn cố định và dự đoán Heuristic v2 đã lưu. Với 959 bộ chuẩn và 1.405 bộ dự đoán, Strict F1 đạt 20,81% (246 khớp, khoảng tin cậy 95% từ 18,30% đến 23,48%). IoU ≥ 0,5 đạt F1 33,84% (400 khớp, từ 30,90% đến 36,91%). Cả 7 phần kết quả ngoài ma trận khớp bản cũ.
+
+**Paired Bootstrap** dùng 10.000 lần lấy mẫu theo câu, seed 42. So cùng tệp trên 688 câu cho cả 7 chỉ số chênh lệch 0, khoảng [0, 0] và p = 1. Thử dữ liệu giả lập với chênh lệch Strict F1 đã biết cho đúng 0, +100 và −100 điểm phần trăm. Đây là kiểm thử công cụ. So sánh mô hình thật trước và sau làm giàu thuộc Đợt B.
+
+[Bảng 7 và 8](../../results/v2_experiments/T_A3_chot_20261228.md) · [Hình 2](../../results/v2_experiments/T_A3_chot_20261228.fig2.png) · [Kết quả](../../results/v2_experiments/T_A3_chot_20261228.json) · [Kiểm thử và SHA-256](../../results/v2_experiments/T_A3_chot_20261228.checks.json)
+
+- Lệnh kiểm tra trong .venv là `python -B -m unittest -v tests.test_error_analysis_aste`. Lệnh chạy mẫu bên dưới dùng tên đầu ra mới. Khi chạy Đợt B, thay tệp dự đoán bằng kết quả sau làm giàu, thêm `--compare` trỏ tới dự đoán trước làm giàu trên cùng các câu và đặt tên đầu ra riêng cho từng lần đo.
+- Đã đồng bộ vào lộ trình và kế hoạch giai đoạn 8–10. T-A1, T-A2 giữ nguyên. Đủ điều kiện chốt luồng Thuận Đợt A.
+
+```powershell
+python scripts/eval/error_analysis_aste.py --pred results/v2_experiments/heuristic_v2_real_only_test_pred.txt --n-bootstrap 10000 --seed 42 --out results/v2_experiments/ta3_replay.json --markdown-out results/v2_experiments/ta3_replay.md
+```
+
+### 28/12/2026 18:19 giờ Việt Nam · Codex · Đối chiếu H-A1, H-A2, H-A3
+
+- Đọc trực tiếp origin/main tại ebbd30a sau git fetch. Trong .venv dùng bộ chấm T-A3 trên dự đoán đã nộp, không huấn luyện lại. Cả 6 bộ dữ liệu có cùng 688 câu test và 959 bộ ba chuẩn. 34/34 tệp test đúng thứ tự và khớp JSON về số đếm, Precision, Recall, F1 cho Strict, IoU ≥ 0,5 và từng nhãn. 24 tệp dev khớp thứ tự câu. Đối chiếu được 30 dòng kết quả trong báo cáo. [Minh chứng](../../results/v2_experiments/doi_chieu_H_A_ebbd30a.json) ghi các cột Strict F1, P, R, IoU F1, Aspect F1, Opinion F1, Macro, NEG, POS, NEU. diff rỗng nghĩa là không phát hiện sai lệch.
+- H-A1 đủ bảng chính, PhoBERT Real-only 45,87% và AllSyn 49,67%. H-A2 đủ BiLSTM-CRF 42,66% và 44,04%, Ensemble 46,21% và 49,47% theo cùng thứ tự. Cả hai chọn Union theo dev. H-A3 đủ 12 cấu hình, PhoBERT Expert 49,95%, BARTpho AllSyn 42,80% cao nhất từng mô hình. Đạt phạm vi đầu ra Đợt A dù ô H-A3 trên GitHub chưa đánh dấu. Không quy toàn bộ chênh lệch v1 và v2 cho riêng chuẩn hóa biên.
+- Đã chốt luồng Thuận. Chưa pull, merge hoặc push. Cần giữ cả cập nhật của Hưng và nhật ký Thuận khi tích hợp tệp kế hoạch. Đợt B dùng dự đoán trước làm giàu cho bước 2.1.
