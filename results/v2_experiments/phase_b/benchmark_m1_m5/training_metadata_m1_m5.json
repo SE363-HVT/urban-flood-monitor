@@ -1,0 +1,839 @@
+{
+  "phase": "phase_b_step22_m1_m5",
+  "release_id": "cdf75a6de13a7f86",
+  "data_commit": "9e049502c36fc2b39deae7ba9f62ea05571fa162",
+  "results_commit_unchanged": "6882634",
+  "note": "Supplemental training metadata and optimal Optuna hyperparameters exported directly from local checkpoint best_model/training_meta.json + training_history.json (PhoBERT) and best_aste_model/training_meta.json (BARTpho) plus optuna_study.json for all 10 Phase B Step 2.2 runs. All 30 previously submitted prediction and metrics files remain completely unchanged.",
+  "hardware_and_environment": {
+    "gpu_model": "NVIDIA GeForce RTX 2080 Ti (11 GiB VRAM)",
+    "gpus_used": [
+      "GPU 0",
+      "GPU 2",
+      "GPU 3 (avoiding GPU 1 in ERR! state via UUID binding)"
+    ],
+    "conda_env": "ryan_env",
+    "random_seed": 42,
+    "selection_criterion": "validation_strict_semeval_triplet_f1"
+  },
+  "shared_training_settings": {
+    "phobert_base_v2": {
+      "script": "AI/phobert/base_v2/semeval_v2/finetune/tune_and_train_phobert_semeval_v2.py",
+      "optimizer": "AdamW",
+      "max_len": 256,
+      "optuna_n_trials": 3,
+      "optuna_trial_epochs": 5,
+      "final_max_epochs": 25,
+      "early_stopping_patience": 5,
+      "seed": 42
+    },
+    "bartpho_syllable": {
+      "script": "AI/bartpho/syllable_base/semeval_v2/finetune/tune_and_train_bartpho_semeval_v2.py",
+      "optimizer": "AdamW",
+      "target_mode": "surface",
+      "surface_delimiter": "|",
+      "num_beams": 4,
+      "optuna_n_trials": 3,
+      "optuna_trial_epochs": 5,
+      "final_max_epochs": 25,
+      "early_stopping_patience": 5,
+      "seed": 42
+    }
+  },
+  "runs": {
+    "phobert_base_v2_m1": {
+      "model_key": "phobert_base_v2",
+      "model_name": "vinai/phobert-base-v2",
+      "method": "m1",
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 13,
+      "epochs_ran": 18,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": true,
+      "best_val_triplet_f1": 49.41,
+      "best_val_loss": 1.0503,
+      "test_strict_triplet_f1": 47.26,
+      "hyperparameters": {
+        "learning_rate": 2.895502512943994e-05,
+        "batch_size": 16,
+        "weight_decay": 0.00020511104188433984,
+        "dropout": 0.1
+      },
+      "training_config": {
+        "max_len": 256
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 2,
+        "best_trial_val_f1": 40.47,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 39.92,
+            "params": {
+              "learning_rate": 2.2635615621050115e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0029106359131330704,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 2,
+            "value": 40.47,
+            "params": {
+              "learning_rate": 2.895502512943994e-05,
+              "dropout": 0.1,
+              "weight_decay": 0.00020511104188433984,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 3,
+            "value": 36.5,
+            "params": {
+              "learning_rate": 1.5988369812334286e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0015930522616241021,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 821.79,
+        "total_tune_and_train_time_sec": 1473.28
+      },
+      "provenance": {
+        "data_commit": "9e049502c36fc2b39deae7ba9f62ea05571fa162",
+        "release_id": "cdf75a6de13a7f86",
+        "train_sha256": "d2192b52f58173154f222f7cea12ea9ed1c9540dad1d5eecb2a5db4561c4f030",
+        "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+        "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+        "metrics_file": "results/v2_experiments/phase_b/benchmark_m1_m5/phobert_base_v2_m1_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/dev_from_hung/phobert_base_v2_m1_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/benchmark_m1_m5/phobert_base_v2_m1_test_pred.txt",
+        "source_meta_relative_path": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_phaseb_m1/best_model/training_meta.json"
+      }
+    },
+    "phobert_base_v2_m2_short": {
+      "model_key": "phobert_base_v2",
+      "model_name": "vinai/phobert-base-v2",
+      "method": "m2_short",
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 12,
+      "epochs_ran": 17,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": true,
+      "best_val_triplet_f1": 48.84,
+      "best_val_loss": 1.1035,
+      "test_strict_triplet_f1": 48.28,
+      "hyperparameters": {
+        "learning_rate": 2.895502512943994e-05,
+        "batch_size": 16,
+        "weight_decay": 0.00020511104188433984,
+        "dropout": 0.1
+      },
+      "training_config": {
+        "max_len": 256
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 2,
+        "best_trial_val_f1": 39.02,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 36.04,
+            "params": {
+              "learning_rate": 2.2635615621050115e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0029106359131330704,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 2,
+            "value": 39.02,
+            "params": {
+              "learning_rate": 2.895502512943994e-05,
+              "dropout": 0.1,
+              "weight_decay": 0.00020511104188433984,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 3,
+            "value": 34.61,
+            "params": {
+              "learning_rate": 1.5988369812334286e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0015930522616241021,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 866.31,
+        "total_tune_and_train_time_sec": 1625.46
+      },
+      "provenance": {
+        "data_commit": "9e049502c36fc2b39deae7ba9f62ea05571fa162",
+        "release_id": "cdf75a6de13a7f86",
+        "train_sha256": "ba1514c468fc06905854f70a60d74c6b0587d7ec569b4a8f05f2a3f0a00d73e7",
+        "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+        "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+        "metrics_file": "results/v2_experiments/phase_b/benchmark_m1_m5/phobert_base_v2_m2_short_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/dev_from_hung/phobert_base_v2_m2_short_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/benchmark_m1_m5/phobert_base_v2_m2_short_test_pred.txt",
+        "source_meta_relative_path": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_phaseb_m2_short/best_model/training_meta.json"
+      }
+    },
+    "phobert_base_v2_m3": {
+      "model_key": "phobert_base_v2",
+      "model_name": "vinai/phobert-base-v2",
+      "method": "m3",
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 25,
+      "epochs_ran": 25,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": false,
+      "best_val_triplet_f1": 50.68,
+      "best_val_loss": 1.3035,
+      "test_strict_triplet_f1": 48.64,
+      "hyperparameters": {
+        "learning_rate": 2.895502512943994e-05,
+        "batch_size": 16,
+        "weight_decay": 0.00020511104188433984,
+        "dropout": 0.1
+      },
+      "training_config": {
+        "max_len": 256
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 2,
+        "best_trial_val_f1": 41.1,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 37.28,
+            "params": {
+              "learning_rate": 2.2635615621050115e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0029106359131330704,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 2,
+            "value": 41.1,
+            "params": {
+              "learning_rate": 2.895502512943994e-05,
+              "dropout": 0.1,
+              "weight_decay": 0.00020511104188433984,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 3,
+            "value": 34.15,
+            "params": {
+              "learning_rate": 1.5988369812334286e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0015930522616241021,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 1243.72,
+        "total_tune_and_train_time_sec": 2007.91
+      },
+      "provenance": {
+        "data_commit": "9e049502c36fc2b39deae7ba9f62ea05571fa162",
+        "release_id": "cdf75a6de13a7f86",
+        "train_sha256": "3e7990a9e441bac7db909f6d77365f1f5850780db34b35b6c192fb8f8446f116",
+        "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+        "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+        "metrics_file": "results/v2_experiments/phase_b/benchmark_m1_m5/phobert_base_v2_m3_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/dev_from_hung/phobert_base_v2_m3_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/benchmark_m1_m5/phobert_base_v2_m3_test_pred.txt",
+        "source_meta_relative_path": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_phaseb_m3/best_model/training_meta.json"
+      }
+    },
+    "phobert_base_v2_m4": {
+      "model_key": "phobert_base_v2",
+      "model_name": "vinai/phobert-base-v2",
+      "method": "m4",
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 15,
+      "epochs_ran": 20,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": true,
+      "best_val_triplet_f1": 49.95,
+      "best_val_loss": 1.0731,
+      "test_strict_triplet_f1": 48.92,
+      "hyperparameters": {
+        "learning_rate": 2.895502512943994e-05,
+        "batch_size": 16,
+        "weight_decay": 0.00020511104188433984,
+        "dropout": 0.1
+      },
+      "training_config": {
+        "max_len": 256
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 2,
+        "best_trial_val_f1": 40.95,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 37.67,
+            "params": {
+              "learning_rate": 2.2635615621050115e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0029106359131330704,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 2,
+            "value": 40.95,
+            "params": {
+              "learning_rate": 2.895502512943994e-05,
+              "dropout": 0.1,
+              "weight_decay": 0.00020511104188433984,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 3,
+            "value": 31.97,
+            "params": {
+              "learning_rate": 1.5988369812334286e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0015930522616241021,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 1021.97,
+        "total_tune_and_train_time_sec": 1779.05
+      },
+      "provenance": {
+        "data_commit": "9e049502c36fc2b39deae7ba9f62ea05571fa162",
+        "release_id": "cdf75a6de13a7f86",
+        "train_sha256": "695b8a779e000307772e30fb5959916496f46466121886a81701a054f99285a1",
+        "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+        "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+        "metrics_file": "results/v2_experiments/phase_b/benchmark_m1_m5/phobert_base_v2_m4_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/dev_from_hung/phobert_base_v2_m4_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/benchmark_m1_m5/phobert_base_v2_m4_test_pred.txt",
+        "source_meta_relative_path": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_phaseb_m4/best_model/training_meta.json"
+      }
+    },
+    "phobert_base_v2_m5": {
+      "model_key": "phobert_base_v2",
+      "model_name": "vinai/phobert-base-v2",
+      "method": "m5",
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 17,
+      "epochs_ran": 22,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": true,
+      "best_val_triplet_f1": 49.4,
+      "best_val_loss": 1.1723,
+      "test_strict_triplet_f1": 48.51,
+      "hyperparameters": {
+        "learning_rate": 2.895502512943994e-05,
+        "batch_size": 16,
+        "weight_decay": 0.00020511104188433984,
+        "dropout": 0.1
+      },
+      "training_config": {
+        "max_len": 256
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 2,
+        "best_trial_val_f1": 39.92,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 34.92,
+            "params": {
+              "learning_rate": 2.2635615621050115e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0029106359131330704,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 2,
+            "value": 39.92,
+            "params": {
+              "learning_rate": 2.895502512943994e-05,
+              "dropout": 0.1,
+              "weight_decay": 0.00020511104188433984,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 3,
+            "value": 34.04,
+            "params": {
+              "learning_rate": 1.5988369812334286e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0015930522616241021,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 1128.46,
+        "total_tune_and_train_time_sec": 1897.26
+      },
+      "provenance": {
+        "data_commit": "9e049502c36fc2b39deae7ba9f62ea05571fa162",
+        "release_id": "cdf75a6de13a7f86",
+        "train_sha256": "fbccbda0a65485694a27af70528bf3a63ce4b199874abb334eef5c373a1a039b",
+        "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+        "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+        "metrics_file": "results/v2_experiments/phase_b/benchmark_m1_m5/phobert_base_v2_m5_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/dev_from_hung/phobert_base_v2_m5_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/benchmark_m1_m5/phobert_base_v2_m5_test_pred.txt",
+        "source_meta_relative_path": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_phaseb_m5/best_model/training_meta.json"
+      }
+    },
+    "bartpho_syllable_m1": {
+      "model_key": "bartpho_syllable",
+      "model_name": "vinai/bartpho-syllable-base",
+      "method": "m1",
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 8,
+      "epochs_ran": 13,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": true,
+      "best_val_triplet_f1": 41.0,
+      "best_val_loss": 1.63,
+      "test_strict_triplet_f1": 38.37,
+      "hyperparameters": {
+        "learning_rate": 4.138048012217553e-05,
+        "batch_size": 8,
+        "weight_decay": 0.010401663679887312,
+        "dropout": null
+      },
+      "training_config": {
+        "max_len": 256,
+        "target_mode": "surface",
+        "surface_delimiter": "|",
+        "num_beams": 4
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 2,
+        "best_trial_val_f1": 37.63,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 36.92,
+            "params": {
+              "learning_rate": 2.5210814666085538e-05,
+              "weight_decay": 0.04123206532618727,
+              "batch_size": 8
+            }
+          },
+          {
+            "number": 2,
+            "value": 37.63,
+            "params": {
+              "learning_rate": 4.138048012217553e-05,
+              "weight_decay": 0.010401663679887312,
+              "batch_size": 8
+            }
+          },
+          {
+            "number": 3,
+            "value": 35.08,
+            "params": {
+              "learning_rate": 1.8621893577637645e-05,
+              "weight_decay": 0.0018408992080552514,
+              "batch_size": 8
+            }
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 1144.76,
+        "total_tune_and_train_time_sec": 2440.38
+      },
+      "provenance": {
+        "data_commit": "9e049502c36fc2b39deae7ba9f62ea05571fa162",
+        "release_id": "cdf75a6de13a7f86",
+        "train_sha256": "d2192b52f58173154f222f7cea12ea9ed1c9540dad1d5eecb2a5db4561c4f030",
+        "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+        "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+        "metrics_file": "results/v2_experiments/phase_b/benchmark_m1_m5/bartpho_syllable_m1_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/dev_from_hung/bartpho_syllable_m1_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/benchmark_m1_m5/bartpho_syllable_m1_test_pred.txt",
+        "source_meta_relative_path": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_phaseb_m1/best_aste_model/training_meta.json"
+      }
+    },
+    "bartpho_syllable_m2_short": {
+      "model_key": "bartpho_syllable",
+      "model_name": "vinai/bartpho-syllable-base",
+      "method": "m2_short",
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 14,
+      "epochs_ran": 19,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": true,
+      "best_val_triplet_f1": 42.91,
+      "best_val_loss": 1.6459,
+      "test_strict_triplet_f1": 40.87,
+      "hyperparameters": {
+        "learning_rate": 4.138048012217553e-05,
+        "batch_size": 8,
+        "weight_decay": 0.010401663679887312,
+        "dropout": null
+      },
+      "training_config": {
+        "max_len": 256,
+        "target_mode": "surface",
+        "surface_delimiter": "|",
+        "num_beams": 4
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 2,
+        "best_trial_val_f1": 37.96,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 37.26,
+            "params": {
+              "learning_rate": 2.5210814666085538e-05,
+              "weight_decay": 0.04123206532618727,
+              "batch_size": 8
+            }
+          },
+          {
+            "number": 2,
+            "value": 37.96,
+            "params": {
+              "learning_rate": 4.138048012217553e-05,
+              "weight_decay": 0.010401663679887312,
+              "batch_size": 8
+            }
+          },
+          {
+            "number": 3,
+            "value": 35.25,
+            "params": {
+              "learning_rate": 1.8621893577637645e-05,
+              "weight_decay": 0.0018408992080552514,
+              "batch_size": 8
+            }
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 1391.23,
+        "total_tune_and_train_time_sec": 2489.76
+      },
+      "provenance": {
+        "data_commit": "9e049502c36fc2b39deae7ba9f62ea05571fa162",
+        "release_id": "cdf75a6de13a7f86",
+        "train_sha256": "ba1514c468fc06905854f70a60d74c6b0587d7ec569b4a8f05f2a3f0a00d73e7",
+        "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+        "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+        "metrics_file": "results/v2_experiments/phase_b/benchmark_m1_m5/bartpho_syllable_m2_short_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/dev_from_hung/bartpho_syllable_m2_short_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/benchmark_m1_m5/bartpho_syllable_m2_short_test_pred.txt",
+        "source_meta_relative_path": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_phaseb_m2_short/best_aste_model/training_meta.json"
+      }
+    },
+    "bartpho_syllable_m3": {
+      "model_key": "bartpho_syllable",
+      "model_name": "vinai/bartpho-syllable-base",
+      "method": "m3",
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 10,
+      "epochs_ran": 15,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": true,
+      "best_val_triplet_f1": 41.45,
+      "best_val_loss": 1.6309,
+      "test_strict_triplet_f1": 40.58,
+      "hyperparameters": {
+        "learning_rate": 4.138048012217553e-05,
+        "batch_size": 8,
+        "weight_decay": 0.010401663679887312,
+        "dropout": null
+      },
+      "training_config": {
+        "max_len": 256,
+        "target_mode": "surface",
+        "surface_delimiter": "|",
+        "num_beams": 4
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 2,
+        "best_trial_val_f1": 38.29,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 36.05,
+            "params": {
+              "learning_rate": 2.5210814666085538e-05,
+              "weight_decay": 0.04123206532618727,
+              "batch_size": 8
+            }
+          },
+          {
+            "number": 2,
+            "value": 38.29,
+            "params": {
+              "learning_rate": 4.138048012217553e-05,
+              "weight_decay": 0.010401663679887312,
+              "batch_size": 8
+            }
+          },
+          {
+            "number": 3,
+            "value": 35.49,
+            "params": {
+              "learning_rate": 1.8621893577637645e-05,
+              "weight_decay": 0.0018408992080552514,
+              "batch_size": 8
+            }
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 1149.44,
+        "total_tune_and_train_time_sec": 2312.82
+      },
+      "provenance": {
+        "data_commit": "9e049502c36fc2b39deae7ba9f62ea05571fa162",
+        "release_id": "cdf75a6de13a7f86",
+        "train_sha256": "3e7990a9e441bac7db909f6d77365f1f5850780db34b35b6c192fb8f8446f116",
+        "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+        "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+        "metrics_file": "results/v2_experiments/phase_b/benchmark_m1_m5/bartpho_syllable_m3_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/dev_from_hung/bartpho_syllable_m3_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/benchmark_m1_m5/bartpho_syllable_m3_test_pred.txt",
+        "source_meta_relative_path": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_phaseb_m3/best_aste_model/training_meta.json"
+      }
+    },
+    "bartpho_syllable_m4": {
+      "model_key": "bartpho_syllable",
+      "model_name": "vinai/bartpho-syllable-base",
+      "method": "m4",
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 13,
+      "epochs_ran": 18,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": true,
+      "best_val_triplet_f1": 42.53,
+      "best_val_loss": 1.6449,
+      "test_strict_triplet_f1": 41.4,
+      "hyperparameters": {
+        "learning_rate": 4.138048012217553e-05,
+        "batch_size": 8,
+        "weight_decay": 0.010401663679887312,
+        "dropout": null
+      },
+      "training_config": {
+        "max_len": 256,
+        "target_mode": "surface",
+        "surface_delimiter": "|",
+        "num_beams": 4
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 2,
+        "best_trial_val_f1": 37.28,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 36.52,
+            "params": {
+              "learning_rate": 2.5210814666085538e-05,
+              "weight_decay": 0.04123206532618727,
+              "batch_size": 8
+            }
+          },
+          {
+            "number": 2,
+            "value": 37.28,
+            "params": {
+              "learning_rate": 4.138048012217553e-05,
+              "weight_decay": 0.010401663679887312,
+              "batch_size": 8
+            }
+          },
+          {
+            "number": 3,
+            "value": 34.47,
+            "params": {
+              "learning_rate": 1.8621893577637645e-05,
+              "weight_decay": 0.0018408992080552514,
+              "batch_size": 8
+            }
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 1313.94,
+        "total_tune_and_train_time_sec": 2402.73
+      },
+      "provenance": {
+        "data_commit": "9e049502c36fc2b39deae7ba9f62ea05571fa162",
+        "release_id": "cdf75a6de13a7f86",
+        "train_sha256": "695b8a779e000307772e30fb5959916496f46466121886a81701a054f99285a1",
+        "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+        "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+        "metrics_file": "results/v2_experiments/phase_b/benchmark_m1_m5/bartpho_syllable_m4_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/dev_from_hung/bartpho_syllable_m4_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/benchmark_m1_m5/bartpho_syllable_m4_test_pred.txt",
+        "source_meta_relative_path": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_phaseb_m4/best_aste_model/training_meta.json"
+      }
+    },
+    "bartpho_syllable_m5": {
+      "model_key": "bartpho_syllable",
+      "model_name": "vinai/bartpho-syllable-base",
+      "method": "m5",
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 25,
+      "epochs_ran": 25,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": false,
+      "best_val_triplet_f1": 46.32,
+      "best_val_loss": 1.6726,
+      "test_strict_triplet_f1": 42.21,
+      "hyperparameters": {
+        "learning_rate": 4.138048012217553e-05,
+        "batch_size": 8,
+        "weight_decay": 0.010401663679887312,
+        "dropout": null
+      },
+      "training_config": {
+        "max_len": 256,
+        "target_mode": "surface",
+        "surface_delimiter": "|",
+        "num_beams": 4
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 2,
+        "best_trial_val_f1": 38.19,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 36.72,
+            "params": {
+              "learning_rate": 2.5210814666085538e-05,
+              "weight_decay": 0.04123206532618727,
+              "batch_size": 8
+            }
+          },
+          {
+            "number": 2,
+            "value": 38.19,
+            "params": {
+              "learning_rate": 4.138048012217553e-05,
+              "weight_decay": 0.010401663679887312,
+              "batch_size": 8
+            }
+          },
+          {
+            "number": 3,
+            "value": 35.54,
+            "params": {
+              "learning_rate": 1.8621893577637645e-05,
+              "weight_decay": 0.0018408992080552514,
+              "batch_size": 8
+            }
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 1846.12,
+        "total_tune_and_train_time_sec": 2946.23
+      },
+      "provenance": {
+        "data_commit": "9e049502c36fc2b39deae7ba9f62ea05571fa162",
+        "release_id": "cdf75a6de13a7f86",
+        "train_sha256": "fbccbda0a65485694a27af70528bf3a63ce4b199874abb334eef5c373a1a039b",
+        "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+        "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+        "metrics_file": "results/v2_experiments/phase_b/benchmark_m1_m5/bartpho_syllable_m5_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/dev_from_hung/bartpho_syllable_m5_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/benchmark_m1_m5/bartpho_syllable_m5_test_pred.txt",
+        "source_meta_relative_path": "AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_phaseb_m5/best_aste_model/training_meta.json"
+      }
+    }
+  }
+}
