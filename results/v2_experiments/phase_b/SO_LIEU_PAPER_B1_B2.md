@@ -222,3 +222,105 @@ Khi diễn giải kết quả M6, cần nêu đồng thời sự thay đổi quy
 ### 29/12/2026 · Bàn giao M6 qua main · Bước 2.2
 
 Bản dùng cho Hưng là `m6_release_v1` trên main, thay cho hướng dẫn chờ đồng bộ phía trên. [Hướng dẫn 12 lượt](BAN_GIAO_M6.md) · [Tin nhắn gửi Hưng](TIN_NHAN_GUI_HUNG_M6.md). Đã thử dựng từ các tệp đầu vào lấy trực tiếp từ Git trong thư mục trống. Cả 6/6 bộ đạt, khớp mã băm và có 0 lỗi chỉ số. Hưng trả 37 tệp. Thuận kiểm tra lại điểm và chốt Bảng 6 trước Bước 2.3.
+
+
+### 29/12/2026 · Chốt Bước 2.2 và kiểm tra phần Hưng ở Bước 2.3
+
+Đã đối chiếu 37 tệp M6 ở `dbc4062` và 13 tệp SemEval ở `406668a`. Cả 32 tệp dự đoán, tổng cộng 19.188 dòng dev và test, khớp số lượng và thứ tự câu. Điểm tính lại khớp báo cáo cả 16 lượt. Đã kiểm tra SHA-256 của train/dev/test, tham số trial thắng, epoch, seed 42 và lựa chọn cấu hình trên dev. [Kết quả kiểm tra chi tiết](verified_hung_406668a.json).
+
+#### Bảng 6 · So sánh phương pháp tăng cường dữ liệu tiếng Việt
+
+Đơn vị là %. Mỗi tập dev và test có 688 câu, lần lượt chứa 954 và 959 bộ ba chuẩn. Mỗi bộ ba đúng phải khớp cả vị trí địa điểm, vị trí cụm mô tả và loại nhãn. Precision là tỷ lệ đúng trong số dự đoán. Recall là tỷ lệ tìm được trong số nhãn chuẩn. Strict F1 kết hợp hai tỷ lệ này. POS F1 tính riêng cho nhóm giảm ngập hoặc giải pháp, có 66 bộ ba chuẩn trên test.
+
+| Mô hình | Dữ liệu | Dev Strict F1 | Test Precision | Test Recall | Test Strict F1 | Test POS F1 |
+|:---|:---|---:|---:|---:|---:|---:|
+| PhoBERT | M0 · Thật | 50,62 | 43,36 | 48,70 | 45,87 | 30,00 |
+| PhoBERT | M1 | 49,41 | 43,81 | 51,30 | 47,26 | 29,33 |
+| PhoBERT | M2 · 2–6 token | 48,84 | 46,90 | 49,74 | 48,28 | 33,82 |
+| PhoBERT | M3 | 50,68 | 46,40 | 51,09 | 48,64 | 32,00 |
+| PhoBERT | M4 | 49,95 | 47,10 | 50,89 | 48,92 | 31,43 |
+| PhoBERT | M5 | 49,40 | 47,91 | 49,11 | 48,51 | 30,40 |
+| PhoBERT | M6 · Top 3, 30% | 51,99 | 48,66 | 47,24 | 47,94 | 25,00 |
+| BARTpho | M0 · Thật | 40,96 | 39,98 | 39,31 | 39,64 | 18,54 |
+| BARTpho | M1 | 41,00 | 39,47 | 37,33 | 38,37 | 23,12 |
+| BARTpho | M2 · 2–6 token | 42,91 | 42,94 | 39,00 | 40,87 | 25,85 |
+| BARTpho | M3 | 41,45 | 41,46 | 39,73 | 40,58 | 28,81 |
+| BARTpho | M4 | 42,53 | 42,04 | 40,77 | 41,40 | 16,46 |
+| BARTpho | M5 | 46,32 | 43,87 | 40,67 | 42,21 | 20,83 |
+| BARTpho | M6 · Top 2, 50% | 46,61 | 43,44 | 40,77 | 42,07 | 18,57 |
+
+**Cách chọn và diễn giải.** Với mỗi mô hình, chọn một trong sáu cấu hình M6 bằng Strict F1 cao nhất trên dev, dùng POS F1 nếu bằng điểm. Giữ nguyên lựa chọn này khi đọc test. Điểm test cao nhất trong các hàng của PhoBERT thuộc M4 (48,92%), của BARTpho thuộc M5 (42,21%). Đây là quan sát sau đánh giá. [Đủ 12 lượt M6](benchmark_m6/training_metadata_m6.json).
+
+- PhoBERT với M6 dự đoán đúng 453/931 bộ ba, so với 467/1.077 ở M0. Dự đoán sai giảm từ 610 xuống 478, nhưng số bộ ba đúng cũng giảm 14. Strict F1 tăng 2,06 điểm phần trăm và POS F1 giảm 5,00 điểm.
+- BARTpho với M6 dự đoán đúng 391/900 bộ ba, so với 377/943 ở M0. Strict F1 tăng 2,42 điểm phần trăm và POS F1 tăng 0,03 điểm.
+- Chênh lệch tính trước khi làm tròn. Lấy mẫu lại theo cặp trên 688 câu test, 10.000 lần với seed 42, cho khoảng tin cậy 95% của chênh lệch Strict F1 lần lượt từ −0,94 đến +5,06 và từ −0,63 đến +5,52 điểm. Cả hai khoảng bao gồm 0 nên kết quả phù hợp với cả khả năng không đổi khi lấy mẫu lại. Các số tăng ở trên mô tả tập test đã đo.
+
+#### Bước 2.3 · Kiểm tra trên dữ liệu tiếng Anh của Hưng
+
+| Mô hình | Tập | Train / dev / test (câu) | Dev Strict F1 (%) | Test Strict F1 (%) |
+|:---|:---|:---:|---:|---:|
+| XLM-R-base | 14res | 1.266 / 310 / 492 | 64,85 | 72,50 |
+| XLM-R-base | 16res | 857 / 210 / 326 | 73,01 | 70,02 |
+| mT5-base | 14res | 1.266 / 310 / 492 | 64,74 | 72,05 |
+| mT5-base | 16res | 857 / 210 / 326 | 73,08 | 68,03 |
+
+Đã đối chiếu [dữ liệu ASTE-Data-V2 gốc](https://github.com/xuuuluuu/SemEval-Triplet-data/tree/master/ASTE-Data-V2-EMNLP2020) và [metadata của Hưng](sanity_check_semeval/training_metadata_sanity_check.json). Dòng 558 của train 14res chứa một bộ ba lặp, bộ đọc chuẩn của dự án chỉ giữ một bản. Không sửa tập gốc. Để tham chiếu trên đúng phiên bản dữ liệu, [Bảng 1 và 2 của Dual Encoder, LREC-COLING 2024](https://aclanthology.org/2024.lrec-main.480.pdf) ghi nhận Span-ASTE lần lượt 71,85% và 70,26% trên 14res và 16res. Các kiến trúc và quy trình huấn luyện khác nhau. Phép kiểm tra xác nhận khả năng tái tính điểm từ đầu ra đã nộp, không chứng minh toàn bộ mã huấn luyện không có lỗi.
+
+**Tiến độ.** Đã chốt Bảng 6 và phần SemEval của Hưng. Phần Thuận ở Bước 2.3 là đối chiếu lỗi E1–E6 giữa M0 và M6 đã chọn trên dev cho từng mô hình, lập Bảng 7, Bảng 8 và Hình 2.
+
+
+### 29/12/2026 · Biên bản chốt riêng Bước 2.2 sau khi nhận kết quả M6
+
+- [x] **Bước 2.2 đã hoàn thành cho cả Thuận và Hưng.** Mục này cập nhật trạng thái của danh sách công việc ban đầu. Số liệu chốt nằm ở [Bảng 6 trong sổ Paper](SO_LIEU_PAPER_B1_B2.md#bảng-6--so-sánh-phương-pháp-tăng-cường-dữ-liệu-tiếng-việt) và [tệp đối chiếu Bước 2.2](closure_step22_406668a.json).
+
+| Nội dung | Kết quả kiểm tra |
+|:---|:---|
+| Chấm 100 câu mỗi phương pháp | M1 đạt 100, M2 đạt 100, M3 đạt 95, M4 đạt 99, M5 đạt 99, M6 đạt 98. Tổng cộng 600 quyết định. |
+| Độ lệch phân bố độ dài cụm mô tả | Cả 5 bộ M1–M5 và 6 cấu hình M6 đều có KS dưới 0,25. Hai câu bị loại đã được thay trong dữ liệu M6. |
+| Kết quả huấn luyện | Đủ 10 lượt M1–M5, 12 lượt M6 và 2 mốc M0 có sẵn. Hưng đã giao đủ 37 tệp M6 ở commit dbc4062. |
+| Kiểm tra Bảng 6 | Đã tính lại từ 48 tệp dự đoán, mỗi tệp 688 câu. Cả 14 hàng × 5 chỉ số đều khớp ở sổ Paper, kế hoạch, lộ trình và nhật ký. |
+
+**Kết quả M6 dùng trong Bảng 6.** PhoBERT chọn Top 3 ở tỷ lệ 30% với Strict F1 trên dev 51,99%, trên test 47,94% và POS F1 trên test 25,00%. BARTpho chọn Top 2 ở tỷ lệ 50% với ba chỉ số tương ứng 46,61%, 42,07% và 18,57%. Việc chọn chỉ dựa trên dev. Không còn đầu ra nào cần Hưng nộp bổ sung cho Bước 2.2.
+
+
+### 29/12/2026 · Chốt Bước 2.3 · Phân tích lỗi trước và sau tăng cường
+
+- [x] **Thuận đã hoàn thành Bảng 7, Bảng 8 và Hình 2.** Hưng đã hoàn thành kiểm tra SemEval ở commit `406668a`. Hai phần của Bước 2.3 đã đủ.
+- [Báo cáo 3 trang](step23_thuan/Bao_cao_2_3.pdf) · [Bản HTML](step23_thuan/Bao_cao_2_3.html) · [Hình 2 dạng vector](step23_thuan/Hinh_2.svg) · [Kết quả đối chiếu](step23_thuan/audit.json).
+
+**Thiết kế.** Cùng 688 câu test và 959 bộ ba chuẩn, M0 dùng dữ liệu thật, M6 dùng cấu hình đã chọn trên dev ở Bước 2.2. PhoBERT chọn Top 3 ở tỷ lệ 30%, BARTpho chọn Top 2 ở tỷ lệ 50%. Một bộ ba đúng phải khớp địa điểm, cụm mô tả và nhãn. Đếm trên các bộ ba đã ánh xạ được về vị trí từ trong câu theo quy trình Bảng 6.
+
+#### Bảng 7 · Sự kiện lỗi theo nhóm
+
+| Mã và nội dung | PhoBERT M0 | PhoBERT M6 | M6 − M0 | BARTpho M0 | BARTpho M6 | M6 − M0 |
+|:---|---:|---:|---:|---:|---:|---:|
+| E1 · Sai địa điểm, thiếu hoặc thừa bộ ba | 389 | 309 | −80 | 431 | 382 | −49 |
+| E2 · Lệch nhẹ cụm mô tả | 128 | 111 | −17 | 101 | 110 | +9 |
+| E3 · Lệch nhiều cụm mô tả | 111 | 104 | −7 | 143 | 132 | −11 |
+| E4 · Ghép sai địa điểm và mô tả | 13 | 11 | −2 | 9 | 11 | +2 |
+| E5 · Nhầm loại nhãn | 12 | 14 | +2 | 31 | 32 | +1 |
+| E6 · Chỉ một bên có bộ ba | 114 | 130 | +16 | 73 | 58 | −15 |
+| **Tổng sự kiện** | **767** | **679** | **−88** | **788** | **725** | **−63** |
+
+Mỗi cột M0 hoặc M6 là tổng sáu hàng. Một câu có thể có nhiều sự kiện. Một sự kiện có thể đồng thời gồm một bộ ba bị bỏ sót và một dự đoán sai. Mỗi bộ ba sai chỉ được tính vào một sự kiện. Sau khi loại các bộ ba khớp chính xác, chương trình xét E6 với câu rỗng, rồi ưu tiên E5, E2, E4, E3 và cuối cùng E1. Với địa điểm trùng khớp, độ giao trên hợp của cụm mô tả từ 0,5 được xem là gần khớp. E2 giữ đúng nhãn, E5 sai nhãn. E3 gồm cả trường hợp không có dấu phẩy.
+
+- **PhoBERT** giảm 88/767 sự kiện (11,47%). Trong 959 bộ ba chuẩn, cả hai bản tìm đúng 385, chỉ M0 đúng 82, chỉ M6 đúng 68, cả hai cùng bỏ sót 424. M6 giảm 132 dự đoán sai nhưng bỏ sót thêm 14 bộ ba. Số câu có toàn bộ dự đoán trùng với nhãn chuẩn tăng từ 247 lên 271.
+- **BARTpho** giảm 63/788 sự kiện (7,99%). Bốn nhóm tương ứng có 287, 90, 104 và 478 bộ ba. M6 giảm 57 dự đoán sai và tìm đúng thêm 14 bộ ba. Số câu khớp toàn bộ tăng từ 222 lên 249.
+- **E6 có hai chiều.** Khi câu chuẩn có nhãn nhưng mô hình trả về rỗng, PhoBERT bỏ sót 76 → 101 bộ ba và BARTpho 21 → 34. Khi câu chuẩn rỗng, PhoBERT dự đoán thừa 38 → 29 bộ ba và BARTpho 52 → 24. Ví dụ, tổng E6 của BARTpho giảm 15 vì giảm 28 dự đoán thừa nhưng tăng 13 bộ ba bỏ sót.
+
+#### Bảng 8 và Hình 2 · Phân tích theo nhóm
+
+- [Bảng 7 chi tiết](step23_thuan/bang7.csv) · [Bảng 8a theo nhóm câu](step23_thuan/bang8a.csv) · [Bảng 8b ma trận nhãn](step23_thuan/bang8b.csv) · [Bảng 8c gồm 48 lượt minh họa](step23_thuan/bang8c.csv) · [Đối chiếu từng câu](step23_thuan/kiem_tra_tung_cau.csv).
+- Dấu phẩy chia 688 câu thành 546 câu có và 142 câu không có. Nguồn đăng chia thành 316 câu báo chí và 372 câu mạng xã hội. Tiền tố chia thành 203 câu được thêm phần đầu và 485 câu giữ nguyên. Mỗi cách chia xét lại cùng tập. Trên báo chí, Strict F1 của PhoBERT tăng từ 42,72% lên 46,98%, BARTpho từ 41,27% lên 46,14%. Trên mạng xã hội, hai mức tương ứng là 48,44% → 48,71% và 38,33% → 38,80%.
+- Ma trận nhãn chỉ đếm các cặp khớp chính xác hoặc thuộc E2, E5. PhoBERT có 607 → 578 cặp và BARTpho 509 → 533. Tổng ngoài đường chéo bằng E5. POS F1 của PhoBERT giảm từ 30,00% xuống 25,00% khi số bộ ba POS đúng giảm từ 21 xuống 15 trên 66 bộ chuẩn.
+- Cả hai mô hình tăng Strict F1 ở cả bốn nhóm độ dài. Cụm từ 8 token trở lên vẫn khó nhất (55/959 bộ chuẩn), M6 đạt 25,00% ở PhoBERT và 18,18% ở BARTpho. Chỉ 4/959 cụm chuẩn chứa dấu phẩy bên trong.
+- Strict F1 tăng 2,06 điểm phần trăm với PhoBERT và 2,42 điểm với BARTpho. Bootstrap ghép cặp trên câu, 10.000 lần, seed 42 cho khoảng tin cậy 95% lần lượt [−0,94, +5,06] và [−0,63, +5,52]. Cả hai bao gồm 0. Mức giảm sự kiện lỗi là thống kê mô tả, không phải kết quả kiểm định F1.
+
+**Đối chiếu bổ sung trên test.** PhoBERT M4 đúng 488/1.036 dự đoán so với 453/931 ở M6. M4 tìm đúng thêm 35 bộ ba nhưng cũng sai thêm 70. Recall cao hơn giúp F1 đạt 48,92% so với 47,94%. BARTpho M5 đúng 390/889 so với 391/900 ở M6. M5 đúng ít hơn một bộ nhưng giảm được 10 dự đoán sai, đạt 42,21% so với 42,07%. Đây là cách giải thích chênh lệch điểm đã quan sát. Giữ nguyên lựa chọn trên dev, không suy ra quan hệ nhân quả từ một lần huấn luyện.
+
+
+### 29/12/2026 · Xác nhận hoàn thành Bước 2.3 trước bàn giao
+
+- [x] **Thuận** · Đã dựng lại phân tích M0 và M6 từ bốn tệp dự đoán. Đối chiếu 2.752 lượt câu, 24 dòng Bảng 7, 40 dòng Bảng 8a, 36 ô ma trận, 48 ví dụ và bốn hình theo từng mô hình. Cả bốn bản Bảng 7 trong tài liệu khớp số đo. [Báo cáo ba trang](step23_thuan/Bao_cao_2_3.pdf) · [Hình 2](step23_thuan/Hinh_2.svg).
+- [x] **Hưng** · Đã kiểm lại đủ 13 tệp SemEval. Tính lại Strict F1 từ tám tệp dự đoán dev và test trên đúng dữ liệu 14res và 16res. Điểm test theo thứ tự 14res rồi 16res là 72,50% và 70,02% với XLM-R, 72,05% và 68,03% với mT5. [Hồ sơ đối chiếu](verified_hung_406668a.json).
+- **Chuẩn bị 2.4** · Mục 5.3 đặt mục tiêu 2.027 câu thuộc Phase 1 và 2 trong 5.504 câu train. Điều kiện master_idx < 2500 chỉ trả về 1.960 câu train, 265 câu dev và 275 câu test. Điều kiện này chưa xác định được nguồn gán nhãn. Cần truy vết record_id và văn bản qua các lần chuẩn hóa trước khi chốt danh sách. Chưa tách dữ liệu hay gọi dịch vụ gán nhãn.

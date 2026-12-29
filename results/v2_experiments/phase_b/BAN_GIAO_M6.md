@@ -34,3 +34,35 @@ Trong `results/v2_experiments/phase_b/benchmark_m6/`, mỗi lượt lưu `<model
 - Ví dụ cho cặp đầu tiên là `phobert_base_v2_m6_top2_30_dev_pred.txt`, `phobert_base_v2_m6_top2_30_test_pred.txt` và `phobert_base_v2_m6_top2_30_metrics.json`. Giữ định dạng dự đoán như M1–M5 để Thuận tính lại điểm. Báo cáo Precision, Recall, F1 của Triplet Strict và từng loại nhãn, gồm POS.
 - Kiểm đủ **12 dev + 12 test + 12 metrics + 1 metadata = 37 tệp**. Đẩy kết quả lên GitHub, báo Thuận nhánh, mã commit và đường dẫn. Giữ nguyên các mốc cũ, không đẩy checkpoint lớn, khóa truy cập hay dữ liệu liên hệ.
 - Nếu bản sao Windows đã có từ trước báo lệch mã băm, kiểm tra xuống dòng của các tệp triplets bằng `git ls-files --eol data/processed/aste_frozen_v2_real_only`. Dùng bản sao sạch từ main nếu cần. Giữ nguyên kiểm tra SHA-256, không sửa dữ liệu tham chiếu.
+
+
+### 29/12/2026 · Đã nhận đủ kết quả
+
+Đã kiểm tra 37/37 tệp M6 và 13/13 tệp SemEval. [Bảng 6 và kết quả kiểm tra](SO_LIEU_PAPER_B1_B2.md) · [Số liệu chi tiết](verified_hung_406668a.json). Phần tiếp theo của Thuận là phân tích lỗi E1–E6.
+
+
+### 29/12/2026 · Biên bản chốt riêng Bước 2.2 sau khi nhận kết quả M6
+
+- [x] **Bước 2.2 đã hoàn thành cho cả Thuận và Hưng.** Mục này cập nhật trạng thái của danh sách công việc ban đầu. Số liệu chốt nằm ở [Bảng 6 trong sổ Paper](SO_LIEU_PAPER_B1_B2.md#bảng-6--so-sánh-phương-pháp-tăng-cường-dữ-liệu-tiếng-việt) và [tệp đối chiếu Bước 2.2](closure_step22_406668a.json).
+
+| Nội dung | Kết quả kiểm tra |
+|:---|:---|
+| Chấm 100 câu mỗi phương pháp | M1 đạt 100, M2 đạt 100, M3 đạt 95, M4 đạt 99, M5 đạt 99, M6 đạt 98. Tổng cộng 600 quyết định. |
+| Độ lệch phân bố độ dài cụm mô tả | Cả 5 bộ M1–M5 và 6 cấu hình M6 đều có KS dưới 0,25. Hai câu bị loại đã được thay trong dữ liệu M6. |
+| Kết quả huấn luyện | Đủ 10 lượt M1–M5, 12 lượt M6 và 2 mốc M0 có sẵn. Hưng đã giao đủ 37 tệp M6 ở commit dbc4062. |
+| Kiểm tra Bảng 6 | Đã tính lại từ 48 tệp dự đoán, mỗi tệp 688 câu. Cả 14 hàng × 5 chỉ số đều khớp ở sổ Paper, kế hoạch, lộ trình và nhật ký. |
+
+**Kết quả M6 dùng trong Bảng 6.** PhoBERT chọn Top 3 ở tỷ lệ 30% với Strict F1 trên dev 51,99%, trên test 47,94% và POS F1 trên test 25,00%. BARTpho chọn Top 2 ở tỷ lệ 50% với ba chỉ số tương ứng 46,61%, 42,07% và 18,57%. Việc chọn chỉ dựa trên dev. Không còn đầu ra nào cần Hưng nộp bổ sung cho Bước 2.2.
+
+
+### 29/12/2026 · Chốt Bước 2.3 · Phân tích lỗi trước và sau tăng cường
+
+- [x] **Thuận đã hoàn thành Bảng 7, Bảng 8 và Hình 2.** Hưng đã hoàn thành kiểm tra SemEval ở commit `406668a`. Hai phần của Bước 2.3 đã đủ.
+- [Báo cáo 3 trang](step23_thuan/Bao_cao_2_3.pdf) · [Bản HTML](step23_thuan/Bao_cao_2_3.html) · [Hình 2 dạng vector](step23_thuan/Hinh_2.svg) · [Kết quả đối chiếu](step23_thuan/audit.json).
+
+
+### 29/12/2026 · Xác nhận hoàn thành Bước 2.3 trước bàn giao
+
+- [x] **Thuận** · Đã dựng lại phân tích M0 và M6 từ bốn tệp dự đoán. Đối chiếu 2.752 lượt câu, 24 dòng Bảng 7, 40 dòng Bảng 8a, 36 ô ma trận, 48 ví dụ và bốn hình theo từng mô hình. Cả bốn bản Bảng 7 trong tài liệu khớp số đo. [Báo cáo ba trang](step23_thuan/Bao_cao_2_3.pdf) · [Hình 2](step23_thuan/Hinh_2.svg).
+- [x] **Hưng** · Đã kiểm lại đủ 13 tệp SemEval. Tính lại Strict F1 từ tám tệp dự đoán dev và test trên đúng dữ liệu 14res và 16res. Điểm test theo thứ tự 14res rồi 16res là 72,50% và 70,02% với XLM-R, 72,05% và 68,03% với mT5. [Hồ sơ đối chiếu](verified_hung_406668a.json).
+- **Chuẩn bị 2.4** · Mục 5.3 đặt mục tiêu 2.027 câu thuộc Phase 1 và 2 trong 5.504 câu train. Điều kiện master_idx < 2500 chỉ trả về 1.960 câu train, 265 câu dev và 275 câu test. Điều kiện này chưa xác định được nguồn gán nhãn. Cần truy vết record_id và văn bản qua các lần chuẩn hóa trước khi chốt danh sách. Chưa tách dữ liệu hay gọi dịch vụ gán nhãn.

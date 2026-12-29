@@ -1,0 +1,83 @@
+{
+  "gold": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+  "models": {
+    "PhoBERT": {
+      "selection": "m6_top3_30",
+      "correct_M0_M6": {
+        "00": 424,
+        "01": 68,
+        "11": 385,
+        "10": 82
+      },
+      "checks": {
+        "M0": {
+          "hash": "00d1228042871b73f57d194926d270a7f5c1dae63a1c4759964908be004e239d",
+          "exact_sentences": 247,
+          "missed_sentences": 52,
+          "spurious_sentences": 22,
+          "matrix_total": 607,
+          "events": 767
+        },
+        "M6": {
+          "hash": "cb51dff38151fc21d3651a6e0db5b3496436e7fd52b39516de6d25582c17535c",
+          "exact_sentences": 271,
+          "missed_sentences": 69,
+          "spurious_sentences": 16,
+          "matrix_total": 578,
+          "events": 679
+        }
+      },
+      "descriptive_only": {
+        "method": "m4",
+        "hash": "30faff4ba8a354ad4c332ea26e188ab3957c68a81d8a48362852b29ff8ab6d21",
+        "scores": {
+          "gold": 959,
+          "pred": 1036,
+          "tp": 488,
+          "precision": 47.1,
+          "recall": 50.89,
+          "f1": 48.92
+        }
+      }
+    },
+    "BARTpho": {
+      "selection": "m6_top2_50",
+      "correct_M0_M6": {
+        "11": 287,
+        "10": 90,
+        "00": 478,
+        "01": 104
+      },
+      "checks": {
+        "M0": {
+          "hash": "cb8ec2665e027372f637757452f5dcc0b65ae2fbbc4c8f2e396c28467f35db18",
+          "exact_sentences": 222,
+          "missed_sentences": 16,
+          "spurious_sentences": 37,
+          "matrix_total": 509,
+          "events": 788
+        },
+        "M6": {
+          "hash": "504de8362f8ba2fe45bb458cf1410419de423b619ec8b776e6520a3d9d82e4c5",
+          "exact_sentences": 249,
+          "missed_sentences": 26,
+          "spurious_sentences": 19,
+          "matrix_total": 533,
+          "events": 725
+        }
+      },
+      "descriptive_only": {
+        "method": "m5",
+        "hash": "b524fa1ce8055b5ee206b0e47f63df96e3a770dac0ffb705915a1e60c4753cdf",
+        "scores": {
+          "gold": 959,
+          "pred": 889,
+          "tp": 390,
+          "precision": 43.87,
+          "recall": 40.67,
+          "f1": 42.21
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+﻿model,stage,code,test_line_1based,gold,prediction,subtype
+PhoBERT,M0,E1,1,(kênh Tẻ | dâng nhanh | NEG),(kênh | tràn qua hệ | NEG),aspect_boundary_drift
+PhoBERT,M0,E1,2,[],(TP. Hồ Chí Minh | chạy | NEG),spurious_aspect_or_triplet_fp
+PhoBERT,M0,E2,2,(TP. Hồ Chí Minh | nước dâng ngập mặt đường khoảng 20 - 30cm | NEG),(TP. Hồ Chí Minh | dâng ngập mặt đường khoảng 20 - 30cm | NEG),opinion_boundary_near_miss
+PhoBERT,M0,E2,14,(TPHCM | dính ngập không | NEU),(TPHCM | dính ngập | NEU),opinion_boundary_near_miss
+PhoBERT,M0,E3,1,(đường Trần Xuân Soạn | ngập | NEG),(đường Trần Xuân Soạn | ngập nhiều đoạn | NEG),comma_clause_severe_drift
+PhoBERT,M0,E3,4,(TP. Hồ Chí Minh | chật vật qua những đoạn ngập nước | NEG),(TP. Hồ Chí Minh | ngập nước | NEG),comma_clause_severe_drift
+PhoBERT,M0,E4,61,(Sài Gòn | thất thủ | NEG),(Sài Gòn | ngập sâu cả tuần | NEG),wrong_ao_pairing
+PhoBERT,M0,E4,322,(TP HCM | CHƯA THỂ GIẢI QUYẾT DỨT ĐIỂM | NEG),(đường Phan Huy Ích | CHƯA THỂ GIẢI QUYẾT DỨT ĐIỂM | NEG),wrong_ao_pairing
+PhoBERT,M0,E5,58,(Đường Phan Huy Ích | tránh ngập | NEG),(Đường Phan Huy Ích | tránh ngập | NEU),exact_ao_wrong_pol
+PhoBERT,M0,E5,110,(TPHCM | tràn vào nhà | NEG),(TPHCM | ngăn dòng nước tràn vào nhà | POS),near_o_wrong_pol
+PhoBERT,M0,E6,9,(TP. HCM | tăng nguy cơ ngập | NEU),[],empty_missed_fn
+PhoBERT,M0,E6,10,(Công trình | chống ngập triệt để | POS),[],empty_missed_fn
+PhoBERT,M6,E1,1,(kênh Tẻ | dâng nhanh | NEG),[],missed_aspect_or_triplet_fn
+PhoBERT,M6,E1,5,(Trần Xuân Soạn | ngập | NEG),(đường Trần Xuân Soạn | thường xuyên xảy ra tình trạng ngập | NEG),aspect_boundary_drift
+PhoBERT,M6,E2,1,(đường Trần Xuân Soạn | ngập | NEG),(đường Trần Xuân Soạn | ngập nhiều | NEG),opinion_boundary_near_miss
+PhoBERT,M6,E2,14,(TPHCM | dính ngập không | NEU),(TPHCM | dính ngập | NEU),opinion_boundary_near_miss
+PhoBERT,M6,E3,4,(TP. Hồ Chí Minh | chật vật qua những đoạn ngập nước | NEG),(TP. Hồ Chí Minh | ngập nước | NEG),comma_clause_severe_drift
+PhoBERT,M6,E3,6,(triều cường ở TPHCM | đạt đỉnh | NEU),(triều cường ở TPHCM | nước lại dâng lên | NEG),comma_clause_wrong_opinion
+PhoBERT,M6,E4,82,(sông Sài Gòn | tràn qua đê chắn | NEG),(Thanh Đa | tràn qua đê chắn | NEG),wrong_ao_pairing
+PhoBERT,M6,E4,322,[],(TP HCM | ngập | NEG),wrong_ao_pairing_fp
+PhoBERT,M6,E5,15,(TP. Hồ Chí Minh | ngập mưa | NEU),(TP. Hồ Chí Minh | ngập | NEG),near_o_wrong_pol
+PhoBERT,M6,E5,149,(chợ Thủ Đức | tránh ngập | POS),(chợ Thủ Đức | ngập | NEG),near_o_wrong_pol
+PhoBERT,M6,E6,9,(TP. HCM | tăng nguy cơ ngập | NEU),[],empty_missed_fn
+PhoBERT,M6,E6,10,(Công trình | chống ngập triệt để | POS),[],empty_missed_fn
+BARTpho,M0,E1,5,(Trần Xuân Soạn | ngập | NEG),(đường Trần Xuân Soạn | ngập | NEG),aspect_boundary_drift
+BARTpho,M0,E1,10,(Công trình | chống ngập triệt để | POS),[],missed_aspect_or_triplet_fn
+BARTpho,M0,E2,2,(TP. Hồ Chí Minh | nước dâng ngập mặt đường khoảng 20 - 30cm | NEG),(TP. Hồ Chí Minh | ngập mặt đường khoảng 20 - 30cm | NEG),opinion_boundary_near_miss
+BARTpho,M0,E2,11,(dự án | tiêu thoát nước và giảm ngập trực tiếp | POS),(dự án | giảm ngập trực tiếp | POS),opinion_boundary_near_miss
+BARTpho,M0,E3,4,(TP. Hồ Chí Minh | chật vật qua những đoạn ngập nước | NEG),(TP. Hồ Chí Minh | ngập nước | NEG),comma_clause_severe_drift
+BARTpho,M0,E3,6,(triều cường ở TPHCM | đạt đỉnh | NEU),(triều cường ở TPHCM | nước lại dâng lên | NEG),comma_clause_wrong_opinion
+BARTpho,M0,E4,82,(Thanh Đa | đường thành sông | NEG),(Thanh Đa | tràn qua đê chắn | NEG),wrong_ao_pairing
+BARTpho,M0,E4,122,(Huỳnh Tấn Phát | điều tiết giao thông và hỗ trợ người dân | POS),(Phú Thuận | điều tiết giao thông và hỗ trợ người dân | POS),wrong_ao_pairing
+BARTpho,M0,E5,15,(TP. Hồ Chí Minh | ngập mưa | NEU),(TP. Hồ Chí Minh | ngập | NEG),near_o_wrong_pol
+BARTpho,M0,E5,64,(Bến Nghé | chống ngập | POS),(Bến Nghé | chống ngập | NEU),exact_ao_wrong_pol
+BARTpho,M0,E6,18,[],(TP. Hồ Chí Minh | ngập | NEG),empty_hallucination_fp
+BARTpho,M0,E6,40,(TPHCM | chủ động ứng phó trước nguy cơ ngập úng | NEU),[],empty_missed_fn
+BARTpho,M6,E1,5,(Trần Xuân Soạn | ngập | NEG),(đường Trần Xuân Soạn | ngập | NEG),aspect_boundary_drift
+BARTpho,M6,E1,10,(Công trình | chống ngập triệt để | POS),[],missed_aspect_or_triplet_fn
+BARTpho,M6,E2,15,(TP. Hồ Chí Minh | ngập mưa | NEU),(TP. Hồ Chí Minh | ngập | NEU),opinion_boundary_near_miss
+BARTpho,M6,E2,26,(TP. Hồ Chí Minh | ngập | NEG),(TP. Hồ Chí Minh | nước ngập | NEG),opinion_boundary_near_miss
+BARTpho,M6,E3,1,(đường Trần Xuân Soạn | ngập | NEG),(đường Trần Xuân Soạn | ngập nhiều đoạn | NEG),comma_clause_severe_drift
+BARTpho,M6,E3,2,(TP. Hồ Chí Minh | nước dâng ngập mặt đường khoảng 20 - 30cm | NEG),(TP. Hồ Chí Minh | nước dâng ngập | NEG),comma_clause_severe_drift
+BARTpho,M6,E4,64,(Bến Nghé | chống ngập | POS),(Bến Nghé | ngập triền miên | NEG),wrong_ao_pairing
+BARTpho,M6,E4,82,(sông Sài Gòn | tràn qua đê chắn | NEG),(Thanh Đa | tràn qua đê chắn | NEG),wrong_ao_pairing
+BARTpho,M6,E5,58,(Đường Phan Huy Ích | tránh ngập | NEG),(Đường Phan Huy Ích | tránh ngập | NEU),exact_ao_wrong_pol
+BARTpho,M6,E5,64,(Tân Thuận | chống ngập | POS),(Tân Thuận | ngập | NEG),near_o_wrong_pol
+BARTpho,M6,E6,16,(TP. Hồ Chí Minh | NGẬP CỠ NÀY THÌ KHACH KHỨA GÌ NỮA | NEG),[],empty_missed_fn
+BARTpho,M6,E6,57,[],(TP. Hồ Chí Minh | ngập như biển luôn | NEG),empty_hallucination_fp
