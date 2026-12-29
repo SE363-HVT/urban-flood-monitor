@@ -1,0 +1,69 @@
+{
+ "phase1_phase2": {
+  "train": [
+   388,
+   1572
+  ],
+  "dev": [
+   55,
+   210
+  ],
+  "test": [
+   57,
+   218
+  ]
+ },
+ "same_ids_and_text_both_versions": true,
+ "stages": {
+  "H5": {
+   "unique": 1960,
+   "missing": 0,
+   "extra": 0,
+   "duplicate": 0,
+   "milestones_vn": {
+    "1700": "2026-12-29T23:18:25.086+07:00",
+    "1960": "2026-12-29T23:19:43.339+07:00"
+   }
+  },
+  "review": {
+   "unique": 496,
+   "missing": 0,
+   "extra": 0,
+   "duplicate": 0,
+   "milestones_vn": {
+    "496": "2026-12-30T01:07:25.466+07:00"
+   }
+  },
+  "ground": {
+   "unique": 61,
+   "missing": 0,
+   "extra": 0,
+   "duplicate": 0,
+   "milestones_vn": {
+    "61": "2026-12-30T01:08:16.879+07:00"
+   }
+  }
+ },
+ "length_limits": [
+  {
+   "id": "master_00900",
+   "repeated_line": true,
+   "retained": 2,
+   "unchanged": true
+  },
+  {
+   "id": "master_00027",
+   "repeated_line": true,
+   "retained": 1,
+   "unchanged": true
+  },
+  {
+   "id": "master_00962",
+   "repeated_line": false,
+   "retained": 1,
+   "unchanged": true
+  }
+ ],
+ "replayed": 1960,
+ "old_split_sha256": "35221ab4275598978180008ad1a655ca9602bb696f06bb611f125c37e8107d89"
+}

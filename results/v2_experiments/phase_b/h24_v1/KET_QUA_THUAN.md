@@ -8,6 +8,8 @@
 | Phase 2 | 1.572 | 210 | 218 | 2.000 |
 | Tổng | 1.960 | 265 | 275 | 2.500 |
 
+Mục 3.1 của kế hoạch chuẩn hóa nêu 405 + 1.622 = 2.027 dòng. Đối chiếu hai bản aste_frozen_real_only và aste_frozen_v2_real_only cho thấy toàn bộ ID và văn bản cùng thứ tự trên cả ba tập. Theo mã nguồn gốc trong master, chỉ có 388 + 1.572 = 1.960 dòng Phase 1–2 thuộc train, ít hơn dự kiến 17 + 50 = 67 dòng.
+
 Con số dự kiến 2.027 trong kế hoạch được thay bằng **1.960 bản ghi train** cho lần chạy này. Giữ nguyên toàn bộ 688 câu dev và 688 câu test. Trong 1.960 dòng có 1.955 văn bản phân biệt. Có 79 văn bản xuất hiện cả ở phần train còn lại với ID khác. H2 đo việc bỏ nhóm ID gán tay ban đầu. Không diễn giải H2 là mô hình chưa gặp những văn bản đó. Không có văn bản H4 trùng nguyên văn với dev hoặc test.
 
 | Nhánh | Dòng train | Bộ ba | Dòng không có bộ ba khi xuất | Ý nghĩa |
@@ -52,10 +54,10 @@ Dùng Qwen3-4B-Instruct-2507, lượng tử hóa Q4_K_M, qua llama.cpp b7600 tr�
 | Ràng buộc theo câu gốc | 61 | 40.516 | 3.651 | 44.167 | 43,003 |
 | Tổng | 2.517 | 1.388.878 | 94.147 | 1.483.025 | 834,675 |
 
-Trong 61 yêu cầu cuối, 58 kết thúc bình thường và 3 chạm giới hạn sinh. Ba câu này còn tổng cộng 4 bộ ba qua kiểm tra. Giữ nguyên đầu ra theo quy trình đã chốt.
+Trong 61 yêu cầu ràng buộc, 58 kết thúc tự nhiên và 3 đạt giới hạn 512 token khi lặp nội dung. Hai phản hồi kết thúc bằng dòng lặp hoàn chỉnh, một phản hồi kết thúc ở phần đầu của dòng lặp. Sau khi bỏ phần cuối và các dòng trùng, bộ kiểm chứng vẫn cho cùng 4 bộ ba ở 3 bản ghi. Cả ba đã có nhãn trong H6. Nhóm này tách biệt với 20 dòng không xuất được bộ ba hợp lệ. [Biên bản đối chiếu từng phiên](audit_run.json).
 
 Thời gian suy luận tính từ khi gửi yêu cầu đầu tiên đến khi nhận phản hồi cuối trong từng lượt, cộng các lượt và loại thời gian chờ giữa phiên. Tổng thời gian các phiên máy chủ có khởi động và đóng mô hình là 848,88 giây. Các lần chạy quy tắc kiểm chứng ghi nhận thêm 2,78 giây theo đồng hồ. Token theo trường usage của máy chủ, có tính cả tiền tố dùng lại. Ba câu thử kỹ thuật trước thí nghiệm được ghi riêng, không tính trong bảng.
 
-**Chi phí API phát sinh từ gán nhãn là 0 USD (0 đồng)** vì chạy nội bộ. Phí thuê bao có sẵn không được tính theo token của Qwen. Không có số đo điện năng, khấu hao phần cứng hoặc thời gian gán tay nên không quy đổi những khoản này.
+**Chi phí dịch vụ.** Toàn bộ yêu cầu được xử lý trên GPU cục bộ, với chi phí API phát sinh là 0 USD (0 đồng). Phạm vi đo gồm thời gian chạy và lượng token thực tế. Chi phí thuê bao cố định, điện năng, khấu hao và nhân công nằm ngoài phạm vi tính phí API. Thời gian gán nhãn của con người được hạch toán riêng khi có nhật ký lao động.
 
 [Hướng dẫn bàn giao](BAN_GIAO_H1_H6.md) · [Điểm chi tiết](scores.json) · [Mã băm dữ liệu](manifest.json) · [Nhật ký từng lượt](timing.json) · [Các quyết định kiểm chứng](verifier_actions.json)

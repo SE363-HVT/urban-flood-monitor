@@ -46,3 +46,8 @@ Bản dùng cho Hưng là `m6_release_v1` trên main, thay cho hướng dẫn ch
 ### 30/12/2026 · Bước 2.4 · H1–H6
 
 Sau khi đồng bộ commit chứa [h24_v1](h24_v1/README.md) lên main, Hưng lấy bản main mới, ghi commit và làm theo [ba lệnh kiểm tra](h24_v1/BAN_GIAO_H1_H6.md). Dùng nhánh dữ liệu 1.960/3.544 đã xác minh. Thư mục sets/ được dựng tại máy nhận. Giữ private/ trên máy gốc. Kết quả GPU trả trong benchmark_h1_h6/ để lập Bảng 5.
+
+
+### 30/12/2026 · Bàn giao Bước 2.4 qua main
+
+Hưng dùng main có [biên bản đối chiếu](h24_v1/audit_run.json), thực hiện [hướng dẫn H1–H6](h24_v1/BAN_GIAO_H1_H6.md) và trả kết quả tại benchmark_h1_h6/. Script audit_step24_run dùng nhật ký cục bộ của Thuận. Trên máy huấn luyện chỉ cần ba lệnh trong hướng dẫn.
