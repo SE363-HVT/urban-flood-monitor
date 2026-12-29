@@ -791,3 +791,26 @@ Cả hai chạy CPU trên cùng 688 câu dev với 954 bộ ba chuẩn. Một b�
 Bước 2.1 đã hoàn thành. Hiện Hưng chạy 2 mô hình × 5 bộ, trả 10 tệp dự đoán dev để Thuận làm M6, 10 tệp dự đoán test và 10 tệp chỉ số cho Bảng 6 và phân tích lỗi. Hưng chạy M6 sau khi Thuận bàn giao riêng. Các bước 2.3 và 2.4 giữ nguyên phân công.
 
 **Mốc so sánh của Bước 2.2.** M0 là tên bộ 5.504 câu thật đã dùng ở Đợt A. Kết quả Real-only của hai mô hình đã có sẵn. Hưng chạy 10 lượt trên M1–M5. [Tin nhắn chi tiết cho Hưng và agent](../../results/v2_experiments/phase_b/TIN_NHAN_GUI_HUNG_B2.md).
+
+
+### 29/12/2026 11:30 giờ Việt Nam · Hưng · Bước 2.2 · Hoàn tất 10 lượt huấn luyện M1–M5
+
+Đã hoàn tất 10/10 lượt huấn luyện (`PhoBERT-base-v2` và `BARTpho-syllable-base` × `M1–M5`) trên dữ liệu [release_v1](../../results/v2_experiments/phase_b/release_v1/manifest.json) tại commit `9e04950` (`seed=42`, chọn checkpoint theo `Dev Triplet Strict F1`, 688 câu dev / 954 bộ ba chuẩn, 688 câu test / 959 bộ ba chuẩn).
+
+| Mô hình | Bộ | Dev Strict F1 (%) | Test Strict F1 (%) | Test IoU≥0,5 F1 (%) | POS F1 (%) | NEU F1 (%) | NEG F1 (%) |
+|:---|:---|---:|---:|---:|---:|---:|---:|
+| PhoBERT-base-v2 | M0 (Real-only Đợt A) | 50,62 | 45,87 | — | 30,00 | — | — |
+| PhoBERT-base-v2 | `m1` | 49,41 | 47,26 | 62,63 | 29,33 | 33,58 | 51,15 |
+| PhoBERT-base-v2 | `m2_short` | 48,84 | 48,28 | 64,68 | 33,82 | 38,68 | 50,97 |
+| PhoBERT-base-v2 | `m3` | 50,68 | 48,64 | 65,01 | 32,00 | 34,85 | 52,15 |
+| PhoBERT-base-v2 | `m4` | 49,95 | 48,92 | 64,76 | 31,43 | 38,17 | 52,23 |
+| PhoBERT-base-v2 | `m5` | 49,40 | 48,51 | 65,29 | 30,40 | 38,25 | 51,60 |
+| BARTpho-syllable | M0 (Real-only Đợt A) | 40,96 | 39,64 | — | 18,54 | — | — |
+| BARTpho-syllable | `m1` | 41,00 | 38,37 | 55,09 | 23,12 | 29,96 | 41,47 |
+| BARTpho-syllable | `m2_short` | 42,91 | 40,87 | 58,58 | 25,85 | 29,79 | 44,20 |
+| BARTpho-syllable | `m3` | 41,45 | 40,58 | 58,47 | 28,81 | 35,13 | 42,54 |
+| BARTpho-syllable | `m4` | 42,53 | 41,40 | 58,34 | 16,46 | 32,65 | 45,49 |
+| BARTpho-syllable | `m5` | 46,32 | 42,21 | 59,09 | 20,83 | 29,03 | 46,57 |
+
+- Ghi nhận bất lợi: `bartpho_syllable_m1` tụt `-1,27` điểm Test F1 so với M0; `bartpho_syllable_m4` giảm `POS F1` xuống `16,46%`. Chưa chạy Paired Bootstrap 10.000 lần.
+- Minh chứng bàn giao: đủ 30/30 tệp (0 lỗi) trong [dev_from_hung](../../results/v2_experiments/phase_b/dev_from_hung) và [benchmark_m1_m5](../../results/v2_experiments/phase_b/benchmark_m1_m5). Chờ Thuận dựng và duyệt **M6** từ 10 tệp dev.

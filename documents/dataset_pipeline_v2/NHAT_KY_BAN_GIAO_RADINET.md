@@ -302,3 +302,29 @@ Cả hai chạy CPU trên cùng 688 câu dev với 954 bộ ba chuẩn. Một b�
 ### 29/12/2026 · Codex · Diễn giải M5 và mốc so sánh cho Hưng
 - Theo yêu cầu Thuận, thay câu nhắc nội bộ ở dòng M5 của bảng đối chiếu do Codex viết trong lộ trình và kế hoạch. Đồng bộ bản bàn giao, quy trình GitHub và [phần M5 dùng viết bài](../../results/v2_experiments/phase_b/SO_LIEU_PAPER_B1_B2.md#m5). Minh họa từ dữ liệu release_v1, phân biệt khâu lọc và đối chiếu BARTpho.
 - [Tin nhắn gửi Hưng và agent](../../results/v2_experiments/phase_b/TIN_NHAN_GUI_HUNG_B2.md) nêu rõ Real-only đã có kết quả Đợt A cho cả hai kiến trúc với seed 42. M0 là mốc đối chiếu. Hưng chỉ chạy M1–M5 trong lượt này. Đã kiểm tra đường dẫn, mục liên kết và 81/81 mã băm đã khóa. Không chạy lại huấn luyện hoặc thay đổi chỉ số.
+
+
+### 29/12/2026 11:30 giờ Việt Nam · Hưng · Bước 2.2 · Hoàn tất 10 lượt huấn luyện M1–M5
+
+- **Mục tiêu và dữ liệu đầu vào:** Huấn luyện 2 kiến trúc (`PhoBERT-base-v2` và `BARTpho-syllable-base`) trên 5 bộ tăng cường đã duyệt (`M1`, `M2_short`, `M3`, `M4`, `M5`) khôi phục từ [release_v1](../../results/v2_experiments/phase_b/release_v1/manifest.json) tại commit `9e04950` (mã phiếu `cdf75a6de13a7f86`). Mỗi bộ gồm 5.504 câu train gốc cộng phần bổ sung tương ứng (`M1`: 7.437; `M2_short`: 5.597; `M3`: 5.625; `M4`: 5.630; `M5`: 5.627). Giữ nguyên 688 câu dev (954 bộ ba chuẩn) và 688 câu test (959 bộ ba chuẩn).
+- **Môi trường và quy trình:** Chạy GPU RTX 2080 Ti (phân bổ trên GPU 0, 2, 3 qua UUID, tránh GPU 1 trạng thái `ERR!`), môi trường `ryan_env`, `seed=42`, chọn checkpoint theo `Dev Triplet Strict F1` (không dùng tập test để chọn checkpoint hay chọn M6). BARTpho dùng `--target_mode surface --num_beams 4`. Mốc đối chiếu M0 là kết quả Real-only Đợt A (PhoBERT Dev `50,62%` / Test `45,87%`; BARTpho Dev `40,96%` / Test `39,64%`).
+- **Kết quả 10/10 lượt (Dev dùng chọn M6; Test giữ riêng cho Bảng 6 và phân tích lỗi):**
+
+| Mô hình | Bộ | Dev Strict F1 (%) | Test Strict F1 (%) | Test P / R (%) | Test IoU≥0,5 F1 (%) | POS F1 (%) | NEU F1 (%) | NEG F1 (%) |
+|:---|:---|---:|---:|---:|---:|---:|---:|---:|
+| PhoBERT-base-v2 | M0 (Real-only Đợt A) | 50,62 | 45,87 | 43,36 / 48,70 | — | 30,00 | — | — |
+| PhoBERT-base-v2 | `m1` | 49,41 | 47,26 | 43,81 / 51,30 | 62,63 | 29,33 | 33,58 | 51,15 |
+| PhoBERT-base-v2 | `m2_short` | 48,84 | 48,28 | 46,90 / 49,74 | 64,68 | 33,82 | 38,68 | 50,97 |
+| PhoBERT-base-v2 | `m3` | 50,68 | 48,64 | 46,40 / 51,09 | 65,01 | 32,00 | 34,85 | 52,15 |
+| PhoBERT-base-v2 | `m4` | 49,95 | 48,92 | 47,10 / 50,89 | 64,76 | 31,43 | 38,17 | 52,23 |
+| PhoBERT-base-v2 | `m5` | 49,40 | 48,51 | 47,91 / 49,11 | 65,29 | 30,40 | 38,25 | 51,60 |
+| BARTpho-syllable | M0 (Real-only Đợt A) | 40,96 | 39,64 | 39,98 / 39,31 | — | 18,54 | — | — |
+| BARTpho-syllable | `m1` | 41,00 | 38,37 | 39,47 / 37,33 | 55,09 | 23,12 | 29,96 | 41,47 |
+| BARTpho-syllable | `m2_short` | 42,91 | 40,87 | 42,94 / 39,00 | 58,58 | 25,85 | 29,79 | 44,20 |
+| BARTpho-syllable | `m3` | 41,45 | 40,58 | 41,46 / 39,73 | 58,47 | 28,81 | 35,13 | 42,54 |
+| BARTpho-syllable | `m4` | 42,53 | 41,40 | 42,04 / 40,77 | 58,34 | 16,46 | 32,65 | 45,49 |
+| BARTpho-syllable | `m5` | 46,32 | 42,21 | 43,87 / 40,67 | 59,09 | 20,83 | 29,03 | 46,57 |
+
+- **Ghi nhận bất lợi và sự cố kỹ thuật:** `bartpho_syllable_m1` tụt `-1,27` điểm Test Strict F1 so với M0 (`38,37%` vs `39,64%`) dù thêm 1.933 câu; `bartpho_syllable_m4` giảm `POS F1` xuống `16,46%`. Trên máy cục bộ, tệp log `phobert_base_v2_m4.log` bị ghi rỗng (0 byte) khi phiên `m1–m3` chạm nhẹ trước lúc guard dừng phiên chống chạy trùng, nhưng toàn bộ đầu ra (`metrics.json`, `dev_pred.txt`, `test_pred.txt`, checkpoint `best_model`) từ lượt `m4_m5` đều nguyên vẹn và đã đối chiếu. Chưa chạy Paired Bootstrap 10.000 lần cho 10 mô hình mới nên chưa kết luận ý nghĩa thống kê của các chênh lệch nhỏ.
+- **Kiểm tra và minh chứng bàn giao:** Đối chiếu tự động đủ 30/30 tệp (10 tệp dev trong [dev_from_hung](../../results/v2_experiments/phase_b/dev_from_hung), 10 tệp test và 10 tệp chỉ số trong [benchmark_m1_m5](../../results/v2_experiments/phase_b/benchmark_m1_m5)): 0 lỗi, 20/20 tệp dự đoán khớp đủ 688 câu và đúng thứ tự token với tập chuẩn, 10/10 JSON có đủ `data_commit`, `release_id`, `train_sha256`, `dev_sha256`, `test_sha256` và khớp điểm Strict F1 khi tính lại. Không đưa trọng số checkpoint, bản sao tập train hay log/JSONL thô lên GitHub. Đã đồng bộ số liệu vào cuối cả hai tệp lộ trình và kế hoạch giai đoạn 8–10.
+- **Việc còn mở:** Thuận chạy lệnh dựng và duyệt **M6** từ 10 tệp dev trong `results/v2_experiments/phase_b/dev_from_hung/`, sau đó Hưng huấn luyện phần M6 để hoàn tất Bảng 6 và chuyển sang Bước 2.3 (phân tích lỗi & Paired Bootstrap).

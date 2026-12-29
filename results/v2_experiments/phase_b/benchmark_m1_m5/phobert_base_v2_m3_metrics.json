@@ -1,0 +1,116 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 46.4,
+    "Recall": 51.09,
+    "F1": 48.64,
+    "Gold": 959,
+    "Predicted": 1056,
+    "Correct": 490
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 70.55,
+    "Recall": 77.69,
+    "F1": 73.95,
+    "Gold": 959,
+    "Predicted": 1056,
+    "Correct": 745
+  },
+  "Triplet_IoU_50": {
+    "Precision": 62.03,
+    "Recall": 68.3,
+    "F1": 65.01,
+    "Gold": 959,
+    "Predicted": 1056,
+    "Correct": 655
+  },
+  "Aspect_Span": {
+    "Precision": 80.0,
+    "Recall": 79.01,
+    "F1": 79.5,
+    "Gold": 805,
+    "Predicted": 795,
+    "Correct": 636
+  },
+  "Aspect_Span_IoU_50": {
+    "Precision": 87.17,
+    "Recall": 86.09,
+    "F1": 86.63,
+    "Gold": 805,
+    "Predicted": 795,
+    "Correct": 693
+  },
+  "Opinion_Span": {
+    "Precision": 54.99,
+    "Recall": 56.7,
+    "F1": 55.83,
+    "Gold": 806,
+    "Predicted": 831,
+    "Correct": 457
+  },
+  "Opinion_Span_IoU_50": {
+    "Precision": 69.8,
+    "Recall": 71.96,
+    "F1": 70.86,
+    "Gold": 806,
+    "Predicted": 831,
+    "Correct": 580
+  },
+  "Macro_Polarity_F1": 39.67,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 49.02,
+      "Recall": 55.72,
+      "F1": 52.15,
+      "Gold": 761,
+      "Predicted": 865,
+      "Correct": 424
+    },
+    "POS": {
+      "Precision": 33.9,
+      "Recall": 30.3,
+      "F1": 32.0,
+      "Gold": 66,
+      "Predicted": 59,
+      "Correct": 20
+    },
+    "NEU": {
+      "Precision": 34.85,
+      "Recall": 34.85,
+      "F1": 34.85,
+      "Gold": 132,
+      "Predicted": 132,
+      "Correct": 46
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 43,
+    "Empty_Hallucinated": 18,
+    "Empty_Rejection_Accuracy": 70.49,
+    "Empty_Rejection_Precision": 50.59,
+    "Empty_Rejection_F1": 58.9,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 42
+  },
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/benchmark_m1_m5/phobert_base_v2_m3_predictions.jsonl",
+  "semeval_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/benchmark_m1_m5/phobert_base_v2_m3_test_pred.txt",
+  "model_name": "vinai/phobert-base-v2",
+  "format": "semeval_v2",
+  "test_file": "/home/counting/Workspaces/ryan/RadiNet/data/processed/thu_nhan_b_v1/aste_v2_aug_m3/test_triplets.txt",
+  "max_len": 256,
+  "seed": 42,
+  "random_seed": 42,
+  "train_time": 1243.72,
+  "train_time_sec": 1243.72,
+  "total_tune_and_train_time_sec": 2007.91,
+  "phase": "phase_b_step22_m1_m5",
+  "method": "m3",
+  "data_commit": "9e049502c36fc2b39deae7ba9f62ea05571fa162",
+  "release_id": "cdf75a6de13a7f86",
+  "selection_criterion": "dev_triplet_strict_f1",
+  "train_file": "/home/counting/Workspaces/ryan/RadiNet/data/processed/thu_nhan_b_v1/aste_v2_aug_m3/train_triplets.txt",
+  "train_sha256": "3e7990a9e441bac7db909f6d77365f1f5850780db34b35b6c192fb8f8446f116",
+  "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+  "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+  "dev_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/dev_from_hung/phobert_base_v2_m3_dev_pred.txt"
+}

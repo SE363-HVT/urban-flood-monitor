@@ -1,0 +1,122 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 42.94,
+    "Recall": 39.0,
+    "F1": 40.87,
+    "Gold": 959,
+    "Predicted": 871,
+    "Correct": 374
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 72.22,
+    "Recall": 65.59,
+    "F1": 68.74,
+    "Gold": 959,
+    "Predicted": 871,
+    "Correct": 629
+  },
+  "Triplet_IoU_50": {
+    "Precision": 61.54,
+    "Recall": 55.89,
+    "F1": 58.58,
+    "Gold": 959,
+    "Predicted": 871,
+    "Correct": 536
+  },
+  "Aspect_Span": {
+    "Precision": 79.02,
+    "Recall": 75.78,
+    "F1": 77.36,
+    "Gold": 805,
+    "Predicted": 772,
+    "Correct": 610
+  },
+  "Aspect_Span_IoU_50": {
+    "Precision": 85.36,
+    "Recall": 81.86,
+    "F1": 83.58,
+    "Gold": 805,
+    "Predicted": 772,
+    "Correct": 659
+  },
+  "Opinion_Span": {
+    "Precision": 54.73,
+    "Recall": 50.99,
+    "F1": 52.79,
+    "Gold": 806,
+    "Predicted": 751,
+    "Correct": 411
+  },
+  "Opinion_Span_IoU_50": {
+    "Precision": 71.37,
+    "Recall": 66.5,
+    "F1": 68.85,
+    "Gold": 806,
+    "Predicted": 751,
+    "Correct": 536
+  },
+  "Macro_Polarity_F1": 33.28,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 46.58,
+      "Recall": 42.05,
+      "F1": 44.2,
+      "Gold": 761,
+      "Predicted": 687,
+      "Correct": 320
+    },
+    "POS": {
+      "Precision": 23.46,
+      "Recall": 28.79,
+      "F1": 25.85,
+      "Gold": 66,
+      "Predicted": 81,
+      "Correct": 19
+    },
+    "NEU": {
+      "Precision": 33.98,
+      "Recall": 26.52,
+      "F1": 29.79,
+      "Gold": 132,
+      "Predicted": 103,
+      "Correct": 35
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 41,
+    "Empty_Hallucinated": 20,
+    "Empty_Rejection_Accuracy": 67.21,
+    "Empty_Rejection_Precision": 61.19,
+    "Empty_Rejection_F1": 64.06,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 26
+  },
+  "Unaligned_Predicted_Triplets": 11,
+  "model_name": "vinai/bartpho-syllable-base",
+  "format": "semeval_v2",
+  "target_mode": "surface",
+  "surface_delimiter": "|",
+  "num_beams": 4,
+  "seed": 42,
+  "random_seed": 42,
+  "train_time": 1391.23,
+  "train_time_sec": 1391.23,
+  "total_tune_and_train_time_sec": 2489.76,
+  "test_file": "/home/counting/Workspaces/ryan/RadiNet/data/processed/thu_nhan_b_v1/aste_v2_aug_m2_short/test_triplets.txt",
+  "Test_Loss": 0.2875,
+  "Evaluation_Time_Seconds": 30.76,
+  "Samples_Per_Second": 22.37,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/benchmark_m1_m5/bartpho_syllable_m2_short_predictions.jsonl",
+  "semeval_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/benchmark_m1_m5/bartpho_syllable_m2_short_test_pred.txt",
+  "phase": "phase_b_step22_m1_m5",
+  "method": "m2_short",
+  "data_commit": "9e049502c36fc2b39deae7ba9f62ea05571fa162",
+  "release_id": "cdf75a6de13a7f86",
+  "selection_criterion": "dev_triplet_strict_f1",
+  "train_file": "/home/counting/Workspaces/ryan/RadiNet/data/processed/thu_nhan_b_v1/aste_v2_aug_m2_short/train_triplets.txt",
+  "train_sha256": "ba1514c468fc06905854f70a60d74c6b0587d7ec569b4a8f05f2a3f0a00d73e7",
+  "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+  "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+  "dev_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/dev_from_hung/bartpho_syllable_m2_short_dev_pred.txt"
+}
