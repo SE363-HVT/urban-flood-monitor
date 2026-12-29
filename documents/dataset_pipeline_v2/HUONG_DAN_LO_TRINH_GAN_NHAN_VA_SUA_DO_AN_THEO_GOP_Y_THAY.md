@@ -1090,7 +1090,7 @@ Strict F1 yêu cầu khớp cả hai vùng từ và loại nhãn. H6 tăng 2,00 
 
 **Kiểm soát chất lượng.** H5 có 3/3.838 đề xuất sai định dạng. Trong 3.835 đề xuất đúng định dạng, 1.255 không khớp nguyên văn (32,72%) và 716 không ánh xạ được (18,67%). Hai nhóm có giao nhau. Bộ kiểm chứng loại 521/3.838 đề xuất ở lượt đầu (13,57%). H5 và H6 đều có 0 lỗi chỉ số sau xuất. Số vi phạm quy tắc nội dung và ranh giới giảm từ 77 xuống 0. Số câu không xuất được bộ ba dù mô hình có trả nội dung giảm từ 181 xuống 20. Giữ các dòng này trong mẫu số.
 
-**Tài nguyên tính toán và phạm vi chi phí.** Thí nghiệm sử dụng Qwen3-4B-Instruct-2507 Q4_K_M trên GPU RTX 3050 6 GB. Trong 2.517 yêu cầu, mô hình xử lý 1.388.878 token đầu vào và sinh 94.147 token đầu ra. Tổng thời gian suy luận của ba phiên là 834,675 giây. Mô hình chạy cục bộ nên chi phí API phát sinh là 0 đồng. Thời gian gán nhãn thủ công thuộc nhóm chi phí nhân lực, được hạch toán riêng khi có nhật ký thời gian thực tế.
+**Tài nguyên tính toán và phạm vi chi phí.** Thí nghiệm sử dụng Qwen3-4B-Instruct-2507 Q4_K_M trên GPU RTX 3050 6 GB. Trong 2.517 yêu cầu, mô hình xử lý 1.388.878 token đầu vào và sinh 94.147 token đầu ra. Tổng thời gian suy luận của ba phiên là 834,675 giây. Mô hình chạy cục bộ nên chi phí API phát sinh là 0 đồng. Phạm vi đánh giá gồm thời gian suy luận, lượng token và phí API của quy trình gán nhãn tự động.
 
 [Phương pháp và kết quả](../../results/v2_experiments/phase_b/h24_v1/KET_QUA_THUAN.md) · [Số đo gốc](../../results/v2_experiments/phase_b/h24_v1/scores.json) · [Bàn giao Hưng](../../results/v2_experiments/phase_b/h24_v1/BAN_GIAO_H1_H6.md)
 

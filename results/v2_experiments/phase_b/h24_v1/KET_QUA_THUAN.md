@@ -58,6 +58,6 @@ Trong 61 yêu cầu ràng buộc, 58 kết thúc tự nhiên và 3 đạt giới
 
 Thời gian suy luận tính từ khi gửi yêu cầu đầu tiên đến khi nhận phản hồi cuối trong từng lượt, cộng các lượt và loại thời gian chờ giữa phiên. Tổng thời gian các phiên máy chủ có khởi động và đóng mô hình là 848,88 giây. Các lần chạy quy tắc kiểm chứng ghi nhận thêm 2,78 giây theo đồng hồ. Token theo trường usage của máy chủ, có tính cả tiền tố dùng lại. Ba câu thử kỹ thuật trước thí nghiệm được ghi riêng, không tính trong bảng.
 
-**Chi phí dịch vụ.** Toàn bộ yêu cầu được xử lý trên GPU cục bộ, với chi phí API phát sinh là 0 USD (0 đồng). Phạm vi đo gồm thời gian chạy và lượng token thực tế. Chi phí thuê bao cố định, điện năng, khấu hao và nhân công nằm ngoài phạm vi tính phí API. Thời gian gán nhãn của con người được hạch toán riêng khi có nhật ký lao động.
+**Chi phí dịch vụ.** Toàn bộ yêu cầu được xử lý trên GPU cục bộ, với chi phí API phát sinh là 0 USD (0 đồng). Phạm vi đo gồm thời gian chạy và lượng token thực tế. Chi phí thuê bao cố định, điện năng, khấu hao và nhân công nằm ngoài phạm vi tính phí API.
 
 [Hướng dẫn bàn giao](BAN_GIAO_H1_H6.md) · [Điểm chi tiết](scores.json) · [Mã băm dữ liệu](manifest.json) · [Nhật ký từng lượt](timing.json) · [Các quyết định kiểm chứng](verifier_actions.json)
