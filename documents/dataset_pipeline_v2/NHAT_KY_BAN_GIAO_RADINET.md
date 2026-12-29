@@ -492,3 +492,30 @@ Khi diễn giải kết quả M6, cần nêu đồng thời sự thay đổi quy
 Bản dùng cho Hưng là `m6_release_v1` trên main, thay cho hướng dẫn chờ đồng bộ phía trên. [Hướng dẫn 12 lượt](../../results/v2_experiments/phase_b/BAN_GIAO_M6.md) · [Tin nhắn gửi Hưng](../../results/v2_experiments/phase_b/TIN_NHAN_GUI_HUNG_M6.md). Đã thử dựng từ các tệp đầu vào lấy trực tiếp từ Git trong thư mục trống. Cả 6/6 bộ đạt, khớp mã băm và có 0 lỗi chỉ số. Hưng trả 37 tệp. Thuận kiểm tra lại điểm và chốt Bảng 6 trước Bước 2.3.
 
 - Thuận và Codex · m6_release_v1 · trên nền 40e7ae7. Dùng git checkout-index với mã nguồn và dữ liệu đầu vào, PYTHONPATH trỏ vào thư mục thử, chạy python -B -m scripts.dataset.phase_b_m6_release, nhận M6 verified. Cố định LF cho ba tệp triplets tham chiếu để tránh Git trên Windows đổi mã băm. Đã kiểm tra lại 81/81 tệp khóa. Phiếu cá nhân, dữ liệu runtime và thư mục huấn luyện tái lập được giữ tại máy. Lệnh --prepare và các công cụ duyệt dùng hồ sơ nội bộ của Thuận. Hưng chỉ cần lệnh không tham số. Tin nhắn đã soạn, Thuận gửi cho Hưng.
+
+
+### 29/12/2026 17:25 · Hưng và Antigravity · Hoàn tất 12 lượt huấn luyện M6 · Bước 2.2 (`m6_release_v1`)
+
+- **Mục tiêu & cấu hình:** Dựng đủ 6 tập `m6_release_v1` trên nền commit `9895918` (`python -B -m scripts.dataset.phase_b_m6_release` → `M6 verified`), huấn luyện `PhoBERT-base-v2` và `BARTpho-syllable` trên cả 6 cấu hình (`m6_top2_30/50/100`, `m6_top3_30/50/100`), tổng **12 lượt** cùng seed `42`, Optuna 3 trial × 5 epoch, huấn luyện tối đa 25 epoch, patience 5, chạy trên GPU 0/2/3 (RTX 2080 Ti, tránh GPU 1 trạng thái `ERR!`), môi trường `ryan_env`. Toàn bộ 12/12 lượt hoàn tất ngay lần đầu, không OOM, không có lượt lỗi.
+- **Chọn cấu hình bằng tập `dev` (ưu tiên Triplet Strict F1, bằng điểm xét POS F1, khóa trước khi đọc test):**
+  - `PhoBERT-base-v2`: chọn **`m6_top3_30`** (`Dev Strict F1 = 51,99%`, `Dev POS F1 = 26,36%`, `Test Strict F1 = 47,94%`, `Test POS F1 = 25,00%`).
+  - `BARTpho-syllable`: chọn **`m6_top2_50`** (`Dev Strict F1 = 46,61%`, `Dev POS F1 = 17,81%`, `Test Strict F1 = 42,07%`, `Test POS F1 = 18,57%`).
+- **Tổng hợp đủ 6 cấu hình (`dev = 688`, `test = 688`, đơn vị `%`):**
+
+| Mô hình | Cấu hình | Nguồn (Train) | Best Ep | Dev Strict F1 (POS F1) | Test Strict F1 (POS F1) |
+|:---|:---|:---|---:|---:|---:|
+| `phobert_base_v2` | **`m6_top3_30`** *(chọn dev)* | M5+M4+M3 (7.155) | 16/21 | **51,99** (26,36) | 47,94 (25,00) |
+| `phobert_base_v2` | `m6_top2_100` | M5+M4 (11.008) | 16/21 | 51,93 (33,78) | 47,66 (37,21) |
+| `phobert_base_v2` | `m6_top3_100` | M5+M4+M3 (11.008) | 17/22 | 51,28 (30,08) | 47,78 (32,06) |
+| `phobert_base_v2` | `m6_top2_30` | M5+M4 (7.155) | 16/21 | 51,09 (29,63) | 48,53 (35,38) |
+| `phobert_base_v2` | `m6_top2_50` | M5+M4 (8.256) | 11/16 | 49,76 (21,90) | 46,86 (28,80) |
+| `phobert_base_v2` | `m6_top3_50` | M5+M4+M3 (8.256) | 13/18 | 49,58 (26,14) | 48,53 (37,04) |
+| `bartpho_syllable` | **`m6_top2_50`** *(chọn dev)* | M5+M4 (8.256) | 23/25 | **46,61** (17,81) | 42,07 (18,57) |
+| `bartpho_syllable` | `m6_top3_50` | M5+M4+M3 (8.256) | 21/25 | 45,30 (17,14) | 42,10 (23,94) |
+| `bartpho_syllable` | `m6_top3_100` | M5+M4+M3 (11.008) | 24/25 | 45,11 (22,39) | 43,68 (22,97) |
+| `bartpho_syllable` | `m6_top2_30` | M5+M4 (7.155) | 10/15 | 42,61 (21,48) | 37,61 (21,90) |
+| `bartpho_syllable` | `m6_top3_30` | M5+M4+M3 (7.155) | 9/14 | 42,30 (21,33) | 40,26 (18,06) |
+| `bartpho_syllable` | `m6_top2_100` | M5+M4 (11.008) | 12/17 | 41,54 (15,07) | 40,68 (29,79) |
+
+- **Minh chứng & bàn giao:** Đủ **37 tệp** tại `results/v2_experiments/phase_b/benchmark_m6/` (`12 dev_pred.txt` + `12 test_pred.txt` + `12 metrics.json` + `training_metadata_m6.json`) kèm script `scripts/training/run_phase_b_m6_worker.sh`. Đã kiểm tra đủ 688 dòng/tệp dự đoán, khớp thứ tự câu, khớp SHA-256 `train/dev/test` với `m6_release_v1` và khớp điểm Strict F1 khi tính lại. Không đẩy checkpoint nặng hay nhật ký nội bộ. Đã đồng bộ vào cả hai tệp lộ trình và kế hoạch.
+- **Việc tiếp theo:** Thuận kiểm định 37 tệp và chốt Bảng 6 để chạy phân tích lỗi đối chứng `E1–E6` (Bước 2.3); Hưng chuyển song song sang nhánh Sanity Check tiếng Anh `SemEval 14res/16res` (Bước 2.3).

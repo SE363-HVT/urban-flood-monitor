@@ -1,0 +1,132 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 41.6,
+    "Recall": 39.0,
+    "F1": 40.26,
+    "Gold": 959,
+    "Predicted": 899,
+    "Correct": 374
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 70.19,
+    "Recall": 65.8,
+    "F1": 67.92,
+    "Gold": 959,
+    "Predicted": 899,
+    "Correct": 631
+  },
+  "Triplet_IoU_50": {
+    "Precision": 58.95,
+    "Recall": 55.27,
+    "F1": 57.05,
+    "Gold": 959,
+    "Predicted": 899,
+    "Correct": 530
+  },
+  "Aspect_Span": {
+    "Precision": 78.54,
+    "Recall": 77.27,
+    "F1": 77.9,
+    "Gold": 805,
+    "Predicted": 792,
+    "Correct": 622
+  },
+  "Aspect_Span_IoU_50": {
+    "Precision": 83.96,
+    "Recall": 82.61,
+    "F1": 83.28,
+    "Gold": 805,
+    "Predicted": 792,
+    "Correct": 665
+  },
+  "Opinion_Span": {
+    "Precision": 49.61,
+    "Recall": 47.52,
+    "F1": 48.54,
+    "Gold": 806,
+    "Predicted": 772,
+    "Correct": 383
+  },
+  "Opinion_Span_IoU_50": {
+    "Precision": 67.36,
+    "Recall": 64.52,
+    "F1": 65.91,
+    "Gold": 806,
+    "Predicted": 772,
+    "Correct": 520
+  },
+  "Macro_Polarity_F1": 32.65,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 44.57,
+      "Recall": 41.52,
+      "F1": 42.99,
+      "Gold": 761,
+      "Predicted": 709,
+      "Correct": 316
+    },
+    "POS": {
+      "Precision": 16.67,
+      "Recall": 19.7,
+      "F1": 18.06,
+      "Gold": 66,
+      "Predicted": 78,
+      "Correct": 13
+    },
+    "NEU": {
+      "Precision": 40.18,
+      "Recall": 34.09,
+      "F1": 36.89,
+      "Gold": 132,
+      "Predicted": 112,
+      "Correct": 45
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 37,
+    "Empty_Hallucinated": 24,
+    "Empty_Rejection_Accuracy": 60.66,
+    "Empty_Rejection_Precision": 56.92,
+    "Empty_Rejection_F1": 58.73,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 28
+  },
+  "Unaligned_Predicted_Triplets": 22,
+  "model_name": "vinai/bartpho-syllable-base",
+  "format": "semeval_v2",
+  "target_mode": "surface",
+  "surface_delimiter": "|",
+  "num_beams": 4,
+  "seed": 42,
+  "random_seed": 42,
+  "train_time": 1793.93,
+  "train_time_sec": 1793.93,
+  "total_tune_and_train_time_sec": 3773.88,
+  "test_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/m6_release_v1/aste_v2_aug_m6_top3_30/test_triplets.txt",
+  "Test_Loss": 0.2507,
+  "Evaluation_Time_Seconds": 33.19,
+  "Samples_Per_Second": 20.73,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/benchmark_m6/bartpho_syllable_m6_top3_30_predictions.jsonl",
+  "semeval_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/benchmark_m6/bartpho_syllable_m6_top3_30_test_pred.txt",
+  "phase": "phase_b_step22_m6",
+  "model_key": "bartpho_syllable",
+  "method": "m6_top3_30",
+  "data_commit": "9895918135bef7b0ec96f4ce6c1647b57618b276",
+  "release_id": "m6_release_v1",
+  "selection_criterion": "dev_triplet_strict_f1",
+  "train_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/m6_release_v1/aste_v2_aug_m6_top3_30/train_triplets.txt",
+  "train_sha256": "2d9339dd62b076c2689017f2e113b78e3ccd7f9a645f1f71554644e02bec812a",
+  "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+  "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+  "dev_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/benchmark_m6/bartpho_syllable_m6_top3_30_dev_pred.txt",
+  "test_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/benchmark_m6/bartpho_syllable_m6_top3_30_test_pred.txt",
+  "checkpoint_dir": "/home/counting/Workspaces/ryan/RadiNet/AI/bartpho/syllable_base/semeval_v2/finetune/checkpoints_v2_phaseb_m6_top3_30",
+  "ckpt_best_epoch": 9,
+  "ckpt_best_val_triplet_f1": 42.3,
+  "ckpt_hyperparameters": {
+    "learning_rate": 2.5210814666085538e-05,
+    "weight_decay": 0.04123206532618727,
+    "batch_size": 8
+  }
+}

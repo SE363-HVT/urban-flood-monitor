@@ -949,3 +949,13 @@ Khi diễn giải kết quả M6, cần nêu đồng thời sự thay đổi quy
 ### 29/12/2026 · Bàn giao M6 qua main · Bước 2.2
 
 Bản dùng cho Hưng là `m6_release_v1` trên main, thay cho hướng dẫn chờ đồng bộ phía trên. [Hướng dẫn 12 lượt](../../results/v2_experiments/phase_b/BAN_GIAO_M6.md) · [Tin nhắn gửi Hưng](../../results/v2_experiments/phase_b/TIN_NHAN_GUI_HUNG_M6.md). Đã thử dựng từ các tệp đầu vào lấy trực tiếp từ Git trong thư mục trống. Cả 6/6 bộ đạt, khớp mã băm và có 0 lỗi chỉ số. Hưng trả 37 tệp. Thuận kiểm tra lại điểm và chốt Bảng 6 trước Bước 2.3.
+
+
+### 29/12/2026 17:25 · Hưng · Hoàn tất 12 lượt huấn luyện M6 · Bước 2.2 (`m6_release_v1`)
+
+Đã hoàn tất 12/12 lượt huấn luyện (`PhoBERT-base-v2` và `BARTpho-syllable` × 6 cấu hình `m6_release_v1` trên nền `9895918`, seed `42`, Optuna 3 trial × 5 epoch, tối đa 25 epoch, patience 5; không OOM, không lượt lỗi) và bàn giao đủ **37 tệp** tại `results/v2_experiments/phase_b/benchmark_m6/` (`12 dev_pred.txt` + `12 test_pred.txt` + `12 metrics.json` + `training_metadata_m6.json`).
+
+- **Lựa chọn trên tập `dev` (688 câu, ưu tiên Triplet Strict F1, bằng điểm xét POS F1):**
+  - `phobert_base_v2`: chọn **`m6_top3_30`** (`Dev Strict F1 = 51,99%`, `Dev POS F1 = 26,36%`; `Test Strict F1 = 47,94%`, `Test POS F1 = 25,00%`).
+  - `bartpho_syllable`: chọn **`m6_top2_50`** (`Dev Strict F1 = 46,61%`, `Dev POS F1 = 17,81%`; `Test Strict F1 = 42,07%`, `Test POS F1 = 18,57%`).
+- Chi tiết bảng đủ 12 lượt, tham số, SHA-256 và đối chiếu xem tại [NHAT_KY_BAN_GIAO_RADINET.md](NHAT_KY_BAN_GIAO_RADINET.md) và [training_metadata_m6.json](../../results/v2_experiments/phase_b/benchmark_m6/training_metadata_m6.json). Thuận đối chiếu và chốt Bảng 6; Hưng chuyển sang Bước 2.3 (`SemEval 14res/16res`).
