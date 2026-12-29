@@ -649,3 +649,33 @@ Mỗi cột M0 hoặc M6 là tổng sáu hàng. Một câu có thể có nhiều
 - **Chuẩn bị 2.4** · Mục 5.3 đặt mục tiêu 2.027 câu thuộc Phase 1 và 2 trong 5.504 câu train. Điều kiện master_idx < 2500 chỉ trả về 1.960 câu train, 265 câu dev và 275 câu test. Điều kiện này chưa xác định được nguồn gán nhãn. Cần truy vết record_id và văn bản qua các lần chuẩn hóa trước khi chốt danh sách. Chưa tách dữ liệu hay gọi dịch vụ gán nhãn.
 
 - Thuận và Codex · thuan/dot-b trên nền 406668a. Chạy lại python -B -m scripts.eval.verify_hung_406668a, python -B -m scripts.eval.verify_step22_closure và python -B -m unittest tests.test_error_analysis_aste. Tất cả khớp hồ sơ, 14/14 kiểm thử đạt. Trong thư mục tạm, lần so đầu khác trường gold_file ở hai JSON do đường dẫn tuyệt đối và tương đối. Đã dùng đường dẫn tương đối để tái lập, không sửa số đo. Dựng lại 14 tệp bằng scripts.eval.phase_b_step23.check, khớp toàn bộ. Đọc lại PDF ba trang và các liên kết. Giữ riêng phiếu cá nhân, dữ liệu chuẩn SemEval bên ngoài và dữ liệu hoạt động cục bộ. Tệp closure_step22_406668a.json cùng verified_hung_406668a.json là hai đầu vào cho lần chạy lại. Đã đồng bộ hai tệp lộ trình, sổ Paper và hướng dẫn M6.
+
+
+### 30/12/2026 · 01:10 Việt Nam · Thuận và Codex · Bước 2.4 · h24_v1
+
+- **Mục tiêu và sai lệch nguồn.** Đối chiếu từng dòng master với Phase 1–2 và truy lại split bằng ID. Dùng 1.960 bản ghi train theo phê duyệt. H4 có 5 cặp văn bản lặp, trong đó 2 cặp khác nhãn. Không lấy thêm dev/test cho đủ 2.027.
+- **Thực hiện.** Trên nền 50d857b, chạy scripts/dataset/step24_trace.py, step24_local.py và step24_verifier.py. Ba yêu cầu thử máy dùng 1.451 token vào và 32 ra, tách khỏi thí nghiệm. Khi tiếp tục sau gián đoạn, xác nhận đủ 1.960 ID H5 duy nhất. Đọc lại 496 câu, trong đó 61 câu vẫn cần ràng buộc bằng từ gốc. Ba phản hồi master_00900, master_00027, master_00962 chạm giới hạn, giữ lần lượt 2, 1, 1 bộ ba hợp lệ. Còn 20 dòng H6 không xuất được nhãn, đã lưu ID riêng trong scores.json. Không thay bằng nhãn người.
+- **Kiểm định.** 8 kiểm thử quy tắc trước phát hành. Sau step24_release --prepare và step24_score, dựng lại đủ sáu bộ và chạy lại phép đo cho kết quả trùng khớp. Đạt 11/11 kiểm thử gồm 8 quy tắc và 3 dữ liệu. Bộ chấm thứ hai trong scripts/eval/check_step24.py --private khớp điểm, ID, token, mã băm log và 81 tệp đã khóa. Dựng lại trong thư mục trống bằng chỉ mục Git tạm không kèm private/ hoặc sets/ cũng đạt cả ba lệnh bàn giao. Giữ log gốc trong ../../results/v2_experiments/phase_b/h24_v1/private/ trên máy Thuận.
+- **Minh chứng.** [Nguồn ID](../../results/v2_experiments/phase_b/h24_v1/lineage.json), [quyết định](../../results/v2_experiments/phase_b/h24_v1/verifier_actions.json), [thời gian](../../results/v2_experiments/phase_b/h24_v1/timing.json), [mã băm](../../results/v2_experiments/phase_b/h24_v1/manifest.json). Đồng bộ số đo cuối lộ trình, kế hoạch và SO_LIEU_PAPER_B1_B2.md. Dữ liệu sẵn sàng đồng bộ Git. Chưa tích hợp vào hệ thống vận hành.
+
+### 30/12/2026 · Bước 2.4 · Thuận · h24_v1
+
+- [x] Đã truy nguồn, gán nhãn, kiểm chứng, đo và dựng lại đủ sáu bộ dữ liệu.
+- [ ] Hưng huấn luyện H1–H6 trên GPU và trả kết quả dev/test cùng kiểm định ghép cặp cho Bảng 5.
+
+**Quy mô đã xác minh.** Trong 2.500 dòng Phase 1–2 có 388 + 1.572 = 1.960 dòng train, 265 dev và 275 test. Thuận duyệt dùng 1.960 thay cho 2.027 dự kiến. H1 gồm 5.504 dòng, H2 còn 3.544, H3 giữ đủ 5.504 và thay nhãn của 1.960 dòng bằng H6. H4, H5 và H6 có cùng 1.960 ID theo cùng thứ tự. Mỗi nhánh giữ nguyên 688 dòng dev và 688 dòng test. Trong 1.955 văn bản phân biệt của H4 có 79 văn bản cũng xuất hiện ở H2 với ID khác.
+
+**Độ khớp nhãn trên train so với 2.705 bộ ba tham chiếu H4**
+
+| Nhánh | Đúng / dự đoán | Precision | Recall | Strict F1 | IoU-50 F1 | κ trên cặp khớp vị trí |
+|:---|---:|---:|---:|---:|---:|---:|
+| H5 gán lần đầu | 507 / 3.109 | 16,31% | 18,74% | 17,44% | 33,40% | 0,6958 trên 541 cặp |
+| H6 sau kiểm chứng và đọc lại | 613 / 3.602 | 17,02% | 22,66% | 19,44% | 33,11% | 0,7640 trên 643 cặp |
+
+Strict F1 yêu cầu khớp cả hai vùng từ và loại nhãn. H6 tăng 2,00 điểm phần trăm theo tiêu chí này (bootstrap ghép cặp 10.000 lượt, seed 42, khoảng tin cậy 95% từ +0,82 đến +3,27, p = 0,0002). Khi cho phép mỗi vùng khớp từ 50% theo tỷ lệ giao trên hợp, F1 giảm 0,29 điểm. Trên 1.876 văn bản phân biệt không giao H2, Strict F1 tăng từ 17,13% lên 19,33%.
+
+**Kiểm soát chất lượng.** H5 có 3/3.838 đề xuất sai định dạng. Trong 3.835 đề xuất đúng định dạng, 1.255 không khớp nguyên văn (32,72%) và 716 không ánh xạ được (18,67%). Hai nhóm có giao nhau. Bộ kiểm chứng loại 521/3.838 đề xuất ở lượt đầu (13,57%). H5 và H6 đều có 0 lỗi chỉ số sau xuất. Số vi phạm quy tắc nội dung và ranh giới giảm từ 77 xuống 0. Số câu không xuất được bộ ba dù mô hình có trả nội dung giảm từ 181 xuống 20. Giữ các dòng này trong mẫu số.
+
+**Tài nguyên.** Qwen3-4B-Instruct-2507 Q4_K_M chạy cục bộ. Tổng 1.960 lượt đầu + 496 lượt đọc lại + 61 lượt ràng buộc theo câu gốc = 2.517 yêu cầu, 1.388.878 token vào, 94.147 token ra, 834,675 giây suy luận theo từng phiên và 0 đồng phí API phát sinh. Ba lượt cuối chạm giới hạn độ dài. Không suy từ token ra giờ công người.
+
+[Phương pháp và kết quả](../../results/v2_experiments/phase_b/h24_v1/KET_QUA_THUAN.md) · [Số đo gốc](../../results/v2_experiments/phase_b/h24_v1/scores.json) · [Bàn giao Hưng](../../results/v2_experiments/phase_b/h24_v1/BAN_GIAO_H1_H6.md)

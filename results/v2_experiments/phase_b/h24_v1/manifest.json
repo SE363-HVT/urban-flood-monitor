@@ -1,0 +1,140 @@
+{
+ "sets": {
+  "H1": {
+   "train": 5504,
+   "dev": 688,
+   "test": 688,
+   "sources": {
+    "original": 5504,
+    "raw": 0,
+    "verified": 0
+   },
+   "triplets": 7596,
+   "empty": 544,
+   "files": {
+    "dev_triplets.txt": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+    "test_triplets.txt": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+    "train_triplets.txt": "1524a0b38d5769c155b1cdda001d9e003ed6d8af31fc919d4a0ca7d280afa30f"
+   },
+   "index_errors": 0,
+   "guideline_errors": {},
+   "audit_errors": 0,
+   "audit_review_records": 1677
+  },
+  "H2": {
+   "train": 3544,
+   "dev": 688,
+   "test": 688,
+   "sources": {
+    "original": 3544,
+    "raw": 0,
+    "verified": 0
+   },
+   "triplets": 4891,
+   "empty": 442,
+   "files": {
+    "dev_triplets.txt": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+    "test_triplets.txt": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+    "train_triplets.txt": "2e18f61bc6b8a6ef5d7298ecef6d3e069235b6ce48c5a0f7ddbc301aa7d0554c"
+   },
+   "index_errors": 0,
+   "guideline_errors": {},
+   "audit_errors": 0,
+   "audit_review_records": 1101
+  },
+  "H3": {
+   "train": 5504,
+   "dev": 688,
+   "test": 688,
+   "sources": {
+    "original": 3544,
+    "raw": 0,
+    "verified": 1960
+   },
+   "triplets": 8493,
+   "empty": 492,
+   "files": {
+    "dev_triplets.txt": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+    "test_triplets.txt": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+    "train_triplets.txt": "7352b2fa543deebc431d8cbc1d5b2a9c2b4f06a27650909f7afa91927c57bf7e"
+   },
+   "index_errors": 0,
+   "guideline_errors": {},
+   "audit_errors": 0,
+   "audit_review_records": 1661
+  },
+  "H4": {
+   "train": 1960,
+   "dev": 688,
+   "test": 688,
+   "sources": {
+    "original": 1960,
+    "raw": 0,
+    "verified": 0
+   },
+   "triplets": 2705,
+   "empty": 102,
+   "files": {
+    "dev_triplets.txt": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+    "test_triplets.txt": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+    "train_triplets.txt": "61ff2b6a5bd1338fd2b1734f4d2430f501f2f868a2c79eb0ec987d2d7c9feb3e"
+   },
+   "index_errors": 0,
+   "guideline_errors": {},
+   "audit_errors": 0,
+   "audit_review_records": 519
+  },
+  "H5": {
+   "train": 1960,
+   "dev": 688,
+   "test": 688,
+   "sources": {
+    "original": 0,
+    "raw": 1960,
+    "verified": 0
+   },
+   "triplets": 3109,
+   "empty": 206,
+   "files": {
+    "dev_triplets.txt": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+    "test_triplets.txt": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+    "train_triplets.txt": "0ab64743919b9827fd5af1c2a9a370826916110ca2e868612c6883afd1ade8c2"
+   },
+   "index_errors": 0,
+   "guideline_errors": {
+    "VEHICLE_ASPECT": 8,
+    "PREP_LEAKAGE": 12,
+    "BARE_NOUN_AS_OPINION": 6,
+    "PUNCT_LEAKAGE": 22,
+    "GENERIC_ASPECT": 8,
+    "PEOPLE_ASPECT": 18,
+    "BARE_TIDE_ASPECT": 3
+   },
+   "audit_errors": 77,
+   "audit_review_records": 632
+  },
+  "H6": {
+   "train": 1960,
+   "dev": 688,
+   "test": 688,
+   "sources": {
+    "original": 0,
+    "raw": 0,
+    "verified": 1960
+   },
+   "triplets": 3602,
+   "empty": 50,
+   "files": {
+    "dev_triplets.txt": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+    "test_triplets.txt": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+    "train_triplets.txt": "2c168aec958dddf3b3f28a842c9c9a432e59256a105ea15d8ea380528e613de4"
+   },
+   "index_errors": 0,
+   "guideline_errors": {},
+   "audit_errors": 0,
+   "audit_review_records": 504
+  }
+ },
+ "lineage_sha256_lf": "9d9383a22127b95823be8bb59938f809e6dbe52a6dcaf298bfd581d5cf9aa6e4",
+ "labels_sha256_lf": "313997fb16290087b1cfb46e83dfa04cd7f61764e519b6ba5cfd9945e462ef46"
+}

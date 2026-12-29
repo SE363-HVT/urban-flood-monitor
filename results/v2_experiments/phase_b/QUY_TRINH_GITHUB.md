@@ -41,3 +41,8 @@ Mở [phiếu 100 câu](../../../CHAM_100_M6.html), lưu Thuan_M6_100.json vào 
 ### 29/12/2026 · Bàn giao M6 qua main · Bước 2.2
 
 Bản dùng cho Hưng là `m6_release_v1` trên main, thay cho hướng dẫn chờ đồng bộ phía trên. [Hướng dẫn 12 lượt](BAN_GIAO_M6.md) · [Tin nhắn gửi Hưng](TIN_NHAN_GUI_HUNG_M6.md). Đã thử dựng từ các tệp đầu vào lấy trực tiếp từ Git trong thư mục trống. Cả 6/6 bộ đạt, khớp mã băm và có 0 lỗi chỉ số. Hưng trả 37 tệp. Thuận kiểm tra lại điểm và chốt Bảng 6 trước Bước 2.3.
+
+
+### 30/12/2026 · Bước 2.4 · H1–H6
+
+Sau khi đồng bộ commit chứa [h24_v1](h24_v1/README.md) lên main, Hưng lấy bản main mới, ghi commit và làm theo [ba lệnh kiểm tra](h24_v1/BAN_GIAO_H1_H6.md). Dùng nhánh dữ liệu 1.960/3.544 đã xác minh. Thư mục sets/ được dựng tại máy nhận. Giữ private/ trên máy gốc. Kết quả GPU trả trong benchmark_h1_h6/ để lập Bảng 5.
