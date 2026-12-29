@@ -1,0 +1,118 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 64.03,
+    "Recall": 77.24,
+    "F1": 70.02,
+    "Gold": 514,
+    "Predicted": 620,
+    "Correct": 397
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 69.35,
+    "Recall": 83.66,
+    "F1": 75.84,
+    "Gold": 514,
+    "Predicted": 620,
+    "Correct": 430
+  },
+  "Triplet_IoU_50": {
+    "Precision": 66.61,
+    "Recall": 80.35,
+    "F1": 72.84,
+    "Gold": 514,
+    "Predicted": 620,
+    "Correct": 413
+  },
+  "Aspect_Span": {
+    "Precision": 80.6,
+    "Recall": 89.16,
+    "F1": 84.66,
+    "Gold": 452,
+    "Predicted": 500,
+    "Correct": 403
+  },
+  "Aspect_Span_IoU_50": {
+    "Precision": 82.4,
+    "Recall": 91.15,
+    "F1": 86.55,
+    "Gold": 452,
+    "Predicted": 500,
+    "Correct": 412
+  },
+  "Opinion_Span": {
+    "Precision": 84.8,
+    "Recall": 89.26,
+    "F1": 86.97,
+    "Gold": 475,
+    "Predicted": 500,
+    "Correct": 424
+  },
+  "Opinion_Span_IoU_50": {
+    "Precision": 86.8,
+    "Recall": 91.37,
+    "F1": 89.03,
+    "Gold": 475,
+    "Predicted": 500,
+    "Correct": 434
+  },
+  "Macro_Polarity_F1": 51.54,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 53.68,
+      "Recall": 65.38,
+      "F1": 58.96,
+      "Gold": 78,
+      "Predicted": 95,
+      "Correct": 51
+    },
+    "POS": {
+      "Precision": 66.15,
+      "Recall": 84.03,
+      "F1": 74.03,
+      "Gold": 407,
+      "Predicted": 517,
+      "Correct": 342
+    },
+    "NEU": {
+      "Precision": 50.0,
+      "Recall": 13.79,
+      "F1": 21.62,
+      "Gold": 29,
+      "Predicted": 8,
+      "Correct": 4
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 0,
+    "Empty_Correct": 0,
+    "Empty_Hallucinated": 0,
+    "Empty_Rejection_Accuracy": 0.0,
+    "Empty_Rejection_Precision": 0.0,
+    "Empty_Rejection_F1": 0.0,
+    "NonEmpty_Gold": 326,
+    "NonEmpty_Predicted_Empty": 10
+  },
+  "checkpoint_version": "sanity_16res",
+  "seed": 42,
+  "random_seed": 42,
+  "train_time": 211.76,
+  "train_time_sec": 211.76,
+  "total_tune_and_train_time_sec": 327.57,
+  "model_name": "xlm-roberta-base",
+  "format": "semeval_v2",
+  "test_file": "/home/counting/Workspaces/ryan/RadiNet/data/external/semeval_aste_v2/16res/test_triplets.txt",
+  "max_len": 256,
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/sanity_check_semeval/xlm_roberta_base_16res_predictions.jsonl",
+  "semeval_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/sanity_check_semeval/xlm_roberta_base_16res_test_pred.txt",
+  "phase": "phase_b_step23_sanity_check_semeval",
+  "model_key": "xlm_roberta_base",
+  "dataset": "16res",
+  "data_commit": "dbc406211b8bc4c27f7ee92c5ffeff63299530b8",
+  "selection_criterion": "validation_strict_semeval_triplet_f1",
+  "train_sha256": "6cbbd94268889e751422776f3558212650e633e3c39366cc33b5a5785fd310a4",
+  "dev_sha256": "c3a6bf12a879c947842964725a4e387ba85619bfc8e5ed8a889ebe87e9784594",
+  "test_sha256": "de842428dc8bc11a4eee87b0ba382b0a59ef37b973a92829759caa8664208630",
+  "dev_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/sanity_check_semeval/xlm_roberta_base_16res_dev_pred.txt",
+  "test_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/sanity_check_semeval/xlm_roberta_base_16res_test_pred.txt",
+  "checkpoint_dir": "/home/counting/Workspaces/ryan/RadiNet/AI/xlm_roberta/base/semeval_v2/finetune/checkpoints_v2_sanity_16res"
+}

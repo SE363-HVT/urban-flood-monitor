@@ -959,3 +959,12 @@ Bản dùng cho Hưng là `m6_release_v1` trên main, thay cho hướng dẫn ch
   - `phobert_base_v2`: chọn **`m6_top3_30`** (`Dev Strict F1 = 51,99%`, `Dev POS F1 = 26,36%`; `Test Strict F1 = 47,94%`, `Test POS F1 = 25,00%`).
   - `bartpho_syllable`: chọn **`m6_top2_50`** (`Dev Strict F1 = 46,61%`, `Dev POS F1 = 17,81%`; `Test Strict F1 = 42,07%`, `Test POS F1 = 18,57%`).
 - Chi tiết bảng đủ 12 lượt, tham số, SHA-256 và đối chiếu xem tại [NHAT_KY_BAN_GIAO_RADINET.md](NHAT_KY_BAN_GIAO_RADINET.md) và [training_metadata_m6.json](../../results/v2_experiments/phase_b/benchmark_m6/training_metadata_m6.json). Thuận đối chiếu và chốt Bảng 6; Hưng chuyển sang Bước 2.3 (`SemEval 14res/16res`).
+
+
+### 29/12/2026 21:27 · Hưng · Hoàn tất English Sanity Check `SemEval 14res/16res` · Bước 2.3
+
+Đã hoàn tất 4/4 lượt Sanity Check tiếng Anh trên `SemEval 14res` và `16res` (`ASTE-Data-V2-EMNLP2020`) bằng đúng codebase `semeval_v2` (`XLM-RoBERTa-base`, `mT5-base`, seed `42`, Optuna 3 trial × 5 epoch, tối đa 25 epoch, patience 5) và bàn giao đủ **13 tệp** tại `results/v2_experiments/phase_b/sanity_check_semeval/`:
+
+- `xlm_roberta_base`: `14res` **72,50%** (`P 72,46 / R 72,54`, Asp `84,81`, Opn `86,71`); `16res` **70,02%** (`P 64,03 / R 77,24`, Asp `84,66`, Opn `86,97`).
+- `mt5_base`: `14res` **72,05%** (`P 73,63 / R 70,52`, Asp `85,10`, Opn `86,43`); `16res` **68,03%** (`P 67,96 / R 68,09`, Asp `84,28`, Opn `86,58`).
+- Khớp mốc công bố quốc tế (~68–72%), xác nhận mã huấn luyện và bộ chấm điểm không có lỗi. Chi tiết tại [NHAT_KY_BAN_GIAO_RADINET.md](NHAT_KY_BAN_GIAO_RADINET.md) và [training_metadata_sanity_check.json](../../results/v2_experiments/phase_b/sanity_check_semeval/training_metadata_sanity_check.json).

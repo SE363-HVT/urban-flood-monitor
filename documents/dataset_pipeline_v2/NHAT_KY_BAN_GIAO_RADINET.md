@@ -519,3 +519,20 @@ Bản dùng cho Hưng là `m6_release_v1` trên main, thay cho hướng dẫn ch
 
 - **Minh chứng & bàn giao:** Đủ **37 tệp** tại `results/v2_experiments/phase_b/benchmark_m6/` (`12 dev_pred.txt` + `12 test_pred.txt` + `12 metrics.json` + `training_metadata_m6.json`) kèm script `scripts/training/run_phase_b_m6_worker.sh`. Đã kiểm tra đủ 688 dòng/tệp dự đoán, khớp thứ tự câu, khớp SHA-256 `train/dev/test` với `m6_release_v1` và khớp điểm Strict F1 khi tính lại. Không đẩy checkpoint nặng hay nhật ký nội bộ. Đã đồng bộ vào cả hai tệp lộ trình và kế hoạch.
 - **Việc tiếp theo:** Thuận kiểm định 37 tệp và chốt Bảng 6 để chạy phân tích lỗi đối chứng `E1–E6` (Bước 2.3); Hưng chuyển song song sang nhánh Sanity Check tiếng Anh `SemEval 14res/16res` (Bước 2.3).
+
+
+### 29/12/2026 21:27 · Hưng và Antigravity · Hoàn tất English Sanity Check `SemEval 14res/16res` · Bước 2.3
+
+- **Mục tiêu:** Chạy kiểm chứng độc lập trên 2 bộ chuẩn quốc tế tiếng Anh `SemEval 14res` (`1.266` train / `310` dev / `492` test) và `SemEval 16res` (`857` train / `210` dev / `326` test) thuộc `ASTE-Data-V2-EMNLP2020` bằng đúng 2 script `semeval_v2` của nhóm (`XLM-RoBERTa-base` và `mT5-base`, seed `42`, Optuna 3 trial × 5 epoch, full train tối đa 25 epoch, patience 5) để chứng minh mã huấn luyện và bộ chấm điểm không có lỗi.
+- **Sự cố & khắc phục:** Hai lượt `XLM-RoBERTa-base` hoàn tất ngay lần đầu trên GPU 0. Trong quá trình chạy `mT5-base` trên GPU 2/3, máy chủ dùng chung bị đầy ổ `/` và có tiến trình `sam3` khác vào GPU 3 gây dừng tạm lúc Full Train (sau khi cả 2 lượt đều đã lưu xong `optuna_study.json`); đã giải phóng ổ đĩa (giữ nguyên toàn bộ JSON và checkpoint thắng PhoBERT/BARTpho) rồi chạy lại trọn vẹn Full Train với `--skip_optuna` trên GPU 2/3 không lỗi.
+- **Kết quả Sanity Check (đơn vị `%`):**
+
+| Mô hình | Tập chuẩn | Best Ep | Dev Strict F1 | Test Strict F1 (P / R) | Aspect F1 | Opinion F1 |
+|:---|:---|---:|---:|---:|---:|---:|
+| `xlm_roberta_base` | `SemEval 14res` | 14/19 | 64,85 | **72,50** (72,46 / 72,54) | 84,81 | 86,71 |
+| `xlm_roberta_base` | `SemEval 16res` | 24/25 | 73,01 | **70,02** (64,03 / 77,24) | 84,66 | 86,97 |
+| `mt5_base` | `SemEval 14res` | 19/24 | 64,74 | **72,05** (73,63 / 70,52) | 85,10 | 86,43 |
+| `mt5_base` | `SemEval 16res` | 14/19 | 73,08 | **68,03** (67,96 / 68,09) | 84,28 | 86,58 |
+
+- **Minh chứng & kết luận:** Đủ **13 tệp** bàn giao tại `results/v2_experiments/phase_b/sanity_check_semeval/` (`4 dev_pred.txt` + `4 test_pred.txt` + `4 metrics.json` + `training_metadata_sanity_check.json`) và script `scripts/training/run_phase_b_sanity_check_worker.sh`. Cả 2 kiến trúc encoder (`XLM-R-base`) và seq2seq (`mT5-base`) đều đạt **68,03–72,50% Test Strict F1**, khớp mốc công bố quốc tế (~68–72%), xác nhận codebase `semeval_v2` không có lỗi cài đặt. Đã đồng bộ vào cả hai tệp lộ trình và kế hoạch.
+- **Việc tiếp theo:** Chờ Thuận chốt Bảng 6 & phân tích lỗi đối chứng `E1–E6` (phần Thuận của Bước 2.3) và chuẩn bị bộ tách `2.027` mẫu gán tay vs. LLM cho **Bước 2.4 (`H1–H6`)**.

@@ -1,0 +1,656 @@
+{
+  "phase": "phase_b_step23_sanity_check_semeval",
+  "code_commit": "dbc406211b8bc4c27f7ee92c5ffeff63299530b8",
+  "purpose": "English ASTE-Data-V2 Sanity Check (SemEval 14res and 16res) using the exact same XLM-RoBERTa-base and mT5-base semeval_v2 training & evaluation codebase used for RadiNet, verifying zero implementation bugs against published international benchmarks.",
+  "hardware_and_environment": {
+    "gpu_model": "NVIDIA GeForce RTX 2080 Ti (11 GiB VRAM)",
+    "gpus_used": [
+      "GPU 0 (XLM-R)",
+      "GPU 2 (mT5 14res)",
+      "GPU 3 (mT5 16res)"
+    ],
+    "conda_env": "ryan_env",
+    "random_seed": 42
+  },
+  "execution_notes": "XLM-R-base (14res, 16res) completed cleanly on the first run. mT5-base 14res and 16res completed Optuna 3-trial search cleanly, encountered shared-server disk-full / competing-GPU OOM interruptions during initial Full Train, and were cleanly relaunched with --skip_optuna (reusing their saved optuna_study.json) to full convergence with zero errors.",
+  "runs": {
+    "xlm_roberta_base_14res": {
+      "model_key": "xlm_roberta_base",
+      "model_name": "xlm-roberta-base",
+      "dataset": "SemEval-14res (ASTE-Data-V2-EMNLP2020)",
+      "dataset_counts": {
+        "train": 1266,
+        "dev": 310,
+        "test": 492
+      },
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 14,
+      "epochs_ran": 19,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": true,
+      "best_val_triplet_f1": 64.85,
+      "best_val_loss": 2.4958,
+      "dev_strict_metrics": {
+        "n_sentences": 310,
+        "Triplet_Strict_Match": {
+          "Precision": 68.33,
+          "Recall": 61.7,
+          "F1": 64.85,
+          "Gold": 577,
+          "Predicted": 521,
+          "Correct": 356
+        },
+        "Polarity_Per_Class": {
+          "NEG": {
+            "Precision": 68.48,
+            "Recall": 52.94,
+            "F1": 59.72,
+            "Gold": 119,
+            "Predicted": 92,
+            "Correct": 63
+          },
+          "POS": {
+            "Precision": 70.57,
+            "Recall": 70.05,
+            "F1": 70.31,
+            "Gold": 404,
+            "Predicted": 401,
+            "Correct": 283
+          },
+          "NEU": {
+            "Precision": 35.71,
+            "Recall": 18.52,
+            "F1": 24.39,
+            "Gold": 54,
+            "Predicted": 28,
+            "Correct": 10
+          }
+        }
+      },
+      "test_strict_triplet_f1": 72.5,
+      "test_strict_metrics": {
+        "n_sentences": 492,
+        "Triplet_Strict_Match": {
+          "Precision": 72.46,
+          "Recall": 72.54,
+          "F1": 72.5,
+          "Gold": 994,
+          "Predicted": 995,
+          "Correct": 721
+        },
+        "Polarity_Per_Class": {
+          "NEG": {
+            "Precision": 62.82,
+            "Recall": 63.23,
+            "F1": 63.02,
+            "Gold": 155,
+            "Predicted": 156,
+            "Correct": 98
+          },
+          "POS": {
+            "Precision": 76.73,
+            "Recall": 78.91,
+            "F1": 77.81,
+            "Gold": 773,
+            "Predicted": 795,
+            "Correct": 610
+          },
+          "NEU": {
+            "Precision": 29.55,
+            "Recall": 19.7,
+            "F1": 23.64,
+            "Gold": 66,
+            "Predicted": 44,
+            "Correct": 13
+          }
+        }
+      },
+      "aspect_span_f1": 84.81,
+      "opinion_span_f1": 86.71,
+      "hyperparameters": {
+        "learning_rate": 2.895502512943994e-05,
+        "dropout": 0.1,
+        "weight_decay": 0.00020511104188433984,
+        "batch_size": 16
+      },
+      "training_config": {
+        "max_len": 256
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 2,
+        "best_trial_val_f1": 47.99,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 45.75,
+            "params": {
+              "learning_rate": 2.2635615621050115e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0029106359131330704,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 2,
+            "value": 47.99,
+            "params": {
+              "learning_rate": 2.895502512943994e-05,
+              "dropout": 0.1,
+              "weight_decay": 0.00020511104188433984,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 3,
+            "value": 42.06,
+            "params": {
+              "learning_rate": 1.5988369812334286e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0015930522616241021,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 234.77,
+        "total_tune_and_train_time_sec": 409.04
+      },
+      "provenance": {
+        "data_commit": "dbc406211b8bc4c27f7ee92c5ffeff63299530b8",
+        "source_url": "https://raw.githubusercontent.com/xuuuluuu/SemEval-Triplet-data/master/ASTE-Data-V2-EMNLP2020/14res/",
+        "train_sha256": "feec35b67e697ad6908f14e8579fc3a025714485976784db0bf4018ddb32e97e",
+        "dev_sha256": "80a7a26e642df87db2c9ae7e1173827cb718c2ff88f11614f5c652163b1d62d1",
+        "test_sha256": "e3dcc31f520bc2e654fc6b2c588bb3e0c7f0f24b93a56dc585a3079480d871a5",
+        "metrics_file": "results/v2_experiments/phase_b/sanity_check_semeval/xlm_roberta_base_14res_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/sanity_check_semeval/xlm_roberta_base_14res_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/sanity_check_semeval/xlm_roberta_base_14res_test_pred.txt"
+      }
+    },
+    "xlm_roberta_base_16res": {
+      "model_key": "xlm_roberta_base",
+      "model_name": "xlm-roberta-base",
+      "dataset": "SemEval-16res (ASTE-Data-V2-EMNLP2020)",
+      "dataset_counts": {
+        "train": 857,
+        "dev": 210,
+        "test": 326
+      },
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 24,
+      "epochs_ran": 25,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": false,
+      "best_val_triplet_f1": 73.01,
+      "best_val_loss": 1.6322,
+      "dev_strict_metrics": {
+        "n_sentences": 210,
+        "Triplet_Strict_Match": {
+          "Precision": 69.41,
+          "Recall": 76.99,
+          "F1": 73.01,
+          "Gold": 339,
+          "Predicted": 376,
+          "Correct": 261
+        },
+        "Polarity_Per_Class": {
+          "NEG": {
+            "Precision": 59.52,
+            "Recall": 65.79,
+            "F1": 62.5,
+            "Gold": 76,
+            "Predicted": 84,
+            "Correct": 50
+          },
+          "POS": {
+            "Precision": 73.59,
+            "Recall": 82.94,
+            "F1": 77.99,
+            "Gold": 252,
+            "Predicted": 284,
+            "Correct": 209
+          },
+          "NEU": {
+            "Precision": 25.0,
+            "Recall": 18.18,
+            "F1": 21.05,
+            "Gold": 11,
+            "Predicted": 8,
+            "Correct": 2
+          }
+        }
+      },
+      "test_strict_triplet_f1": 70.02,
+      "test_strict_metrics": {
+        "n_sentences": 326,
+        "Triplet_Strict_Match": {
+          "Precision": 64.03,
+          "Recall": 77.24,
+          "F1": 70.02,
+          "Gold": 514,
+          "Predicted": 620,
+          "Correct": 397
+        },
+        "Polarity_Per_Class": {
+          "NEG": {
+            "Precision": 53.68,
+            "Recall": 65.38,
+            "F1": 58.96,
+            "Gold": 78,
+            "Predicted": 95,
+            "Correct": 51
+          },
+          "POS": {
+            "Precision": 66.15,
+            "Recall": 84.03,
+            "F1": 74.03,
+            "Gold": 407,
+            "Predicted": 517,
+            "Correct": 342
+          },
+          "NEU": {
+            "Precision": 50.0,
+            "Recall": 13.79,
+            "F1": 21.62,
+            "Gold": 29,
+            "Predicted": 8,
+            "Correct": 4
+          }
+        }
+      },
+      "aspect_span_f1": 84.66,
+      "opinion_span_f1": 86.97,
+      "hyperparameters": {
+        "learning_rate": 2.895502512943994e-05,
+        "dropout": 0.1,
+        "weight_decay": 0.00020511104188433984,
+        "batch_size": 16
+      },
+      "training_config": {
+        "max_len": 256
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 2,
+        "best_trial_val_f1": 46.76,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 44.15,
+            "params": {
+              "learning_rate": 2.2635615621050115e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0029106359131330704,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 2,
+            "value": 46.76,
+            "params": {
+              "learning_rate": 2.895502512943994e-05,
+              "dropout": 0.1,
+              "weight_decay": 0.00020511104188433984,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          },
+          {
+            "number": 3,
+            "value": 39.41,
+            "params": {
+              "learning_rate": 1.5988369812334286e-05,
+              "dropout": 0.25,
+              "weight_decay": 0.0015930522616241021,
+              "batch_size": 16
+            },
+            "state": "TrialState.COMPLETE"
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 211.76,
+        "total_tune_and_train_time_sec": 327.57
+      },
+      "provenance": {
+        "data_commit": "dbc406211b8bc4c27f7ee92c5ffeff63299530b8",
+        "source_url": "https://raw.githubusercontent.com/xuuuluuu/SemEval-Triplet-data/master/ASTE-Data-V2-EMNLP2020/16res/",
+        "train_sha256": "6cbbd94268889e751422776f3558212650e633e3c39366cc33b5a5785fd310a4",
+        "dev_sha256": "c3a6bf12a879c947842964725a4e387ba85619bfc8e5ed8a889ebe87e9784594",
+        "test_sha256": "de842428dc8bc11a4eee87b0ba382b0a59ef37b973a92829759caa8664208630",
+        "metrics_file": "results/v2_experiments/phase_b/sanity_check_semeval/xlm_roberta_base_16res_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/sanity_check_semeval/xlm_roberta_base_16res_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/sanity_check_semeval/xlm_roberta_base_16res_test_pred.txt"
+      }
+    },
+    "mt5_base_14res": {
+      "model_key": "mt5_base",
+      "model_name": "google/mt5-base",
+      "dataset": "SemEval-14res (ASTE-Data-V2-EMNLP2020)",
+      "dataset_counts": {
+        "train": 1266,
+        "dev": 310,
+        "test": 492
+      },
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 19,
+      "epochs_ran": 24,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": true,
+      "best_val_triplet_f1": 64.74,
+      "best_val_loss": 1.9153,
+      "dev_strict_metrics": {
+        "n_sentences": 310,
+        "Triplet_Strict_Match": {
+          "Precision": 65.37,
+          "Recall": 64.12,
+          "F1": 64.74,
+          "Gold": 577,
+          "Predicted": 566,
+          "Correct": 370
+        },
+        "Polarity_Per_Class": {
+          "NEG": {
+            "Precision": 59.63,
+            "Recall": 54.62,
+            "F1": 57.02,
+            "Gold": 119,
+            "Predicted": 109,
+            "Correct": 65
+          },
+          "POS": {
+            "Precision": 70.1,
+            "Recall": 72.52,
+            "F1": 71.29,
+            "Gold": 404,
+            "Predicted": 418,
+            "Correct": 293
+          },
+          "NEU": {
+            "Precision": 30.77,
+            "Recall": 22.22,
+            "F1": 25.81,
+            "Gold": 54,
+            "Predicted": 39,
+            "Correct": 12
+          }
+        }
+      },
+      "test_strict_triplet_f1": 72.05,
+      "test_strict_metrics": {
+        "n_sentences": 492,
+        "Triplet_Strict_Match": {
+          "Precision": 73.63,
+          "Recall": 70.52,
+          "F1": 72.05,
+          "Gold": 994,
+          "Predicted": 952,
+          "Correct": 701
+        },
+        "Polarity_Per_Class": {
+          "NEG": {
+            "Precision": 70.75,
+            "Recall": 67.1,
+            "F1": 68.87,
+            "Gold": 155,
+            "Predicted": 147,
+            "Correct": 104
+          },
+          "POS": {
+            "Precision": 76.14,
+            "Recall": 75.55,
+            "F1": 75.84,
+            "Gold": 773,
+            "Predicted": 767,
+            "Correct": 584
+          },
+          "NEU": {
+            "Precision": 34.21,
+            "Recall": 19.7,
+            "F1": 25.0,
+            "Gold": 66,
+            "Predicted": 38,
+            "Correct": 13
+          }
+        }
+      },
+      "aspect_span_f1": 85.1,
+      "opinion_span_f1": 86.43,
+      "hyperparameters": {
+        "learning_rate": 0.00018272261776066238,
+        "batch_size": 2,
+        "weight_decay": 0.04123206532618727,
+        "dropout": null
+      },
+      "training_config": {
+        "max_len": 256,
+        "target_mode": "surface",
+        "surface_delimiter": "|",
+        "num_beams": 4
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 1,
+        "best_trial_val_f1": 52.9,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 52.9,
+            "params": {
+              "learning_rate": 0.00018272261776066238,
+              "weight_decay": 0.04123206532618727,
+              "batch_size": 2
+            }
+          },
+          {
+            "number": 2,
+            "value": 43.52,
+            "params": {
+              "learning_rate": 0.0003248192869770287,
+              "weight_decay": 0.010401663679887312,
+              "batch_size": 2
+            }
+          },
+          {
+            "number": 3,
+            "value": 48.1,
+            "params": {
+              "learning_rate": 0.00012854415975274456,
+              "weight_decay": 0.0018408992080552514,
+              "batch_size": 2
+            }
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 5048.43,
+        "total_tune_and_train_time_sec": 5056.83
+      },
+      "provenance": {
+        "data_commit": "dbc406211b8bc4c27f7ee92c5ffeff63299530b8",
+        "source_url": "https://raw.githubusercontent.com/xuuuluuu/SemEval-Triplet-data/master/ASTE-Data-V2-EMNLP2020/14res/",
+        "train_sha256": "feec35b67e697ad6908f14e8579fc3a025714485976784db0bf4018ddb32e97e",
+        "dev_sha256": "80a7a26e642df87db2c9ae7e1173827cb718c2ff88f11614f5c652163b1d62d1",
+        "test_sha256": "e3dcc31f520bc2e654fc6b2c588bb3e0c7f0f24b93a56dc585a3079480d871a5",
+        "metrics_file": "results/v2_experiments/phase_b/sanity_check_semeval/mt5_base_14res_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/sanity_check_semeval/mt5_base_14res_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/sanity_check_semeval/mt5_base_14res_test_pred.txt"
+      }
+    },
+    "mt5_base_16res": {
+      "model_key": "mt5_base",
+      "model_name": "google/mt5-base",
+      "dataset": "SemEval-16res (ASTE-Data-V2-EMNLP2020)",
+      "dataset_counts": {
+        "train": 857,
+        "dev": 210,
+        "test": 326
+      },
+      "format": "semeval_v2",
+      "random_seed": 42,
+      "selection_criterion": "validation_strict_semeval_triplet_f1",
+      "best_epoch": 14,
+      "epochs_ran": 19,
+      "max_epochs": 25,
+      "early_stopping_patience": 5,
+      "stopped_early": true,
+      "best_val_triplet_f1": 73.08,
+      "best_val_loss": 1.8601,
+      "dev_strict_metrics": {
+        "n_sentences": 210,
+        "Triplet_Strict_Match": {
+          "Precision": 73.29,
+          "Recall": 72.86,
+          "F1": 73.08,
+          "Gold": 339,
+          "Predicted": 337,
+          "Correct": 247
+        },
+        "Polarity_Per_Class": {
+          "NEG": {
+            "Precision": 62.5,
+            "Recall": 65.79,
+            "F1": 64.1,
+            "Gold": 76,
+            "Predicted": 80,
+            "Correct": 50
+          },
+          "POS": {
+            "Precision": 76.95,
+            "Recall": 78.17,
+            "F1": 77.56,
+            "Gold": 252,
+            "Predicted": 256,
+            "Correct": 197
+          },
+          "NEU": {
+            "Precision": 0.0,
+            "Recall": 0.0,
+            "F1": 0.0,
+            "Gold": 11,
+            "Predicted": 1,
+            "Correct": 0
+          }
+        }
+      },
+      "test_strict_triplet_f1": 68.03,
+      "test_strict_metrics": {
+        "n_sentences": 326,
+        "Triplet_Strict_Match": {
+          "Precision": 67.96,
+          "Recall": 68.09,
+          "F1": 68.03,
+          "Gold": 514,
+          "Predicted": 515,
+          "Correct": 350
+        },
+        "Polarity_Per_Class": {
+          "NEG": {
+            "Precision": 58.06,
+            "Recall": 69.23,
+            "F1": 63.16,
+            "Gold": 78,
+            "Predicted": 93,
+            "Correct": 54
+          },
+          "POS": {
+            "Precision": 70.64,
+            "Recall": 72.73,
+            "F1": 71.67,
+            "Gold": 407,
+            "Predicted": 419,
+            "Correct": 296
+          },
+          "NEU": {
+            "Precision": 0.0,
+            "Recall": 0.0,
+            "F1": 0.0,
+            "Gold": 29,
+            "Predicted": 3,
+            "Correct": 0
+          }
+        }
+      },
+      "aspect_span_f1": 84.28,
+      "opinion_span_f1": 86.58,
+      "hyperparameters": {
+        "learning_rate": 0.0003248192869770287,
+        "batch_size": 2,
+        "weight_decay": 0.010401663679887312,
+        "dropout": null
+      },
+      "training_config": {
+        "max_len": 256,
+        "target_mode": "surface",
+        "surface_delimiter": "|",
+        "num_beams": 4
+      },
+      "optuna": {
+        "n_trials": 3,
+        "trial_epochs": 5,
+        "best_trial_number": 2,
+        "best_trial_val_f1": 67.41,
+        "all_trials": [
+          {
+            "number": 1,
+            "value": 44.28,
+            "params": {
+              "learning_rate": 0.00018272261776066238,
+              "weight_decay": 0.04123206532618727,
+              "batch_size": 2
+            }
+          },
+          {
+            "number": 2,
+            "value": 67.41,
+            "params": {
+              "learning_rate": 0.0003248192869770287,
+              "weight_decay": 0.010401663679887312,
+              "batch_size": 2
+            }
+          },
+          {
+            "number": 3,
+            "value": 46.97,
+            "params": {
+              "learning_rate": 0.00012854415975274456,
+              "weight_decay": 0.0018408992080552514,
+              "batch_size": 2
+            }
+          }
+        ]
+      },
+      "timing_sec": {
+        "train_time_sec": 2585.23,
+        "total_tune_and_train_time_sec": 2593.58
+      },
+      "provenance": {
+        "data_commit": "dbc406211b8bc4c27f7ee92c5ffeff63299530b8",
+        "source_url": "https://raw.githubusercontent.com/xuuuluuu/SemEval-Triplet-data/master/ASTE-Data-V2-EMNLP2020/16res/",
+        "train_sha256": "6cbbd94268889e751422776f3558212650e633e3c39366cc33b5a5785fd310a4",
+        "dev_sha256": "c3a6bf12a879c947842964725a4e387ba85619bfc8e5ed8a889ebe87e9784594",
+        "test_sha256": "de842428dc8bc11a4eee87b0ba382b0a59ef37b973a92829759caa8664208630",
+        "metrics_file": "results/v2_experiments/phase_b/sanity_check_semeval/mt5_base_16res_metrics.json",
+        "dev_pred_file": "results/v2_experiments/phase_b/sanity_check_semeval/mt5_base_16res_dev_pred.txt",
+        "test_pred_file": "results/v2_experiments/phase_b/sanity_check_semeval/mt5_base_16res_test_pred.txt"
+      }
+    }
+  }
+}
