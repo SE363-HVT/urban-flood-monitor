@@ -23,3 +23,21 @@ python -B -m scripts.dataset.phase_b_human --restore results/v2_experiments/phas
 ```
 
 Chỉ chọn bằng dev. Nếu thiếu câu không trùng hoặc KS không đạt, ghi nhận cấu hình bị chặn. Sinh thêm theo nguồn thắng trước khi chạy tỷ lệ còn thiếu. Duyệt mẫu M6 riêng.
+
+
+
+### 29/12/2026 · M6 trên thuan/dot-b · Thuận đã duyệt lô
+
+Đã ghi [quyết định của Thuận](m6_review_v1/lot_decision.json). Xem [quy trình nghiên cứu và số liệu](SO_LIEU_PAPER_B1_B2.md). Dữ liệu release_v1 chỉ chứa lô cũ. Dùng [hồ sơ bản mở rộng](m6_review_v1/review.json) để tra cứu sáu cấu hình.
+
+Mở [phiếu 100 câu](../../../CHAM_100_M6.html), lưu Thuan_M6_100.json vào results/v2_experiments/phase_b/thu_nhan_json/. Kiểm tra từ gốc dự án bằng `python -B -m scripts.dataset.phase_b_m6_view results/v2_experiments/phase_b/thu_nhan_json/Thuan_M6_100.json`. Dùng trường human_accept_rate của phiếu m6_sample_v1 và rà soát các mã trong check_before_release. Phiếu lô cũ chỉ dùng để gửi góp ý. Chưa phát hành tập huấn luyện M6 cho Hưng.
+
+
+### 29/12/2026 · Bước 2.2 · Thuận chốt dữ liệu M6 sau chấm mẫu
+
+Đã nhận đủ 100 quyết định đúng phiên bản. **Human Accept-Rate đạt 98/100 = 98%** trên mẫu ứng viên M6 trước lọc. Thuận đã hoàn thành phần tạo dữ liệu, đo KS và duyệt mẫu. [Bản dùng huấn luyện](m6_release_v1/manifest.json) thay cho danh sách chờ duyệt. [Hướng dẫn Hưng chạy M6](BAN_GIAO_M6.md) áp dụng sau khi đồng bộ GitHub. Bản hiện được xác minh cục bộ, chưa đo F1 M6.
+
+
+### 29/12/2026 · Bàn giao M6 qua main · Bước 2.2
+
+Bản dùng cho Hưng là `m6_release_v1` trên main, thay cho hướng dẫn chờ đồng bộ phía trên. [Hướng dẫn 12 lượt](BAN_GIAO_M6.md) · [Tin nhắn gửi Hưng](TIN_NHAN_GUI_HUNG_M6.md). Đã thử dựng từ các tệp đầu vào lấy trực tiếp từ Git trong thư mục trống. Cả 6/6 bộ đạt, khớp mã băm và có 0 lỗi chỉ số. Hưng trả 37 tệp. Thuận kiểm tra lại điểm và chốt Bảng 6 trước Bước 2.3.

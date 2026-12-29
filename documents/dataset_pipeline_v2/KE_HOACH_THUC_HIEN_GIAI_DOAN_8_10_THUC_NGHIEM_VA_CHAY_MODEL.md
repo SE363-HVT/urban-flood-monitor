@@ -541,3 +541,138 @@ Bước 2.1 đã hoàn thành. Hiện Hưng chạy 2 mô hình × 5 bộ, trả 
 
 - Ghi nhận bất lợi: `bartpho_syllable_m1` tụt `-1,27` điểm Test F1 so với M0; `bartpho_syllable_m4` giảm `POS F1` xuống `16,46%`. Chưa chạy Paired Bootstrap 10.000 lần.
 - Minh chứng bàn giao: đủ 30/30 tệp (0 lỗi) trong [dev_from_hung](../../results/v2_experiments/phase_b/dev_from_hung) và [benchmark_m1_m5](../../results/v2_experiments/phase_b/benchmark_m1_m5). Chờ Thuận dựng và duyệt **M6** từ 10 tệp dev.
+
+### 29/12/2026 12:05 giờ Việt Nam · Thuận và Codex · Kiểm tra bàn giao Bước 2.2 của Hưng · 6882634
+
+**Đủ đầu ra để xếp hạng M1–M5.** Đã dựng lại năm bộ từ release_v1 của commit 9e04950, khớp 30/30 mã băm train, dev, test cho 10 lượt. Hai mươi tệp dự đoán đều khớp đủ 688 câu theo thứ tự, tương ứng 954 bộ ba chuẩn trên dev và 959 trên test. Tính lại 10 nhóm chỉ số test ở mỗi lượt, khớp cả 10 JSON và đối chiếu đủ 10 dòng kết quả trong mỗi tài liệu. [Minh chứng kiểm tra](../../results/v2_experiments/phase_b/audit_hung_6882634.json).
+
+| Thứ tự | Bộ | PhoBERT dev F1 (%) | BARTpho dev F1 (%) | Trung bình dev (%) |
+|---:|:---|---:|---:|---:|
+| 1 | M5 | 49,40 | 46,32 | 47,860 |
+| 2 | M4 | 49,95 | 42,53 | 46,240 |
+| 3 | M3 | 50,68 | 41,45 | 46,065 |
+| 4 | M2 ngắn | 48,84 | 42,91 | 45,875 |
+| 5 | M1 | 49,41 | 41,00 | 45,205 |
+
+Thứ tự dùng trung bình cộng F1 khớp chính xác của hai kiến trúc trên dev. Trên test, PhoBERT đạt cao nhất trong M1–M5 với M4 (48,92%), BARTpho với M5 (42,21%). BARTpho M1 đạt 38,37%, giảm 1,27 điểm so với M0. Không dùng test để chọn M6.
+
+**Phần cần bổ sung cho khả năng tái lập.** 10 JSON có seed 42 và tiêu chí chọn theo dev nhưng không kèm epoch tốt nhất và cấu hình tối ưu. Cần lấy từ training_meta.json của từng lượt trên máy huấn luyện. Kết quả dev dùng được ngay. Kiểm tra số lượng trước khi phối trộn cho thấy M5 + M4 có 249 câu phân biệt, thêm M3 được 370 câu. Cả sáu cấu hình đều thiếu câu cho các mức 1.651, 2.752 và 5.504. Với ba bộ, mức 0,3 còn thiếu tối thiểu 1.281 câu. Chưa tạo dữ liệu M6.
+
+### 29/12/2026 · Thuận và Codex · Đối chiếu metadata bổ sung 40e7ae7 và khả năng dùng lại phiếu cho M6
+
+- Hưng đã bổ sung [metadata 10 lượt](../../results/v2_experiments/phase_b/benchmark_m1_m5/training_metadata_m1_m5.json). Hai tệp mới hoặc nối thêm là metadata và nhật ký, giữ nguyên 30 đầu ra tại 6882634. Đối chiếu [điểm tính lại](../../results/v2_experiments/phase_b/audit_hung_6882634.json) khớp 10/10 lượt trên dev và test, thời gian train, mã băm, mã phát hành, seed 42 và tham số của trial tốt nhất. So sánh trực tiếp lần đầu lệch 5 bản BARTpho vì trường dropout là null còn Optuna không có khóa này. Đối chiếu lại các tham số thực sự được tối ưu đều khớp.
+- Epoch tốt nhất / tổng epoch theo M1, M2 ngắn, M3, M4, M5 của PhoBERT lần lượt 13/18, 12/17, 25/25, 15/20, 17/22. BARTpho lần lượt 8/13, 14/19, 10/15, 13/18, 25/25. PhoBERT M4 chọn trial 2, dev F1 49,95%, test F1 48,92%. Hai script PhoBERT trùng đường dẫn, bộ giám sát kiểm tra mỗi 10 giây. Mất log M4 theo ghi nhận của Hưng. Đầu ra và metadata nhất quán, chưa đối chiếu trực tiếp trọng số trên máy Hưng. Không có căn cứ cần huấn luyện lại.
+- Đối chiếu phiếu riêng và [release_v1](../../results/v2_experiments/phase_b/release_v1/manifest.json) theo cả câu và nhãn. Trong các câu đã giữ, số câu có quyết định Đạt trước đó là M5 99/123, M4 99/126, M3 81/121. Tổ hợp hai nguồn có 198/249 câu đã duyệt, ba nguồn có 279/370. Đây là độ bao phủ của phiếu cũ, không phải tỷ lệ chấp nhận M6. Chưa tạo M6 hay thay quy trình chấm. Phương án C có thể kiểm soát cùng số câu, tái sử dụng quyết định khi câu và nhãn giữ nguyên, báo riêng chất lượng nguồn và kiểm tra kỹ thuật của tổ hợp.
+
+### 29/12/2026 · Đối chiếu cuối M1–M5 với metadata 40e7ae7
+
+**Đã chốt kết quả 10 lượt M1–M5 cho Bảng 6.** Dựng lại 5 bộ từ release_v1. Đối chiếu đủ 30 tệp ở 6882634 với metadata bổ sung, bao gồm mã băm train, dev, test, epoch được chọn, seed 42 và tham số tốt nhất trong 3 lượt Optuna. Tính lại từ 20 tệp dự đoán, mỗi tệp 688 câu đúng thứ tự. Dev có 954 bộ ba, dùng xếp hạng. Test có 959 bộ ba, gồm 66 POS. Cả 10 nhóm chỉ số trong mỗi JSON test đều khớp. Không huấn luyện lại.
+
+| Mô hình | Bộ | Epoch tốt nhất / đã chạy | F1 dev (%) | F1 test (%) | F1 POS test (%) | Δ test (điểm %) | Khoảng 95% của Δ | p | p Holm |
+|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| PhoBERT | M1 | 13/18 | 49,41 | 47,26 | 29,33 | +1,39 | -1,60 đến 4,55 | 0,3672 | 1,0000 |
+| PhoBERT | M2 ngắn | 12/17 | 48,84 | 48,28 | 33,82 | +2,41 | -0,31 đến 5,13 | 0,0802 | 0,6390 |
+| PhoBERT | M3 | 25/25 | 50,68 | 48,64 | 32,00 | +2,76 | -0,22 đến 5,86 | 0,0710 | 0,6390 |
+| PhoBERT | M4 | 15/20 | 49,95 | 48,92 | 31,43 | +3,05 | 0,17 đến 6,02 | 0,0380 | 0,3800 |
+| PhoBERT | M5 | 17/22 | 49,40 | 48,51 | 30,40 | +2,63 | -0,25 đến 5,68 | 0,0776 | 0,6390 |
+| BARTpho | M1 | 8/13 | 41,00 | 38,37 | 23,12 | -1,27 | -4,49 đến 1,95 | 0,4374 | 1,0000 |
+| BARTpho | M2 ngắn | 14/19 | 42,91 | 40,87 | 25,85 | +1,23 | -1,83 đến 4,26 | 0,4394 | 1,0000 |
+| BARTpho | M3 | 10/15 | 41,45 | 40,58 | 28,81 | +0,93 | -2,22 đến 4,13 | 0,5682 | 1,0000 |
+| BARTpho | M4 | 13/18 | 42,53 | 41,40 | 16,46 | +1,76 | -0,95 đến 4,55 | 0,2130 | 1,0000 |
+| BARTpho | M5 | 25/25 | 46,32 | 42,21 | 20,83 | +2,57 | -0,33 đến 5,40 | 0,0814 | 0,6390 |
+
+Δ là chênh lệch F1 khớp chính xác so với cùng mô hình chỉ học 5.504 câu thật (M0). M0 trên test đạt 45,87% với PhoBERT và 39,64% với BARTpho. Tính chênh lệch từ số đếm gốc trước khi làm tròn, nên có thể lệch 0,01 điểm so với phép trừ hai số trong bảng. Bootstrap ghép cặp lấy lại cùng chỉ số câu cho hai phương án, 10.000 lần, seed 42. Khoảng 95% cho từng cặp mô tả dao động do lấy mẫu câu. Khoảng đi qua 0 nghĩa là chưa tách rõ mức tăng khỏi khả năng ngang điểm. Cột p Holm hiệu chỉnh 10 phép so sánh F1 chung. Phân tích POS hiệu chỉnh riêng trong 10 phép so sánh POS.
+
+- 9/10 lượt có F1 test cao hơn M0. PhoBERT M4 tăng 3,05 điểm (p 0,0380, sau hiệu chỉnh 0,3800). BARTpho M5 tăng 2,57 điểm. BARTpho M1 giảm 1,27 điểm. BARTpho M3 tăng 10,27 điểm F1 POS (khoảng 95% từ 1,82 đến 19,17, p 0,0186, sau hiệu chỉnh 0,1860). Sau hiệu chỉnh, không có cặp nào đạt ngưỡng 0,05 ở hai nhóm chỉ số. Kết quả áp dụng cho seed huấn luyện đã chạy.
+- Theo F1 dev trung bình, thứ tự là M5, M4, M3, M2 ngắn, M1. Bước tiếp theo là thiết kế M6. Không dùng test để đổi thứ tự.
+- **Mẫu số của M6** là 5.504 câu thật theo mục 5.2 kế hoạch giai đoạn 8–10 và mục 4 kế hoạch chuẩn hóa. Real : Aug là số câu thật so với tổng số câu bổ sung sau trộn. Ba mức 1 : 0,3 / 0,5 / 1,0 cần 1.651 / 2.752 / 5.504 câu bổ sung, tổng train lần lượt 7.155 / 8.256 / 11.008. Tỷ lệ chia giữa các nguồn là một tham số riêng.
+- **Khảo sát phương án C, chưa phát hành M6.** Tất cả M5 + M4 có 249 câu (KS 0,1394), thêm M3 có 370 câu (KS 0,1527). Dùng 120 câu bổ sung tương ứng 2,18% tập thật. Lấy mẫu không hoàn lại trong mỗi lượt, seed 0–99, trộn đều 60 + 60 hoặc 40 + 40 + 40. Mỗi tổ hợp đạt KS dưới 0,25 ở 100/100 lượt, lần lượt trong khoảng 0,1169–0,2119 và 0,0890–0,2417. Ba nguồn đơn lẻ cũng đạt 100/100 lượt mỗi nguồn. Các mẫu có thể trùng giữa các lượt. Đây là kiểm tra độ dài cụm mô tả, chưa phải so sánh hiệu quả huấn luyện. 120 câu chỉ giải đáp câu hỏi so sánh ở ngân sách nhỏ. Các mức 30%, 50%, 100% chưa được chạy.
+
+[Chỉ số và kiểm định từng lượt](../../results/v2_experiments/phase_b/verified_m1_m5_40e7ae7.json) · [Metadata](../../results/v2_experiments/phase_b/benchmark_m1_m5/training_metadata_m1_m5.json) · [Khảo sát 120 câu](../../results/v2_experiments/phase_b/m6_capacity_40e7ae7.json).
+
+
+### 29/12/2026 · T-B2 · M6 bản duyệt 01
+
+**Thuận đã duyệt lô. Quy trình chấm mẫu được cập nhật ở cuối mục.** Mở [bảng duyệt ngoại tuyến](../../MO_DUYET_M6.html) hoặc [CSV toàn bộ câu](../../results/v2_experiments/phase_b/m6_review_v1/tat_ca_cau.csv). Đây là phép kiểm tra dữ liệu trước huấn luyện. Kết quả M1–M5 và phiếu 500 mẫu cũ giữ nguyên.
+
+Xếp hạng từ 10 tệp dự đoán dev của Hưng, lấy trung bình Triplet Strict F1 của PhoBERT và BARTpho, dùng POS F1 khi bằng điểm. Ba nguồn đứng đầu là M5, M4, M3. Bản cũ có 370 câu. Lần này tạo lô mới riêng, loại trùng với vòng trước. Kế hoạch tỷ lệ được giữ nguyên. Phần mở rộng M4 và M5 sử dụng chương trình phối hợp các khung câu soạn trước với bộ nhãn và địa danh.
+
+| Nguồn | Đưa vào kiểm tra | Loại | Đạt tự động | Dùng trong ít nhất một cấu hình | Dự phòng |
+|:---|---:|---:|---:|---:|---:|
+| M3 | 2.435 | 270 | 2.165 | 1.834 | 331 |
+| M4 | 3.696 | 15 | 3.681 | 2.752 | 929 |
+| M5 | 3.200 | 18 | 3.182 | 2.752 | 430 |
+| **Tổng** | **9.331** | **303** | **9.028** | **7.338** | **1.690** |
+
+Tỷ lệ qua bộ lọc tự động là **9.028/9.331 = 96,75%**. Đạt bằng số dùng cộng dự phòng. Có 215 câu lặp trong lô, 71 câu đã có ở vòng trước và 17 biến thể cùng một câu nguồn sai ngữ pháp. Bộ lọc so trùng sau chuẩn hóa với toàn bộ dữ liệu thật, kiểm tra thêm độ tương đồng Jaccard trên cụm 5 ký tự với dev/test ở ngưỡng 0,80. Đây là số biến thể văn bản, nhiều câu dùng chung nguồn và khung.
+
+- M3 thay tên đường cùng số từ và dùng PhoBERT gợi ý ở 15,03% vị trí ngoài nhãn trên phần đã chọn, từ 82 câu gốc. M4 giữ bộ nhãn từ train, dùng 54 câu nguồn chính, có 1.387 câu ghép hai bộ nhãn. M5 dùng từ điển địa điểm và quy tắc kiểm tra nhãn, gồm 222 câu ngoài chủ đề và 553 câu nhiều bộ nhãn trong phần được chọn.
+- [Đối chiếu BARTpho HA1](../../results/v2_experiments/phase_b/m6_review_v1/diagnostic.json) trên mẫu ngẫu nhiên 100/2.752 câu M5, seed 42. Khớp toàn bộ ở 55 câu. Có 33 câu trùng tập cặp địa điểm và loại nhãn nhưng khác cụm mô tả, 12 câu khác ở các thành phần còn lại. Kết quả đối chiếu dùng để đọc lỗi, không dùng chọn dữ liệu hay suy ra độ chính xác.
+- Phiếu duyệt lô ghi quyết định chung. **Human Accept-Rate trên mẫu 100 câu** chỉ tính khi có đủ quyết định từng câu trên 100 ứng viên ngẫu nhiên trước lọc, seed 42. Mẫu này tách khỏi phép đối chiếu BARTpho. Chưa ghi nhận phiếu người chấm cho M6.
+
+| Cấu hình | M5 | M4 | M3 | Câu thêm | Tổng train | KS |
+|:---|---:|---:|---:|---:|---:|---:|
+| Top 2 · 30% | 826 | 825 | 0 | 1.651 | 7.155 | 0,1414 |
+| Top 2 · 50% | 1.376 | 1.376 | 0 | 2.752 | 8.256 | 0,1432 |
+| Top 2 · 100% | 2.752 | 2.752 | 0 | 5.504 | 11.008 | 0,1441 |
+| Top 3 · 30% | 551 | 550 | 550 | 1.651 | 7.155 | 0,1411 |
+| Top 3 · 50% | 918 | 917 | 917 | 2.752 | 8.256 | 0,1393 |
+| Top 3 · 100% | 1.835 | 1.835 | 1.834 | 5.504 | 11.008 | 0,1409 |
+
+Mỗi dòng cộng thêm vào cùng 5.504 câu thật. Trộn luân phiên sau khi xáo với seed 42, không lặp trong một cấu hình. Các cấu hình dùng lại một phần câu nên không cộng sáu dòng để đếm câu riêng biệt. KS đo chênh lệch phân bố độ dài cụm mô tả so với train thật. Cả 6/6 bản đóng gói thử đều có KS dưới 0,25, 0 lỗi chỉ số nhãn, giữ nguyên train thật và dev/test. [Danh sách ID, kết quả kiểm tra và SHA-256](../../results/v2_experiments/phase_b/m6_review_v1/review.json) · [Nội dung và nguồn câu](../../results/v2_experiments/phase_b/m6_review_v1/rows.json). Chưa phát hành cho Hưng hoặc đo F1 M6.
+
+
+### 29/12/2026 · M6 · Quy trình đánh giá và quyết định của người phụ trách dữ liệu
+
+Thuận đã xem bản tổng hợp, xem xét các câu ví dụ và [phê duyệt phương pháp cùng danh sách 7.338 câu](../../results/v2_experiments/phase_b/m6_review_v1/lot_decision.json) dùng cho sáu cấu hình. Quyết định này áp dụng cho toàn lô. Việc đánh giá chất lượng từng câu được thực hiện riêng trên [phiếu 100 câu](../../CHAM_100_M6.html).
+
+**Thiết kế nghiên cứu.** Thuận chọn giữ ba tỷ lệ tăng cường bằng 30%, 50% và 100% so với 5.504 câu huấn luyện thật. Nhóm xếp hạng phương pháp theo kết quả trên tập phát triển, sau đó xây dựng hai tổ hợp M5 + M4 và M5 + M4 + M3. Ở quy mô mở rộng, M3 thay tên đường và sử dụng PhoBERT để đề xuất từ ngoài vùng nhãn. M4 giữ nguyên bộ ba địa điểm, mô tả và loại nhãn từ dữ liệu huấn luyện rồi đặt vào ngữ cảnh mới. M5 phối hợp khung câu, địa danh và cụm mô tả theo quy tắc, đồng thời bổ sung câu ngoài chủ đề. Các biến thể có thể dùng chung khung hoặc câu nguồn.
+
+**Kiểm tra tự động.** Trong 9.331 ứng viên, 9.028 câu qua kiểm tra cấu trúc, trùng lặp và các điều kiện của từng phương pháp, tương ứng 96,75%. Trong số đó, 7.338 câu được chọn và 1.690 câu được giữ dự phòng. Tỷ lệ này đo mức đáp ứng các điều kiện của bộ lọc.
+
+**Đánh giá của người chấm.** Mẫu gồm 100 mã câu khác nhau được rút ngẫu nhiên không hoàn lại từ 9.331 ứng viên trước khi giới hạn theo kết quả lọc, với hạt giống 42. Mẫu đã cố định trong [hồ sơ M6](../../results/v2_experiments/phase_b/m6_review_v1/review.json) trước khi Thuận duyệt lô. Mẫu gồm 26 câu M3, 46 câu M4 và 28 câu M5. Trong đó có 75 câu được chọn, 20 câu dự phòng và 5 câu bị lọc. Đây là mẫu riêng với 100 câu M5 dùng đối chiếu BARTpho.
+
+Phiếu chỉ hiển thị văn bản và nhãn đề xuất, ẩn kết quả lọc và dự đoán của BARTpho. Thuận đánh giá từng câu theo độ tự nhiên, tính dễ hiểu, sự chính xác và đầy đủ của địa điểm, phạm vi mô tả và loại nhãn. Câu ngoài chủ đề được chấp nhận khi không gắn nhãn sự kiện. Việc phát hiện trùng lặp giữa các câu được xử lý riêng.
+
+**Human Accept-Rate** bằng số câu Thuận chọn Đạt chia cho 100, biểu diễn theo phần trăm sau khi đủ phiếu. Chỉ số ước lượng tỷ lệ chấp nhận nội dung và nhãn trên tập ứng viên ban đầu. Hai phép đo có tiêu chí khác nhau nên không dùng chênh lệch giữa hai tỷ lệ để tính mức đồng thuận. Câu thuộc danh sách huấn luyện bị người chấm loại phải được rà soát trước khi phát hành.
+
+
+### 29/12/2026 · Bước 2.2 · Thuận chốt dữ liệu M6 sau chấm mẫu
+
+Đã nhận đủ 100 quyết định đúng phiên bản. **Human Accept-Rate đạt 98/100 = 98%** trên mẫu ứng viên M6 trước lọc. Thuận đã hoàn thành phần tạo dữ liệu, đo KS và duyệt mẫu. [Bản dùng huấn luyện](../../results/v2_experiments/phase_b/m6_release_v1/manifest.json) thay cho danh sách chờ duyệt. [Hướng dẫn Hưng chạy M6](../../results/v2_experiments/phase_b/BAN_GIAO_M6.md) áp dụng sau khi đồng bộ GitHub. Bản hiện được xác minh cục bộ, chưa đo F1 M6.
+
+| Nguồn trong mẫu M6 | Chấm | Đạt | Loại |
+|:---|---:|---:|---:|
+| M3 | 26 | 26 | 0 |
+| M4 | 46 | 45 | 1 |
+| M5 | 28 | 27 | 1 |
+| **Tổng** | **100** | **98** | **2** |
+
+Đây là một mẫu chung cho phương pháp M6. Không cộng với 500 phiếu M1–M5 hoặc suy rộng thành tỷ lệ của từng cấu hình đã lọc. Thuận xem lô trước khi chấm. Phiếu riêng ẩn kết quả lọc và dự đoán BARTpho. Tỷ lệ tự động vẫn là 9.028/9.331 = 96,75%. Năm câu máy loại trong mẫu đều được Thuận chấp nhận về nội dung. Việc chấm nội dung và lọc trùng có tiêu chí khác nhau.
+
+**Xử lý sau chấm.** Loại M4-1223 và M5-0352 theo phiếu. Với mỗi câu, lấy câu dự phòng đầu tiên theo thứ tự tạo, đã qua bộ lọc, ngoài mẫu chấm, cùng nguồn, cùng loại nhãn và độ dài cụm mô tả. M4-2806 thay cho M4-1223, M5-2776 thay cho M5-0352. Hai câu thay chưa được chấm cá nhân và không tham gia tính 98%. Chỉ hai tập 100% thay đổi. Bốn tập 30% và 50% giữ nguyên mã băm train.
+
+| Cấu hình | 30% · 7.155 câu | 50% · 8.256 câu | 100% · 11.008 câu |
+|:---|---:|---:|---:|
+| KS của M5 + M4 | 0,1414 | 0,1432 | 0,1441 |
+| KS của M5 + M4 + M3 | 0,1411 | 0,1393 | 0,1409 |
+
+Có 7.338 câu bổ sung phân biệt trong hợp của sáu cấu hình. Mỗi cấu hình giữ nguyên 5.504 câu train thật và 688 câu ở mỗi tập dev, test. Cả sáu tập đều có KS dưới 0,25 và không có lỗi chỉ số nhãn. Bảng trên đo phân bố độ dài cụm mô tả. Điểm F1 sẽ lấy từ kết quả huấn luyện của Hưng.
+
+#### Đối chiếu với thiết kế gốc ở mục 5.2 để viết Paper
+
+| Phương pháp | Thiết kế và cách triển khai thực tế |
+|:---|:---|
+| M1 | Từ 2.483 câu Expert có sẵn, lọc còn 1.933 câu để đáp ứng KS. Đợt B huấn luyện lại trên tập đã lọc. |
+| M2 | Mở rộng khoảng độ dài mô tả từ 3–6 thành 2–6 token do phương án đầu có KS 0,3786. Bản cuối có 29/93 câu dùng cụm 2 token. |
+| M3 | Giữ nguyên độ dài địa danh khi thay tên đường. PhoBERT gợi ý ngoài vùng nhãn, chỉ nhận từ phù hợp trong danh sách cho phép. Che 15,13% trên bản nhỏ và 15,03% ở phần M3 được chọn cho M6. |
+| M4 | Bản nhỏ sinh câu từ bộ ba POS hoặc NEU thật. Khi mở rộng cho M6, chương trình phối hợp khung câu soạn trước với một hoặc hai bộ ba thật, tính lại vị trí và đối chiếu từng bộ ba với train. |
+| M5 | Bản nhỏ sinh 126 câu. Thay bước tự phản biện bằng kiểm tra quy tắc và đối chiếu riêng với BARTpho. Khi mở rộng cho M6, phối hợp khung câu với địa danh và mô tả, có 222/2.752 câu không mang nhãn. BARTpho dùng chẩn đoán, không quyết định chọn câu. |
+| M6 | Giữ ba tỷ lệ trên 5.504 câu thật. Xếp hạng theo trung bình Strict F1 trên dev của hai mô hình, dùng POS F1 khi bằng điểm. Dùng các nguồn mở rộng thay vì lặp lại 370 câu cũ. Trộn luân phiên sau xáo với seed 42. Mỗi cấu hình dùng mỗi câu tối đa một lần. |
+
+Khi diễn giải kết quả M6, cần nêu đồng thời sự thay đổi quy mô và cách tạo biến thể M4, M5. So sánh với các bộ nhỏ đo tác động tổng hợp của các thay đổi này.
+
+
+### 29/12/2026 · Bàn giao M6 qua main · Bước 2.2
+
+Bản dùng cho Hưng là `m6_release_v1` trên main, thay cho hướng dẫn chờ đồng bộ phía trên. [Hướng dẫn 12 lượt](../../results/v2_experiments/phase_b/BAN_GIAO_M6.md) · [Tin nhắn gửi Hưng](../../results/v2_experiments/phase_b/TIN_NHAN_GUI_HUNG_M6.md). Đã thử dựng từ các tệp đầu vào lấy trực tiếp từ Git trong thư mục trống. Cả 6/6 bộ đạt, khớp mã băm và có 0 lỗi chỉ số. Hưng trả 37 tệp. Thuận kiểm tra lại điểm và chốt Bảng 6 trước Bước 2.3.

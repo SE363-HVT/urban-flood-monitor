@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadiNet · Duyệt dữ liệu M6</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#19314d;font:16px/1.48 'Segoe UI',sans-serif}main{max-width:1180px;margin:auto;padding:22px}header,section{padding:22px;background:white;border-radius:14px;margin-bottom:16px;overflow:auto}header{background:#123352;color:white}h1,h2,p{margin:0 0 9px}h2{font-size:21px}small{color:#536981}header small{color:#77e5cd}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:8px;border-bottom:1px solid #e2eaf0}td:first-child,th:first-child{text-align:left}th,tr:last-child{background:#f3f8fa}button,select,input{border:1px solid #c5d5e1;color:#16334d;background:white;border-radius:8px;padding:9px;font:inherit;margin:3px}button{cursor:pointer}button:hover,.active{background:#d2f4ea}.go{background:#096858;color:white}.go:hover{background:#13554e}button:disabled{opacity:.45}article{padding:16px 0;border-top:1px solid #dae3ec}article b{font-size:17px;font-weight:600}em{font-style:normal;color:#096858}.bad{color:#ab4217}summary{cursor:pointer}#bar{position:sticky;top:0;background:white;padding:7px 0}#list{overflow:visible}#nav{display:flex;align-items:center;flex-wrap:wrap}#num{margin-right:auto}#notice{color:#94410b}details{margin:9px 0}
+</style><main>
+<header><small>RADINET　/　ĐỢT B　/　M6 · BẢN DUYỆT 01</small>
+<h1>Duyệt dữ liệu tăng cường</h1><div id="totals"></div></header>
+<section><h2>Máy đề xuất giữ những câu nào?</h2><table id="summary"></table>
+<p>Đạt = chọn + dự phòng. Tổng = đạt + loại. Tỷ lệ đạt tính trên toàn bộ câu đưa vào kiểm tra, trước khi giới hạn số lượng từng nguồn. Một câu dùng ở nhiều cấu hình chỉ được đếm một lần trong bảng này.</p>
+<details open><summary><b>Cách tạo và kiểm tra</b></summary>
+<p>M3 thay tên đường có cùng số từ trên câu huấn luyện, dùng PhoBERT gợi ý từ ngoài vùng nhãn. M4 đặt một hoặc hai bộ nhãn thật vào ngữ cảnh mới. M5 kết hợp khung câu, tên đường và mô tả, có cả câu ngoài chủ đề. Các khung viết sẵn được phối hợp bằng chương trình nên có nhiều biến thể cùng nguồn.</p>
+<p>Máy kiểm tra vị trí nhãn, câu trùng, độ giống với dev/test và điều kiện riêng từng nguồn. M5 còn được so với quy tắc về ngữ nghĩa. Đạt kiểm tra tự động chưa bảo đảm câu tự nhiên và đúng nghĩa. Câu tổng hợp chỉ dùng cho thí nghiệm.</p><p id="diag"></p></details>
+<details><summary><b>Sáu cấu hình đã kiểm tra</b></summary><table id="mix"></table><p>Mỗi cấu hình giữ 5.504 câu thật. KS đo chênh lệch phân bố độ dài cụm mô tả giữa phần tăng cường và tập thật. Yêu cầu dưới 0,25. Cả sáu cấu hình đều có 0 lỗi chỉ số nhãn. Chưa đo F1 sau huấn luyện M6.</p></details></section>
+<section><h2>Thuận đã duyệt lô</h2><a href="CHAM_100_M6.html">Mở phiếu riêng để chấm 100 câu</a><p>Chỉ phiếu riêng được dùng cho tỷ lệ chấp nhận của người chấm. Không cần duyệt lô lần nữa.</p><details><summary>Gửi thay đổi quyết định hoặc góp ý về từng câu</summary>
+<p>Quyết định này áp dụng cho phương pháp tạo dữ liệu và 7.338 câu được chọn. Bạn có thể duyệt cả lô mà không cần chấm từng câu. Nếu phát hiện câu đã chọn cần loại, hãy yêu cầu điều chỉnh để thay câu đó trước khi phát hành.</p>
+<select id="decision"><option value="">Chưa quyết định</option><option value="approve">Đồng ý với phương pháp và tập đã chọn</option><option value="revise">Yêu cầu điều chỉnh</option></select>
+<input id="note" placeholder="Ghi chú cho lần duyệt này"><button class="go" id="save">Tải JSON quyết định</button>
+<div id="notice"></div><small>Quyết định chỉ được lưu trên máy. Gửi tệp JSON cho người phụ trách dữ liệu để ghi nhận. Không tự động gửi hay phát hành.</small></details>
+</section>
+<section id="list"><h2>Tra cứu từng câu</h2>
+<p>NEG là tình trạng bất lợi, POS là giảm ngập hoặc giải pháp, NEU là thông tin trung tính, dự báo hoặc câu hỏi. Duyệt “Đạt” khi câu dễ hiểu và các nhãn đúng, đủ. Chọn “Loại” nếu có lỗi.</p>
+<p id="votes"></p>
+<div id="bar"><select id="filter"><option value="">Tất cả câu</option><option value="chosen">Được chọn</option><option value="spare">Dự phòng</option><option value="reject">Đề xuất loại</option><option value="diff">BARTpho khác nhãn</option><option value="audit">100 câu chấm mẫu</option><option value="todo">Mẫu chưa chấm</option><option value="no">Tôi chọn loại</option></select>
+<select id="method"><option value="">Mọi nguồn</option><option>M3</option><option>M4</option><option>M5</option></select>
+<select id="config"><option value="">Mọi cấu hình</option></select>
+<input id="query" placeholder="Tìm mã hoặc nội dung">
+<div id="nav"><b id="num"></b><button id="prev">← Trước</button><button id="next">Tiếp →</button></div></div>
+<div id="rows"></div></section></main>
+<script>
+const [R,S,D,H]=__DATA__;
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('vi-VN'),pct=(a,b)=> (100*a/b).toFixed(2).replace('.',',')+'%',key='radinet-m6-'+H, audit=new Set(S.audit);
+let state={votes:{},decision:'',note:''},page=0;
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+$('decision').value=state.decision;$('note').value=state.note
+function persist(){state.decision=$('decision').value;state.note=$('note').value;try{localStorage.setItem(key,JSON.stringify(state))}catch{$('notice').textContent='Vui lòng tải JSON trước khi đóng tab.'}}
+const pass=R.filter(r=>!r.reason).length
+$('totals').textContent=fmt(pass)+' / '+fmt(R.length)+' câu đạt kiểm tra tự động ('+pct(pass,R.length)+'). Thuận đã duyệt lô qua tin nhắn ngày 29/12/2026.'
+const tr=(a,t='td')=>'<tr>'+a.map(x=>'<'+t+'>'+x+'</'+t+'>').join('')+'</tr>'
+function stat(k,n,a,u){return tr([k,...[n,a,n-a,u,a-u].map(fmt),pct(a,n)])}
+$('summary').innerHTML=tr(['Nguồn','Tổng','Đạt','Loại','Chọn','Dự phòng','Tỷ lệ đạt'],'th')+Object.entries(S.stats).map(([k,v])=>stat(k.toUpperCase(),v.total,v.passed,v.used)).join('')+stat('Tổng',R.length,pass,R.filter(r=>r.configs.length).length)
+const label=k=>k.replace('m6_top','Top ').replace('_',' · ')+'%'
+$('mix').innerHTML=tr(['Cấu hình','M5','M4','M3','Thêm','Tổng train','KS'],'th')+Object.entries(S.configs).map(([k,v])=>{ $('config').add(new Option(label(k),k));return tr([label(k),v.counts.m5,v.counts.m4,v.counts.m3||0,v.status.target,5504+v.status.target,v.status.ks.toFixed(4).replace('.',',')])}).join('')
+const diff=new Set(D.results.filter(r=>!r.match).map(r=>r.id))
+$('diag').textContent='BARTpho dự đoán trùng toàn bộ nhãn ở '+(100-diff.size)+'/100 câu M5 chọn ngẫu nhiên. Có thể lọc xem các câu khác nhãn. Khác nhãn chưa xác định bên nào sai và không quyết định việc chọn câu.'
+function render(){
+ const f=$('filter').value,m=$('method').value,q=$('query').value.toLowerCase(),c=$('config').value,v=state.votes
+ const a=S.audit.filter(i=>v[i]), yes=a.filter(i=>v[i]=='yes').length
+ $('votes').textContent='Các lựa chọn tại đây chỉ dùng để góp ý. Chấm chính thức trong CHAM_100_M6.html.'
+ const items=R.filter(r=>(!m||r.id.startsWith(m))&&(!c||r.configs.includes(c))&&(r.id+' '+r.text).toLowerCase().includes(q)&&(!f||({chosen:r.configs.length,spare:!r.reason&&!r.configs.length,reject:r.reason,diff:diff.has(r.id),audit:audit.has(r.id),todo:audit.has(r.id)&&!v[r.id],no:v[r.id]=='no'})[f]))
+ page=Math.max(0,Math.min(page,Math.ceil(items.length/25)-1))
+ $('num').textContent=fmt(items.length)+' câu · Trang '+(page+1)+' / '+Math.max(1,Math.ceil(items.length/25))
+ $('prev').disabled=!page;$('next').disabled=(page+1)*25>=items.length
+ const root=$('rows');root.replaceChildren()
+ for(const r of items.slice(25*page,25*page+25)){
+ const el=document.createElement('article'),x=r.text.split(' '),str=idx=>idx.map(i=>x[i]).join(' ')
+ const add=(t,s)=>{const n=document.createElement(t);n.textContent=s;el.append(n);return n}
+ add('small',r.id+' · Nguồn '+r.source+(r.second?' + '+r.second:'')+(audit.has(r.id)?' · Mẫu chấm':''))
+ add('div','');add('b',r.text)
+ add('div',r.labels.map(([a,o,p])=>str(a)+' → '+str(o)+' → '+p).join('  /  ')||'Câu ngoài chủ đề · không có bộ nhãn')
+ add('em',r.reason?'Loại · '+r.reason:(r.configs.length?'Chọn · '+r.configs.map(label).join(' / '):'Đạt · dự phòng')).className=r.reason?'bad':''
+ if(diff.has(r.id))add('p','BARTpho dự đoán khác · '+D.results.find(d=>d.id===r.id).prediction)
+ add('div','')
+ for(const [k,s] of [['yes','Đạt'],['no','Loại'],['','Bỏ chọn']]){let b=add('button',s);if(k&&v[r.id]===k)b.className='active';b.onclick=()=>{if(k)v[r.id]=k;else delete v[r.id];persist();render()}}
+ root.append(el)
+ }}
+for(let id of ['filter','config','method','query'])$(id).oninput=()=>{page=0;render()}
+for(let id of ['decision','note'])$(id).oninput=persist
+for(let id of ['prev','next'])$(id).onclick=()=>{page+=id=='next'?1:-1;render();$('bar').scrollIntoView()}
+$('save').onclick=()=>{persist()
+if(state.decision==='approve'&&R.some(r=>r.configs.length&&state.votes[r.id]==='no')){$('notice').textContent='Có câu được chọn mà bạn đánh dấu loại. Hãy chọn Yêu cầu điều chỉnh.';return}
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...state,review:H,rows:S.rows_sha256,time:new Date().toISOString()},null,2)],{type:'application/json'}));a.download='Thuan_M6_v1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('notice').textContent='Đã yêu cầu tải Thuan_M6_v1.json.'}
+render()
+</script></html>

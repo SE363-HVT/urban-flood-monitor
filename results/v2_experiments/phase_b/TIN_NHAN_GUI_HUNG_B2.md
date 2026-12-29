@@ -42,3 +42,13 @@ Mỗi lượt xuất ba tệp có cùng tiền tố `{model}_{method}`. Dùng `p
 Kiểm tra đủ **10 dev, 10 test và 10 metrics**. Mỗi tệp dự đoán có 688 dòng đúng thứ tự, kể cả câu có danh sách dự đoán rỗng. Theo hướng dẫn bàn giao, đặt dev trong `results/v2_experiments/phase_b/dev_from_hung/`, test và metrics trong `results/v2_experiments/phase_b/benchmark_m1_m5/`. Nếu có thông tin liên hệ, dùng mã dòng hoặc mã băm kèm cách khôi phục cục bộ trước khi chia sẻ công khai.
 
 Khi hoàn tất, đồng bộ kết quả qua GitHub và báo Thuận nhánh, mã commit cùng đường dẫn. Thuận dùng 10 tệp dev để chọn và phối trộn M6 rồi bàn giao lại cho Hưng. Lượt này Hưng chỉ cần chạy M1–M5. Cảm ơn Hưng!
+
+
+### 29/12/2026 · Bước 2.2 · Thuận chốt dữ liệu M6 sau chấm mẫu
+
+Đã nhận đủ 100 quyết định đúng phiên bản. **Human Accept-Rate đạt 98/100 = 98%** trên mẫu ứng viên M6 trước lọc. Thuận đã hoàn thành phần tạo dữ liệu, đo KS và duyệt mẫu. [Bản dùng huấn luyện](m6_release_v1/manifest.json) thay cho danh sách chờ duyệt. [Hướng dẫn Hưng chạy M6](BAN_GIAO_M6.md) áp dụng sau khi đồng bộ GitHub. Bản hiện được xác minh cục bộ, chưa đo F1 M6.
+
+
+### 29/12/2026 · Bàn giao M6 qua main · Bước 2.2
+
+Bản dùng cho Hưng là `m6_release_v1` trên main, thay cho hướng dẫn chờ đồng bộ phía trên. [Hướng dẫn 12 lượt](BAN_GIAO_M6.md) · [Tin nhắn gửi Hưng](TIN_NHAN_GUI_HUNG_M6.md). Đã thử dựng từ các tệp đầu vào lấy trực tiếp từ Git trong thư mục trống. Cả 6/6 bộ đạt, khớp mã băm và có 0 lỗi chỉ số. Hưng trả 37 tệp. Thuận kiểm tra lại điểm và chốt Bảng 6 trước Bước 2.3.

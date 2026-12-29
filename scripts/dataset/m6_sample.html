@@ -1,0 +1,43 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RadiNet · Chấm 100 câu M6</title>
+<style>
+body{background:#eef3f7;color:#193853;font:17px/1.55 'Segoe UI',sans-serif;margin:0}main{max-width:850px;margin:auto;padding:18px}article,header{background:white;padding:24px;border-radius:16px;margin-bottom:14px}header{background:#123352;color:white}h1,p{margin:0 0 10px}progress{width:100%;accent-color:#0a957e}button{font:inherit;border:1px solid #bbcbd8;background:white;color:#193853;border-radius:9px;padding:8px 13px;margin:4px;cursor:pointer}button:hover{border-color:#006455}button:disabled{opacity:.5;cursor:default}button.on,#save:enabled{background:#006454;color:white}#no.on{background:#973619}#sentence{font-size:22px;font-weight:600}#labels{background:#edf5fb;padding:14px;white-space:pre-wrap;border-radius:8px}small{display:block}#warn{color:#a33}summary{cursor:pointer}#grid button{font-size:14px;padding:5px;width:42px}#grid .current{outline:2px solid #ec9731}
+</style><main><header><small>RADINET　 /　 M6　 /　 PHIẾU 01</small><h1>Đánh giá 100 câu</h1>
+<div id="status"></div><progress max="100" id="progress"></progress></header>
+<article><p>Chọn <b>Đạt</b> nếu câu tự nhiên, dễ hiểu và nhãn đúng, đủ. Chọn <b>Loại</b> nếu câu vô nghĩa, sai địa điểm, sai phạm vi mô tả, sai loại hoặc thiếu nhãn. Câu ngoài chủ đề được phép không có nhãn. Bỏ qua khoảng trắng do tách dấu câu.</p>
+<small>Đọc theo thứ tự địa điểm → mô tả → loại. NEG là tình trạng bất lợi, POS là giảm ngập hoặc giải pháp, NEU là thông tin trung tính, dự báo hoặc câu hỏi. Chỉ xét nội dung từng câu. Việc dò trùng do chương trình xử lý riêng.</small></article>
+<article><small id="pos"></small><p id="sentence"></p><p id="labels"></p>
+<button id="yes">Đạt</button><button id="no">Loại</button><button id="clear">Bỏ chọn</button><hr>
+<button id="prev">← Trước</button><button id="next">Tiếp →</button><button id="todo">Câu chưa chấm</button>
+<small>Chọn Đạt hoặc Loại để chuyển tới câu chưa chấm tiếp theo. Dùng danh sách bên dưới để xem lại.</small>
+<details><summary>Danh sách 100 câu · ô màu xanh đã chấm</summary><div id="grid"></div></details></article>
+<article><button id="save" disabled>Tải JSON khi đủ 100 câu</button><p id="warn"></p><small>Phiếu lưu tạm trong trình duyệt này. Sau khi hoàn tất, lưu Thuan_M6_100.json vào results/v2_experiments/phase_b/thu_nhan_json/ và báo lại cho người phụ trách dữ liệu.</small></article></main>
+<script>
+const [items,review,rows]=__DATA__, $=id=>document.getElementById(id), key='radinet-sample-v1-'+review
+let votes={},i=0
+try{const saved=JSON.parse(localStorage.getItem(key))||{};for(const r of items)if(['yes','no'].includes(saved[r.id]))votes[r.id]=saved[r.id]}catch{}
+function findNext(){for(let k=1;k<=100;k++){let n=(i+k)%100;if(!votes[items[n].id]){i=n;break}}}
+function show(){
+ const r=items[i],n=Object.keys(votes).length
+ $('status').textContent='Đã chấm '+n+'/100 · Còn '+(100-n)+' câu'
+ $('progress').value=n;$('pos').textContent='Câu '+(i+1)+' / 100';$('sentence').textContent=r.text
+ $('labels').textContent=r.labels.join('\n')||'Không có nhãn'
+ for(let a of ['yes','no'])$(a).className=votes[r.id]===a?'on':''
+ $('prev').disabled=i===0;$('next').disabled=i===99;$('todo').disabled=n===100;$('save').disabled=n!==100
+ $('save').textContent=n===100?'Tải Thuan_M6_100.json':'Tải JSON khi đủ 100 câu'
+ $('grid').replaceChildren()
+ items.forEach((a,k)=>{let b=document.createElement('button');b.textContent=k+1;b.className=(votes[a.id]?'on':'')+(k===i?' current':'');b.onclick=()=>{i=k;show()};$('grid').append(b)})
+}
+for(const a of ['yes','no','clear'])$(a).onclick=()=>{
+ const id=items[i].id
+ if(a==='clear')delete votes[id];else{votes[id]=a;findNext()}
+ try{localStorage.setItem(key,JSON.stringify(votes))}catch{$('warn').textContent='Trình duyệt không lưu được tiến độ. Giữ tab này mở đến khi tải phiếu.'}
+ show()
+}
+$('prev').onclick=()=>{i--;show()};$('next').onclick=()=>{i++;show()};$('todo').onclick=()=>{findNext();show()}
+$('save').onclick=()=>{
+ if(Object.keys(votes).length!==100)return
+ let a=document.createElement('a');a.download='Thuan_M6_100.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({protocol:'m6_sample_v1',review,rows,votes,time:new Date().toISOString()},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+if(votes[items[0].id])findNext();show()
+</script></html>

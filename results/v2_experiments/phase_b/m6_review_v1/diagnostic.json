@@ -1,0 +1,510 @@
+{
+ "sha256": "2928e20890a240b8cf4b927c13e39b21189fe6fe31a6bb0e4d7ed0ab0fb69a52",
+ "revision": "a602095b4582e59945a3b2e4c877cb5a15956bdb",
+ "versions": {
+  "transformers": "5.21.0",
+  "torch": "2.14.1+cpu"
+ },
+ "results": [
+  {
+   "id": "M5-2633",
+   "prediction": "( đường Nguyễn Duy Trinh | nước rút gần hết | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-0458",
+   "prediction": "( đường Trần Não | ngập tới mắt cá | NEG ) ; ( đường Lê Văn Lương | nước rút | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-0103",
+   "prediction": "( đường Bạch Đằng | ngập sát vỉa hè | NEG ) ; ( đường Trần Xuân Soạn | nước rút hết | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-1132",
+   "prediction": "( đường Quốc Hương | không còn ngập như trước | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-1009",
+   "prediction": "( đường Kha Vạn Cân | có thể ngập sâu | NEU )",
+   "match": true
+  },
+  {
+   "id": "M5-0919",
+   "prediction": "( đường Phạm Thế Hiển | có thể ngập | NEU )",
+   "match": true
+  },
+  {
+   "id": "M5-0574",
+   "prediction": "( đường Nguyễn Thị Tuôi | có thể ngập | NEU )",
+   "match": true
+  },
+  {
+   "id": "M5-0421",
+   "prediction": "( đường Bà Triệu | ngập | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-2247",
+   "prediction": "( đường Cây Bàng | ngập nặng | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-0357",
+   "prediction": "( đường Cây Bàng | ngập suốt một đoạn dài gần lối vào hẻm | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-2432",
+   "prediction": "( đường Phạm Thế Hiển | ngập nặng | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-1737",
+   "prediction": "( đường Bình Quới | ngập ở đoạn thấp nhất | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-0131",
+   "prediction": "( đường Bà Triệu | không ngập gần ngã tư | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-0123",
+   "prediction": "( đường Ung Văn Khiêm | nước rút hết | POS ) ; ( đường Vườn Lài | ngập nặng | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-0384",
+   "prediction": "( đường Trần Xuân Soạn | có nguy cơ ngập | NEU )",
+   "match": true
+  },
+  {
+   "id": "M5-0900",
+   "prediction": "( đường Nguyễn Ảnh Thủ | nước rút từ sớm gần lối vào hẻm | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-0957",
+   "prediction": "( đường Huỳnh Tấn Phát | hết ngập gần lối vào hẻm | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-2081",
+   "prediction": "( đường Nguyễn An Ninh | ngập nặng | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-2479",
+   "prediction": "( đường Bàu Cát | có thể ngập | NEU )",
+   "match": true
+  },
+  {
+   "id": "M5-0109",
+   "prediction": "( đường Trần Hưng Đạo | có thể ngập sâu phía trước dãy cửa hàng | NEU )",
+   "match": false
+  },
+  {
+   "id": "M5-2312",
+   "prediction": "( đường Nguyễn Văn Quá | không ngập gần ngã tư | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-0817",
+   "prediction": "( đường Võ Văn Ngân | nước rút hết | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-2675",
+   "prediction": "( đường Quốc Hương | không còn ngập đoạn gần trạm xe buýt | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-2246",
+   "prediction": "( đường Tô Ngọc Vân | không còn ngập như trước gần lối vào hẻm | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-1727",
+   "prediction": "None",
+   "match": true
+  },
+  {
+   "id": "M5-0907",
+   "prediction": "( đường Nguyễn Thị Thập | ngập cả hai làn | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-1848",
+   "prediction": "( đường Đỗ Xuân Hợp | ngập trở lại | POS ) ; ( đường Calmette | nước rút | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-2427",
+   "prediction": "None",
+   "match": true
+  },
+  {
+   "id": "M5-1146",
+   "prediction": "( đường Mã Lò | nước rút gần hết gần chỗ quay đầu xe | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-0027",
+   "prediction": "None",
+   "match": true
+  },
+  {
+   "id": "M5-0656",
+   "prediction": "( đường Trần Văn Giàu | không còn ngập như trước | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-1740",
+   "prediction": "( đường Nguyễn Văn Quá | ngập quá nửa bánh xe | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-1402",
+   "prediction": "None",
+   "match": true
+  },
+  {
+   "id": "M5-1145",
+   "prediction": "( đường Nguyễn Bình | đã thông thoáng | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-0639",
+   "prediction": "( đường Cây Bàng | ngập gần chỗ quay đầu xe | NEU )",
+   "match": false
+  },
+  {
+   "id": "M5-0885",
+   "prediction": "( đường Phan Văn Hớn | nước rút | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-1387",
+   "prediction": "( đường Ung Văn Khiêm | ngập gần nửa bánh xe | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-0420",
+   "prediction": "( đường Nguyễn Hữu Cảnh | ngập nặng phía trước dãy cửa hàng | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-0380",
+   "prediction": "( đường Lê Văn Thọ | ngập cả hai làn | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-1565",
+   "prediction": "( đường Phan Huy Ích | ngập trở lại | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-0397",
+   "prediction": "( đường Nguyễn An Ninh | không còn ngập như trước | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-1479",
+   "prediction": "( đường Tô Ngọc Vân | ngập sâu | NEU )",
+   "match": false
+  },
+  {
+   "id": "M5-1417",
+   "prediction": "( đường Cộng | ngập sâu | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-2486",
+   "prediction": "( đường Phạm Thế Hiển | đã thông thoáng | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-1089",
+   "prediction": "( đường Trần Văn Giàu | có thể ngập ở đoạn thấp nhất | NEU )",
+   "match": false
+  },
+  {
+   "id": "M5-0178",
+   "prediction": "( đường Bùi Viện | nước rút | POS ) ; ( đường Nguyễn Duy Trinh | ngập | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-1890",
+   "prediction": "( đường Lê Hồng Phong | ngập suốt một đoạn dài phía trước dãy cửa hàng | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-2210",
+   "prediction": "( đường Phạm Thế Hiển | ngập cả hai làn ở đoạn giữa tuyến | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-0513",
+   "prediction": "( đường Nguyễn Hữu Cảnh | không còn ngập như trước | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-1559",
+   "prediction": "( đường Bà Triệu | có thể ngập cục bộ phía trước dãy cửa hàng | NEU )",
+   "match": false
+  },
+  {
+   "id": "M5-0323",
+   "prediction": "( đường Nguyễn Hữu Cảnh | ngập quá nửa bánh xe | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-2275",
+   "prediction": "( đường Vườn Lài | ngập trở lại | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-1208",
+   "prediction": "( đường Nguyễn Văn Hưởng | đã thông thoáng | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-2588",
+   "prediction": "( đường Phạm Hữu Lầu | ngập tới mắt cá | NEG ) ; ( đường Lũy Bán Bích | nước rút từ sớm | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-2547",
+   "prediction": "( đường Nguyễn Thị Thập | ngập suốt một đoạn dài gần chỗ quay đầu xe | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-1490",
+   "prediction": "( đường Tân Kỳ Tân Quý | ngập nặng gần lối vào hẻm | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-2378",
+   "prediction": "( đường Nguyễn Xí | hết ngập , còn đường Cộng | ngập suốt một đoạn dài | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-0790",
+   "prediction": "( đường Bà Triệu | ngập gần nửa bánh xe | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-0285",
+   "prediction": "( đường Nguyễn Duy Trinh | nước rút nhanh | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-0188",
+   "prediction": "( đường Ung Văn Khiêm | không còn ngập như trước | POS ) ; ( đường Bùi Văn Ba | ngập quá nửa bánh xe | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-2722",
+   "prediction": "( đường Bàu Cát | ngập sát vỉa hè | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-0938",
+   "prediction": "( đường Huỳnh Tấn Phát | đã hết ngập , còn đường Kinh Dương Vương | ngập sát vỉa hè | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-1192",
+   "prediction": "( đường Nguyễn Văn Hưởng | nước rút gần hết gần chỗ quay đầu xe | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-0327",
+   "prediction": "None",
+   "match": true
+  },
+  {
+   "id": "M5-0958",
+   "prediction": "( đường Nguyễn Thị Thập | nước rút | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-0415",
+   "prediction": "( đường Cộng | ngập nước | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-1866",
+   "prediction": "( đường Nguyễn Xí | không ngập | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-2617",
+   "prediction": "( đường Âu Cơ | ngập đến đầu gối | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-1503",
+   "prediction": "( đường Tân Kỳ Tân Quý | đã hết ngập hoàn toàn | POS ) ; ( đường Nguyễn An Ninh | ngập tới mắt cá | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-0669",
+   "prediction": "( đường Nguyễn An Ninh | có nguy cơ ngập | NEU )",
+   "match": true
+  },
+  {
+   "id": "M5-1525",
+   "prediction": "( đường Võ Văn Ngân | không ngập gần chỗ quay đầu xe | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-1464",
+   "prediction": "( đường Kha Vạn Cân | ngập gần ngã tư | NEU )",
+   "match": false
+  },
+  {
+   "id": "M5-0862",
+   "prediction": "( đường Ung Văn Khiêm | ngập sát vỉa hè | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-2759",
+   "prediction": "( đường Trần Văn Giàu | có thể ngập | NEU )",
+   "match": true
+  },
+  {
+   "id": "M5-1099",
+   "prediction": "( đường Bạch Đằng | có thể ngập cục bộ gần lối vào hẻm | NEU )",
+   "match": false
+  },
+  {
+   "id": "M5-2668",
+   "prediction": "( đường Kha Vạn Cân | ngập sát vỉa hè | NEG ) ; ( đường Cây Bàng | không ngập | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-0293",
+   "prediction": "( đường Tô Ngọc Vân | hết ngập | POS ) ; ( đường Nguyễn Duy Trinh | ngập gần nửa bánh xe | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-2509",
+   "prediction": "( đường Tân Kỳ Tân Quý | có nguy cơ ngập | NEU )",
+   "match": true
+  },
+  {
+   "id": "M5-2614",
+   "prediction": "( đường Bùi Văn Ba | ngập cục bộ | NEU )",
+   "match": false
+  },
+  {
+   "id": "M5-0703",
+   "prediction": "( đường Kha Vạn Cân | hết ngập hoàn toàn | POS ) ; ( đường Bàu Cát | ngập suốt một đoạn dài | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-2201",
+   "prediction": "None",
+   "match": true
+  },
+  {
+   "id": "M5-1008",
+   "prediction": "( đường Quốc Hương | không còn ngập , còn đường Lương Định Của | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-0672",
+   "prediction": "( đường Tô Ngọc Vân | không còn ngập phía trước dãy cửa hàng | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-1902",
+   "prediction": "None",
+   "match": true
+  },
+  {
+   "id": "M5-1563",
+   "prediction": "( đường Nguyễn Hữu Cảnh | không còn ngập như trước | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-1111",
+   "prediction": "( đường Nguyễn Bình | ngập nặng | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-2635",
+   "prediction": "( đường Phan Huy Ích | đã hết ngập | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-2295",
+   "prediction": "( đường Lã Xuân Oai | hết ngập | POS )",
+   "match": true
+  },
+  {
+   "id": "M5-0904",
+   "prediction": "( đường Trần Văn Giàu | có nguy cơ ngập ở đoạn thấp nhất | NEU )",
+   "match": false
+  },
+  {
+   "id": "M5-1337",
+   "prediction": "( đường Tên Lửa | ngập đến đầu gối | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-0230",
+   "prediction": "( đường Thùy Vân | ngập tới mắt cá | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-0943",
+   "prediction": "( đường Tân Kỳ Tân Quý | đã thông thoáng | POS ) ; ( đường Kinh Dương Vương | ngập nước | NEG )",
+   "match": true
+  },
+  {
+   "id": "M5-0132",
+   "prediction": "( đường Đào Sư Tích | đã thông thoáng ở đoạn sát khu dân cư | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-1301",
+   "prediction": "None",
+   "match": true
+  },
+  {
+   "id": "M5-1652",
+   "prediction": "None",
+   "match": true
+  },
+  {
+   "id": "M5-1102",
+   "prediction": "None",
+   "match": true
+  },
+  {
+   "id": "M5-0272",
+   "prediction": "( đường Hồ Học Lãm | nước rút từ sớm đoạn gần trạm xe buýt | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-0868",
+   "prediction": "( đường Trần Hưng Đạo | hết ngập hoàn toàn | POS ) ; ( đường Nguyễn Văn Hưởng | ngập quá nửa bánh xe | NEG )",
+   "match": false
+  },
+  {
+   "id": "M5-2337",
+   "prediction": "( đường Bạch Đằng | nước rút gần ngã tư | POS )",
+   "match": false
+  },
+  {
+   "id": "M5-1296",
+   "prediction": "( đường Nguyễn An Ninh | ngập quá nửa bánh xe | NEG )",
+   "match": true
+  }
+ ]
+}
