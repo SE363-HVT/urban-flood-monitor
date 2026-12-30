@@ -1,318 +1,145 @@
-# 🌊 SE363: HỆ THỐNG GIÁM SÁT NGẬP LỤT ĐÔ THỊ THỜI GIAN THỰC (TP.HCM)
-## TÀI LIỆU KIẾN TRÚC CRAWLING - STREAMING & CẨM NANG VẬN HÀNH TOÀN TRÌNH (RUNBOOK)
+# Kiến trúc Hệ thống 5 Tầng & Cẩm nang Vận hành Toàn trình — RadiNet v2.0
+
+- **Đề tài:** Hệ thống Giám sát và Cảnh báo Ngập lụt Đô thị Thời gian thực cho TP.HCM Mở rộng trên nền tảng Dữ liệu lớn và AI Đa phương thức (**RadiNet v2.0**)
+- **Môn học & Nhóm thực hiện:** SE363.R11 — Nhóm 09 (**Trần Minh Thuận — 24521746**, **Phan Huỳnh Hưng — 24520623**)
+- **Giảng viên hướng dẫn:** TS. Đỗ Trọng Hợp, ThS. Nguyễn Ngọc Quí
+- **Phiên bản tài liệu:** `v2.0` (Cập nhật đồng bộ hoàn chỉnh theo mã nguồn chốt ngày 30/12/2026)
 
 ---
 
-## 📑 MỤC LỤC
-1. [Tổng quan Kiến trúc Hệ thống](#1-tổng-quan-kiến-trúc-hệ-thống)
-2. [Chi tiết Động cơ Crawling Đa nguồn (Multi-Engine Ingestion)](#2-chi-tiết-động-cơ-crawling-đa-nguồn)
-3. [Tầng Xử lý Luồng Dữ liệu Lớn (Big Data Streaming & AI)](#3-tầng-xử-lý-luồng-dữ-liệu-lớn)
-4. [Tầng Bộ nhớ Đệm Phục vụ & Giao diện (Serving & Dashboard)](#4-tầng-bộ-nhớ-đệm-phục-vụ--giao-diện)
-5. [Cẩm nang Khởi động Hệ thống (Terminal Runbook)](#5-cẩm-nang-khởi-động-hệ-thống-terminal-runbook)
-   - [Phương án A: Khởi động Tự động 1-Click (Khuyến nghị)](#phương-án-a-khởi-động-tự-động-1-click-khuyến-nghị)
-   - [Phương án B: Khởi động Thủ công Từng Tầng (Debug / Trình diễn)](#phương-án-b-khởi-động-thủ-công-từng-tầng)
-6. [Các Lệnh Kiểm tra, Giám sát & Khắc phục Sự cố](#6-các-lệnh-kiểm-tra-giám-sát--khắc-phục-sự-cố)
-7. [Các Hạn Chế & Vấn Đề Crawling Chưa Giải Quyết Triệt Để](#7-các-hạn-chế--vấn-đề-crawling-chưa-giải-quyết-triệt-để)
+## 1. Tổng quan Kiến trúc Hệ thống 5 Tầng (CQRS + Lakehouse + Dual-Path AI)
 
----
-
-## 1. TỔNG QUAN KIẾN TRÚC HỆ THỐNG
-
-Hệ thống được thiết kế theo kiến trúc **Lambda/Kappa Streaming hiện đại**, kết hợp đa nguồn thu nạp dữ liệu thực tế và phân tích thời gian thực:
+RadiNet v2.0 tách biệt hoàn toàn **đường xử lý – lưu trữ ACID** (Kafka → PySpark → Delta Lake) khỏi **đường phục vụ bản đồ thời gian thực** (Redis → Dashboard 7 phân hệ), đồng thời tích hợp ngoại tuyến cơ sở dữ liệu đường phố OpenStreetMap 3 cụm TP.HCM, mô hình xác thực hồi quy Logistic hiệu chuẩn và dịch vụ AI 2 nhánh `HA1 AllSyn`:
 
 ```mermaid
 flowchart TD
-    subgraph Multi_Engine_Ingestion["1. THU NẠP ĐA NGUỒN (INGESTION LAYER)"]
-        direction TB
-        subgraph Engine1["Engine 1: Live Free Crawler (100% Miễn phí - 16 Workers)"]
-            E1_1["🏛️ Cổng 1022 TP.HCM (API JSON chính thức)"]
-            E1_2["📻 VOV Giao thông Ticker (Tin nóng giao thông)"]
-            E1_3["▶️ YouTube Videos & Shorts 24h (yt-dlp)"]
-            E1_4["📰 Báo chí chính thống (VnExpress, Tuổi Trẻ, Thanh Niên)"]
-            E1_5["🌐 Google Discovery & Bing RSS (Circuit Breaker)"]
-        end
-        subgraph Engine2["Engine 2: Apify Deep Poller (Social MXH)"]
-            E2_1["🎵 TikTok Videos (clockworks~free-tiktok-scraper)"]
-            E2_2["📘 Facebook Posts (danek~facebook-search-ppr)"]
-        end
-        subgraph Engine3["Engine 3: Simulation Replayer"]
-            E3_1["💾 3.818 mẫu lịch sử sạch (Kiểm thử & Demo)"]
-        end
+    subgraph T1["TẦNG 1: THU NẠP ĐA NGUỒN (16 WORKERS SONG SONG)"]
+        E1["Live Free Crawler (<24h, 0đ): Cổng 1022 OAuth2 · VOV · 5 Báo RSS · YouTube · Google/Bing RSS"]
+        E2["Apify Deep Poller (tùy chọn --enable-apify): Pool xoay vòng 9 key miễn phí (TikTok · Facebook)"]
+        E3["Simulation Replayer (--mode simulation): 3.818 sự kiện lịch sử sạch (tách biệt 100% Live)"]
     end
 
-    subgraph Kafka_Layer["2. HÀNG ĐỢI PHÂN TÁN (KAFKA BUFFER)"]
-        K1["Apache Kafka 4.3.1 KRaft Mode (Port 9092)"]
-        K2["Topic: social.live.raw / social.sim.raw"]
-        K3["Dead Letter Queue: social.flood.dlq"]
-        K4["Fallback: Local Buffer (data/buffer_*.jsonl)"]
+    subgraph T2["TẦNG 2: HÀNG ĐỢI PHÂN TÁN APACHE KAFKA 4.3.1 (PURE KRAFT · :9092)"]
+        K1["Topics: social.live.raw | social.sim.raw | social.flood.dlq (DLQ cách ly lỗi schema)"]
+        K2["Khóa canonical_id + Atomic Local Spool dự phòng khi broker tạm gián đoạn"]
     end
 
-    subgraph Streaming_Engine["3. XỬ LÝ LUỒNG & AI (PYSPARK ENGINE)"]
-        SP1["PySpark Structured Streaming (Micro-batch 5s)"]
-        SP2["Khớp GIS Gazetteer 168 ĐVHC mới + 122 Điểm ngập PC08"]
-        SP3["Xác thực Đa nguồn Veracity (Open-Meteo Khí tượng + Đồng thuận 500m)"]
-        SP4["Nhận diện Thực thể AI ASTE Triplet [Aspect | Opinion | Sentiment]"]
+    subgraph T3["TẦNG 3: XỬ LÝ LUỒNG PYSPARK 4.2 + DELTA LAKE 4.4 + GIS + AI"]
+        SP1["Structured Streaming (foreachBatch checkpoint + Watermark 24h + Rollup 1 giờ)"]
+        SP2["Delta Lake ACID MERGE theo khóa băm SHA-256 report_version (0 bản ghi trùng) + Compaction Snappy"]
+        SP3["Định vị OSM 3 cụm TP.HCM (88.012 đường · ≤1,5 km · 168 phường/xã NQ 1685 · 122 CSGT PC08)"]
+        SP4["AI Microservice :8001 (HA1 AllSyn): Fast Path PhoBERT + Slow Path bất đồng bộ CLIP/PhoWhisper/BARTpho"]
+        SP5["Veracity LogReg Hiệu chuẩn (Open-Meteo mưa + Triều cường + Đồng thuận 500m/60m, 0 rò rỉ tương lai)"]
     end
 
-    subgraph Serving_Dashboard["4. PHỤC VỤ & BẢN ĐỒ (SERVING & DASHBOARD)"]
-        R1["⚡ Redis 7.2 In-Memory Hot Store (<3ms, Port 6379)"]
-        D1["🖥️ Dashboard Server (Python HTTP, Port 8050)"]
-        UI["🗺️ Bản đồ Leaflet Heatmap + Pin Jitter chống đè marker"]
+    subgraph T4["TẦNG 4: KHO ĐỌC NHANH REDIS 7.2 (:6379) & FAILOVER 70×"]
+        R1["Redis GEO + ZSET + Hash (TTL 24h) · Phản hồi 2,77 ms (Cache 2s) / 7,25 ms (trực tiếp)"]
+        R2["Dò socket TCP 80 ms → Tự chuyển Atomic Local JSON (live_stream_state.json) trong 98,65 ms"]
     end
 
-    Multi_Engine_Ingestion --> Kafka_Layer
-    Kafka_Layer --> Streaming_Engine
-    Streaming_Engine --> R1
-    R1 --> D1
-    D1 --> UI
+    subgraph T5["TẦNG 5: GIAO DIỆN ĐIỀU HÀNH GIS 7 PHÂN HỆ (:8050)"]
+        UI["Leaflet Heatmap 4 lớp màu (chỉ hiện confirmed, 0 rejected) · 168 Phường/Xã · 6h ECharts · Lưu lượng · Dòng tin · Sức khỏe HT · Pool Apify"]
+    end
+
+    T1 --> T2 --> T3
+    SP1 --> SP2
+    SP1 --> SP3 --> SP4 --> SP5 --> T4 --> T5
 ```
 
 ---
 
-## 2. CHI TIẾT ĐỘNG CƠ CRAWLING ĐA NGUỒN
+## 2. Chi tiết Các Động cơ & Thành phần Cốt lõi (Phiên bản v2.0)
 
-### 🔹 Engine 1: LiveFreeSocialCrawler (`pipeline/live_free_crawler.py`)
-- **Đặc điểm**: Hoạt động **100% Miễn phí (Zero Cost)**, không cần token trả phí, chạy song song **16 ThreadPool Workers** cho tốc độ phản hồi cực nhanh (< 2 giây).
-- **Các luồng dữ liệu thành phần**:
-  1. **Cổng Thông Tin 1022 TP.HCM (Citizen Reports)**:
-     - Tự động lấy public token từ Keycloak SSO của Cổng 1022 (`https://sso1022.tphcm.gov.vn`).
-     - Gọi trực tiếp API backend công khai: `/pe/petition/--search-public`.
-     - **Bóc tách mặt đường chuẩn xác**: Đọc trường JSON `takePlaceAt.fullAddress` để lấy tên đường chi tiết (Ví dụ: `Đường Sông Lu`, `ĐT744`), vượt qua giới hạn của giao diện web chỉ hiện cấp xã/phường.
-     - **Bộ lọc nghiệp vụ sạch**: Tự động loại bỏ các đơn khiếu nại hành chính/hóa đơn nước sinh hoạt (`lạm thu`, `tiền nước`, `hóa đơn`), chỉ giữ lại tin ngập đường thực tế.
-  2. **VOV Giao Thông Live Ticker**:
-     - Quét bản tin cảnh báo kẹt xe, đường ngập, chết máy giờ cao điểm do tài xế và người dân gọi về tổng đài VOV Giao thông TP.HCM.
-  3. **YouTube Videos & YouTube Shorts trong 24 giờ**:
-     - Sử dụng bộ lọc YouTube chính thống `sp=EgIIAg%253D%253D` để quét video đăng trong ngày.
-     - Trích xuất **thời gian đăng tải thật** (`upload timestamp`), phân tầng độ tươi nghiêm ngặt (`<2h`, `2-4h`, `4-24h`).
-     - Tích hợp bộ ghi log câm `YtDlpMuteLogger` và lọc bỏ video công chiếu (`Premiere / is_upcoming`).
-  4. **Báo Chí Chính Thống Trực Tiếp (Direct RSS & News)**:
-     - Nạp trực tiếp từ VnExpress RSS (`thoi-su.rss`), Tuổi Trẻ, Thanh Niên, Dân Trí, Báo Pháp Luật TP.HCM.
-     - Áp dụng bộ lọc từ khóa nghiêm ngặt: Chỉ nhận tin ngập lụt, triều cường; loại bỏ tuyệt đối các tin tức xã hội/giao thông không liên quan.
-  5. **Google Discovery & Bing Live RSS**:
-     - Cơ chế **Circuit Breaker**: Khi gặp phản hồi 503/429 từ Google, hệ thống tạm ngắt 5 phút và tự động phục hồi, chuyển tải mượt mà qua các nguồn khác.
+### 2.1. Tầng 1 — Thu nạp Đa nguồn Song song (`pipeline/`)
+1. **Live Free Crawler (`pipeline/live_free_crawler.py`, 16 ThreadPool Workers, 0 đồng chi phí):**
+   - **Cổng Thông tin 1022 TP.HCM:** Xác thực public token Keycloak SSO, gọi API `/pe/petition/--search-public`, bóc tách địa chỉ đường chi tiết từ `takePlaceAt.fullAddress`, loại bỏ đơn khiếu nại hành chính/hóa đơn nước.
+   - **VOV Giao thông Live Ticker:** Quét tin kẹt xe/đường ngập/chết máy giờ cao điểm.
+   - **YouTube Videos & Shorts `<24h`:** Dùng bộ lọc 24h kết hợp `yt-dlp`, phân tầng độ tươi (`<2h`, `2–4h`, `4–24h`), bỏ video công chiếu (`is_upcoming`).
+   - **5 Báo chí chính thống (RSS trực tiếp) + Google/Bing RSS:** VnExpress, Tuổi Trẻ, Thanh Niên, Dân Trí, Pháp Luật TP.HCM; tích hợp **Circuit Breaker** tự ngắt tạm 5 phút khi gặp giới hạn HTTP 429/503.
+2. **Apify Deep Social Poller (`pipeline/multi_poller.py`, tùy chọn `--enable-apify`):**
+   - Hỗ trợ xoay vòng tự động **9 tài khoản miễn phí** (`data/apify_token_pool.json` — gitignored, quản trị tại Panel 7) cho TikTok (`clockworks~free-tiktok-scraper`) và Facebook (`danek~facebook-search-ppr`).
+3. **Simulation Replayer (`pipeline/simulation_replayer.py`, `--mode simulation`):**
+   - Phát lại **3.818 sự kiện lịch sử sạch** từ `data/processed/hcmc_flood_annotated_v1.json` kết hợp tham chiếu `data/gazetteer_dynamic_cache.json`. Khi chuyển đổi chế độ (`live` ↔ `simulation`), hệ thống dọn sạch khóa Redis cũ để **chống nhiễm chéo tuyệt đối** giữa dữ liệu trực tiếp và dữ liệu mô phỏng.
 
----
+### 2.2. Tầng 2 & 3 — Kafka 4.3.1 KRaft, PySpark 4.2 & Delta Lake 4.4.1 (`bigdata/`)
+- **Apache Kafka 4.3.1 Pure KRaft (`bigdata/docker-compose.yml`):** Không cần ZooKeeper, chạy gọn 3 container (`se363-kafka-kraft :9092`, `se363-kafka-ui :8080`, `se363-redis-serving :6379`). Phân tách 3 topic (`social.live.raw`, `social.sim.raw`, `social.flood.dlq`) và cơ chế **Atomic Local Spool** (`os.replace + fsync`) không mất bản tin khi mất broker.
+- **PySpark Structured Streaming (`bigdata/streaming/structured_flood_stream.py`, `spark_flood_processor.py`):**
+  - Xử lý vi lô có checkpoint khôi phục sau sự cố (`Crash-Replay` đạt **`0` bản ghi trùng**), gom cụm không–thời gian tất định bán kính **400 m / 45 phút**, và bảng tổng hợp theo giờ (`hourly_report_counts.py`) với **Watermark 24 giờ**.
+  - Lưu trữ lịch sử trên **Delta Lake 4.4.1 (`bigdata/lakehouse/delta_reports.py`)** bằng thao tác **ACID `MERGE`** theo khóa băm SHA-256 `report_version` kèm tác vụ nén **Snappy Parquet (`compaction_job.py`)**.
 
-### 🔹 Engine 2: Apify Deep Social Poller (`pipeline/multi_poller.py`)
-- **Đặc điểm**: Dùng cho chế độ cào sâu mạng xã hội (TikTok, Facebook), cấu hình thích ứng cao.
-- **Các luồng thành phần**:
-  1. **TikTok Poller (`pipeline/tiktok_poller.py`)**:
-     - Actor: `clockworks~free-tiktok-scraper`.
-     - Quy mô: Tối ưu **50 video/batch**, **15 kết quả/trang**.
-     - Thời gian chờ: Nâng lên **360s - 400s** chống ngắt quãng (chống lỗi `TIMED-OUT`).
-     - Bộ Hashtag & Query: `#ngapsaigon`, `#trieucuong`, `#saigonngap`, `#trieucuongsaigon`, `#ngaptphcm`.
-  2. **Facebook Poller (`pipeline/facebook_poller.py`)**:
-     - Actor: **`danek~facebook-search-ppr`** (Bản nâng cấp chính thống, >9 triệu lượt chạy).
-     - Tham số: `"recent_posts": True`, `"search_type": "posts"` giúp lấy thẳng các bài viết có chữ thực tế của người dân.
-     - Bóc tách đa định dạng: Hỗ trợ trường `message`, `message_rich`, `album_preview.caption`.
+### 2.3. Định vị Ngoại tuyến OSM 3 Cụm TP.HCM (`core/road_geometry.py`, `core/gazetteer.py`)
+- Sử dụng chỉ mục SQLite chỉ đọc cục bộ `data/osm_named_roads.sqlite3` xây dựng từ **`vietnam-261121.osm.pbf`** (`88.012` đoạn đường có tên / `35.349` tên đường duy nhất) phủ đủ **3 cụm TP.HCM mở rộng** (TP.HCM cũ, Bình Dương cũ, Bà Rịa–Vũng Tàu cũ & Côn Đảo), kết hợp **168 phường/xã Nghị quyết 1685** (`data/hcmc_168_administrative_units.json`) và **122 điểm ngập CSGT PC08** (`data/csgt_122_flood_hotspots.json`, gồm 83 điểm mưa + 39 điểm triều).
+- **4 nâng cấp cốt lõi bản v2.0 (T-A1):**
+  1. Khóa chiếu tim đường trong bán kính **≤ 1,5 km** so với điểm neo để chặn tuyệt đối lỗi nhảy tọa độ xa do trùng tên đường giữa các khu vực (**`28 → 0` ca nhảy xa > 1,5 km**).
+  2. Khóa ranh giới **54 tên phường/xã trùng lặp** giữa 3 cụm hành chính và hỗ trợ đa vùng không loại trừ Bình Dương / BR-VT.
+  3. Bộ tách từ giải mã **hashtag không dấu dính liền** (ví dụ `#hunglongbinhchanh` → Xã Hưng Long).
+  4. Kiểm định minh bạch: bộ phát triển `194/200` (**`97,00%`**), mẫu ngẫu nhiên độc lập `N = 150` đạt **`135/150` (`90,00%`, Wilson 95% CI `[84,16%; 93,85%]`)**, tốc độ tra cứu trung vị **`18,63 ms`**.
 
----
+### 2.4. Dịch vụ AI 2 Nhánh `HA1 AllSyn` (`:8001`) & Xác thực Hồi quy Logistic (`pipeline/veracity_checker.py`)
+- **Dịch vụ AI (`:8001`):** Vận hành cặp trọng số khóa `HA1 AllSyn` (`a602095b4582e59945a3b2e4c877cb5a15956bdb`): Fast Path `PhoBERT-base-v2` (24,7–39,4 ms CPU; 49,67% Strict F1) và Slow Path bất đồng bộ `CLIP ViT-B/32` + `PhoWhisper-base` + `BARTpho-syllable` (ghi bản ghi văn bản đầu sau `0,106 s`, cập nhật media nền sau `4,949 s`). Xem chi tiết tại `AI_MICROSERVICE_QUICKSTART.md`.
+- **Mô hình Veracity Hồi quy Logistic hiệu chuẩn (T-A2 / v8):**
+  $$P(\text{ngập thật}) = \sigma(10,6235 \cdot C_{\text{content}} + 2,4999 \cdot W_{\text{weather}} + 2,1210 \cdot K_{\text{consensus}} - 8,2233)$$
+  - Tách độc lập bằng chứng ngữ nghĩa $C_{\text{content}}$ (trọng số chuẩn hóa 83,7%) khỏi bộ ba ASTE; khóa cứng `rejected` khi $C_{\text{content}} \le 0,20$; chỉ xét đồng thuận $K_{\text{consensus}}$ từ các báo cáo đến trước (`0/80` rò rỉ tương lai); kết hợp lượng mưa Open-Meteo có cache chống gọi trùng & 39 điểm triều CSGT.
+  - Kết quả kiểm định: 5-fold Stratified CV đạt **`95,43%` F1** (giảm báo nhầm `29 → 3` FP, ROC-AUC `0,9826`, Brier `0,0347`); tập mới độc lập Lượt 3 (v8) đạt **`86,96%` F1** (`69/84` mẫu chấm được: TP 30, TN 30, FP 5, FN 4); bản đồ chỉ hiển thị trạng thái `confirmed` (**`0` tin `rejected` lọt lên bản đồ**).
 
-## 3. TẦNG XỬ LÝ LUỒNG DỮ LIỆU LỚN
-
-### 🔹 Apache Kafka 4.3.1 KRaft Cluster (`bigdata/docker-compose.yml`)
-- Phiên bản Apache Kafka 4.3.1 mới nhất chạy **100% Pure KRaft Mode** (không cần ZooKeeper, giảm 50% RAM tiêu thụ).
-- **Các Topics**:
-  - `social.live.raw`: Nhận luồng sự kiện thời gian thực từ Producer.
-  - `social.sim.raw`: Nhận luồng sự kiện mô phỏng từ Replayer.
-  - `social.flood.dlq`: Dead Letter Queue chứa các bản ghi sai schema hoặc lỗi để đối soát.
-- **Khử trùng lặp Tầng 1 (Deduplication)**:
-  - Khóa Kafka Message được gán bằng `canonical_id` duy nhất (`{platform}_{id}`). Các tin trùng trong chu kỳ bị loại bỏ ngay lập tức.
-- **Khả năng chịu lỗi (Fault-Tolerance)**:
-  - Tích hợp cơ chế kiểm tra socket cổng 9092. Nếu Kafka chưa bật, hệ thống tự động lưu vào **Local Buffer JSONL** (`data/buffer_social.live.raw.jsonl`) để luồng cào không bao giờ bị đứt.
-
-### 🔹 PySpark Structured Streaming (`bigdata/streaming/spark_flood_processor.py`)
-- Đọc micro-batch 5 giây từ Kafka, chạy các UDF song song:
-  1. **Địa lý hóa (Georeferencing)**: Đối chiếu với Gazetteer 168 phường/xã sáp nhập mới của TP.HCM và 122 điểm đen ngập nước của Phòng CSGT PC08 TP.HCM.
-  2. **Động cơ Xác thực Đa nguồn (Veracity Engine)**:
-     - Gọi Open-Meteo API kiểm tra lượng mưa thực tế tại tọa độ sự kiện.
-     - Kiểm tra đồng thuận không gian - thời gian (Spatial-Temporal Consensus) trong bán kính 500m và cửa sổ 60 phút.
-  3. **Nhận diện Thực thể AI ASTE Triplet**:
-     - Phân tách cấu trúc bộ 3: `[Aspect (Địa danh) | Opinion (Tình trạng ngập) | Sentiment/Polarity]`.
+### 2.5. Tầng 4 & 5 — Redis Hot Store, Failover 70× & Dashboard 7 Phân hệ (`dashboard/`)
+- **Redis 7.2 (`:6379`, 256 MB LRU, TTL 24h):** Phản hồi `GET /api/realtime-heatmap` ở mức **`2,77 ms`** (nhờ snapshot cache 2s) và **`7,25 ms`** (đọc Redis trực tiếp). Khi Redis ngừng hoạt động, cơ chế dò socket TCP **80 ms** tự động chuyển sang đọc tệp nguyên tử `data/live_stream_state.json` trong **`98,65 ms`** (**nhanh hơn 70 lần** so với độ trễ treo 6,9 giây trước tối ưu).
+- **Dashboard 7 phân hệ (`:8050`):** Xem chi tiết tại `MODULAR_MULTI_PANEL_DASHBOARD_ARCHITECTURE.md`.
 
 ---
 
-## 4. TẦNG BỘ NHỚ ĐỆM PHỤC VỤ & GIAO DIỆN
+## 3. Kết quả Kiểm định Hiệu năng & Tin cậy Đã Khóa
 
-### 🔹 Redis 7.2 In-Memory Serving Store
-- Lưu trữ trạng thái nóng với tốc độ truy xuất siêu tốc (< 3 mili-giây).
-- Cấu trúc dữ liệu:
-  - `flood:timeline:zset`: Sorted Set lưu trữ theo timestamp để lọc nhanh theo cửa sổ thời gian.
-  - `flood:geo:index`: Geospatial Index hỗ trợ quét lân cận (Proximity Search) quanh vị trí người dùng.
-  - `flood:event:{id}`: Chi tiết sự kiện với thời gian hết hạn TTL 24 giờ.
-
-### 🔹 Leaflet Heatmap Dashboard (`dashboard/index.html`)
-- **Thuật toán Radial Jitter Offset**: Tự động nhận diện khi có từ 2 tin trở lên tại cùng một điểm tọa độ (ví dụ 2 phản ánh tại ĐH609/ĐT744), tự động tản nhẹ các marker theo vòng cung (~35m) để cả 2 icon hiển thị cạnh nhau, không bị đè che khuất.
-- **3 Tầng Độ Tươi Chuẩn Xác**:
-  - 🔴 `ĐANG DIỄN RA (< 2 GIỜ)`
-  - 🟠 `ĐỢT MƯA VỪA DỨT (2-4 GIỜ)`
-  - 🟡 `CẢNH BÁO TRONG NGÀY (4-24 GIỜ)`
-- Loại bỏ tuyệt đối bài viết cũ quá 24 giờ trong chế độ Live Mode.
+| Hạng mục kiểm thử | Kịch bản đo thực tế | Kết quả đo được | Lệnh tái lập |
+| :--- | :--- | :--- | :--- |
+| **Tải đột biến & bền bỉ** | `1.230` sự kiện burst (10 ev/s + 30 burst) & `1.530` sự kiện bền bỉ vào bảng Delta ~10K dòng | **`0` bản ghi trùng**, vi lô trung vị `10,87 s`, P95 sink `16,99 s` | `python scripts/pipeline/benchmark_structured_stream.py --seconds 120 --rate 10 --burst 30 --with-history` |
+| **Phục hồi Crash-Replay & Failover** | Tiêm lỗi ngắt trước khi ghi Delta + tắt/bật lại Redis | **ĐẠT (`0` trùng trên Raw/Delta/Redis)**; Failover **`98,65 ms`** | `python scripts/pipeline/verify_stream_recovery.py` |
+| **Kiểm thử tự động toàn dự án** | Unit tests, contract AI, GIS, Veracity, Spark Watermark | **`153` đạt / `1` bỏ qua (`154` tests)** | `.\run_demo.ps1 test` |
+| **Đối chiếu toàn luồng HA1 (400 bài)** | Phát lại 400 bài Đợt A qua Kafka → Spark → AI → Delta → Redis → API | `355/355` bài có vị trí qua AI; định vị `194/200`, xác nhận `97/100` & `0` FP | `results/v2_experiments/phase_b/ha1_e2e.json` |
+| **Live E2E Docker thực tế (30/12)** | `run_streaming_pipeline.py --mode simulation --enable-ai --interval 5` | AI `4/4 active` (`6,73 s`); PySpark nạp `335` cụm `confirmed` sau `47,1 s`; `6/6` API `:8050` trả `200 OK` | `live_e2e_demo_verification_30122026.json` |
 
 ---
 
-## 5. CẨM NANG KHỞI ĐỘNG HỆ THỐNG (TERMINAL RUNBOOK)
+## 4. Cẩm nang Khởi chạy Hệ thống (Windows PowerShell)
 
-> **Môi trường yêu cầu:**
-> - Hệ điều hành: Windows 10/11 (PowerShell)
-> - Docker Desktop đã bật
-> - Môi trường Python: Sử dụng virtualenv `.venv` tại thư mục dự án `D:\SE363_RAWDATA`
+### Yêu cầu môi trường
+- **Python 3.10+**, **OpenJDK 17** (`JAVA_HOME` cho PySpark 4.2), **Docker Desktop**, **FFmpeg** (hoặc `imageio-ffmpeg`), tệp `data/osm_named_roads.sqlite3` (chép từ `05_GIS_Va_Checkpoints/osm_named_roads.sqlite3` nếu chạy từ GitHub/ZIP) và cặp trọng số `HA1 AllSyn` (`install_ha1` + `verify_ha1 --activate`).
 
----
-
-### PHƯƠNG ÁN A: KHỞI ĐỘNG TỰ ĐỘNG 1-CLICK (KHUYẾN NGHỊ)
-Đây là cách nhanh nhất và an toàn nhất. Script sẽ tự kiểm tra Docker, bật Kafka/Redis nếu chưa chạy, dọn sạch cache, khởi động Dashboard, PySpark và Producer Ingestion:
-
-Mở PowerShell tại thư mục `D:\SE363_RAWDATA`:
-
+### Phương án A: Khởi chạy 1 lệnh qua `run_demo.ps1` (Khuyến nghị)
 ```powershell
-# 1. Di chuyển vào thư mục dự án
-cd D:\SE363_RAWDATA
+# 1. Khởi động cụm Docker (Kafka 4.3.1 KRaft :9092, Kafka-UI :8080, Redis 7.2 :6379)
+docker compose -f bigdata/docker-compose.yml up -d
 
-# 2. Khởi chạy toàn bộ hệ thống ở chế độ LIVE STREAMING (Mặc định cào Live Free 100%)
-.\.venv\Scripts\python.exe bigdata/run_streaming_pipeline.py --mode live
+# 2. Khởi chạy toàn hệ thống (AI :8001 + PySpark + Dashboard :8050)
+.\run_demo.ps1 live-ai      # Chế độ Trực tiếp (<24h, 5 nguồn miễn phí) + AI 4/4 HA1 AllSyn
+.\run_demo.ps1 sim-ai       # Chế độ Mô phỏng lịch sử (3.818 sự kiện sạch) + AI 4/4 HA1 AllSyn
+.\run_demo.ps1 live-full    # Chế độ Trực tiếp + AI 4/4 + Apify MXH (khi demo)
 
-# HOẶC: Khởi chạy có kèm cào sâu Apify (khi cần demo mạng xã hội TikTok / Facebook)
-.\.venv\Scripts\python.exe bigdata/run_streaming_pipeline.py --mode live --enable-apify
-
-# HOẶC: Khởi chạy ở chế độ MÔ PHỎNG (Simulation 3.818 sự kiện lịch sử để chấm điểm / kiểm thử)
-.\.venv\Scripts\python.exe bigdata/run_streaming_pipeline.py --mode simulation
+# Các lệnh vận hành tiện ích tích hợp sẵn trong run_demo.ps1:
+.\run_demo.ps1 status       # Kiểm tra nhanh Docker + AI :8001 + Dashboard :8050
+.\run_demo.ps1 failover     # Tắt / bật lại container Redis để kiểm chứng trực tiếp Failover JSON
+.\run_demo.ps1 test         # Chạy toàn bộ bộ kiểm thử tự động & đánh giá OSM
 ```
+*(Lưu ý: PySpark cần khoảng 30–50 giây để khởi động JVM và đẩy vi lô đầu tiên vào Redis.)*
 
-👉 **Mở trình duyệt truy cập:**
-- **Dashboard Bản Đồ Live**: [http://localhost:8050](http://localhost:8050)
-- **Giao diện Quản trị Kafka-UI**: [http://localhost:8080](http://localhost:8080)
+- **Dashboard Điều hành 7 Phân hệ:** `http://127.0.0.1:8050`
+- **AI Microservice Health (`HA1 AllSyn`):** `http://127.0.0.1:8001/health`
+- **Kafka UI Giám sát Topic:** `http://127.0.0.1:8080`
 
----
-
-### PHƯƠNG ÁN B: KHỞI ĐỘNG THỦ CÔNG TỪNG TẦNG
-Dành cho trường hợp muốn debug từng thành phần riêng biệt trên từng cửa sổ Terminal.
-
-#### 📌 Terminal 1: Khởi động Hạ tầng Docker (Kafka KRaft, Kafka-UI, Redis)
+### Phương án B: Kiểm tra & Dọn sạch Trạng thái Thủ công
 ```powershell
-cd D:\SE363_RAWDATA
-
-# Khởi động cụm container
-docker compose -f bigdata\docker-compose.yml up -d
-
-# Kiểm tra container đã bật thành công chưa
-docker ps
-```
-*(Kết quả cần thấy 3 container: `se363-kafka-kraft`, `se363-kafka-ui`, `se363-redis-serving` đều có trạng thái `Up`)*.
-
----
-
-#### 📌 Terminal 2: Khởi động Web Dashboard Server (Port 8050)
-```powershell
-cd D:\SE363_RAWDATA
-.\.venv\Scripts\python.exe dashboard\server.py --port 8050 --mode live
-```
-
----
-
-#### 📌 Terminal 3: Khởi động Động cơ PySpark Structured Streaming
-```powershell
-cd D:\SE363_RAWDATA
-.\.venv\Scripts\python.exe bigdata\streaming\spark_flood_processor.py --mode live
-```
-*(PySpark sẽ kết nối vào topic `social.live.raw`, đọc dữ liệu và ghi vào Redis Serving Store)*.
-
----
-
-#### 📌 Terminal 4: Khởi động Kafka Ingestion Producer (Crawler)
-```powershell
-cd D:\SE363_RAWDATA
-
-# Khởi chạy Producer cào tin định kỳ (mặc định mỗi 60 giây cào 1 chu kỳ)
-.\.venv\Scripts\python.exe -c "from bigdata.producers.social_producer import SocialKafkaProducer; import time; p = SocialKafkaProducer(); (lambda: [p.run_live_cycle(enable_free_crawler=True, enable_apify_deep=False), time.sleep(60)] while True)()"
-```
-*(Hoặc dùng nút **"🔄 Quét Điểm Nóng Mới"** trực tiếp trên giao diện Web Dashboard tại `http://localhost:8050`)*.
-
----
-
-## 6. CÁC LỆNH KIỂM TRA, GIÁM SÁT & KHẮC PHỤC SỰ CỐ
-
-### 🔍 Kiểm tra Dữ liệu Đang Chảy Trong Kafka
-```powershell
-# Xem danh sách các topic hiện có trong Kafka
+# Xem các topic Kafka và số sự kiện nóng trong Redis
 docker exec -it se363-kafka-kraft /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list
-
-# Đọc trực tiếp các message đang bắn vào topic social.live.raw
-docker exec -it se363-kafka-kraft /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic social.live.raw --from-beginning --max-messages 3
-```
-
-### 🔍 Kiểm tra Bộ Nhớ Nóng Redis
-```powershell
-# Đếm số lượng sự kiện đang lưu trong Redis Serving Store
 docker exec -it se363-redis-serving redis-cli ZCARD flood:timeline:zset
 
-# Xem 5 sự kiện mới nhất trong Redis
-docker exec -it se363-redis-serving redis-cli ZREVRANGE flood:timeline:zset 0 4 WITHSCORES
-```
-
-### 🧹 Làm Mới Toàn Bộ Trạng Thái Hệ Thống (Reset State Về 0)
-Khi muốn dọn sạch bản đồ và xóa cache để chạy lại đợt cào mới:
-```powershell
-# Cách 1: Bấm nút '🗑️ Làm mới dòng tin (Reset)' ở góc phải trên giao diện Web
-# Cách 2: Chạy lệnh dọn sạch bằng Python:
-.\.venv\Scripts\python.exe -c "import redis, os, json; r = redis.Redis(host='localhost', port=6379, db=0); r.flushdb(); open('data/live_stream_state.json', 'w', encoding='utf-8').write(json.dumps({'mode':'live','window':'120 phút','events_count':0,'events':[]}, indent=2)); print('✅ Đã dọn sạch cache!')"
-```
-
-### 🛑 Tắt Toàn Bộ Hệ Thống An Toàn
-```powershell
-# 1. Nếu chạy bằng run_streaming_pipeline.py: Nhấn tổ hợp phím Ctrl + C trên terminal.
-# 2. Dừng cụm Docker containers:
-docker compose -f bigdata\docker-compose.yml down
+# Tắt cụm Docker an toàn sau khi dừng pipeline (Ctrl + C)
+docker compose -f bigdata/docker-compose.yml down
 ```
 
 ---
 
-## 7. CÁC HẠN CHẾ & VẤN ĐỀ CRAWLING CHƯA GIẢI QUYẾT TRIỆT ĐỂ
+## 5. Ghi nhận Trung thực Các Hạn chế Thu nạp Dữ liệu Thực tế
 
-Dưới đây là tổng hợp các rào cản kỹ thuật thực tế và lý do vì sao một số luồng thu nạp dữ liệu mạng xã hội (đặc biệt là **Threads**) hiện tại chưa hoạt động hiệu quả như kỳ vọng để bạn tham khảo và phát triển thêm sau này:
-
----
-
-### ⚠️ 1. Vấn đề luồng cào Threads (Instagram Threads) chưa trả về dữ liệu
-
-Mặc dù mã nguồn đã có module `ThreadsMultiStreamCrawler` (`pipeline/threads_crawler.py`) và giao diện Dashboard đã thiết kế sẵn icon ghim tím `@` cho Threads, nhưng trên thực tế **chưa bao giờ có bài viết Threads nào xuất hiện trên Live Heatmap**.
-
-#### 🔍 Nguyên nhân kỹ thuật cốt lõi:
-1. **Google News RSS không lập chỉ mục Threads**:
-   - Hàm `find_threads_via_google_rss` sử dụng endpoint `https://news.google.com/rss/search?q=site:threads.net...`.
-   - Google News RSS được thiết kế độc quyền để lập chỉ mục cho **các cơ quan báo chí chính thống được kiểm duyệt** (News Publishers như VnExpress, Tuổi Trẻ,...). Google News **hoàn toàn không lập chỉ mục bài viết từ mạng xã hội `threads.net`**. Do đó, truy vấn này luôn trả về 0 kết quả (`0 URLs`).
-2. **DuckDuckGo chặn request cào tự động (Bot Challenge HTTP 202)**:
-   - Hàm dự phòng `find_threads_via_ddg_fast` gọi tới DuckDuckGo HTML Lite (`https://html.duckduckgo.com/html/`).
-   - DuckDuckGo hiện tại áp dụng cơ chế chống bot bằng cách trả về mã `HTTP 202` kèm trang xác thực (Bot Challenge) đối với các request không mang session/cookie từ trình duyệt thật. Kết quả trả về không có link bài viết.
-3. **Cơ chế bảo mật khắt khe của Meta Threads**:
-   - Threads là một ứng dụng Single Page Application (React SPA), toàn bộ nội dung được tải động qua GraphQL API nội bộ với các header bảo mật nghiêm ngặt (`X-IG-App-ID`, `X-FB-LSD`, encrypted session tokens).
-   - Threads chặn 100% các request HTTP tĩnh (không chạy JavaScript) và cấm cào tự do nếu không có Headless Browser (như Playwright/Puppeteer) hoặc Proxy dân cư xoay vòng (Residential Proxies).
-4. **Chưa có Worker Threads trong Apify Poller**:
-   - Trong `pipeline/multi_poller.py`, luồng cào sâu qua Apify mới chỉ tích hợp **TikTok** (`TikTokPoller`) và **Facebook** (`FacebookPoller`), chưa có `ThreadsPoller`.
-
-#### 💡 Hướng giải quyết đề xuất cho tương lai:
-- Tích hợp một Actor Apify chuyên dụng cho Threads (ví dụ: `igview-owner~threads-search-scraper` hoặc `burbn~threads-search-scraper`) vào `MultiPoller` tương tự như TikTok và Facebook khi cần quét chuyên sâu.
-- Sử dụng Headless Browser có điều khiển (Playwright Stealth) để cuộn trang và chặn bắt gói tin GraphQL API của Threads.
-
----
-
-### ⚠️ 2. Vấn đề dữ liệu Facebook qua cơ chế cào tìm kiếm công khai (Search Scraper)
-
-1. **Hiện tượng bài đăng chỉ có ảnh/album không kèm chữ (Empty Text)**:
-   - Trên Facebook, rất nhiều người dùng và nhóm cộng đồng đăng ảnh hiện trường ngập lụt nhưng **không hề viết caption mô tả** (trường `postText` hoặc `message` rỗng).
-   - Mặc dù hệ thống đã bổ sung bóc tách `album_preview.caption`, nhưng nếu người đăng không gõ chữ thì bộ đối soát địa lý (Gazetteer) không thể nhận diện được tên đường hay phường/xã để chấm tọa độ lên bản đồ.
-2. **Phụ thuộc vào mức độ hiển thị công khai (Public Privacy)**:
-   - Các bài phản ánh trong nhóm kín (Closed Groups) hoặc trang cá nhân ở chế độ Bạn bè (Friends-only) không thể cào được qua bất kỳ công cụ hợp pháp nào nếu không có tài khoản ủy quyền đăng nhập.
-
----
-
-### ⚠️ 3. Vấn đề phân bố độ tươi của TikTok theo thuật toán tìm kiếm (Recency vs. Virality)
-
-1. **Thuật toán TikTok ưu tiên độ lan tỏa (Engagement/Virality) hơn thời gian thực**:
-   - Khi tìm kiếm theo từ khóa hoặc hashtag (`#ngapsaigon`, `#trieucuong`), API của TikTok mặc định trả về các video có nhiều lượt xem, tương tác cao nhất của đợt ngập/triều cường gần nhất (thường là 2-4 ngày trước hoặc vài tuần trước).
-2. **Khi thời tiết trong 24 giờ qua khô ráo**:
-   - Nếu trong ngày hôm nay TP.HCM không có mưa lớn, người dùng không đăng video ngập mới. TikTok API sẽ trả về các video ngập cũ từ đợt trước.
-   - Khi đó, bộ lọc nghiêm ngặt `<= 24 giờ` của hệ thống sẽ tự động loại bỏ các video cũ này, dẫn đến kết quả trả về trong chu kỳ là 0 video.
-
----
-*Tài liệu được cập nhật tự động theo phiên bản mã nguồn mới nhất ngày 31/10/2026.*
+1. **Nền tảng Threads (Meta):** Google News RSS không lập chỉ mục bài đăng mạng xã hội `threads.net`, DuckDuckGo chặn bot (HTTP 202) và Threads yêu cầu phiên đăng nhập GraphQL riêng; hiện hệ thống tập trung ổn định vào 5 kênh miễn phí (1022, VOV, 5 báo RSS, YouTube, Google/Bing) và Apify cho TikTok/Facebook.
+2. **Bài đăng Facebook chỉ gồm ảnh không có văn bản & nhóm kín:** Các bài trong nhóm kín hoặc hoàn toàn không có caption chữ không thể tự đối chiếu tên đường bằng văn bản (luồng Slow Path CLIP chỉ chấm xác suất cảnh ngập khi có URL media công khai).
+3. **Độ tươi của tìm kiếm TikTok khi thời tiết khô ráo:** Khi TP.HCM không có mưa lớn trong 24 giờ gần nhất, kết quả tìm kiếm TikTok ưu tiên video có lượng tương tác cao từ đợt mưa cũ và bị bộ lọc độ tươi `≤ 24 giờ` chủ động loại bỏ để tránh báo ngập giả.
