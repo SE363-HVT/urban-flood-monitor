@@ -78,6 +78,7 @@ data/apify_token_pool.json.tmp
 
 # Local submission staging, external reference papers & raw templates
 drive_submission/
+drive_submission_v2_30122026/
 Paper/
 A. UIT Slide Mau Blue.pptx
 Template_Do_An_Mon_Hoc_VN (3).docx
@@ -96,3 +97,7 @@ Thuan_duyet_*.json
 /results/v2_experiments/phase_b/**/aste_v2_aug_*/
 /AI/local_ha/
 /data/processed/thu_nhan_b*/
+
+# Large local demo video & locked Drive reference copy (hosted on Google Drive)
+documents/se363_final_report/SE363.R11_Nhom9_Slide_BaoCaoTienDo_RadiNet_1812_LOCKED.pptx
+documents/se363_final_report/SE363.R11_Nhom9_Demo_HeThong_RadiNet_v2.mp4

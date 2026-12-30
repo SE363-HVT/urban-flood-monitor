@@ -384,7 +384,7 @@ Mỗi điểm trên đây dùng 688 câu test. Hai cột cuối kiểm tra ảnh
 
 **Phạm vi tái lập.** Tái tạo được Bảng 5 từ dự đoán. Theo hồ sơ, 12 tệp trọng số được xóa sau khi ghi SHA-256. Mã băm và siêu dữ liệu cho phép đối chiếu hồ sơ. Muốn chạy lại chính các checkpoint cần bản sao trọng số.
 
-[Biên bản chấm lại](h24_v1/audit_table5.json) · [Bảng 5 gốc](h24_v1/benchmark_h1_h6/summary.json)
+[Biên bản chấm lại](h24_v1/audit_table5.json) · [Bảng 5 gốc](benchmark_h1_h6/summary.json)
 
 ### 30/12/2026 · Bước 2.4 · Phạm vi nghiệm thu Bảng 5
 

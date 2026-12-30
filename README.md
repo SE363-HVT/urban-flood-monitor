@@ -1,228 +1,159 @@
-# RadiNet: HCMC Urban Flood Monitoring & Real-Time Data Pipeline
+# RadiNet v2.0 — HCMC Urban Flood Monitoring, Real-Time Big Data Pipeline & Vietnamese ASTE Benchmark
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-4.3%20KRaft-black.svg)](https://kafka.apache.org/)
-[![Apache Spark](https://img.shields.io/badge/PySpark-Structured%20Streaming-E25A1C.svg)](https://spark.apache.org/)
-[![Delta Lake](https://img.shields.io/badge/Delta%20Lake-ACID%20MERGE-00ADD8.svg)](https://delta.io/)
-[![Redis](https://img.shields.io/badge/Redis-Hot%20Serving%20Store-DC382D.svg)](https://redis.io/)
-[![Dataset](https://img.shields.io/badge/Dataset-12%2C749%20Records%20(ASTE%20v4)-orange.svg)](data/processed/aste_v4_format/split_metadata.json)
+[![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-4.3.1%20KRaft-black.svg)](https://kafka.apache.org/)
+[![Apache Spark](https://img.shields.io/badge/PySpark-4.2.0%20Streaming-E25A1C.svg)](https://spark.apache.org/)
+[![Delta Lake](https://img.shields.io/badge/Delta%20Lake-4.4.1%20ACID-00ADD8.svg)](https://delta.io/)
+[![Redis](https://img.shields.io/badge/Redis-7.2%20Hot%20Store-DC382D.svg)](https://redis.io/)
+[![Dataset](https://img.shields.io/badge/Dataset-RadiNet%20v2.0%20Clean%20(12%2C749%20sent%20%7C%2016%2C627%20triplets)-2f5d50.svg)](data/processed/aste_frozen_v2_real_plus_allsyn/split_metadata.json)
+[![Checkpoints](https://img.shields.io/badge/HuggingFace-HA1%20AllSyn%20(a602095b)-ffcc4d.svg)](https://huggingface.co/RyanWithIT/radinet-v2-ha-checkpoints)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-An end-to-end real-time **Data Engineering & Urban Flood Monitoring** system built for **Ho Chi Minh City, Vietnam**. RadiNet ingests bursty flood reports from official portals and crowdsourced feeds, streams them through **Apache Kafka** and **PySpark Structured Streaming** into an idempotent **Delta Lake** lakehouse, resolves Vietnamese street/ward mentions via a local read-only **SQLite OpenStreetMap road index**, verifies reports against live weather and spatio-temporal consensus, and serves real-time heatmaps from **Redis** with automatic local failover.
+An end-to-end real-time **Big Data Engineering & Multimodal AI Urban Flood Monitoring** system and **Vietnamese Aspect–Sentiment Triplet Extraction (ASTE)** research benchmark built for **Expanded Ho Chi Minh City (HCMC, Bình Dương & Bà Rịa–Vũng Tàu)**.
+
+- **Course & Team:** SE363.R11 — Nhóm 09, University of Information Technology (UIT – VNU-HCM)
+- **Members:** Trần Minh Thuận (`24521746`) & Phan Huỳnh Hưng (`24520623`)
+- **Advisors:** TS. Đỗ Trọng Hợp, ThS. Nguyễn Ngọc Quí
+- **Final Freeze Date:** 30/12/2026
 
 ---
 
-## 1. Engineering Problem & Key Design Decisions
+## Quick Navigation for Advisors & Reviewers
 
-Monitoring tidal (*triều cường*) and heavy-rain urban flooding in Ho Chi Minh City from heterogeneous live feeds presents four core systems challenges:
-
-1. **Bursty, Unreliable Ingestion & Duplicate Replay Risk**: Official feeds (Portal 1022, VOV) and social/news crawlers produce duplicate bursts and can outlive broker restarts.
-   - *Design Choice*: Decoupled concurrent **16-worker** ingestion from stream processing via **Apache Kafka (KRaft)** using deterministic `canonical_id` keys, a Dead-Letter Queue (`social.flood.dlq`) for malformed payloads, and an atomic local JSONL spool fallback when Kafka is offline.
-   - *Lakehouse Trade-off*: Used **Delta Lake ACID `MERGE`** on content-hashed `report_version` keys with **24-hour event-time watermarking** instead of raw appends/overwrites, trading slight merge overhead for idempotent mid-batch crash recovery and late-event handling.
-2. **Low-Latency Map Reads vs. Cold Lakehouse Scans**: Serving real-time dashboard queries directly from Delta/Parquet causes unnecessary read latency and I/O contention.
-   - *Design Choice*: Isolated the presentation tier (**CQRS read-only pattern**) onto **Redis** (Sorted Sets + GEO index, 24h TTL) backed by a 2-second in-memory snapshot cache and bounded `80 ms` socket probes that fail over automatically to atomic local JSON snapshots (`live_stream_state.json`) during Redis outages.
-3. **External Geocoding Rate Limits & Administrative Reform**: Public geocoding APIs (e.g., Nominatim's 1 req/s policy) throttle real-time streams and fail under network outages, while legacy gazetteers miss Ho Chi Minh City's post-reform ward boundaries (Resolution 1685/NQ-UBTVQH15).
-   - *Design Choice*: Replaced external geocoding calls on the hot path with a local read-only **SQLite OpenStreetMap road-network index** (`88,012` named road segments / `35,349` unique road names covering expanded HCMC — former HCMC, Bình Dương, Bà Rịa–Vũng Tàu, and Côn Đảo — alongside `168` official wards and `122` CSGT flood hotspots) performing offline bounding-box search, point-in-polygon admin checks, road-centerline snapping, and multi-tier `street -> ward -> city` fallback without concurrent write-lock contention.
-4. **Noisy Crowdsourced Signals & Duplicate Alerts**: Social posts include spam, reposts of the same flooded corridor, and unverified claims.
-   - *Design Choice*: Combined circuit-breaker polling, deterministic **400 m / 45-min spatio-temporal clustering**, and **Open-Meteo** rainfall cross-checks with shared in-flight request caching to suppress redundant external API calls and false alarms.
+| Deliverable | Path / Official Link | Highlights |
+| :--- | :--- | :--- |
+| **Quick Start Executive Guide** | [documents/se363_final_report/00_DOC_TRUOC.pdf](documents/se363_final_report/00_DOC_TRUOC.pdf) | 3-page advisor guide: KPIs, reading order, links & commands |
+| **SE363 Final Project Report (v2.0)** | [SE363.R11_Nhom9_BaoCaoDoAn_RadiNet_v2.pdf](documents/se363_final_report/SE363.R11_Nhom9_BaoCaoDoAn_RadiNet_v2.pdf) ([DOCX](documents/se363_final_report/SE363.R11_Nhom9_BaoCaoDoAn_RadiNet_v2.docx)) | 30 pages (UIT template), 11 large figures & 12 verified tables |
+| **SE363 Final Defense Slides (v2.0)** | [SE363.R11_Nhom9_Slide_BaoCaoCuoiKy_RadiNet_v2.pdf](documents/se363_final_report/SE363.R11_Nhom9_Slide_BaoCaoCuoiKy_RadiNet_v2.pdf) ([PPTX](documents/se363_final_report/SE363.R11_Nhom9_Slide_BaoCaoCuoiKy_RadiNet_v2.pptx)) | 22 slides (UIT Blue), Dataset pipeline, Đợt A–B & Live Docker |
+| **Master Technical Report (Dataset + Đợt A–B)** | [BaoCao_TongHop_QuyTrinh_Dataset_DotA_DotB_RadiNet_30122026.pdf](documents/dataset_pipeline_v2/BaoCao_TongHop_QuyTrinh_Dataset_DotA_DotB_RadiNet_30122026.pdf) | 8-page concise research summary (Task C1–C2 & Task C3 proposal) |
+| **Paper Evidence Ledger (Đợt B)** | [results/v2_experiments/phase_b/SO_LIEU_PAPER_B1_B2.md](results/v2_experiments/phase_b/SO_LIEU_PAPER_B1_B2.md) | Locked Tables 5–8, SemEval sanity check, Paired Bootstrap |
+| **Operational AI Checkpoints (`HA1 AllSyn`)** | [RyanWithIT/radinet-v2-ha-checkpoints](https://huggingface.co/RyanWithIT/radinet-v2-ha-checkpoints) ([HA1.md](results/v2_experiments/phase_b/HA1.md)) | Pinned revision `a602095b4582e59945a3b2e4c877cb5a15956bdb` (14 files) |
+| **Google Drive Package (Video + OSM DB + SHA-256)** | [Google Drive — Nhóm 9](https://drive.google.com/drive/folders/18SWXYeYt5JnVMI9tUMfVIoZ5hS_yb8e7) | Real 3m50s system demo MP4, `osm_named_roads.sqlite3`, 743 files (MD5 verified) |
 
 ---
 
-## 2. System Architecture
+## 1. System Architecture (5-Tier Big Data + Dual-Path Multimodal AI)
 
 ```text
-Multi-Source Feeds (1022 Portal, VOV, YouTube, News RSS, Optional Apify / Simulation)
+Multi-Source Feeds (1022 Portal, VOV, 5 News RSS, YouTube, Optional Apify / 3,818-Event Simulation)
                                     │
                                     ▼
          [Concurrent 16-Worker Ingestion & Kafka Producer]
-      (Schema validation -> DLQ | Durable local spool if Kafka offline)
+      (Schema validation -> DLQ | Atomic local JSONL spool fallback)
                                     │
                                     ▼
-                [Apache Kafka (KRaft, 3 Partitions)]
+             [Apache Kafka 4.3.1 (Pure KRaft, Docker :9092)]
           Topics: social.live.raw | social.sim.raw | social.flood.dlq
                                     │
                                     ▼
-                 [PySpark Structured Streaming Worker]
-               (Checkpointed foreachBatch + 24h Watermark)
+               [PySpark 4.2 Structured Streaming Worker]
+              (Checkpointed foreachBatch + 24h Watermark)
                      │                               │
                      ▼                               ▼
-     [Offline Geo & Verification Engine]     [Delta Lake + Parquet Lakehouse]
-     ├─ SQLite OSM Road Index (88,012 ways)  ├─ ACID MERGE (report_version hash)
-     ├─ 168 Wards & 122 CSGT Hotspots        ├─ Hourly Rollup (24h Watermark)
-     ├─ Open-Meteo Rain Check (Cached)       └─ Snappy Parquet Compaction Job
-     └─ 400m/45m Spatio-Temporal Clusterer
+     [GIS, Dual-Path AI & Veracity Engine]   [Delta Lake 4.4 + Parquet]
+     ├─ Offline OSM SQLite (88,012 roads)    ├─ ACID MERGE (SHA-256 key)
+     ├─ 168 Wards (NQ 1685) & 122 CSGT       ├─ Hourly Rollup (24h WM)
+     ├─ AI :8001 HA1 AllSyn (PhoBERT Fast +  └─ Snappy Compaction Job
+     │  Async CLIP + PhoWhisper + BARTpho)
+     └─ Calibrated LogReg Veracity + 400m/45m Clusterer
                      │
                      ▼
-        [Hot Serving Store: Redis 7.2] ──(Outage Failover)──> [Atomic Local JSON]
-      (Sorted Sets + GEO + 24h TTL)                             (live_stream_state.json)
+        [Hot Serving Store: Redis 7.2] ──(80 ms Probe Failover)──> [Atomic Local JSON]
+      (Sorted Sets + GEO + 24h TTL)                                 (live_stream_state.json)
                      │
                      ▼
-        [Read-Only Dashboard Server & Leaflet Heatmap (:8050)]
-            (2s Snapshot Cache + Background Health Probes)
+        [7-Panel Operations Dashboard & Leaflet Heatmap (:8050)]
+           (2s Cache · 2.77 ms · Strictly Confirmed Events Only)
 ```
 
 ---
 
-## 3. Verified Benchmarks & System Evaluation
+## 2. Frozen Dataset: `RadiNet v2.0 Clean`
 
-All metrics below were measured directly on this repository's local Docker stack (**Kafka 4.3 KRaft**, **PySpark Structured Streaming + Delta Lake**, **Redis 7.2**) using reproducible scripts in `scripts/` and `tests/`:
+Standardized under the **Anti-Greedy Guideline `v2.3-final`** ([CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md](documents/dataset_pipeline_v2/CAM_NANG_BI_QUYET_GAN_NHAN_ASTE_CHUAN_EXPERT.md)) through 4 independent dual-annotator pilot rounds (**Thuận & Hưng**), dual-annotated evaluation splits, and independent 200-sample expert QC:
 
-| Benchmark / Verification | Scope & Workload | Measured Result | Reproducible Command |
-| :--- | :--- | :--- | :--- |
-| **Streaming Burst Load Test** | `10 events/s` for 120s + 30-event burst (`1,230` events, 3 Kafka partitions) merged into a `9,973`-row (`~10K`) Delta Lake table | **`1,230/1,230` unique events (`0` duplicates)**, **`10.87 s`** median batch, **`16.99 s`** P95 sink delay, **`21.67 s`** P95 checkpoint latency | `python scripts/pipeline/benchmark_structured_stream.py --seconds 120 --rate 10 --burst 30 --with-history` |
-| **Crash-Replay & Redis Failover** | Fault injection before Delta & file sinks (uncommitted checkpoint), restart/replay, Redis stop -> file fallback -> Redis restore | **PASS** — `0` duplicate IDs across raw JSONL, normalized JSONL, Delta Lake, and Redis heatmap | `python scripts/pipeline/verify_stream_recovery.py` |
-| **Dashboard Serving & Outage Failover** | 50 HTTP `GET /api/realtime-heatmap` requests (50 active events) + cold Redis-outage probes | **`2.77 ms`** median (`13.42 ms` P95) cached; **`7.25 ms`** median uncached Redis; **`98.65 ms`** median (`126.75 ms` max) failover to local JSON | `dashboard/server.py` (`/api/realtime-heatmap`) |
-| **Offline OSM SQLite Geolocation** | Curated 16-report review sample + 8-report additional sample; 120 uncached offline SQLite lookups (`88,012` named ways) | **`18.63 ms`** median (`39.11 ms` P95) offline lookup; location level improved **`81.3% -> 100%`** on the 16-report review sample (`16/16`; `8/8` on additional sample) with **`0.0 m`** OSM polyline projection error | `python -m scripts.evaluate_geolocation data/processed/geolocation_review_sample.jsonl --index data/osm_named_roads.sqlite3 --baseline-results data/processed/geolocation_review_results.json` |
-| **Automated Test Suite** | Pipeline unit tests, Spark 24h watermark integration test, and ASTE dataset integrity tests | **`70/70` PASS** (`47` pipeline/integration tests + `23` data-audit tests) | `SE363_RUN_SPARK_INTEGRATION=1 python -m unittest discover -s tests -v && python -m unittest scripts/test_aste_audit.py -v` |
-
-> **Geolocation Scope Note**: The `16/16` (`81.3% -> 100%`) score and `0.0 m` centerline projection error apply specifically to the curated 16-report review benchmark against OSM road geometry. On unconstrained live social media posts, informal abbreviations (e.g., `NTMK`, `NVC`), long arterial roads lacking intersection/ward context, or newly built unnamed roads cannot always be pinpointed to an exact flooded segment; in those cases the resolver degrades safely to `ward` or `city` granularity and flags `resolution_reason = "road_unverified"` rather than placing a misleading pin.
-
----
-
-## 4. Curated Vietnamese Flood Dataset (ASTE v4)
-
-To support downstream Vietnamese flood location–severity extraction and alerting, an automated validation, normalization, and audit pipeline curates raw social and news corpora into **ASTE v4** (`data/processed/aste_v4_format/`):
-
-| Metric | Value | Details |
+| Metric | Locked Result | Verification File |
 | :--- | :--- | :--- |
-| **Total Records** | **12,749** | Curated Vietnamese flood-event sentences (`master_v4_12k7_triplets.txt`) |
-| **Total Structured Triplets** | **15,618** | Location / aspect–severity–polarity triplets (`1.23` triplets/record) |
-| **Polarity Distribution** | `NEG`: **8,695** (55.7%) \| `POS`: **4,108** (26.3%) \| `NEU`: **2,815** (18.0%) | Balanced across active inundation, recovery signals, and hydrological alerts |
-| **Stratified Splits (80/10/10)** | Train: **10,199** (`12,497` triplets) \| Dev: **1,275** (`1,562`) \| Test: **1,275** (`1,559`) | Seed `42`; verified **`0`** cross-split normalized-text or parent-ID overlap (`split_metadata.json`) |
-| **Geospatial Grounding** | **168** official wards & **122** CSGT flood hotspots | Compliant with Resolution 1685/NQ-UBTVQH15 |
+| **Total Frozen Corpus (`Real + AllSyn`)** | **12,749 sentences / 16,627 triplets** (`train = 11,373`, `dev = 688`, `test = 688`; `Real-only train = 5,504`) | [split_metadata.json](data/processed/aste_frozen_v2_real_plus_allsyn/split_metadata.json) |
+| **Zero Data Leakage** | **0** cross-split exact, parent-ID, TF-IDF ≥ 0.90, or bigram-Jaccard ≥ 0.90 overlap; **0** hashtags left in text | [split_metadata.json](data/processed/aste_frozen_v2_real_plus_allsyn/split_metadata.json) |
+| **Stage-0 Diagnostic Baseline (`N = 200`)** | Triplet Strict **`31.16%`** \| IoU-50 **`49.32%`** \| Relaxed **`71.92%`** \| Schema Drift **`2.50%`** | [iaa_200_metrics.json](data/audit/iaa_200_metrics.json) |
+| **Pilot IAA Round 4 (`v2.3-final`, `N = 100`)** | Triplet Strict **`85.80%`** \| IoU-50 **`92.61%`** \| Opinion IoU-50 **`94.41%`** \| Aspect **`96.27%`** \| Empty κ **`0.9280`** \| Pol κ **`0.9578`** | [iaa_4rounds_summary.json](data/audit/iaa_4rounds/iaa_4rounds_summary.json) |
+| **Dual-Annotated Eval Splits (Stage 6)** | `test_118`: **`87.03%`** Strict (`94.81%` Opn IoU-50) \| `dev_146`: **`85.28%`** Strict (`90.80%` Opn IoU-50) | `data/audit/v2_reannotation/` |
+| **Independent Train QC (Stage 7, `N = 200`)** | Raw **`6/200` (3.00%)** \| Confirmed error rate **`5/200` (`2.50% < 5%` gate)** | `data/audit/v2_reannotation/` |
 
 ---
 
-## 5. Quick Start & Reproducibility Guide
+## 3. Verified Locked Benchmarks (System, Đợt A & Đợt B)
 
-### 1. Environment Setup
-Prerequisites: **Python 3.10+** and **Docker Desktop** (for Kafka KRaft + Redis).
+### A. Big Data Infrastructure, Geolocation (T-A1) & Calibrated Veracity (T-A2 / v8)
 
-```bash
-# Clone the repository
-git clone https://github.com/ThuanTran161/hcmc-urban-flood-monitor.git
-cd hcmc-urban-flood-monitor
+| Benchmark | Workload / Scope | Locked Result |
+| :--- | :--- | :--- |
+| **Streaming Burst & Sustained Load** | `1,230` burst events + `1,530` sustained events into Delta Lake (`~10K` rows) | **`0` duplicate IDs**, `10.87 s` median batch, `16.99 s` P95 sink delay |
+| **Crash-Replay & Redis Outage Failover** | Uncommitted checkpoint kill + Redis stop → JSON fallback → restore | **PASS** (`0` dupes); Dashboard **`2.77 ms`** cached, **`98.65 ms`** JSON failover (**70×** faster than 6.9 s timeout) |
+| **3-Cluster OSM Geolocation (T-A1)** | Expanded HCMC (HCMC + Bình Dương + BR-VT, `88,012` ways, `≤ 1.5 km` snap) | Dev `194/200` (**`97.00%`**); Independent Random `N = 150`: **`135/150` (`90.00%`**, CI `84.16–93.85%`); **`28 → 0`** distant jumps |
+| **Calibrated LogReg Veracity (T-A2 / v8)** | 5-fold CV (`N = 200`) + Independent Round 3 (`84` posts, `69` labelable) | 5-fold CV **`95.43%`** (`3` FP, AUC `0.9826`, Brier `0.0347`); Independent L3 **`86.96%`** (TP 30 / TN 30 / FP 5 / FN 4); **`0/80`** future leak |
+| **Automated Test Suite & HA1 Replay** | Unit/contract tests + 400-post Kafka→Spark→AI→Delta→Redis replay | **`153` PASS / `1` skipped (`154` tests)**; `verify_ha1` **`0/16`** dev mismatch; Live E2E `335` confirmed clusters (`0` rejected leaked) |
 
-# Create and activate virtual environment
+### B. ASTE Model Benchmark — Đợt A & Đợt B (Single Locked Test Set: `688` Real Sentences, `959` Triplets)
+
+| Study | Key Finding (Locked Metrics) | Source Ledger |
+| :--- | :--- | :--- |
+| **Đợt A — 10-Model Main Table** | **PhoBERT-base-v2 AllSyn** leads at **`49.67%` Strict / `66.73%` IoU-50** (`+3.80` vs. Real-only `45.87%`, `p = 0.0158`), outperforming Ensemble (`49.47%`), ViT5 (`48.79%`), mT5 (`48.23%`), XLM-R (`47.41%`), BiLSTM-CRF (`44.04%`), **BARTpho AllSyn (`42.80%`)**, Gemma-26B 5-shot (`23.43%`), and Heuristic (`18.56%`). | [doi_chieu_H_A_ebbd30a.json](results/v2_experiments/doi_chieu_H_A_ebbd30a.json) |
+| **Đợt B (2.2) — `M0–M6` Span-Preserving Aug (Table 6)** | All 11/11 sets satisfy `KS < 0.25`; Human Accept-Rate `98.6%` (`493/500`, M1–M5) & `98.0%` (`98/100`, M6). Dev-selected **M6**: PhoBERT `47.94%` (`+2.06`), BARTpho `42.07%` (`+2.42`); highest post-hoc test: M4 `48.92%`, M5 `42.21%`. | [SO_LIEU_PAPER_B1_B2.md](results/v2_experiments/phase_b/SO_LIEU_PAPER_B1_B2.md) |
+| **Đợt B (2.3) — Error Reduction `E1–E6` & SemEval Sanity** | M6 reduces atomic errors **`767 → 679` (`−11.47%`)** on PhoBERT and **`788 → 725` (`−7.99%`)** on BARTpho (strongest in `E1`: `−80` / `−49`). English SemEval `14res/16res` sanity check: XLM-R **`72.50% / 70.02%`**, mT5 **`72.05% / 68.03%`**. | [step23_thuan/audit.json](results/v2_experiments/phase_b/step23_thuan/audit.json) |
+| **Đợt B (2.4) — Human vs. Local LLM `H1–H6` (Table 5)** | Controlled training over **`1,960` IDs (`1,955` distinct texts; Qwen3-4B local, 0 VND API)** evaluated on **`688` real test sentences** (Paired Bootstrap `10,000` resamples, Holm `m = 5`): replacing human labels (`H1 → H3`) drops Strict F1 by **`−10.56`** (PhoBERT) and **`−13.17`** (BARTpho), **`p_Holm = 0.0000`**. | [benchmark_h1_h6/summary.json](results/v2_experiments/phase_b/benchmark_h1_h6/summary.json) |
+
+---
+
+## 4. Reproducible Setup & Quick Start (Windows PowerShell)
+
+### Prerequisites
+- **Python 3.10+** (tested on Windows 11 with `.venv`)
+- **OpenJDK 17** (`JAVA_HOME` configured for PySpark `4.2.0` & Delta Lake `4.4.1`)
+- **Docker Desktop** (for `bigdata/docker-compose.yml`: Kafka `4.3.1` KRaft `:9092`, Kafka-UI `:8080`, Redis `7.2` `:6379`)
+- **FFmpeg** (or Python `imageio-ffmpeg`) for Slow Path audio extraction
+
+### Step-by-Step Installation & Launch
+
+```powershell
+# 1. Clone the group repository and create virtual environment
+git clone https://github.com/SE363-HVT/urban-flood-monitor.git
+cd urban-flood-monitor
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 
-# Install required dependencies
+# 2. Install Big Data dependencies + AI & Multimodal packages
 pip install -r requirements.txt
-```
+pip install torch transformers sentencepiece fastapi uvicorn httpx yt-dlp tqdm opencv-python imageio-ffmpeg
 
-### 2. Start Infrastructure (Kafka KRaft & Redis)
+# 3. Copy the offline OSM road index (49.7 MB, gitignored) from Google Drive Nhóm 9:
+#    Project_Code_Dataset\05_GIS_Va_Checkpoints\osm_named_roads.sqlite3 -> data\osm_named_roads.sqlite3
 
-```bash
+# 4. Download, verify (14 files & 16 dev rows + both text APIs) and activate HA1 AllSyn checkpoints (~1.1 GB)
+python -B -m scripts.benchmarks.install_ha1
+python -B -m scripts.benchmarks.verify_ha1 --activate
+python -B -m scripts.benchmarks.verify_ha1
+
+# 5. Start Docker infrastructure (Kafka KRaft, Kafka-UI, Redis)
 docker compose -f bigdata/docker-compose.yml up -d
+
+# 6. Launch the full stack (AI :8001 + PySpark + Dashboard :8050)
+.\run_demo.ps1 live-ai     # Live Mode (<24h real 5-channel crawl) + AI 4/4 active
+.\run_demo.ps1 sim-ai      # Simulation Mode (3,818 cleaned historical events) + AI 4/4 active
 ```
 
-### 3. Run the Real-Time Pipeline
+- **7-Panel Operations Dashboard:** `http://127.0.0.1:8050`
+- **AI Microservice Health (`ha1_revision = a602095b…`):** `http://127.0.0.1:8001/health`
+- **Apache Kafka UI:** `http://127.0.0.1:8080`
+- **Automated Verification Suite:** `.\run_demo.ps1 test`
 
-#### Option A: Simulation Mode (Offline Historical Flood Replay)
-Replays verified historical flood episodes through Kafka, PySpark Structured Streaming, Delta Lake, Redis, and the dashboard:
-
-```bash
-python bigdata/run_streaming_pipeline.py --mode simulation
-```
-
-#### Option B: Live Streaming Mode
-Starts the concurrent 16-worker free-source crawler (1022, VOV, YouTube, news RSS), Kafka, PySpark Structured Streaming, Redis, and the dashboard. Pass `--enable-ai` to start the optional AI microservice (`:8001`) or `--enable-apify` to enable optional Apify sources:
-
-```bash
-python bigdata/run_streaming_pipeline.py --mode live
-```
-
-Open the interactive real-time dashboard at **`http://localhost:8050`**.
-
-### 4. Run Automated Tests & Benchmarks
-
-```bash
-# Run full pipeline test suite (including Spark 24h watermark integration test)
-SE363_RUN_SPARK_INTEGRATION=1 python -m unittest discover -s tests -v
-
-# Run ASTE v4 dataset validation & audit tests
-python -m unittest scripts/test_aste_audit.py -v
-
-# Run crash-recovery & Redis failover verification
-python scripts/pipeline/verify_stream_recovery.py
-
-# Run isolated Kafka -> Spark -> Delta burst load benchmark
-python scripts/pipeline/benchmark_structured_stream.py --seconds 120 --rate 10 --burst 30 --with-history
-```
+> **Offline OSM Index Note:** Reviewed release `vietnam-261121.osm.pbf` (source SHA-256 `7c1eb2a9d37ba3bce4220c69da59f2c0affff12350168da8a86a02b80edb1ee2`; `88,012` named road ways / `35,349` unique names). Map data © OpenStreetMap contributors (ODbL) via Geofabrik Vietnam.
 
 ---
 
-## 6. Offline OpenStreetMap Road Location Resolution
+## 5. Authors & Acknowledgments
 
-Live and Simulation default to `data/osm_named_roads.sqlite3`, a local read-only SQLite database that Git ignores. Installations can set `RADINET_OSM_ROAD_INDEX` to a shared replacement path. Startup and `/api/metrics/system-health` report the index status, extract filename, and SHA-256 checksums for both the source PBF and SQLite database.
-
-- **Reviewed OSM release**: `vietnam-261121.osm.pbf` (source SHA-256: `7c1eb2a9d37ba3bce4220c69da59f2c0affff12350168da8a86a02b80edb1ee2`; `88,012` named road ways / `35,349` unique names across expanded HCMC, Bình Dương, Bà Rịa–Vũng Tàu, and Côn Đảo).
-- **Resolution hierarchy**: Representative pin snapped to the named OSM road centerline -> ward/commune representative point -> city reference. Without ward or reference context, the resolver falls back to a broader location when same-named OSM ways form geographically separate groups.
-- **Simulation pin safety**: Simulation looks for its historical road among resolved mentions and retains the historical pin if the road cannot be verified or would move by more than `150 m`.
-- **Rebuilding & evaluating the index**:
-  ```bash
-  # Build candidate SQLite index from Geofabrik Vietnam PBF extract (requires optional `osmium`)
-  python -m scripts.build_osm_road_index path/to/vietnam-latest.osm.pbf --output candidate.sqlite3
-
-  # Evaluate against manually labeled benchmark and baseline release
-  python -m scripts.evaluate_geolocation data/processed/geolocation_review_sample.jsonl \
-      --index candidate.sqlite3 \
-      --baseline-results data/processed/geolocation_review_results.json
-  ```
-- **Optional Nominatim override**: Set `RADINET_NOMINATIM_SEARCH_URL` to a self-hosted Nominatim `/search` endpoint if continuous online geocoding is desired. When unconfigured or unreachable, the offline SQLite index, curated gazetteer, and administrative fallbacks operate with zero network dependency.
-- Map data © OpenStreetMap contributors under the [Open Database License (ODbL)](https://www.openstreetmap.org/copyright) via [Geofabrik Vietnam](https://download.geofabrik.de/asia/vietnam/index.html). Public Nominatim restrictions are documented in the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/).
-
----
-
-## 7. Repository Structure
-
-```text
-hcmc-urban-flood-monitor/
-├── bigdata/
-│   ├── docker-compose.yml              # Kafka 4.3 KRaft, Kafka-UI, Redis 7.2
-│   ├── run_streaming_pipeline.py       # End-to-end streaming orchestrator
-│   ├── producers/
-│   │   └── social_producer.py          # Data-contract Kafka producer + DLQ + local spool fallback
-│   ├── streaming/
-│   │   ├── structured_flood_stream.py  # PySpark Structured Streaming job (checkpointed foreachBatch)
-│   │   ├── spark_flood_processor.py    # SHA-256 fingerprinting, verification, Redis & JSONL sinks
-│   │   ├── hourly_report_counts.py     # Stateful 1-hour UTC rollup with 24h watermark
-│   │   └── stream_storage.py           # Atomic file handoff & spool utilities (os.replace + fsync)
-│   └── lakehouse/
-│       ├── delta_reports.py            # Delta Lake ACID MERGE on report_version
-│       └── compaction_job.py           # Snappy Parquet compaction + malformed JSONL quarantine
-├── core/
-│   ├── config.py                       # Global pipeline & crawler configuration
-│   ├── gazetteer.py                    # 168-ward & 122-hotspot geospatial resolver
-│   └── road_geometry.py                # Offline SQLite OSM bounding-box, polygon & centerline engine
-├── pipeline/
-│   ├── live_free_crawler.py            # 16-worker zero-cost multi-source crawler + circuit breakers
-│   ├── event_processor.py              # Sanitization, freshness tiering & spam filtering
-│   ├── spatio_temporal_clusterer.py    # Deterministic 400m / 45-min incident clustering
-│   └── veracity_checker.py             # Multi-tier verification & cached Open-Meteo rain cross-check
-├── dashboard/
-│   ├── server.py                       # Read-only HTTP API server (Redis + 2s cache + JSON fallback)
-│   └── index.html                      # Interactive real-time Leaflet heatmap & operations panel
-├── data/
-│   ├── csgt_122_flood_hotspots.json    # Verified coordinates for 122 HCMC flood hotspots
-│   └── processed/
-│       ├── aste_v4_format/             # Curated 12,749-record ASTE v4 dataset & zero-leakage splits
-│       └── geolocation_review_sample.jsonl
-├── scripts/
-│   ├── build_osm_road_index.py         # Offline OSM PBF -> SQLite index builder
-│   ├── evaluate_geolocation.py         # Geolocation accuracy & centerline error evaluator
-│   ├── test_aste_audit.py              # 23 automated dataset integrity & schema audit tests
-│   └── pipeline/
-│       ├── benchmark_structured_stream.py  # Isolated Kafka -> Spark -> Delta load benchmark
-│       └── verify_stream_recovery.py       # Crash-replay & Redis failover integration test
-├── tests/                              # 47 automated pipeline, API, geo & Spark watermark tests
-└── requirements.txt
-```
-
----
-
-## 8. Authors & Acknowledgments
-
-- **Lead Data Engineer & Maintainer**: Tran Minh Thuan ([GitHub](https://github.com/ThuanTran161) · `tranminhthuan161@gmail.com`)
-- **Research Group**: SE363 Research Team — University of Information Technology (UIT – VNU-HCM)
+- **Trần Minh Thuận (`24521746`)** — 5-Tier Big Data Pipeline, Offline OSM 3-Cluster GIS, Calibrated LogReg Veracity, 7-Panel Dashboard, Dataset Standardization Lead & Đợt A–B–C Verification
+- **Phan Huỳnh Hưng (`24520623`)** — Independent Dual Annotation (IAA R1–R4 & Stage 6), Expert QC-200, Full GPU Training & Evaluation (Đợt A, M1–M6, SemEval, H1–H6), HuggingFace `HA1 AllSyn` Release
+- **Advisors:** TS. Đỗ Trọng Hợp & ThS. Nguyễn Ngọc Quí — Faculty of Software Engineering, UIT – VNU-HCM

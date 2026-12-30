@@ -78,15 +78,15 @@ Chia làm **3 Đợt rõ ràng** — hoàn thành dứt điểm **Đợt A** là
 
 *(Chạy ngay sau khi chốt xong Đợt A — mọi ký hiệu `E1–E6`, `M0–M6`, `H1–H6` đã được giải thích tường minh tại **Mục 5** bên dưới để cả 2 thành viên và AI Agent triển khai đúng kỹ thuật:)*
 
-- [ ] **Bước `2.1` — Phân tích lỗi nền (`E1–E6`) trên `v2.0 Clean`:**
+- [x] **Bước `2.1` — Phân tích lỗi nền (`E1–E6`) trên `v2.0 Clean`:**
   - **Thuận** chạy `error_analysis_aste.py` trên các `test_pred.txt` từ Task H-A1 → định vị chính xác điểm yếu nhất của mô hình trước làm giàu (`E1–E6`, đặc biệt lớp `POS` & câu dài).
-- [ ] **Bước `2.2` — Benchmark 6 phương pháp làm giàu bảo toàn span (`M0–M6`, xem Mục 5.2, điều kiện `KS < 0.25`):**
+- [x] **Bước `2.2` — Benchmark 6 phương pháp làm giàu bảo toàn span (`M0–M6`, xem Mục 5.2, điều kiện `KS < 0.25`):**
   - **Thuận:** Sinh dữ liệu `M2` (*Minimal-Edit CDA v2*), `M3` (*Entity Swap + PhoBERT-MLM*), `M4` (*T2S/GenDA Label-to-Text*), `M5` (*LLM + Self-Reflection Verifier*), `M6` (*KS-Gated Mixture*); đo KS-test (`< 0.25`) & chấm **Human Accept-Rate (`100` mẫu/PP)**. *(Lưu ý: `M0` và `M1` đã có sẵn từ `aste_frozen_v2_real_only` & `aste_frozen_v2_ablation_expert`!)*
   - **Hưng:** Train **1–2 mô hình trụ cột** (`PhoBERT-base-v2` + `BARTpho-syllable`) trên từng tập `data/processed/aste_v2_aug_{m1..m6}/` → xuất `metrics.json` & `test_pred.txt` (**Bảng 6 Paper**).
-- [ ] **Bước `2.3` — Phân tích lỗi đối chứng (Before vs. After) + English Sanity Check `SemEval 14res/16res`:**
+- [x] **Bước `2.3` — Phân tích lỗi đối chứng (Before vs. After) + English Sanity Check `SemEval 14res/16res`:**
   - **Thuận:** Chạy `error_analysis_aste.py` đối chứng giảm lỗi `E1–E6` trước/sau làm giàu (**Bảng 7 & 8 + Hình 2**).
   - **Hưng:** Chạy nhanh **Sanity Check trên tập chuẩn tiếng Anh `SemEval 14res/16res`** bằng đúng codebase `XLM-R`/`mT5` của nhóm (chứng minh mã huấn luyện không có bug khi đối chiếu với kết quả công bố quốc tế).
-- [ ] **Bước `2.4` — Ablation bỏ `2,027` mẫu gán tay vs. LLM Annotation (`H1–H6`, xem Mục 5.3):**
+- [x] **Bước `2.4` — Ablation bỏ `2,027` mẫu gán tay vs. LLM Annotation (`H1–H6`, xem Mục 5.3):**
   - **Thuận:** Tách chính xác `2,027` câu `Phase 1 ∪ Phase 2` khỏi `train_5504`, chạy LLM gán nhãn thô (`H5`) + LLM+Verifier (`H6`) cho đúng `2,027` câu đó; đo **chỉ số thực tế có log kiểm chứng** gồm: *(a) Độ khớp nhãn LLM vs. Gold (`Strict/IoU-50 F1`, `Polarity κ`, tỷ lệ lỗi index/verbatim)* và *(b) Tài nguyên máy đo thật từ script (`wall-clock time`, tổng `input/output tokens`, chi phí API quy đổi & tỷ lệ Verifier từ chối — **không ước đoán giờ công gán tay** vì không có log bấm giờ)*.
   - **Hưng:** Train 6 nhánh `H1–H6` trên GPU (trên cùng `dev=688`, `test=688`, kèm `Paired Bootstrap p-value`) → xuất **Bảng 5 Paper**.
 
@@ -94,8 +94,8 @@ Chia làm **3 Đợt rõ ràng** — hoàn thành dứt điểm **Đợt A** là
 
 ## 4. ĐỢT C — GĐ `[11]` & `[12]` (ĐÓNG GÓI NỘP LẠI ĐỒ ÁN SE363 & VIẾT PAPER • 3–4 NGÀY)
 
-- [ ] **Task C1 (Hưng + Thuận):** Tích hợp checkpoint mô hình `v2.0 Clean` tốt nhất vào dịch vụ AI `:8001` và kiểm thử End-to-End 1 lượt.
-- [ ] **Task C2 (Thuận chủ trì, Hưng rà soát):** Cập nhật **Báo cáo Word/PDF & Slide SE363** (`documents/se363_final_report/`, `drive_submission/`):
+- [x] **Task C1 (Hưng + Thuận):** Tích hợp checkpoint mô hình `v2.0 Clean` tốt nhất vào dịch vụ AI `:8001` và kiểm thử End-to-End 1 lượt.
+- [x] **Task C2 (Thuận chủ trì, Hưng rà soát — ✅ HOÀN TẤT 100% & ĐÃ UPLOAD + KIỂM ĐỊNH MD5 TRÊN GOOGLE DRIVE 30/12/2026):** Cập nhật **Báo cáo Word/PDF & Slide SE363** (`documents/se363_final_report/`, `drive_submission_v2_30122026/Nhóm 9/`):
   - Đủ bảng IAA (nêu `Triplet Strict F1` trước tiên + ghi rõ Thuận/Hưng) + Expert QC `< 5%`
   - **1 bảng kết quả chính duy nhất** trên `v2.0 Clean` (bỏ toàn bộ số cũ trộn split `70,12%` / `31,99%` / `48,98%`)
   - Kết quả **CRF/BiLSTM-CRF** & **Ensemble `PhoBERT + BARTpho`**
@@ -881,3 +881,33 @@ Mỗi điểm trên đây dùng 688 câu test. Hai cột cuối kiểm tra ảnh
 Mỗi nhánh H1–H6 xử lý đủ 688 câu test. Một câu có thể tạo nhiều bộ ba, mỗi bộ gồm đối tượng, cụm mô tả và nhãn. Bộ chuyển đổi tìm vị trí của cả hai cụm từ trong câu gốc. Ví dụ minh họa, với câu “Đường A ngập rất sâu”, mô tả “ngập sâu” thiếu từ “rất” nên không khớp một đoạn liên tiếp.
 
 Qua sáu lượt, BARTpho xuất 5.147 bộ ba theo vị trí từ và ghi nhận thêm 161 lượt dự đoán thiếu vị trí của ít nhất một cụm. Số này gồm 17 + 24 + 23 + 28 + 44 + 25 theo thứ tự H1–H6. Đây là số lượt dự đoán trên cùng tập test. Một câu có thể được tính nhiều lần. Bảng 5 chấm kết quả sau chuyển đổi. Phép kiểm tra bổ sung tính mỗi lượt chưa ánh xạ là một dự đoán sai. Cả hai cách đều xếp H1 cao nhất và giữ nguyên thứ tự sáu nhánh.
+
+
+### 30/12/2026 · Chốt Task C1 (HA1 AllSyn), đồng bộ Checklist & Báo cáo Tổng hợp gửi GVHD
+
+- [x] **Task C1 (vận hành `:8001`):** Xác nhận giữ cặp checkpoint `HA1 AllSyn` (`a602095b4582e59945a3b2e4c877cb5a15956bdb`) là phương án vận hành ổn định nhất (chênh lệch dev của `PhoBERT Expert` và `BARTpho Phase4` đều chứa `0` trên Paired Bootstrap; `BARTpho AllSyn` cao nhất họ BARTpho trên test `42,80%`). Kiểm chứng lại trực tiếp ngày 30/12: `verify_ha1` đạt `0/16` sai lệch dev (PhoBERT `24,7–39,4 ms`, BARTpho `335,7–689,0 ms`), E2E trực tiếp 6 kịch bản 3 vùng TP.HCM đạt `6/6`, toàn bộ kiểm thử đơn vị đạt `153 đạt / 1 bỏ qua (154 test)`, giữ minh chứng toàn luồng Docker [ha1_e2e.json](../../results/v2_experiments/phase_b/ha1_e2e.json).
+- [x] **Đồng bộ checklist & sửa liên kết:** Đã cập nhật ô `[x]` cho Bước `2.1–2.4` và `Task C1` ở mục 3–4; sửa liên kết hỏng tại [SO_LIEU_PAPER_B1_B2.md](../../results/v2_experiments/phase_b/SO_LIEU_PAPER_B1_B2.md#L387) (`0` liên kết hỏng trên 4 tài liệu chính).
+- [x] **Báo cáo tổng hợp gửi Thầy Nguyễn Ngọc Quí:** Đã xuất mới bản PDF tối giản 8 trang [BaoCao_TongHop_QuyTrinh_Dataset_DotA_DotB_RadiNet_30122026.pdf](BaoCao_TongHop_QuyTrinh_Dataset_DotA_DotB_RadiNet_30122026.pdf) (SHA-256 `07ba0b14...`), tổng hợp trọn vẹn Dataset v2.0 Clean + Đợt A + Đợt B + Task C1 để trình Thầy duyệt trước khi viết Paper.
+- **Việc còn lại của Đợt C:** `Task C2` (cập nhật Báo cáo Word/PDF, Slide SE363 bản mới nhất & đồng bộ Google Drive theo yêu cầu của Thầy) và `Task C3` (Datasheet, Data Statement v2, Protocol Changelog, Zenodo DOI & bản thảo Paper sau khi Thầy phê duyệt).
+
+
+### 30/12/2026 (Chiều) · Kiểm thử Live E2E Docker, Hoàn thiện Task C2 (Báo cáo & Slide SE363 v2.0) & Gói Google Drive mới
+
+- [x] **Kiểm thử Live E2E toàn luồng trên Docker thật (`run_streaming_pipeline.py --mode simulation --enable-ai --interval 5`):** Kafka 4.3.1 + Redis 7.2 + Kafka-UI + AI `HA1 AllSyn` (`:8001`, 4/4 active, `a602095b`) + PySpark 4.2 + Dashboard (`:8050`) vận hành thông suốt; PySpark nạp Redis sau `47,1 s` (`335` cụm `confirmed`, `0` tin `rejected` lọt bản đồ, `1.047` event keys), 6/6 API `:8050` trả `200 OK`.
+- [x] **Hoàn thiện `Task C2` (đã kiểm duyệt trực quan từng trang & đối chiếu 100% số liệu khóa):**
+  - Báo cáo đồ án SE363 v2.0 (25 trang, mẫu UIT, 8 Hình + 12 Bảng đặt tên dưới bảng/hình): [SE363.R11_Nhom9_BaoCaoDoAn_RadiNet_v2.docx](../se363_final_report/SE363.R11_Nhom9_BaoCaoDoAn_RadiNet_v2.docx) & [PDF](../se363_final_report/SE363.R11_Nhom9_BaoCaoDoAn_RadiNet_v2.pdf).
+  - Slide bảo vệ cuối kỳ SE363 v2.0 (19 trang, mẫu UIT Blue): [SE363.R11_Nhom9_Slide_BaoCaoCuoiKy_RadiNet_v2.pptx](../se363_final_report/SE363.R11_Nhom9_Slide_BaoCaoCuoiKy_RadiNet_v2.pptx) & [PDF](../se363_final_report/SE363.R11_Nhom9_Slide_BaoCaoCuoiKy_RadiNet_v2.pdf).
+  - Gói nộp Google Drive mới tách biệt hoàn toàn với thư mục cũ: `drive_submission_v2_30122026/Nhóm 9/` (`493` tệp, `183,42 MB`, `0` bí mật/tệp nhạy cảm, giữ nguyên Slide tiến độ 18/12/2026).
+- **Việc còn lại:** Thuận rà duyệt gói `drive_submission_v2_30122026/Nhóm 9/` và cập nhật lên thư mục Google Drive của nhóm; sau đó chờ Thầy phê duyệt để triển khai `Task C3` (Datasheet, Zenodo DOI, bản thảo Paper).
+
+
+### 30/12/2026 (15:05) · Nâng cấp Báo cáo (30 trang) & Slide (22 trang), Đủ Tài nguyên Thuận+Hưng & Cài rclone
+
+- [x] **Nâng cấp trình bày `Task C2`:** Tách 9 hình cỡ chữ lớn (thêm Sơ đồ 4 giai đoạn chuẩn hóa Dataset), nâng cấp định dạng Báo cáo SE363 lên 30 trang ([DOCX](../se363_final_report/SE363.R11_Nhom9_BaoCaoDoAn_RadiNet_v2.docx) / [PDF](../se363_final_report/SE363.R11_Nhom9_BaoCaoDoAn_RadiNet_v2.pdf)) và Slide cuối kỳ lên 22 trang cỡ chữ lớn ([PPTX](../se363_final_report/SE363.R11_Nhom9_Slide_BaoCaoCuoiKy_RadiNet_v2.pptx) / [PDF](../se363_final_report/SE363.R11_Nhom9_Slide_BaoCaoCuoiKy_RadiNet_v2.pdf)).
+- [x] **Hoàn thiện gói nộp đầy đủ cả Thuận và Hưng (`drive_submission_v2_30122026/Nhóm 9/`):** `560` tệp (`241,41 MB`, bổ sung `00_SourceCode_RadiNet_v2_Clean.zip`, `dev_from_hung/`, `step21/`, `supplement/`, `release_v1/`, `0` tệp nhạy cảm) và cài sẵn `rclone v1.76.1` chờ Thuận cấp quyền OAuth Google để đồng bộ trực tiếp lên Drive và kiểm tra đối chiếu 100%.
+
+- [x] **Cập nhật chốt 30/12 (15:30):** Đã bổ sung đầy đủ cột `Opinion IoU≥0,5 F1` (7/7 cổng) vào `Bảng 4` Báo cáo SE363 (30 trang, `B1DA3DF8...`) và Slide 11 (22 trang, `A1AD24B7...`), làm rõ nhãn `"Trước tối ưu (ngắt Redis — đã khắc phục)"` ở `Hình 7`/Slide 19, và hoàn thiện gói Drive `drive_submission_v2_30122026/Nhóm 9/` (`586` tệp · `250,07 MB` · thêm báo cáo Đợt A của Hưng, PDF Đối sánh 4 bài báo quốc tế, PDF Tiến độ IAA R1 và thư mục `06_Bieu_Do_Va_Tai_Lieu_Ky_Thuat/`). Sẵn sàng upload bằng `rclone v1.76.1`.
+
+- [x] **Hoàn tất Upload Google Drive & Kiểm định MD5 (`30/12/2026 16:00`):** Đã đồng bộ trọn vẹn lên thư mục `Nhóm 9` (`18SWXYeYt5JnVMI9tUMfVIoZ5hS_yb8e7`) bằng `rclone v1.76.1`: **`5/5` tệp gốc + `580/580` tệp `Project_Code_Dataset/` khớp MD5 100% (`0 differences found`)**, giữ nguyên tuyệt đối Slide tiến độ 18/12 (`MD5 61671414...`), tách gọn 4 mục v1 cũ (17/12) vào `_Archive_v1_17122026/`. **`Task C2` hoàn tất 100%!**
+
+- [x] **Hoàn thiện Cuối cùng sau Kiểm toán Codex & Đồng bộ Drive `743/743` tệp (`30/12/2026 17:22`):** Đã sửa README sang quy trình chuẩn `scripts.benchmarks.install_ha1` + `verify_ha1 --activate`, chuẩn hóa chỉ số Stage-0 (`31,16% / 49,32% / 71,92%`), khắc phục 100% liên kết nội bộ gãy (`0` link gãy, `0` bí mật/PII, bổ sung đủ `m6_release_v1/`, `m6_review_v1/`, `a_final_20261228/`, `BAN_GIAO_B1_B2.md`, `closure_step22_406668a.json`, `ha1_files.json`), cập nhật trang 8 Báo cáo Tổng hợp + làm rõ Slide 16 / Hình 11 (`1.960 ID` train đối chứng vs. `688` câu test Bootstrap 10.000 lượt), và bổ sung 3 tài nguyên mới gồm [00_DOC_TRUOC.pdf](../se363_final_report/00_DOC_TRUOC.pdf) (3 trang), video demo vận hành thực tế [SE363.R11_Nhom9_Demo_HeThong_RadiNet_v2.mp4](../se363_final_report/SE363.R11_Nhom9_Demo_HeThong_RadiNet_v2.mp4) (`3m50s`, tách bạch Live Mode & Simulation Mode, lồng tiếng + nhạc chill) và danh mục `00_SHA256_VA_PHIEN_BAN_THUC_NGHIEM.{md,json}` (`741/741` khớp). Đối chiếu `rclone check` hai chiều trên Google Drive Nhóm 9: **`743 matching files` (`292,555 MiB`), `0 differences found`**, giữ nguyên Slide tiến độ 18/12 (`MD5 61671414f565bc422c397fd60ab67a2e`). Sẵn sàng báo cáo Giảng viên; chờ phê duyệt trước khi triển khai `Task C3`.
