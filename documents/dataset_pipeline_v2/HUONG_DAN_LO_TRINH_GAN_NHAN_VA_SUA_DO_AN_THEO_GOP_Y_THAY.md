@@ -1104,3 +1104,15 @@ Strict F1 yêu cầu khớp cả hai vùng từ và loại nhãn. H6 tăng 2,00 
 **Độ dài phản hồi.** Trong 61 yêu cầu ràng buộc, 58 kết thúc tự nhiên và 3 đạt giới hạn 512 token khi lặp nội dung. Hai phản hồi kết thúc bằng dòng lặp hoàn chỉnh, một phản hồi kết thúc ở phần đầu của dòng lặp. Sau khi bỏ phần cuối và các dòng trùng, bộ kiểm chứng vẫn cho cùng 4 bộ ba ở 3 bản ghi. Cả ba đã có nhãn trong H6. Nhóm này tách biệt với 20 dòng không xuất được bộ ba hợp lệ.
 
 [Biên bản đối chiếu](../../results/v2_experiments/phase_b/h24_v1/audit_run.json) · [Kết quả và tài nguyên](../../results/v2_experiments/phase_b/h24_v1/KET_QUA_THUAN.md) · [Hướng dẫn huấn luyện](../../results/v2_experiments/phase_b/h24_v1/BAN_GIAO_H1_H6.md)
+
+
+### 30/12/2026 · Bước 2.4 · Hưng · Kết quả huấn luyện H1–H6 (Bảng 5)
+
+- [x] Đã huấn luyện đủ 12 lượt (`phobert_base_v2` và `bartpho_syllable` × `H1..H6`) trên bộ `h24_v1` (seed 42, Optuna 3 trials, dev/test 688 câu) và tính lại điểm độc lập từ 24 tệp dự đoán SemEval-V2.
+- **Bảng 5 (Strict F1 / IoU-50 F1 / POS F1 trên 688 câu test, %):**
+  - `phobert_base_v2`: H1 **47,42** / 63,23 / 31,11 · H2 **39,81** / 57,37 / 11,70 · H3 **36,87** / 54,87 / 11,48 · H4 **35,73** / 52,21 / 15,75 · H5 **22,51** / 39,55 / 5,33 · H6 **23,25** / 40,13 / 7,34.
+  - `bartpho_syllable`: H1 **43,17** / 58,46 / 17,45 · H2 **40,40** / 56,22 / 19,35 · H3 **29,99** / 48,74 / 9,17 · H4 **35,31** / 51,66 / 16,67 · H5 **17,75** / 32,73 / 1,61 · H6 **16,63** / 31,52 / 6,41.
+- **Bootstrap ghép cặp (10.000 lượt, seed 42, Strict F1, hiệu chỉnh Holm m = 5):**
+  - `phobert_base_v2`: H1−H2 = +7,61 (p_Holm = 0,0000), H1−H3 = +10,56 (0,0000), H4−H5 = +13,22 (0,0000), H6−H5 = +0,74 (0,5200), H4−H6 = +12,48 (0,0000).
+  - `bartpho_syllable`: H1−H2 = +2,77 (p_Holm = 0,2164), H1−H3 = +13,17 (0,0000), H4−H5 = +17,55 (0,0000), H6−H5 = −1,12 (0,4480), H4−H6 = +18,68 (0,0000).
+- Minh chứng: [summary.json](../../results/v2_experiments/phase_b/benchmark_h1_h6/summary.json) · [NHAT_KY_BAN_GIAO_RADINET.md](NHAT_KY_BAN_GIAO_RADINET.md).

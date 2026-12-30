@@ -701,3 +701,43 @@ Strict F1 yêu cầu khớp cả hai vùng từ và loại nhãn. H6 tăng 2,00 
 
 - Chốt cách trình bày phạm vi chi phí gán nhãn tự động trong lộ trình, kế hoạch, nhật ký, SO_LIEU_PAPER_B1_B2.md và KET_QUA_THUAN.md. Bỏ diễn đạt gợi ý còn chờ số liệu nhân công.
 - Đối chiếu lại [nguồn ID](../../results/v2_experiments/phase_b/h24_v1/lineage.json) và [biên bản kiểm tra](../../results/v2_experiments/phase_b/h24_v1/audit_run.json). Hai nhóm train bao phủ đủ 5.504 bản ghi. Giữ nguyên nhãn, số đo và cấu hình huấn luyện.
+
+
+### 30/12/2026 · 09:26 Việt Nam · Hưng và Antigravity · Bước 2.4 · Hoàn thành huấn luyện H1–H6 (Bảng 5)
+
+- [x] **Hưng đã hoàn thành 12/12 lượt huấn luyện H1–H6** (`phobert_base_v2` và `bartpho_syllable` × `H1..H6`) trên bộ `h24_v1` (commit dữ liệu `edf056b`), giữ nguyên 688 câu dev và 688 câu test, giữ đủ mọi dòng kể cả danh sách rỗng.
+- Minh chứng: [summary.json](../../results/v2_experiments/phase_b/benchmark_h1_h6/summary.json) cùng đủ 36 tệp (`<model>_<h1..h6>_{dev_pred.txt,test_pred.txt,metrics.json}`) trong `results/v2_experiments/phase_b/benchmark_h1_h6/`.
+
+#### Bảng 5 · Kết quả H1–H6 trên 688 câu dev và 688 câu test (đơn vị: %)
+
+| Mô hình | Nhánh | Train | Dev Strict F1 | Test P | Test R | Test Strict F1 | Test IoU-50 F1 | Test POS F1 |
+|:---|:---|---:|---:|---:|---:|---:|---:|---:|
+| `phobert_base_v2` | H1 | 5.504 | 49,62 | 45,58 | 49,43 | **47,42** | 63,23 | 31,11 |
+| `phobert_base_v2` | H2 | 3.544 | 43,96 | 34,13 | 47,76 | **39,81** | 57,37 | 11,70 |
+| `phobert_base_v2` | H3 | 5.504 | 40,51 | 37,69 | 36,08 | **36,87** | 54,87 | 11,48 |
+| `phobert_base_v2` | H4 | 1.960 | 38,12 | 38,04 | 33,68 | **35,73** | 52,21 | 15,75 |
+| `phobert_base_v2` | H5 | 1.960 | 23,38 | 26,25 | 19,71 | **22,51** | 39,55 | 5,33 |
+| `phobert_base_v2` | H6 | 1.960 | 24,49 | 25,06 | 21,69 | **23,25** | 40,13 | 7,34 |
+| `bartpho_syllable` | H1 | 5.504 | 45,51 | 44,97 | 41,50 | **43,17** | 58,46 | 17,45 |
+| `bartpho_syllable` | H2 | 3.544 | 41,13 | 40,33 | 40,46 | **40,40** | 56,22 | 19,35 |
+| `bartpho_syllable` | H3 | 5.504 | 33,62 | 30,84 | 29,20 | **29,99** | 48,74 | 9,17 |
+| `bartpho_syllable` | H4 | 1.960 | 32,85 | 38,45 | 32,64 | **35,31** | 51,66 | 16,67 |
+| `bartpho_syllable` | H5 | 1.960 | 16,55 | 21,09 | 15,33 | **17,75** | 32,73 | 1,61 |
+| `bartpho_syllable` | H6 | 1.960 | 17,40 | 17,37 | 15,95 | **16,63** | 31,52 | 6,41 |
+
+#### Kiểm định Bootstrap ghép cặp (10.000 lượt, seed 42, 688 câu test, Strict F1, hiệu chỉnh Holm m = 5 trong mỗi mô hình)
+
+| Mô hình | Cặp so sánh | Chênh lệch (điểm %) | Khoảng tin cậy 95% | p hai phía | p Holm |
+|:---|:---|---:|:---|---:|---:|
+| `phobert_base_v2` | H1 − H2 | +7,61 | [+3,90, +11,44] | 0,0000 | 0,0000 |
+| `phobert_base_v2` | H1 − H3 | +10,56 | [+6,69, +14,41] | 0,0000 | 0,0000 |
+| `phobert_base_v2` | H4 − H5 | +13,22 | [+8,95, +17,44] | 0,0000 | 0,0000 |
+| `phobert_base_v2` | H6 − H5 | +0,74 | [−1,51, +2,97] | 0,5200 | 0,5200 |
+| `phobert_base_v2` | H4 − H6 | +12,48 | [+8,52, +16,42] | 0,0000 | 0,0000 |
+| `bartpho_syllable` | H1 − H2 | +2,77 | [−0,68, +6,19] | 0,1082 | 0,2164 |
+| `bartpho_syllable` | H1 − H3 | +13,17 | [+9,31, +16,99] | 0,0000 | 0,0000 |
+| `bartpho_syllable` | H4 − H5 | +17,55 | [+13,63, +21,28] | 0,0000 | 0,0000 |
+| `bartpho_syllable` | H6 − H5 | −1,12 | [−4,00, +1,76] | 0,4480 | 0,4480 |
+| `bartpho_syllable` | H4 − H6 | +18,68 | [+14,97, +22,47] | 0,0000 | 0,0000 |
+
+- **Phạm vi kiểm tra và kỹ thuật:** Dựng và kiểm tra `h24_v1` bằng `step24_release`, `unittest tests.test_step24` (11/11 đạt), `check_step24` (`Step 2.4 verified`). Huấn luyện song song 6 luồng trên 3 GPU RTX 2080 Ti (GPU 0, 2, 3; loại trừ hoàn toàn GPU 1 lỗi) trong phiên `tmux`, seed 42, Optuna 3 trials, chọn checkpoint theo `dev_triplet_strict_f1` (đồng nhất Bảng 6). Lượt ghi hậu kiểm đầu gặp lỗi `Path`/`str` khi gọi `load_semeval_file` sau khi đã lưu dự đoán; đã tách bộ ghi hậu kiểm độc lập [stamp_phase_b_h24.py](../../scripts/eval/stamp_phase_b_h24.py) và chạy lại đối chiếu đầy đủ 12/12 lượt qua [summarize_phase_b_h24.py](../../scripts/eval/summarize_phase_b_h24.py). Toàn bộ tệp trọng số đã ghi đường dẫn và SHA-256 vào `metrics.json` rồi dọn khỏi ổ cứng để giữ trống 22 GiB. Đồng bộ kết quả vào lộ trình và kế hoạch.

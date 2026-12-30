@@ -1,0 +1,428 @@
+{
+  "Triplet_Strict_Match": {
+    "Precision": 45.58,
+    "Recall": 49.43,
+    "F1": 47.42,
+    "Gold": 959,
+    "Predicted": 1040,
+    "Correct": 474
+  },
+  "Triplet_Relaxed_Overlap": {
+    "Precision": 69.71,
+    "Recall": 75.6,
+    "F1": 72.54,
+    "Gold": 959,
+    "Predicted": 1040,
+    "Correct": 725
+  },
+  "Triplet_IoU_50": {
+    "Precision": 60.77,
+    "Recall": 65.9,
+    "F1": 63.23,
+    "Gold": 959,
+    "Predicted": 1040,
+    "Correct": 632
+  },
+  "Aspect_Span": {
+    "Precision": 82.75,
+    "Recall": 78.63,
+    "F1": 80.64,
+    "Gold": 805,
+    "Predicted": 765,
+    "Correct": 633
+  },
+  "Aspect_Span_IoU_50": {
+    "Precision": 87.97,
+    "Recall": 83.6,
+    "F1": 85.73,
+    "Gold": 805,
+    "Predicted": 765,
+    "Correct": 673
+  },
+  "Opinion_Span": {
+    "Precision": 53.49,
+    "Recall": 55.09,
+    "F1": 54.28,
+    "Gold": 806,
+    "Predicted": 830,
+    "Correct": 444
+  },
+  "Opinion_Span_IoU_50": {
+    "Precision": 68.55,
+    "Recall": 70.6,
+    "F1": 69.56,
+    "Gold": 806,
+    "Predicted": 830,
+    "Correct": 569
+  },
+  "Macro_Polarity_F1": 38.73,
+  "Polarity_Per_Class": {
+    "NEG": {
+      "Precision": 48.63,
+      "Recall": 53.61,
+      "F1": 51.0,
+      "Gold": 761,
+      "Predicted": 839,
+      "Correct": 408
+    },
+    "POS": {
+      "Precision": 30.43,
+      "Recall": 31.82,
+      "F1": 31.11,
+      "Gold": 66,
+      "Predicted": 69,
+      "Correct": 21
+    },
+    "NEU": {
+      "Precision": 34.09,
+      "Recall": 34.09,
+      "F1": 34.09,
+      "Gold": 132,
+      "Predicted": 132,
+      "Correct": 45
+    }
+  },
+  "Empty_Samples": {
+    "Empty_Gold": 61,
+    "Empty_Correct": 42,
+    "Empty_Hallucinated": 19,
+    "Empty_Rejection_Accuracy": 68.85,
+    "Empty_Rejection_Precision": 45.65,
+    "Empty_Rejection_F1": 54.9,
+    "NonEmpty_Gold": 627,
+    "NonEmpty_Predicted_Empty": 50
+  },
+  "predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/benchmark_h1_h6/phobert_base_v2_h1_predictions.jsonl",
+  "semeval_predictions_file": "/home/counting/Workspaces/ryan/RadiNet/results/v2_experiments/phase_b/benchmark_h1_h6/phobert_base_v2_h1_test_pred.txt",
+  "model_name": "vinai/phobert-base-v2",
+  "format": "semeval_v2",
+  "test_file": "results/v2_experiments/phase_b/h24_v1/sets/H1/test_triplets.txt",
+  "max_len": 256,
+  "seed": 42,
+  "random_seed": 42,
+  "train_time": 787.54,
+  "train_time_sec": 787.54,
+  "total_tune_and_train_time_sec": 1477.06,
+  "phase": "phase_b_step24_h1_h6",
+  "model_key": "phobert_base_v2",
+  "branch": "H1",
+  "branch_lower": "h1",
+  "data_commit": "edf056b00b67c47f6c2d706107f572cfb7616136",
+  "release_id": "h24_v1",
+  "selection_criterion": "dev_triplet_strict_f1",
+  "gpu_uuid": "GPU-402b1880-531f-0736-be2e-03a8a229590b",
+  "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+  "train_file": "results/v2_experiments/phase_b/h24_v1/sets/H1/train_triplets.txt",
+  "dev_file": "results/v2_experiments/phase_b/h24_v1/sets/H1/dev_triplets.txt",
+  "train_rows_loaded": 5504,
+  "dev_rows_loaded": 688,
+  "test_rows_loaded": 688,
+  "train_sha256": "1524a0b38d5769c155b1cdda001d9e003ed6d8af31fc919d4a0ca7d280afa30f",
+  "dev_sha256": "d1200069a7a8415aabef05c75c8d44bfae64a3ea7629dc494dc43a35606dc6f2",
+  "test_sha256": "9546bb2e5bc647823338964da590ff01c0d8569e8477471be579c6640b63b645",
+  "dev_predictions_file": "results/v2_experiments/phase_b/benchmark_h1_h6/phobert_base_v2_h1_dev_pred.txt",
+  "test_predictions_file": "results/v2_experiments/phase_b/benchmark_h1_h6/phobert_base_v2_h1_test_pred.txt",
+  "checkpoint_dir": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_phaseb_h24_h1",
+  "checkpoint_weights_file": "AI/phobert/base_v2/semeval_v2/finetune/checkpoints_v2_phaseb_h24_h1/best_model/phobert_aste_weights.pt",
+  "checkpoint_weights_sha256": "e8183a1aaba5440a314214976ccc4d7c691b766f1851b6934296b9f8079f11a1",
+  "optuna_study": {
+    "best_trial_number": 2,
+    "best_score": 37.98,
+    "best_params": {
+      "learning_rate": 2.895502512943994e-05,
+      "dropout": 0.1,
+      "weight_decay": 0.00020511104188433984,
+      "batch_size": 16
+    },
+    "all_trials": [
+      {
+        "number": 1,
+        "value": 34.99,
+        "params": {
+          "learning_rate": 2.2635615621050115e-05,
+          "dropout": 0.25,
+          "weight_decay": 0.0029106359131330704,
+          "batch_size": 16
+        },
+        "state": "TrialState.COMPLETE"
+      },
+      {
+        "number": 2,
+        "value": 37.98,
+        "params": {
+          "learning_rate": 2.895502512943994e-05,
+          "dropout": 0.1,
+          "weight_decay": 0.00020511104188433984,
+          "batch_size": 16
+        },
+        "state": "TrialState.COMPLETE"
+      },
+      {
+        "number": 3,
+        "value": 33.92,
+        "params": {
+          "learning_rate": 1.5988369812334286e-05,
+          "dropout": 0.25,
+          "weight_decay": 0.0015930522616241021,
+          "batch_size": 16
+        },
+        "state": "TrialState.COMPLETE"
+      }
+    ]
+  },
+  "ckpt_best_epoch": 12,
+  "ckpt_best_val_triplet_f1": 49.62,
+  "ckpt_best_params": {
+    "learning_rate": 2.895502512943994e-05,
+    "dropout": 0.1,
+    "weight_decay": 0.00020511104188433984,
+    "batch_size": 16
+  },
+  "verified_dev_metrics": {
+    "Precision": 47.55,
+    "Recall": 51.89,
+    "Strict_F1": 49.62,
+    "IoU_50_F1": 64.36,
+    "POS_F1": 25.17,
+    "full_stats": {
+      "n_sentences": 688,
+      "triplet_strict": {
+        "gold": 954,
+        "pred": 1041,
+        "tp": 495,
+        "precision": 47.55,
+        "recall": 51.89,
+        "f1": 49.62
+      },
+      "triplet_iou50": {
+        "gold": 954,
+        "pred": 1041,
+        "tp": 642,
+        "precision": 61.67,
+        "recall": 67.3,
+        "f1": 64.36
+      },
+      "aspect_strict": {
+        "gold": 789,
+        "pred": 756,
+        "tp": 622,
+        "precision": 82.28,
+        "recall": 78.83,
+        "f1": 80.52
+      },
+      "aspect_iou50": {
+        "gold": 789,
+        "pred": 756,
+        "tp": 668,
+        "precision": 88.36,
+        "recall": 84.66,
+        "f1": 86.47
+      },
+      "opinion_strict": {
+        "gold": 807,
+        "pred": 821,
+        "tp": 466,
+        "precision": 56.76,
+        "recall": 57.74,
+        "f1": 57.25
+      },
+      "opinion_iou50": {
+        "gold": 807,
+        "pred": 821,
+        "tp": 569,
+        "precision": 69.31,
+        "recall": 70.51,
+        "f1": 69.9
+      },
+      "empty_sentence": {
+        "gold": 70,
+        "pred": 104,
+        "tp": 50,
+        "precision": 48.08,
+        "recall": 71.43,
+        "f1": 57.47
+      },
+      "per_polarity": {
+        "NEG": {
+          "strict": {
+            "gold": 760,
+            "pred": 833,
+            "tp": 418,
+            "precision": 50.18,
+            "recall": 55.0,
+            "f1": 52.48
+          },
+          "iou50": {
+            "gold": 760,
+            "pred": 833,
+            "tp": 535,
+            "precision": 64.23,
+            "recall": 70.39,
+            "f1": 67.17
+          }
+        },
+        "NEU": {
+          "strict": {
+            "gold": 124,
+            "pred": 127,
+            "tp": 58,
+            "precision": 45.67,
+            "recall": 46.77,
+            "f1": 46.22
+          },
+          "iou50": {
+            "gold": 124,
+            "pred": 127,
+            "tp": 73,
+            "precision": 57.48,
+            "recall": 58.87,
+            "f1": 58.17
+          }
+        },
+        "POS": {
+          "strict": {
+            "gold": 70,
+            "pred": 81,
+            "tp": 19,
+            "precision": 23.46,
+            "recall": 27.14,
+            "f1": 25.17
+          },
+          "iou50": {
+            "gold": 70,
+            "pred": 81,
+            "tp": 34,
+            "precision": 41.98,
+            "recall": 48.57,
+            "f1": 45.03
+          }
+        }
+      },
+      "macro_polarity_f1": 41.29
+    }
+  },
+  "verified_test_metrics": {
+    "Precision": 45.58,
+    "Recall": 49.43,
+    "Strict_F1": 47.42,
+    "IoU_50_F1": 63.23,
+    "POS_F1": 31.11,
+    "full_stats": {
+      "n_sentences": 688,
+      "triplet_strict": {
+        "gold": 959,
+        "pred": 1040,
+        "tp": 474,
+        "precision": 45.58,
+        "recall": 49.43,
+        "f1": 47.42
+      },
+      "triplet_iou50": {
+        "gold": 959,
+        "pred": 1040,
+        "tp": 632,
+        "precision": 60.77,
+        "recall": 65.9,
+        "f1": 63.23
+      },
+      "aspect_strict": {
+        "gold": 805,
+        "pred": 765,
+        "tp": 633,
+        "precision": 82.75,
+        "recall": 78.63,
+        "f1": 80.64
+      },
+      "aspect_iou50": {
+        "gold": 805,
+        "pred": 765,
+        "tp": 673,
+        "precision": 87.97,
+        "recall": 83.6,
+        "f1": 85.73
+      },
+      "opinion_strict": {
+        "gold": 806,
+        "pred": 830,
+        "tp": 444,
+        "precision": 53.49,
+        "recall": 55.09,
+        "f1": 54.28
+      },
+      "opinion_iou50": {
+        "gold": 806,
+        "pred": 830,
+        "tp": 569,
+        "precision": 68.55,
+        "recall": 70.6,
+        "f1": 69.56
+      },
+      "empty_sentence": {
+        "gold": 61,
+        "pred": 92,
+        "tp": 42,
+        "precision": 45.65,
+        "recall": 68.85,
+        "f1": 54.9
+      },
+      "per_polarity": {
+        "NEG": {
+          "strict": {
+            "gold": 761,
+            "pred": 839,
+            "tp": 408,
+            "precision": 48.63,
+            "recall": 53.61,
+            "f1": 51.0
+          },
+          "iou50": {
+            "gold": 761,
+            "pred": 839,
+            "tp": 541,
+            "precision": 64.48,
+            "recall": 71.09,
+            "f1": 67.62
+          }
+        },
+        "NEU": {
+          "strict": {
+            "gold": 132,
+            "pred": 132,
+            "tp": 45,
+            "precision": 34.09,
+            "recall": 34.09,
+            "f1": 34.09
+          },
+          "iou50": {
+            "gold": 132,
+            "pred": 132,
+            "tp": 60,
+            "precision": 45.45,
+            "recall": 45.45,
+            "f1": 45.45
+          }
+        },
+        "POS": {
+          "strict": {
+            "gold": 66,
+            "pred": 69,
+            "tp": 21,
+            "precision": 30.43,
+            "recall": 31.82,
+            "f1": 31.11
+          },
+          "iou50": {
+            "gold": 66,
+            "pred": 69,
+            "tp": 31,
+            "precision": 44.93,
+            "recall": 46.97,
+            "f1": 45.93
+          }
+        }
+      },
+      "macro_polarity_f1": 38.73
+    }
+  },
+  "checkpoint_weights_pruned_after_hash": true
+}
