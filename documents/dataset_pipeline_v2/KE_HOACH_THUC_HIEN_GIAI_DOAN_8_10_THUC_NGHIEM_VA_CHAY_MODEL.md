@@ -843,3 +843,34 @@ Strict F1 yêu cầu khớp cả hai vùng từ và loại nhãn. H6 tăng 2,00 
   - `phobert_base_v2`: H1−H2 = +7,61 (p_Holm = 0,0000), H1−H3 = +10,56 (0,0000), H4−H5 = +13,22 (0,0000), H6−H5 = +0,74 (0,5200), H4−H6 = +12,48 (0,0000).
   - `bartpho_syllable`: H1−H2 = +2,77 (p_Holm = 0,2164), H1−H3 = +13,17 (0,0000), H4−H5 = +17,55 (0,0000), H6−H5 = −1,12 (0,4480), H4−H6 = +18,68 (0,0000).
 - Minh chứng: [summary.json](../../results/v2_experiments/phase_b/benchmark_h1_h6/summary.json) · [NHAT_KY_BAN_GIAO_RADINET.md](NHAT_KY_BAN_GIAO_RADINET.md).
+
+
+### 30/12/2026 · Thuận · Kiểm tra độc lập Bảng 5, Bước 2.4
+
+**Kết quả nghiệm thu.** Bản nộp 370dbd8 dùng dữ liệu edf056b. Đủ 12 lượt và 37 tệp. Chấm lại 24 tệp × 688 dòng = 16.512 dòng dự đoán, gồm 8.256 dòng dev và 8.256 dòng test trên cùng hai tập cố định. Cả 120 giá trị của 5 chỉ số trên 2 tập và 12 lượt đều khớp. Đã đối chiếu 36 lần thử Optuna và điểm dev của epoch được chọn.
+
+| Nhánh | Dòng train | PhoBERT Strict F1 | BARTpho Strict F1 | BARTpho chưa ánh xạ | BARTpho F1 nếu tính thêm lỗi |
+|:---|---:|---:|---:|---:|---:|
+| H1 | 5.504 | 47,42% | 43,17% | 17 | 42,77% |
+| H2 | 3.544 | 39,81% | 40,40% | 24 | 39,90% |
+| H3 | 5.504 | 36,87% | 29,99% | 23 | 29,63% |
+| H4 | 1.960 | 35,73% | 35,31% | 28 | 34,76% |
+| H5 | 1.960 | 22,51% | 17,75% | 44 | 17,29% |
+| H6 | 1.960 | 23,25% | 16,63% | 25 | 16,41% |
+
+Mỗi điểm trên đây dùng 688 câu test. Hai cột cuối kiểm tra ảnh hưởng của việc BARTpho sinh cụm từ không ánh xạ được về vị trí trong câu. Theo bộ chấm dự án, các cụm đó không có trong tệp dự đoán. Phân tích bổ sung dùng số đếm do bộ sinh báo cáo trong metrics, cộng từng cụm vào mẫu số dự đoán sai, giữ nguyên số đúng và số nhãn chuẩn. Tổng cộng 161 cụm qua sáu lượt. Thứ tự sáu nhánh giữ nguyên. Trong phần đã xuất còn 29 bộ ba dev và 16 bộ ba test của BARTpho có hai vùng từ giao nhau. Giữ nguyên các dự đoán này khi chấm.
+
+**Kiểm định.** Tính lại 70 phép so sánh (2 mô hình × 5 cặp × 7 chỉ số), mỗi phép lấy mẫu lại 10.000 lần theo cặp câu, seed 42. Chênh lệch, khoảng tin cậy 95%, p hai phía và hiệu chỉnh Holm theo từng nhóm 5 cặp đều khớp. Chênh lệch dưới đây tính từ F1 chưa làm tròn, đơn vị điểm phần trăm.
+
+- H1 so với H3 giữ nguyên 5.504 văn bản. Thay nhãn người của 1.960 dòng bằng H6 làm Strict F1 giảm 10,56 điểm ở PhoBERT và 13,17 điểm ở BARTpho. Cả hai đạt ý nghĩa sau hiệu chỉnh ở mức 5%.
+- Khi bỏ 1.960 ID (H1 so với H2), mức giảm 7,61 điểm của PhoBERT đạt ý nghĩa. BARTpho giảm 2,77 điểm với p hiệu chỉnh 0,2164. Có 79 văn bản H4 cũng xuất hiện ở H2 dưới ID khác.
+- Trên cùng 1.960 dòng, H4 vượt H5 và H6 ở cả hai mô hình. H6 so với H5 tăng 0,74 điểm ở PhoBERT (p hiệu chỉnh 0,5200) và giảm 1,12 điểm ở BARTpho (0,4480). Hai chênh lệch này chưa đạt ý nghĩa. Mức tăng độ khớp nhãn trên train và tác động đến mô hình trên test là hai phép đo riêng.
+- Giá trị p hiển thị 0,0000 trong bảng gốc phản ánh không có lần lấy mẫu nào ở phía đuôi nhỏ hơn trong 10.000 lần. Khi diễn giải cần nêu số lần lấy mẫu. Kiểm định đo biến thiên theo câu ở một seed huấn luyện.
+
+**Phạm vi tái lập.** Tái tạo được Bảng 5 từ dự đoán. Theo hồ sơ, 12 tệp trọng số được xóa sau khi ghi SHA-256. Mã băm và siêu dữ liệu cho phép đối chiếu hồ sơ. Muốn chạy lại chính các checkpoint cần bản sao trọng số.
+
+[Biên bản chấm lại](../../results/v2_experiments/phase_b/h24_v1/audit_table5.json) · [Bảng 5 gốc](../../results/v2_experiments/phase_b/benchmark_h1_h6/summary.json)
+
+### 30/12/2026 · Bước 2.4 · Phạm vi nghiệm thu Bảng 5
+
+Đã kiểm tra lại 37 tệp của commit 370dbd8. Bảng 5 tái lập được từ dự đoán đã xuất. Với BARTpho, tính thêm từng bộ ba chưa ánh xạ như một dự đoán sai làm Strict F1 giảm 0,22–0,55 điểm phần trăm tùy nhánh theo các điểm đã làm tròn. Thứ tự sáu nhánh giữ nguyên. Các giá trị p và khoảng tin cậy đã công bố chỉ áp dụng cho cách chấm chính. Bản nộp chỉ lưu tổng số lỗi ánh xạ theo nhánh nên không đủ để phân bổ các lỗi này cho từng câu và chạy lại Bootstrap theo cách chấm bổ sung.
