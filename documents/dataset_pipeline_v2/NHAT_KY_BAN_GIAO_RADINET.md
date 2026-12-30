@@ -778,7 +778,7 @@ Mỗi điểm trên đây dùng 688 câu test. Hai cột cuối kiểm tra ảnh
 
 ### 30/12/2026 · Bước 2.4 · Phạm vi nghiệm thu Bảng 5
 
-Đã kiểm tra lại 37 tệp của commit 370dbd8. Bảng 5 tái lập được từ dự đoán đã xuất. Với BARTpho, tính thêm từng bộ ba chưa ánh xạ như một dự đoán sai làm Strict F1 giảm 0,22–0,55 điểm phần trăm tùy nhánh theo các điểm đã làm tròn. Thứ tự sáu nhánh giữ nguyên. Các giá trị p và khoảng tin cậy đã công bố chỉ áp dụng cho cách chấm chính. Bản nộp chỉ lưu tổng số lỗi ánh xạ theo nhánh nên không đủ để phân bổ các lỗi này cho từng câu và chạy lại Bootstrap theo cách chấm bổ sung.
+Đã kiểm tra lại 37 tệp của commit 370dbd8. Bảng 5 tái lập được từ dự đoán đã xuất. Với BARTpho, tính thêm từng bộ ba chưa ánh xạ như một dự đoán sai làm Strict F1 giảm 0,22–0,55 điểm phần trăm tùy nhánh theo các điểm đã làm tròn. Thứ tự sáu nhánh giữ nguyên. Các giá trị p và khoảng tin cậy đã công bố chỉ áp dụng cho cách chấm chính.
 
 - 12:02 Việt Nam · Thuận và Codex · Chạy lại `python -B -m scripts.eval.audit_table5`, khớp 120 giá trị và 70 phép kiểm định. Kiểm tra công thức bổ sung trên 6 nhánh. [Biên bản](../../results/v2_experiments/phase_b/h24_v1/audit_table5.json) và [kết quả gốc](../../results/v2_experiments/phase_b/benchmark_h1_h6/summary.json).
 - Không có trọng số tại 12 đường dẫn đã khai báo trên máy Thuận. GitHub main 370dbd8 không chứa checkpoint H1–H6, danh sách Releases công khai trống. Đối chiếu 12 SHA-256 trong summary.json với 20 mã LFS phân biệt của [kho checkpoint công khai](https://huggingface.co/RyanWithIT/radinet-v2-ha-checkpoints/tree/a602095b4582e59945a3b2e4c877cb5a15956bdb) không có kết quả khớp. Chưa xác minh bản riêng của Hưng. Giữ nguyên bản nộp, không tái huấn luyện.
@@ -786,3 +786,17 @@ Mỗi điểm trên đây dùng 688 câu test. Hai cột cuối kiểm tra ảnh
 ### 30/12/2026 · 12:10 Việt Nam · Thuận và Codex · Chốt thực nghiệm Đợt B
 
 - Trước khi đồng bộ main và thuan/dot-b, chạy lại audit_table5, tests.test_step24 và check_step24 --private. Đạt 11/11 kiểm thử, đối chiếu đủ 6 bộ dữ liệu, 37 tệp kết quả, 120 giá trị và 70 phép kiểm định. [Biên bản Bảng 5](../../results/v2_experiments/phase_b/h24_v1/audit_table5.json) giữ nguyên. Không thay đổi bản nộp 370dbd8 hay chỉ số đã khóa.
+
+### 30/12/2026 · Thuận và Codex · Bàn giao Antigravity sau Đợt B
+
+- Thêm [hướng dẫn tiếp quản](TIEP_QUAN_RADINET_SAU_DOT_B.md) và đối chiếu đường dẫn. Lược câu giải thích lặp ở bốn mục phạm vi nghiệm thu theo yêu cầu của Thuận. Giữ nguyên số liệu. Hồ sơ bổ sung tổng hợp lỗi theo nhánh. Bootstrap và Holm thuộc phép chấm chính.
+
+
+### 30/12/2026 · Bảng 5 · Cách đếm dự đoán của BARTpho
+
+Mỗi nhánh H1–H6 xử lý đủ 688 câu test. Một câu có thể tạo nhiều bộ ba, mỗi bộ gồm đối tượng, cụm mô tả và nhãn. Bộ chuyển đổi tìm vị trí của cả hai cụm từ trong câu gốc. Ví dụ minh họa, với câu “Đường A ngập rất sâu”, mô tả “ngập sâu” thiếu từ “rất” nên không khớp một đoạn liên tiếp.
+
+Qua sáu lượt, BARTpho xuất 5.147 bộ ba theo vị trí từ và ghi nhận thêm 161 lượt dự đoán thiếu vị trí của ít nhất một cụm. Số này gồm 17 + 24 + 23 + 28 + 44 + 25 theo thứ tự H1–H6. Đây là số lượt dự đoán trên cùng tập test. Một câu có thể được tính nhiều lần. Bảng 5 chấm kết quả sau chuyển đổi. Phép kiểm tra bổ sung tính mỗi lượt chưa ánh xạ là một dự đoán sai. Cả hai cách đều xếp H1 cao nhất và giữ nguyên thứ tự sáu nhánh.
+
+- 12:22 Việt Nam · Thuận và Codex · Chạy lại `python -B -m scripts.eval.audit_bartpho_alignment` đối chiếu cả sáu nhánh với [biên bản Bảng 5](../../results/v2_experiments/phase_b/h24_v1/audit_table5.json). Đạt 13/13 kiểm thử gồm hai kiểm thử mới về ánh xạ và 11 kiểm thử Bước 2.4. Giữ nguyên nhãn và điểm chính thức.
+- Nếu còn sáu tệp bartpho_syllable_h1_predictions.jsonl đến bartpho_syllable_h6_predictions.jsonl trên máy huấn luyện, từ gốc dự án chạy `python -B -m scripts.eval.audit_bartpho_alignment --raw-dir results/v2_experiments/phase_b/benchmark_h1_h6`. Công cụ kiểm tra thứ tự câu, tái tạo các vị trí, so với dự đoán đã nộp và xuất số lỗi theo dòng từ 0, không xuất nội dung bài. Máy Thuận và lịch sử Git không có sáu tệp này. Đã kiểm tra xử lý dòng bằng ví dụ tổng hợp, chưa đối chiếu được từng phản hồi gốc của Hưng.
